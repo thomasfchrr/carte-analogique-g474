@@ -4,11 +4,11 @@ Une broche sans fil reçoit seule son étiquette. schema.py refuse un fil qui re
 
 def alimentation(f):
     f.cadre(12, 24, 172, 78, "Régulateur 3,3 V")
-    f.W((22, 46), (80, 46)); f.P("+5V", 22, 46); [f.V(c, x, 46) for c, x in (("C1", 28), ("C2", 38), ("C3", 48), ("C4", 62))]
+    f.W((22, 46), (80, 46)); f.P("+5V", 22, 46); [f.V(c, x, 46) for c, x in (("C1", 28), ("C2", 40), ("C3", 60))]
     f.S("U1", 90, 50, tr=(-7, -7), tv=(-2, -7)); f.W((80, 48), (76, 48), (76, 46)); f.W((100, 46), (150, 46)); f.P("+3V3", 150, 46)
     f.W((100, 52), (104, 52), (104, 54), (100, 54)); f.W((104, 54), (104, 56)); f.P("GND", 104, 56)
-    f.V("C5", 114, 46); f.V("C6", 126, 46); f.V("R1", 140, 46); f.W((140, 52), (140, 54)); f.V("D1", 140, 54)
-    f.note(176, 28, ["Pourquoi un LD39050 ?", "Régulateur de ton stock : 500 mA, faible chute,", "stable avec des condensateurs céramique.", "Il ne chauffe que de 1,7 V x courant :", "0,5 W à 300 mA.", "", "C1 à C3 : réserve du +5 V.", "C4 et C5 : à placer contre U1,", "sinon il peut osciller."])
+    f.V("C4", 114, 46); f.V("C5", 126, 46); f.V("R1", 140, 46); f.W((140, 52), (140, 54)); f.V("D1", 140, 54)
+    f.note(176, 28, ["Pourquoi un LD39050 ?", "Régulateur de ton stock : 500 mA, faible chute,", "stable avec des condensateurs céramique.", "Il ne chauffe que de 1,7 V x courant :", "0,5 W à 300 mA.", "", "C1 et C2 : réserve du +5 V, limitée", "à 11 uF : l'USB en admet 10 au", "branchement.", "C3 et C4 : contre U1, sinon il peut", "osciller. La fiche admet 1 à 22 uF", "en sortie, toute la carte comprise."])
     f.cadre(12, 88, 90, 114, "Points de test"); [f.S(f"TP{i}", 10+14*i, 100) for i in range(1, 5)]
     f.cadre(98, 88, 172, 114, "Contrôle KiCad"); f.drapeau("GND", 112, 100); f.drapeau("+5V", 128, 100)
     f.note(140, 96, ["Ces drapeaux disent seulement", "à KiCad que ces nets sont", "alimentés. Aucune pièce."])
@@ -29,7 +29,8 @@ def usb(f):
         f.S(f"Q{q+1}", 112, y(50), 180); f.S(f"Q{q+2}", 136, y(50), m="x")
         W((110, 46), (110, 32)); W((138, 46), (138, 32)); W((116, 50), (132, 50)); W((120, 50), (120, 54), (110, 54)); f.V(r1, 110, y(54))
         W((126, 38), (126, 54), (138, 54)); f.V(r2, 138, y(54))
-    f.note(166, 24, ["Résistances de 5,1 k (CC1 et CC2)", "Elles annoncent un appareil au chargeur", "USB-C : sans elles, pas de 5 V.", "", "SRV05-4", "Protège D+ et D- contre les décharges", "électrostatiques. Au plus près de la prise.", "", "Transistors à la place d'une diode", "Une diode perdrait 0,3 à 0,5 V. Le MOSFET", "perd 0,05 V. Les deux SS8550 comparent la", "prise et le +5V : si le +5V vient de l'autre", "prise, le MOSFET se coupe. On peut donc", "brancher les deux USB ensemble.", "Simulé : simulation/deux_usb.py", "", "Vitesse : USB 2.0 full speed, 12 Mbit/s", "sur les deux prises.", "", "Résistance de rappel sur D+ (1,5 k)", "G474 : intégrée à la puce.", "F103 : R211, feuille debogueur."])
+    f.V("R110", 146, 42, "VBUS_USR"); f.W((146, 48), (146, 52)); f.V("R111", 146, 52); f.L("VBUS_USR_S", 146, 50, "d")
+    f.note(166, 24, ["Résistances de 5,1 k (CC1 et CC2)", "Elles annoncent un appareil au chargeur", "USB-C : sans elles, pas de 5 V.", "", "SRV05-4", "Protège D+ et D- contre les décharges", "électrostatiques. Au plus près de la prise.", "", "Transistors à la place d'une diode", "Une diode perdrait 0,3 à 0,5 V. Le MOSFET", "perd 0,05 V. Les deux SS8550 comparent la", "prise et le +5V : si le +5V vient de l'autre", "prise, le MOSFET se coupe. On peut donc", "brancher les deux USB ensemble.", "Simulé : simulation/deux_usb.py", "", "Vitesse : USB 2.0 full speed, 12 Mbit/s", "sur les deux prises.", "", "Résistance de rappel sur D+ (1,5 k)", "G474 : intégrée à la puce.", "F103 : R211, feuille debogueur.", "", "R110 et R111 : préviennent le G474 que", "son câble USB est branché."])
 
 def microcontroleur(f):
     x, y = 80, 84
@@ -45,12 +46,12 @@ def microcontroleur(f):
     f.cadre(120, 84, 222, 126, "Reset, démarrage, bouton, LED")
     f.W((134, 96), (150, 96)); f.L("NRST", 134, 96, "g"); f.V("C116", 140, 96); f.H("SW101", 150, 96); f.W((158, 96), (160, 96)); f.P("GND", 160, 96)
     f.W((134, 112), (150, 112)); f.L("BOOT0", 134, 112, "g"); f.V("R102", 140, 112); f.H("SW102", 150, 112); f.W((158, 112), (164, 112)); f.P("+3V3", 164, 112)
-    f.W((182, 98), (200, 98)); f.L("BTN_USER", 182, 98, "g"); f.V("R103", 189, 92, "+3V3"); f.P("+3V3", 189, 92); f.H("SW103", 200, 98); f.W((208, 98), (210, 98)); f.P("GND", 210, 98)
+    f.W((182, 98), (200, 98)); f.L("BTN_USER", 182, 98, "g"); f.V("R103", 189, 92, "+3V3"); f.P("+3V3", 189, 92); f.V("C117", 196, 98); f.H("SW103", 200, 98); f.W((208, 98), (210, 98)); f.P("GND", 210, 98)
     for y_, r, d, n in ((110, "R104", "D101", "LED1"), (119, "R105", "D102", "LED2")): f.L(n, 180, y_, "g"); f.W((180, y_), (184, y_)); f.H(r, 184, y_); f.W((190, y_), (200, y_)); f.H(d, 200, y_, f"LED_{n}_A"); f.W((206, y_), (210, y_)); f.P("GND", 210, y_)
-    f.note(10, 62, ["Découplage (C101 à C107)", "Un 100 nF par broche", "d'alimentation, collé à elle,", "et 10 uF en réserve.", "", "Alimentation analogique", "FB101 bloque le bruit du 3,3 V", "numérique. Valeurs du guide", "ST AN5093. VREF (2,9 V) est", "produite par le G474 : elle", "fixe la précision des mesures.", "", "Quartz 16 MHz", "C114 et C115 = 10 pF, car le", "quartz demande 9 pF avec", "environ 4 pF de pistes.", "", "BOOT0", "Tenir BOOT, appuyer sur RST :", "le G474 démarre en mode", "programmation par USB.", "", "NRST", "Rappel interne au G474 :", "pas de résistance à ajouter."])
+    f.note(10, 62, ["Découplage (C101 à C107)", "Un 100 nF par broche", "d'alimentation, collé à elle,", "et 4,7 uF en réserve.", "", "Alimentation analogique", "FB101 bloque le bruit du 3,3 V", "numérique. Valeurs du guide", "ST AN5093. VREF (2,9 V) est", "produite par le G474 : elle", "fixe la précision des mesures.", "", "Quartz 16 MHz", "C114 et C115 = 10 pF, car le", "quartz demande 9 pF avec", "environ 4 pF de pistes.", "", "BOOT0", "Tenir BOOT, appuyer sur RST :", "le G474 démarre en mode", "programmation par USB.", "", "NRST", "Rappel interne au G474 :", "pas de résistance à ajouter.", "", "USER : C117 efface les rebonds."])
 
 def debogueur(f):
-    f.S("U201", 80, 76, tr=(8, -34), tv=(8, 34)); f.W((76, 34), (138, 34)); f.P("+3V3", 76, 34); [f.W((u, 44), (u, 34)) for u in (76, 78, 80, 82, 84)]; [f.V(f"C{201+i}", 98+10*i, 34) for i in range(5)]
+    f.S("U201", 80, 76, tr=(8, -34), tv=(8, 34)); f.W((76, 34), (148, 34)); f.V("C209", 148, 34); f.P("+3V3", 76, 34); [f.W((u, 44), (u, 34)) for u in (76, 78, 80, 82, 84)]; [f.V(f"C{201+i}", 98+10*i, 34) for i in range(5)]
     f.W((66, 50), (20, 50)); f.V("R202", 44, 44, "+3V3"); f.P("+3V3", 44, 44); f.V("C208", 20, 50); f.L("F1_NRST", 26, 50)
     f.H("R203", 54, 54, "GND"); f.W((60, 54), (66, 54)); f.P("GND", 54, 54, 270); f.L("F1_BOOT0", 60, 54)
     f.W((66, 58), (46, 58), (46, 62)); f.S("Y201", 46, 65, 270, tr=(3, -1), tv=(3, 1)); f.W((66, 60), (58, 60), (58, 68), (46, 68)); f.W((40, 58), (46, 58)); f.W((40, 68), (46, 68)); f.H("C206", 34, 58, "GND"); f.H("C207", 34, 68, "GND", bas=True)
@@ -80,7 +81,7 @@ def buckboost_entree(f):
     f.W((126, 54), (130, 54)); f.H("C342", 130, 54, "BB1_FG", bas=True); f.V("R348", 138, 44, "BB1_VIN"); f.W((138, 38), (138, 44)); f.W((136, 54), (138, 54), (138, 50)); f.L("BB1_FD", 138, 54, "d2"); f.H("R349", 134, 60, "BB1_FB", bas=True); f.W((140, 60), (150, 60), (150, 38))
     f.V("R301", 168, 38, "BB1_VIN"); f.W((168, 44), (168, 48)); f.V("R302", 168, 48); f.W((168, 48), (190, 48)); f.V("C301", 178, 48); f.L("BB1_VIN_S", 190, 48, "d")
     f.cadre(10, 24, 54, 60, "Bornier et protections"); f.cadre(56, 24, 156, 94, "Fusible électronique, 2 à 3 A"); f.cadre(160, 24, 222, 64, "Mesure de la tension d'entrée")
-    f.note(12, 66, ["Q306 : si l'alimentation est", "branchée à l'envers, il reste", "coupé. D305 limite sa grille", "à 12 V.", "D311 écrête les surtensions", "au-dessus de 22 V."])
+    f.note(12, 66, ["Q306 : si l'alimentation est", "branchée à l'envers, il reste", "coupé. D305 limite sa grille", "à 12 V.", "D311 écrête les surtensions", "à partir de 22 V."])
     f.note(160, 70, ["68 k et 10 k : 20 V deviennent 2,6 V,", "sous la limite de 2,9 V du convertisseur.", "C301 filtre le bruit de découpage."])
     f.note(12, 100, ["Fonctionnement du fusible", "1. R341 et R342 (0,2 ohm en tout) transforment le courant en tension. Q308 conduit à partir de 2 à 3 A.", "2. Q308 fait conduire Q309, qui entretient Q308 : les deux se verrouillent, même si le courant retombe.", "3. D307 remonte alors la grille de Q307, qui se coupe. Pour réarmer : débrancher l'entrée une dizaine de secondes.", "", "Précharge : R356 remplit d'abord les condensateurs. Q310 n'autorise Q307 que si VIN dépasse 2 V : sur un court-circuit, Q307 reste fermé.", "Puis C341, C342 et R347 ouvrent Q307 lentement (0,45 A au plus). R359 et la 1N4148 (fuite très faible) le gardent bien coupé.", "D306 limite la grille de Q307 à 5,6 V. C343 et C344 évitent les coupures dues aux parasites."])
     f.note(12, 128, ["Limites connues (simulation/fusible.py)", "Sous 4 V, il peut limiter vers 3 A au lieu de couper.", "Un court-circuit pendant les 0,1 s d'ouverture reste risqué à 5 V.", "Premiers essais : alimentation de laboratoire limitée à 1 A."])
@@ -104,15 +105,16 @@ def buckboost1(f):
         f.L(n("X"), X(44)-(0 if s > 0 else 5), 50); f.L(n("GH"), X(80)-(0 if s > 0 else 6), 50, "hb"); f.L(n("GL"), X(82)-(0 if s > 0 else 6), 64)
     f.V("C307", 89, 34, "BB1_VIN"); f.W((89, 40), (89, 44)); f.V("C303", 88, 64, "BB1_GLA"); f.W((88, 70), (88, 72), (98, 72)); f.V("C305", 137, 34, "BB1_VOUT"); f.W((137, 40), (137, 44))
     f.W((98, 54), (110, 54)); f.H("L301", 110, 54, "BB1_SWA"); f.W((116, 54), (128, 54)); f.S("TP301", 103, 54, 180); f.S("TP302", 123, 54, 180); f.V("D313", 118, 40, "BB1_VOUT", t="g"); f.W((118, 40), (118, 34), (120, 34)); f.W((118, 46), (118, 50), (128, 50))
+    f.W((98, 34), (107, 34), (107, 60)); f.V("C345", 107, 60, "BB1_VIN"); f.W((107, 66), (107, 72)); f.W((121, 34), (121, 60)); f.V("C346", 121, 60, "BB1_VOUT", t="g"); f.W((121, 66), (121, 72))
     f.L("BB1_SWA", 99, 54); f.L("BB1_SWB", 119, 54); f.W((98, 72), (128, 72)); f.V("R350", 113, 72); f.L("BB1_SH", 104, 72)
     f.W((23, 91), (57, 91)); f.L("BB1_VIN", 23, 91, "g"); [f.V(c, u, 91) for c, u in (("C350", 26), ("C351", 34), ("C352", 45), ("C353", 57))]
-    f.W((108, 90), (206, 90)); f.L("BB1_VOUT", 108, 90, "g"); [f.V(c, u, 90) for c, u in (("C360", 112), ("C361", 121), ("C362", 132), ("C363", 143), ("C364", 154), ("D312", 167))]
-    f.V("R317", 180, 90, "BB1_VOUT"); f.W((180, 96), (180, 100)); f.V("R318", 180, 100); f.W((180, 100), (196, 100)); f.V("C306", 190, 100); f.L("BB1_VOUT_S", 196, 100, "d"); f.S("J302", 210, 90, tr=(-2, -4), tv=(-2, 5)); f.W((206, 92), (204, 92), (204, 94)); f.P("GND", 204, 94)
+    f.W((108, 90), (206, 90)); f.L("BB1_VOUT", 108, 90, "g"); [f.V(c, u, 90) for c, u in (("C360", 112), ("C361", 121), ("C362", 132), ("C363", 143), ("C364", 154), ("D312", 166))]; f.V("R360", 174, 90, "BB1_VOUT")
+    f.V("R317", 183, 90, "BB1_VOUT"); f.W((183, 96), (183, 100)); f.V("R318", 183, 100); f.W((183, 100), (196, 100)); f.V("C306", 191, 100); f.L("BB1_VOUT_S", 196, 100, "d"); f.S("J302", 210, 90, tr=(-2, -4), tv=(-2, 5)); f.W((206, 92), (204, 92), (204, 94)); f.P("GND", 204, 94)
     f.W((22, 120), (24, 120)); f.L("BB1_SH", 22, 120, "g"); f.H("R351", 24, 120, "BB1_SH"); f.W((30, 120), (62, 120)); f.L("BB1_IP", 62, 120, "d"); f.V("R352", 38, 114, "VREF"); f.L("VREF", 38, 114, "h"); f.V("R353", 38, 120); f.V("C340", 50, 123, "BB1_IP"); f.W((50, 120), (50, 123)); f.W((50, 129), (50, 133))
     f.H("R354", 24, 133, "GND"); f.P("GND", 24, 133, 270); f.W((30, 133), (62, 133)); f.L("BB1_IM", 62, 133, "d"); f.W((44, 133), (44, 142), (48, 142)); f.H("R355", 48, 142, "BB1_IM"); f.W((54, 142), (62, 142)); f.L("BB1_IL", 62, 142, "d"); f.S("TP303", 58, 142); f.S("TP304", 84, 92)
     f.cadre(10, 17, 222, 83, "Pont de puissance : le bras A abaisse, le bras B élève"); f.cadre(10, 87, 76, 102, "Condensateurs d'entrée"); f.cadre(98, 87, 222, 112, "Sortie : condensateurs, surtension, mesure de tension"); f.cadre(10, 105, 76, 150, "Mesure du courant de la bobine")
-    f.note(12, 19.5, ["Commande des transistors", "Q301 et Q303 sont de type P : pas besoin d'une tension plus haute que l'entrée. Q311 et Q314, avec R307 et R314, limitent leur commande à 6 V.", "Q312/Q313 et Q315/Q316 chargent les grilles vite. C302/C304 et D301/D302 bloquent franchement le transistor : sans eux, 44 % de rendement au lieu de 91 %.", "C303, C305 et C307 évitent que le découpage rallume un transistor. D313 conduit pendant les temps morts du bras B."])
-    f.note(80, 116, ["Abaisseur : le bras A découpe, Q303 reste passant.", "Élévateur : le bras B découpe, Q301 reste passant.", "200 kHz, 22 uH : ondulation d'environ 1 A au pire cas.", "", "Mesure du courant : R350 (10 milliohms) côté masse,", "amplifiée 20 fois par l'ampli interne du G474 :", "0,2 V par ampère, 1,45 V à courant nul.", "Valable seulement quand Q302 ou Q304 conduit.", "Relever le zéro au démarrage : l'ampli peut", "décaler la mesure de 0,3 A.", "", "Limites : 1 A en sortie, 20 V au plus.", "Les transistors tiennent 30 V."])
+    f.note(12, 19.5, ["Commande des transistors", "Q301 et Q303 sont de type P : pas besoin d'une tension plus haute que l'entrée. Q311 et Q314, avec R307 et R314, limitent leur commande à 6 V.", "Q312/Q313 et Q315/Q316 chargent les grilles vite. C302/C304 et D301/D302 bloquent franchement le transistor : sans eux, 44 % de rendement au lieu de 91 %.", "C303, C305 et C307 évitent que le découpage rallume un transistor. D313 conduit pendant les temps morts du bras B. C345 et C346 : boucle rapide de chaque bras, sans passer par le shunt."])
+    f.note(80, 116, ["Abaisseur : le bras A découpe, Q303 reste passant.", "Élévateur : le bras B découpe, Q301 reste passant.", "200 kHz, 22 uH : ondulation d'environ 1 A au pire cas.", "", "Mesure du courant : R350 (10 milliohms) côté masse,", "amplifiée 20 fois par l'ampli interne du G474 :", "0,2 V par ampère, 1,49 V à courant nul.", "Valable seulement quand Q302 ou Q304 conduit.", "Relever le zéro au démarrage : l'ampli peut", "décaler la mesure de 0,3 A.", "", "Limites : 1 A en sortie, 20 V au plus.", "Les transistors tiennent 30 V."])
 
 def audio(f):
     f.cadre(12, 22, 120, 68, "Micro numérique (module INMP441)")
@@ -131,14 +133,14 @@ def audio(f):
 
 def signaux(f):
     f.cadre(12, 22, 140, 78, "Générateur 2 voies")
-    for y, u, r, t, d, g in ((40, 1, "R601", "TP601", "DAC1", "GEN1"), (62, 2, "R602", "TP602", "DAC2", "GEN2")):
-        f.S("U601", 50, y, unite=u, tr=(-1, -6), tv=(4, -4) if u == 1 else (4, -4)); f.W((44, y-2), (36, y-2)); f.L(d, 36, y-2, "g"); f.W((44, y+2), (42, y+2), (42, y+8), (60, y+8), (60, y), (56, y)); f.W((60, y), (66, y)); f.H(r, 66, y); f.W((72, y), (86, y)); f.S(t, 80, y); f.L(g, 86, y, "d"); f.L(g+"_B", 46, y+8)
+    for y, u, r, t, d, g in ((40, 1, ("R601", "R602"), "TP601", "DAC1", "GEN1"), (62, 2, ("R603", "R604"), "TP602", "DAC2", "GEN2")):
+        f.S("U601", 50, y, unite=u, tr=(-1, -6), tv=(4, -4) if u == 1 else (4, -4)); f.W((44, y-2), (36, y-2)); f.L(d, 36, y-2, "g"); f.W((44, y+2), (42, y+2), (42, y+8), (60, y+8), (60, y), (56, y)); f.W((60, y), (64, y)); f.H(r[0], 64, y, g+"_B"); f.W((70, y), (76, y)); f.L(g+"_R", 70.5, y, "hb"); f.H(r[1], 76, y, g+"_R"); f.W((82, y), (92, y)); f.S(t, 87, y); f.L(g, 92, y, "d"); f.L(g+"_B", 46, y+8)
     f.S("U601", 112, 50, unite=3, tr=(3, 2), tv=(3, 4)); f.W((112, 44), (112, 38), (124, 38)); f.L("+3V3A", 112, 38, "h"); f.V("C601", 124, 38)
     f.cadre(12, 84, 100, 140, "Entrées de mesure, 0 à 2,9 V")
-    for y, r, c, d, n in ((104, "R603", "C602", "D601", "AIN1"), (128, "R604", "C603", "D602", "AIN2")):
+    for y, r, c, d, n in ((104, "R605", "C602", "D601", "AIN1"), (128, "R606", "C603", "D602", "AIN2")):
         f.L(n+"_EXT", 30, y, "g"); f.W((30, y), (34, y)); f.H(r, 34, y); f.W((40, y), (78, y)); f.V(c, 46, y); f.S(d, 62, y-4, tr=(-4, -5), tv=(1, -5)); f.P("GND", 56, y-4, 270); f.L("+3V3A", 68, y-4, "d"); f.L(n, 78, y, "d")
     f.cadre(146, 22, 222, 60, "Connecteur"); f.S("J601", 190, 40, tr=(-1, -8), tv=(-6, 9))
-    f.note(146, 66, ["Générateur", "Le G474 fabrique le signal, mais sa sortie est faible.", "Le MCP6002 (monté en suiveur) fournit le courant.", "R601 et R602 (100 ohms) protègent la sortie d'un", "court-circuit et la gardent stable avec un câble.", "", "Entrées", "R603 et R604 (10 k) limitent le courant, les diodes", "renvoient toute tension trop haute ou négative", "vers les alimentations. 220 pF : filtre à 72 kHz.", "", "Alimenté en +3V3A pour rester loin du bruit numérique."])
+    f.note(146, 66, ["Générateur", "Le G474 fabrique le signal, mais sa sortie est faible.", "Le MCP6002 (monté en suiveur) fournit le courant.", "Deux fois 1 k par voie : 20 V branchés par erreur", "ne font passer que 8 mA (le MCP6002 en admet 30).", "Impédance de sortie : 2 k, à compter dans les mesures.", "", "Entrées", "R605 et R606 (10 k) limitent le courant, les diodes", "renvoient toute tension trop haute ou négative", "vers les alimentations. 220 pF : filtre à 72 kHz.", "", "Alimenté en +3V3A pour rester loin du bruit numérique."])
 
 def interface(f):
     f.cadre(12, 22, 108, 66, "Écran OLED SSD1306 (I2C)")
@@ -150,7 +152,7 @@ def interface(f):
     f.W((68, 92), (94, 92)); f.L("ENC_SW", 94, 92, "d"); f.V("R705", 76, 82, "+3V3"); f.P("+3V3", 76, 82); f.W((76, 88), (76, 92)); f.V("C704", 86, 92); f.W((68, 96), (70, 96), (70, 98)); f.P("GND", 70, 98)
     f.cadre(114, 22, 222, 66, "Connecteur d'extension"); f.S("J102", 170, 42, tr=(-2, -11), tv=(-3, 13)); [f.S(f"TP{101+i}", 124+9*i, 54) for i in range(0)]
     f.cadre(114, 72, 222, 94, "Points de test et vis de fixation"); [f.S(f"TP{101+i}", 124+14*i, 82) for i in range(3)]; [f.S(f"H{i}", 154+15*i, 82) for i in range(1, 5)]
-    f.note(114, 100, ["4,7 k sur SCL et SDA : le bus I2C ne sait que tirer vers zéro, ces", "résistances le ramènent à 3,3 V.", "10 k et 1 nF par contact : ils effacent les rebonds de l'encodeur.", "Les 4 vis sont reliées à la masse.", "SYNC1 et SYNC2 : sorties pour déclencher un oscilloscope."])
+    f.note(114, 100, ["4,7 k sur SCL et SDA : le bus I2C ne sait que tirer vers zéro, ces", "résistances le ramènent à 3,3 V.", "10 k et 10 nF par contact (fiche ALPS) : ils effacent les rebonds de l'encodeur.", "Les 4 vis sont reliées à la masse.", "SYNC1 et SYNC2 : sorties pour déclencher un oscilloscope."])
     f.note(14, 134, ["Extension : 3,3 V, 5 V, PWM, SPI, CAN, port série et 7 broches libres du G474. Tout est en 3,3 V."])
 
 TITRES = {"alimentation": "Alimentation 3,3 V", "usb": "Prises USB-C et sélection du 5 V", "microcontroleur": "Microcontrôleur STM32G474", "debogueur": "Débogueur STM32F103 (CMSIS-DAP)", "buckboost_entree": "Buck-boost 1/2 : entrée et fusible",

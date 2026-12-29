@@ -7,7 +7,7 @@
 	(title_block
 		(title "Prises USB-C et sélection du 5 V")
 		(date "2026-12-29")
-		(rev "0.4")
+		(rev "0.5")
 	)
 	(lib_symbols
 		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
@@ -4244,6 +4244,155 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Device:R")
+		(at 185.42 57.15 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bf0dba04-7c2d-5253-b7de-453ed298ce21")
+		(property "Reference" "R110"
+			(at 187.96 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 187.96 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 185.42 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 185.42 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9bb3cb14-c22b-5587-b02f-f4bb873c49b8")
+		)
+		(pin "2"
+			(uuid "fc8d22dd-d7ad-5ba2-adbd-d305fb3713de")
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/3b665b9c-f0e1-5fd8-9002-37bdca8f579e"
+					(reference "R110")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 185.42 69.85 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "321964f7-dd6d-5f64-9766-59cc5589ca3a")
+		(property "Reference" "R111"
+			(at 187.96 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "15k"
+			(at 187.96 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 185.42 69.85 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 69.85 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22809"
+			(at 185.42 69.85 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ad64d1b8-abe0-518c-b016-debbddfae91f")
+		)
+		(pin "2"
+			(uuid "98f3a313-95c1-5273-bef3-bb646fab8d16")
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/3b665b9c-f0e1-5fd8-9002-37bdca8f579e"
+					(reference "R111")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "VBUS_USR_S"
+		(shape bidirectional)
+		(at 185.42 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d1473a8e-ca2f-5f55-9a8d-011eb4cccd6d")
+	)
 	(text "Résistances de 5,1 k (CC1 et CC2)"
 		(exclude_from_sim no)
 		(at 210.82 30.48 0)
@@ -4255,7 +4404,7 @@
 			)
 			(justify left)
 		)
-		(uuid "612ee1ed-7607-52b3-b2c7-0e83fd43a390")
+		(uuid "bdf87e09-18e9-57ba-b49c-f5b404859758")
 	)
 	(text "Elles annoncent un appareil au chargeur"
 		(exclude_from_sim no)
@@ -4267,7 +4416,7 @@
 			)
 			(justify left)
 		)
-		(uuid "bdf87e09-18e9-57ba-b49c-f5b404859758")
+		(uuid "b44209aa-9ab1-52ac-8a90-6f3526e736c4")
 	)
 	(text "USB-C : sans elles, pas de 5 V."
 		(exclude_from_sim no)
@@ -4279,7 +4428,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b44209aa-9ab1-52ac-8a90-6f3526e736c4")
+		(uuid "21a160af-6eb0-53b9-b79f-3bd86800a1ca")
 	)
 	(text "SRV05-4"
 		(exclude_from_sim no)
@@ -4292,7 +4441,7 @@
 			)
 			(justify left)
 		)
-		(uuid "21a160af-6eb0-53b9-b79f-3bd86800a1ca")
+		(uuid "23fc75f8-79ea-5716-a384-508999bf88dd")
 	)
 	(text "Protège D+ et D- contre les décharges"
 		(exclude_from_sim no)
@@ -4304,7 +4453,7 @@
 			)
 			(justify left)
 		)
-		(uuid "23fc75f8-79ea-5716-a384-508999bf88dd")
+		(uuid "0c014670-5c07-5762-b37b-4b49dcd80102")
 	)
 	(text "électrostatiques. Au plus près de la prise."
 		(exclude_from_sim no)
@@ -4316,7 +4465,7 @@
 			)
 			(justify left)
 		)
-		(uuid "0c014670-5c07-5762-b37b-4b49dcd80102")
+		(uuid "b609f146-910a-502b-b23c-34217784785e")
 	)
 	(text "Transistors à la place d'une diode"
 		(exclude_from_sim no)
@@ -4329,7 +4478,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b609f146-910a-502b-b23c-34217784785e")
+		(uuid "1e262227-dbc1-5ddc-9c7a-31c78314e276")
 	)
 	(text "Une diode perdrait 0,3 à 0,5 V. Le MOSFET"
 		(exclude_from_sim no)
@@ -4341,7 +4490,7 @@
 			)
 			(justify left)
 		)
-		(uuid "1e262227-dbc1-5ddc-9c7a-31c78314e276")
+		(uuid "f4d5b578-da93-5cf7-8f2f-8b3c145c9f8b")
 	)
 	(text "perd 0,05 V. Les deux SS8550 comparent la"
 		(exclude_from_sim no)
@@ -4353,7 +4502,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f4d5b578-da93-5cf7-8f2f-8b3c145c9f8b")
+		(uuid "80891687-d174-556c-9b70-18a252020285")
 	)
 	(text "prise et le +5V : si le +5V vient de l'autre"
 		(exclude_from_sim no)
@@ -4365,7 +4514,7 @@
 			)
 			(justify left)
 		)
-		(uuid "80891687-d174-556c-9b70-18a252020285")
+		(uuid "a6978174-6912-5163-9b8c-14db6144d251")
 	)
 	(text "prise, le MOSFET se coupe. On peut donc"
 		(exclude_from_sim no)
@@ -4377,7 +4526,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a6978174-6912-5163-9b8c-14db6144d251")
+		(uuid "cb76d19a-f91b-5208-8f63-fb3497fb7ef7")
 	)
 	(text "brancher les deux USB ensemble."
 		(exclude_from_sim no)
@@ -4389,7 +4538,7 @@
 			)
 			(justify left)
 		)
-		(uuid "cb76d19a-f91b-5208-8f63-fb3497fb7ef7")
+		(uuid "8b1be620-6da4-599d-912f-8ef4b0c2b8c0")
 	)
 	(text "Simulé : simulation/deux_usb.py"
 		(exclude_from_sim no)
@@ -4401,7 +4550,7 @@
 			)
 			(justify left)
 		)
-		(uuid "8b1be620-6da4-599d-912f-8ef4b0c2b8c0")
+		(uuid "8dc3cc0b-8222-5f9c-b9c7-0c89d725a9f3")
 	)
 	(text "Vitesse : USB 2.0 full speed, 12 Mbit/s"
 		(exclude_from_sim no)
@@ -4414,7 +4563,7 @@
 			)
 			(justify left)
 		)
-		(uuid "8dc3cc0b-8222-5f9c-b9c7-0c89d725a9f3")
+		(uuid "54cbb2eb-2d49-5a86-b238-138d4cd1f7b8")
 	)
 	(text "sur les deux prises."
 		(exclude_from_sim no)
@@ -4426,7 +4575,7 @@
 			)
 			(justify left)
 		)
-		(uuid "54cbb2eb-2d49-5a86-b238-138d4cd1f7b8")
+		(uuid "047bb3c5-8c8e-577d-a000-66d662d2bee7")
 	)
 	(text "Résistance de rappel sur D+ (1,5 k)"
 		(exclude_from_sim no)
@@ -4439,7 +4588,7 @@
 			)
 			(justify left)
 		)
-		(uuid "047bb3c5-8c8e-577d-a000-66d662d2bee7")
+		(uuid "7050adaa-f618-5780-ac89-0ab7e97d850c")
 	)
 	(text "G474 : intégrée à la puce."
 		(exclude_from_sim no)
@@ -4451,7 +4600,7 @@
 			)
 			(justify left)
 		)
-		(uuid "7050adaa-f618-5780-ac89-0ab7e97d850c")
+		(uuid "edefd24f-b7c8-5ea1-9df9-1ad1beead52e")
 	)
 	(text "F103 : R211, feuille debogueur."
 		(exclude_from_sim no)
@@ -4463,7 +4612,32 @@
 			)
 			(justify left)
 		)
-		(uuid "edefd24f-b7c8-5ea1-9df9-1ad1beead52e")
+		(uuid "dcf90edb-71df-5ad1-a0e4-b70c51e66690")
+	)
+	(text "R110 et R111 : préviennent le G474 que"
+		(exclude_from_sim no)
+		(at 210.82 85.979 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+				(color 0 90 140 1)
+			)
+			(justify left)
+		)
+		(uuid "39e7ee66-b25b-59fe-b264-ef79cedcf28c")
+	)
+	(text "son câble USB est branché."
+		(exclude_from_sim no)
+		(at 210.82 88.392 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 90 90 90 1)
+			)
+			(justify left)
+		)
+		(uuid "7be2a6f3-8772-533f-83d3-ba68482707b5")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4473,8 +4647,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e394a6cf-36be-55da-95d7-0ba4ff830e59")
-		(property "Reference" "#PWRUSBB013"
+		(uuid "5c7145f4-af55-5086-b607-350dd4b6e071")
+		(property "Reference" "#PWRUSBB014"
 			(at 33.02 78.74 0)
 			(hide yes)
 			(effects
@@ -4511,12 +4685,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d297ba20-45ea-513a-ae5d-d8a16334edab")
+			(uuid "ec3ff0ef-7d2d-5e5e-824e-a6cc76b1571a")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/3b665b9c-f0e1-5fd8-9002-37bdca8f579e"
-					(reference "#PWRUSBB013")
+					(reference "#PWRUSBB014")
 					(unit 1)
 				)
 			)
@@ -4530,11 +4704,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a894ecd6-5950-5bce-ba0b-256b9c5c23aa")
+		(uuid "6c2e5128-1367-51de-ba15-ae5139be1af1")
 	)
 	(no_connect
 		(at 48.26 68.58)
-		(uuid "d040e076-a21c-5826-a206-1325156652dc")
+		(uuid "dce26620-df04-53f5-912c-7e06ad3e07da")
 	)
 	(label "J101_CC2"
 		(at 48.26 48.26 0)
@@ -4544,11 +4718,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9229ee8e-787a-565b-a6df-04bab013f569")
+		(uuid "0c3befff-2431-581b-8831-10689d96973b")
 	)
 	(no_connect
 		(at 48.26 71.12)
-		(uuid "b448cc41-2dc3-5365-ac99-ede9998f8817")
+		(uuid "f6fb1ddb-4940-57b4-a66b-83bcfa59fea9")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4558,8 +4732,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1346c0bb-23eb-54d9-af4a-04aaf8daada0")
-		(property "Reference" "#PWRUSBB016"
+		(uuid "fa88750c-028d-5c54-8edc-274e1a26dfb6")
+		(property "Reference" "#PWRUSBB017"
 			(at 25.4 78.74 0)
 			(hide yes)
 			(effects
@@ -4596,12 +4770,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "57f59466-17dd-54a0-8b69-8ee9e1ae0d61")
+			(uuid "7bcf8a5b-ae7c-5a66-a59f-4f5bb4ba38c2")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/3b665b9c-f0e1-5fd8-9002-37bdca8f579e"
-					(reference "#PWRUSBB016")
+					(reference "#PWRUSBB017")
 					(unit 1)
 				)
 			)
@@ -4615,8 +4789,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fa88750c-028d-5c54-8edc-274e1a26dfb6")
-		(property "Reference" "#PWRUSBB017"
+		(uuid "a8e9b0ad-9bc2-58e4-af8b-ead1cf7af482")
+		(property "Reference" "#PWRUSBB018"
 			(at 91.44 66.04 0)
 			(hide yes)
 			(effects
@@ -4653,12 +4827,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7bcf8a5b-ae7c-5a66-a59f-4f5bb4ba38c2")
+			(uuid "48595803-7399-5624-bb47-be30643c3b37")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/3b665b9c-f0e1-5fd8-9002-37bdca8f579e"
-					(reference "#PWRUSBB017")
+					(reference "#PWRUSBB018")
 					(unit 1)
 				)
 			)
@@ -4672,7 +4846,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6fce54dd-caa4-5a2d-aa56-96dc18ba49ca")
+		(uuid "a5689e90-38f5-5f18-8f85-457bb3de1d9d")
 	)
 	(label "VBUS_USR_R"
 		(at 147.32 63.5 0)
@@ -4682,7 +4856,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0c3befff-2431-581b-8831-10689d96973b")
+		(uuid "13553f7b-df56-5c54-b168-19aa9bbe93c5")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4692,8 +4866,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d5756460-85ab-5905-b4c9-6064659bc8f1")
-		(property "Reference" "#PWRUSBB020"
+		(uuid "72dd532f-9aaa-509a-be70-bf5ab5cfe343")
+		(property "Reference" "#PWRUSBB021"
 			(at 139.7 76.2 0)
 			(hide yes)
 			(effects
@@ -4730,12 +4904,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "22709505-7cb7-5809-a6c9-9a99feecebbd")
+			(uuid "14451ed3-9042-5688-a713-08d2159209b1")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/3b665b9c-f0e1-5fd8-9002-37bdca8f579e"
-					(reference "#PWRUSBB020")
+					(reference "#PWRUSBB021")
 					(unit 1)
 				)
 			)
@@ -4749,8 +4923,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "72dd532f-9aaa-509a-be70-bf5ab5cfe343")
-		(property "Reference" "#PWRUSBB021"
+		(uuid "78856d7d-d140-575a-a01e-fe836e5cefd4")
+		(property "Reference" "#PWRUSBB022"
 			(at 175.26 76.2 0)
 			(hide yes)
 			(effects
@@ -4787,12 +4961,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "14451ed3-9042-5688-a713-08d2159209b1")
+			(uuid "a83d1977-bf5c-5c7f-bbed-db2616fb40dc")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/3b665b9c-f0e1-5fd8-9002-37bdca8f579e"
-					(reference "#PWRUSBB021")
+					(reference "#PWRUSBB022")
 					(unit 1)
 				)
 			)
@@ -4806,8 +4980,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "78856d7d-d140-575a-a01e-fe836e5cefd4")
-		(property "Reference" "#PWRUSBB022"
+		(uuid "511c8dbf-2c77-5dc0-9153-59a2f5214c03")
+		(property "Reference" "#PWRUSBB023"
 			(at 33.02 149.86 0)
 			(hide yes)
 			(effects
@@ -4844,12 +5018,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a83d1977-bf5c-5c7f-bbed-db2616fb40dc")
+			(uuid "aa50c61a-7d91-5b2c-8c31-bdc2291cff28")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/3b665b9c-f0e1-5fd8-9002-37bdca8f579e"
-					(reference "#PWRUSBB022")
+					(reference "#PWRUSBB023")
 					(unit 1)
 				)
 			)
@@ -4863,11 +5037,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0834bdab-e4bd-579c-ab97-49ae49563e94")
+		(uuid "18cf901a-9cd4-5fe0-ba74-f47335524a19")
 	)
 	(no_connect
 		(at 48.26 139.7)
-		(uuid "96d6007c-6857-50b5-9b9c-7c2ff108b9ab")
+		(uuid "c86dbfb7-a40f-5c95-8834-11d011a9912e")
 	)
 	(label "J201_CC2"
 		(at 48.26 119.38 0)
@@ -4877,11 +5051,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "13553f7b-df56-5c54-b168-19aa9bbe93c5")
+		(uuid "ea54f140-81a9-5e8a-be47-c4709acb6a6d")
 	)
 	(no_connect
 		(at 48.26 142.24)
-		(uuid "25552858-ff82-575e-9d2c-92cb896b03fc")
+		(uuid "6f145370-0f98-53ca-acc9-ab8db61ac650")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4891,8 +5065,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "edbe6575-67c2-54eb-8c8d-f8d88f7f90b6")
-		(property "Reference" "#PWRUSBB025"
+		(uuid "8cd21755-304f-5faf-94c1-82bdfaa14bdc")
+		(property "Reference" "#PWRUSBB026"
 			(at 25.4 149.86 0)
 			(hide yes)
 			(effects
@@ -4929,12 +5103,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f83d74fd-57e7-5b35-bd7f-f4e88e8b8b8f")
+			(uuid "5c18a98f-8e9d-5175-be2c-089cc4666067")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/3b665b9c-f0e1-5fd8-9002-37bdca8f579e"
-					(reference "#PWRUSBB025")
+					(reference "#PWRUSBB026")
 					(unit 1)
 				)
 			)
@@ -4948,8 +5122,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8cd21755-304f-5faf-94c1-82bdfaa14bdc")
-		(property "Reference" "#PWRUSBB026"
+		(uuid "5169b061-1612-5c5e-b5ac-1d5ea6b6793b")
+		(property "Reference" "#PWRUSBB027"
 			(at 91.44 137.16 0)
 			(hide yes)
 			(effects
@@ -4986,12 +5160,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5c18a98f-8e9d-5175-be2c-089cc4666067")
+			(uuid "6d76110f-faa6-5aea-882a-d7c10aa627e7")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/3b665b9c-f0e1-5fd8-9002-37bdca8f579e"
-					(reference "#PWRUSBB026")
+					(reference "#PWRUSBB027")
 					(unit 1)
 				)
 			)
@@ -5005,7 +5179,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ab9edac9-335e-52f5-9774-5e1a5f9e57e9")
+		(uuid "061ce42e-6ad1-52a3-8d2e-147000ce23db")
 	)
 	(label "VBUS_DBG_R"
 		(at 147.32 134.62 0)
@@ -5015,7 +5189,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ea54f140-81a9-5e8a-be47-c4709acb6a6d")
+		(uuid "e8cdd081-ff21-5467-b20c-0916def27ab3")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5025,8 +5199,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b2926e2e-426a-562c-a798-f0d7d291bb92")
-		(property "Reference" "#PWRUSBB029"
+		(uuid "6d64a7e7-02d2-5964-9805-452689682dbc")
+		(property "Reference" "#PWRUSBB030"
 			(at 139.7 147.32 0)
 			(hide yes)
 			(effects
@@ -5063,12 +5237,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "456657c2-54d4-5b0d-9b1a-431f217672d8")
+			(uuid "cb116f90-5bf2-531c-8b95-33c48bbd5589")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/3b665b9c-f0e1-5fd8-9002-37bdca8f579e"
-					(reference "#PWRUSBB029")
+					(reference "#PWRUSBB030")
 					(unit 1)
 				)
 			)
@@ -5082,8 +5256,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6d64a7e7-02d2-5964-9805-452689682dbc")
-		(property "Reference" "#PWRUSBB030"
+		(uuid "63376efe-351a-59bf-84fe-231db5c1aee8")
+		(property "Reference" "#PWRUSBB031"
 			(at 175.26 147.32 0)
 			(hide yes)
 			(effects
@@ -5120,12 +5294,79 @@
 			)
 		)
 		(pin "1"
-			(uuid "cb116f90-5bf2-531c-8b95-33c48bbd5589")
+			(uuid "c013f29b-bf20-5dc2-a32d-4dfec300de2f")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/3b665b9c-f0e1-5fd8-9002-37bdca8f579e"
-					(reference "#PWRUSBB030")
+					(reference "#PWRUSBB031")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "VBUS_USR"
+		(at 185.42 50.8 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "75f32b9a-dff3-562d-b8ab-a7ea88a7cf24")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 185.42 73.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b0024ffe-9590-5cdb-a79c-0df9147d0e1e")
+		(property "Reference" "#PWRUSBB033"
+			(at 185.42 73.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 185.42 78.232 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 185.42 73.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 73.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ea55fc91-261a-51df-8d66-5f472cfeff05")
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/3b665b9c-f0e1-5fd8-9002-37bdca8f579e"
+					(reference "#PWRUSBB033")
 					(unit 1)
 				)
 			)
@@ -5681,161 +5922,183 @@
 		)
 		(uuid "37bdb42f-9929-503a-9b05-04055936f179")
 	)
+	(wire
+		(pts
+			(xy 185.42 60.96)
+			(xy 185.42 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c805bc5e-a786-5d1d-afda-5a1215bfbcd0")
+	)
+	(wire
+		(pts
+			(xy 185.42 53.34)
+			(xy 185.42 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66ae760e-dd8e-59ef-a246-539f7a7d0838")
+	)
 	(junction
 		(at 175.26 139.7)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ecbda670-e165-5c93-b3f5-b3f844f20919")
-	)
-	(junction
-		(at 104.14 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "368e085e-5ab8-56c6-a6e3-5a8d33c8f27d")
-	)
-	(junction
-		(at 96.52 58.42)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "90094312-944a-5a91-93a6-d981345b5ab3")
-	)
-	(junction
-		(at 91.44 111.76)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d742ed5d-a0e5-5f5c-b705-0fa9aaeb9acc")
-	)
-	(junction
-		(at 86.36 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8e2a9bc8-fc94-5313-ba71-ffd27847d0a4")
 	)
 	(junction
-		(at 175.26 68.58)
+		(at 86.36 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "602161fe-a36c-5d7c-a013-0ce0495f78d9")
 	)
 	(junction
-		(at 96.52 60.96)
+		(at 152.4 134.62)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "56c3676c-e073-5eda-8e3c-188b09d4a86d")
 	)
 	(junction
-		(at 152.4 134.62)
+		(at 175.26 40.64)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "af1f91ff-11c3-5e53-8258-b83de5fd71e6")
 	)
 	(junction
-		(at 175.26 40.64)
+		(at 53.34 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fc934d2b-03b2-5352-a782-e36e2768c2cb")
 	)
 	(junction
-		(at 139.7 139.7)
+		(at 104.14 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c33f1740-eee4-5c9d-b3b2-bf571d55e001")
 	)
 	(junction
-		(at 53.34 124.46)
+		(at 96.52 129.54)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a270ab53-7dfd-5027-b602-d8b79f37dee9")
 	)
 	(junction
-		(at 86.36 58.42)
+		(at 139.7 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "97fc5635-f397-5cee-85ae-d4efb324dae9")
 	)
 	(junction
-		(at 104.14 111.76)
+		(at 139.7 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1a04ade2-138d-5e93-a23d-26ec037c2520")
 	)
 	(junction
-		(at 96.52 129.54)
+		(at 96.52 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4072b2f3-883d-5cdd-b8c2-94bcd7112851")
 	)
 	(junction
-		(at 139.7 111.76)
+		(at 53.34 129.54)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e7c3c041-21f2-55c1-8b14-0f2d7a7fae76")
 	)
 	(junction
-		(at 152.4 63.5)
+		(at 86.36 129.54)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "81003e54-584a-5f08-aae5-f81a71c685da")
 	)
 	(junction
-		(at 139.7 68.58)
+		(at 86.36 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d0ba294c-453c-5111-a886-59ade4d0c9c6")
 	)
 	(junction
-		(at 96.52 132.08)
+		(at 53.34 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "14e65ccc-b094-529a-9f8c-f2342bfa2853")
 	)
 	(junction
-		(at 139.7 40.64)
+		(at 104.14 40.64)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4602b5e4-b7c6-551a-9ff3-382e62d5c0cc")
 	)
 	(junction
-		(at 175.26 111.76)
+		(at 96.52 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "168c1a82-22d1-50b9-bf3c-6946e47720da")
 	)
 	(junction
-		(at 53.34 129.54)
+		(at 91.44 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1509ae07-eaf7-55c0-9c69-b4cecca3bb5d")
 	)
 	(junction
-		(at 86.36 129.54)
+		(at 175.26 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d8c74c7c-cdc0-518a-95e8-1bef5dc47174")
 	)
 	(junction
-		(at 91.44 40.64)
+		(at 96.52 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7eb2a41e-6780-5afa-8f3f-2716cabcf778")
 	)
 	(junction
-		(at 53.34 58.42)
+		(at 139.7 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a5d68dc8-b470-56e0-85a4-1fc6a2097cd7")
 	)
 	(junction
-		(at 86.36 132.08)
+		(at 86.36 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4fa59cb5-9897-5b4a-a3f7-ce70e01b3c1e")
 	)
 	(junction
-		(at 53.34 53.34)
+		(at 152.4 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8c981f4b-2bd3-5de0-b6d3-85816d21ee9d")
+	)
+	(junction
+		(at 139.7 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "aed19330-4495-5040-b7f2-485b63420c46")
+	)
+	(junction
+		(at 175.26 111.76)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b232885e-c603-5867-ae36-18fa1fab4674")
+	)
+	(junction
+		(at 91.44 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c4e469d6-2e6e-54da-ab2f-28b4de5de45f")
+	)
+	(junction
+		(at 53.34 58.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5a9eb3a5-3ad4-564f-bd15-28e3a6551633")
 	)
 	(text "Prises USB-C et sélection du 5 V"
 		(exclude_from_sim no)
@@ -5848,7 +6111,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3edf49d3-6ede-5357-a117-8d823bbcb788")
+		(uuid "de64be3e-bd27-55e2-90f4-7fe0f9ccbc88")
 	)
 	(embedded_fonts no)
 )

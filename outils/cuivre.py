@@ -8,7 +8,7 @@ CLASSES = {"Alim": (.4, .15, ["+5V", "+3V3", "+3V3A", "VBUS_DBG", "VBUS_USR", "V
            "Grille": (.3, .15, bbn("GHA", "GHB", "GLA", "GLB")),
            "USB": (.2, .15, ["USB_G4_D+", "USB_G4_D-", "USB_F1_D+", "USB_F1_D-"])}
 base = dict(name="Default", clearance=.15, track_width=.15, via_diameter=.5, via_drill=.3, microvia_diameter=.3, microvia_drill=.1, diff_pair_width=.2, diff_pair_gap=.15, diff_pair_via_gap=.25, wire_width=6, bus_width=12, line_style=0, pcb_color="rgba(0, 0, 0, 0.000)", schematic_color="rgba(0, 0, 0, 0.000)", priority=2147483647)
-pro = json.load(open(F+".kicad_pro", encoding="utf-8")); pro.setdefault("board", {}).setdefault("design_settings", {})["rules"] = dict(min_clearance=.127, min_track_width=.127, min_via_diameter=.45, min_through_hole_diameter=.2, min_via_annular_width=.1, min_copper_edge_clearance=.5, min_hole_to_hole=.25, min_hole_clearance=.15, min_text_height=.6, min_text_thickness=.08, min_resolved_spokes=1)
+pro = json.load(open(F+".kicad_pro", encoding="utf-8")); pro.setdefault("board", {}).setdefault("design_settings", {})["rules"] = dict(min_clearance=.127, min_track_width=.127, min_via_diameter=.45, min_through_hole_diameter=.3, min_via_annular_width=.1, min_copper_edge_clearance=.5, min_hole_to_hole=.25, min_hole_clearance=.15, min_text_height=.6, min_text_thickness=.08, min_resolved_spokes=1)
 pro["net_settings"] = dict(classes=[base]+[dict(base, name=n, track_width=w, clearance=c, priority=i) for i, (n, (w, c, _)) in enumerate(CLASSES.items())], netclass_patterns=[dict(netclass=n, pattern=p_)  for n, (_, _, l) in CLASSES.items() for x in l for p_ in (x, "/*/"+x)], meta=dict(version=4))
 pro["kicad_routing_tools"] = dict(same_net_pad_clearance=.1)   # pas de via dans les pastilles : la soudure y coulerait
 json.dump(pro, open(F+".kicad_pro", "w", encoding="utf-8"), indent=2)
@@ -58,14 +58,14 @@ def reserve(net, rects, c=C1):   # aucune piste d'un autre net ne coupe ce cuivr
 for n in (1,):
     d = 50*(n-1); T = lambda l: [(x0+d, y0, x1+d, y1) for x0, y0, x1, y1 in l]; N = f"BB{n}_"
     for net, c, r in (("EXT", C1, [(14.6, 1.8, 19.2, 7.4), (14.6, 1.8, 22.6, 4)]), ("EXT_P", C1, [(21.4, 4.7, 22.7, 8.9), (21.4, 7, 26.3, 8.9), (23.3, 7, 26, 12.2)]), ("FM", C1, [(22.9, 1.2, 30.1, 2.9)]), ("EXT_S", C1, [(26.7, 7, 30.2, 8.9), (26.4, 7.6, 27.7, 10.9)]),
-                      ("VIN", C1, [(27.3, 11.8, 28.8, 14.4), (14, 13.1, 28.8, 14.4), (14, 13.1, 15.4, 24.9), (.8, 15.4, 15.4, 24.9), (15, 23.2, 16.9, 24.9)]), ("VIN", C3, [(.8, 11.7, 15.9, 26.5)]),
-                      ("SWA", C1, [(15.4, 25.3, 22.6, 29.5), (15.2, 29, 21.9, 35)]), ("SH", C1, [(19.6, 21.5, 28.5, 24.9)]), ("SWB", C1, [(27.4, 25.3, 34.1, 29.5), (27.4, 26.7, 39.6, 29.9), (27.4, 29, 33.8, 35)]),
-                      ("VOUT", C1, [(31.4, 3, 35.4, 15.9), (31.4, 11.8, 37.5, 15.9), (30.4, 14.6, 33.3, 24.9), (30.4, 14.7, 50.4, 16), (37.9, 14.7, 50.4, 25.3), (36.2, 23, 50.4, 25.3)]), ("VOUT", C3, [(27.8, 12, 50.4, 26.5)])):
+                      ("VIN", C1, [(27.3, 11.8, 28.8, 14.4), (14, 13.1, 28.8, 14.4), (14, 13.1, 15.4, 24.9), (.8, 15.4, 15.4, 24.9), (15, 19.7, 17.25, 24.9)]), ("VIN", C3, [(.8, 11.7, 15.9, 26.5)]),
+                      ("SWA", C1, [(15.4, 25.3, 22.6, 29.5), (15.2, 29, 21.9, 35)]), ("SH", C1, [(17.6, 20.2, 20, 23.2), (19.6, 21, 28.5, 24.9), (28.3, 21.2, 30.75, 22.45)]), ("SWB", C1, [(27.4, 25.3, 34.6, 29.5), (27.4, 26.7, 39.6, 29.9), (27.4, 29, 33.8, 35)]),
+                      ("VOUT", C1, [(31.4, 3, 35.4, 15.9), (31.4, 11.8, 37.5, 15.9), (30.9, 14.6, 33.9, 20.8), (31.2, 20.6, 33.9, 24.9), (30.9, 14.7, 50.4, 16), (37.9, 14.7, 50.4, 25.3), (36.2, 23, 50.4, 25.3)]), ("VOUT", C3, [(27.8, 12, 50.4, 26.5)])):
         zone(N+net, c, T(r), 5)
         if c == C1: reserve(N+net, T(r))
-    for net, r, p in (("VIN", [(10, 16.4, 13, 24.4)], 1.1), ("VOUT", [(38.4, 16.6, 41.4, 24.6), (30.8, 15.2, 31.6, 23)], 1.1)):
+    for net, r, p in (("VIN", [(10, 16.4, 13, 24.4)], 1.1), ("VOUT", [(38.4, 16.6, 41.4, 24.6), (31.3, 15.2, 31.6, 20.5)], 1.1)):
         k = vias(N+net, T(r), p); bilan[N+net] = bilan.get(N+net, 0)+k
-    bilan["GND"] = bilan.get("GND", 0)+vias("GND", T([(18.6, 16.6, 19.9, 21), (36.6, 17, 37.4, 22), (23.4, 14.8, 26.6, 15.6)]), 1.1)
+    bilan["GND"] = bilan.get("GND", 0)+vias("GND", T([(18.7, 15.6, 19.3, 19.2), (36.6, 17, 37.4, 22), (23.4, 14.8, 26.6, 15.6)]), 1.1)
 p = b.FindFootprintByReference("U1").FindPadByNumber("7").GetPosition()   # chaleur du régulateur vers les plans de masse
 for dx, dy in ((-.7, -.4), (0, -.4), (.7, -.4), (-.7, .4), (0, .4), (.7, .4)):
     v = pcbnew.PCB_VIA(b); v.SetPosition(pcbnew.VECTOR2I(p.x+mm(dx), p.y+mm(dy))); v.SetWidth(mm(.5)); v.SetDrill(mm(.3)); v.SetNet(nets["GND"]); b.Add(v)
@@ -74,6 +74,32 @@ for f in b.GetFootprints():
         x, y = (MM(v) for v in f.FindPadByNumber("2").GetPosition())
         r = (x-2.6, y-2.3, x+2.6, y+3.7); zone("GND", C1, [r], 6)   # rectangle plein, prioritaire sur la zone de puissance
         bilan["GND"] += vias("GND", [(x-2, y-1.7, x-1.4, y+2.2), (x+1.6, y-1.7, x+2.1, y+2.2), (x-2, y+3.1, x+2.1, y+3.2)], 1)
+# Liaisons posées à la main, que l'autorouteur garde telles quelles : grilles, découplage, reset
+P = lambda r, n: next((MM(q.GetPosition().x), MM(q.GetPosition().y)) for q in b.FindFootprintByReference(r).Pads() if q.GetNumber() == str(n))
+def lien(net, w, pts, c=C1):
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]): t = pcbnew.PCB_TRACK(b); t.SetStart(pcbnew.VECTOR2I(mm(x0), mm(y0))); t.SetEnd(pcbnew.VECTOR2I(mm(x1), mm(y1))); t.SetWidth(mm(w)); t.SetLayer(c); t.SetNet(nets[net]); b.Add(t); poses_.append((net, c, w, (x0, y0), (x1, y1)))
+def trou(net, x, y, d=.5, t=.3): v = pcbnew.PCB_VIA(b); v.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y))); v.SetWidth(mm(d)); v.SetDrill(mm(t)); v.SetNet(nets[net]); b.Add(v); via_pos.append((x, y))
+poses_ = []; PASTILLES = [(q.GetNetname().rsplit("/", 1)[-1], *(MM(v) for v in (q.GetBoundingBox().GetLeft(), q.GetBoundingBox().GetTop(), q.GetBoundingBox().GetRight(), q.GetBoundingBox().GetBottom()))) for q in b.GetPads()]
+def dist_seg(x, y, a, c): u = ((x-a[0])*(c[0]-a[0])+(y-a[1])*(c[1]-a[1]))/(((c[0]-a[0])**2+(c[1]-a[1])**2) or 1); u = min(1, max(0, u)); return math.hypot(x-a[0]-u*(c[0]-a[0]), y-a[1]-u*(c[1]-a[1]))
+def via_pres(r, n):   # via au plus près d'une pastille, vers son plan
+    x, y = P(r, n); net = next(q.GetNetname().rsplit("/", 1)[-1] for q in b.FindFootprintByReference(r).Pads() if q.GetNumber() == str(n)); o = [P(r, k) for k in "12" if k != str(n)][0]; ax = math.atan2(y-o[1], x-o[0])
+    for d in (.85, .9, 1, 1.15, 1.3):
+        for a in (0, .5, -.5, 1, -1, 1.57, -1.57):
+            u, v = x+d*math.cos(ax+a), y+d*math.sin(ax+a)
+            if all(math.hypot(max(x0-u, 0, u-x1), max(y0-v, 0, v-y1)) > .25+(.1 if m_ == net else .17) for m_, x0, y0, x1, y1 in PASTILLES) and all(math.hypot(u-p, v-q) > .75 for p, q in via_pos) and all(dist_seg(u, v, s, e) > .25+w/2+(0 if m_ == net else .17) for m_, _, w, s, e in poses_):
+                lien(net, .4, [(x, y), (u, v)]); trou(net, u, v); return d
+    print("pas de via possible près de", r, n)
+G = P("Q302", 1); c = P("C303", 1); r = P("R303", 2); v1, v2 = ((G[0]+.3+c[0]-.4)/2, G[1]+.05), (r[0]-.92, r[1])
+lien("BB1_GLA", .3, [G, v1, c]); trou("BB1_GLA", *v1); lien("BB1_GLA", .3, [r, v2]); trou("BB1_GLA", *v2); lien("BB1_GLA", .3, [v2, (v2[0], v2[1]+1), (v1[0], v1[1]), ], C4)
+lien("BB1_GLB", .3, [P("Q304", 1), P("R310", 2)]); lien("BB1_GHA", .3, [P("C307", 2), P("Q301", 1)]); lien("BB1_GHB", .3, [P("C305", 2), P("Q303", 1)])
+def broche(u, k, r, n, w=.25, net="+3V3"):   # sort droit de la puce, puis rejoint le condensateur
+    x, y = P(u, k); cx, cy = P(r, n); h = min((abs(y-MM(b.FindFootprintByReference(u).GetPosition().y)), "x"), (abs(x-MM(b.FindFootprintByReference(u).GetPosition().x)), "y"))[1]
+    s = 1.15; e = (x+math.copysign(s, x-MM(b.FindFootprintByReference(u).GetPosition().x)), y) if h == "x" else (x, y+math.copysign(s, y-MM(b.FindFootprintByReference(u).GetPosition().y))); k_ = abs(cx-e[0])-abs(cy-e[1])
+    m_ = (cx-math.copysign(abs(cy-e[1]), cx-e[0]), e[1]) if k_ > 0 else (e[0], cy-math.copysign(abs(cx-e[0]), cy-e[1])); lien(net, w, [(x, y), e, m_, (cx, cy)])
+for u, k, r in (("U101", 6, "C101"), ("U101", 24, "C102"), ("U101", 49, "C103"), ("U101", 64, "C104"), ("U101", 75, "C105"), ("U101", 100, "C106"), ("U201", 24, "C203"), ("U201", 36, "C204"), ("U201", 48, "C201")): broche(u, k, r, 1)
+broche("U101", 14, "C116", 1, .15, "NRST"); broche("U101", 37, "C109", 1, .25, "+3V3A"); broche("U101", 36, "C111", 1, .25, "VREF")
+for r in "C101 C102 C103 C104 C105 C106 C201 C202 C203 C204 C209 C4".split(): via_pres(r, 1); via_pres(r, 2)
+for r in "C107 C108 C109 C110 C111 C112 C113 C116 C114 C115 C206 C207 C301 C306 C503 C601 C350 C360 C3".split(): via_pres(r, 2)
 for f in b.GetFootprints():
     if f.GetReference()[0] in "QH" or f.GetReference() == "U1" or f.GetValue() in ("10u/50V", "10m 1%"):
         for p in f.Pads(): p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)

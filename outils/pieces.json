@@ -15,19 +15,6 @@
 {
 "ref": "C2",
 "lid": "Device:C",
-"val": "10u",
-"fp": "Capacitor_SMD:C_0805_2012Metric",
-"lcsc": "C15850",
-"nets": {
-"1": "+5V",
-"2": "GND"
-},
-"bloc": "alimentation",
-"dnp": false
-},
-{
-"ref": "C3",
-"lid": "Device:C",
 "val": "100n",
 "fp": "Capacitor_SMD:C_0603_1608Metric",
 "lcsc": "C14663",
@@ -57,11 +44,11 @@
 "dnp": false
 },
 {
-"ref": "C4",
+"ref": "C3",
 "lid": "Device:C",
-"val": "10u",
-"fp": "Capacitor_SMD:C_0805_2012Metric",
-"lcsc": "C15850",
+"val": "1u",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"lcsc": "C15849",
 "nets": {
 "1": "+5V",
 "2": "GND"
@@ -70,11 +57,11 @@
 "dnp": false
 },
 {
-"ref": "C5",
+"ref": "C4",
 "lid": "Device:C",
-"val": "22u/25V",
-"fp": "Capacitor_SMD:C_1206_3216Metric",
-"lcsc": "C12891",
+"val": "1u",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"lcsc": "C15849",
 "nets": {
 "1": "+3V3",
 "2": "GND"
@@ -83,7 +70,7 @@
 "dnp": false
 },
 {
-"ref": "C6",
+"ref": "C5",
 "lid": "Device:C",
 "val": "100n",
 "fp": "Capacitor_SMD:C_0603_1608Metric",
@@ -181,7 +168,7 @@
 "PB14": "BB1_HIB",
 "PB15": "BB1_LIB",
 "PA1": "BB1_IP",
-"PA3": "BB1_IM",
+"PC5": "BB1_IM",
 "PA2": "BB1_IL",
 "PC0": "BB1_VIN_S",
 "PC1": "BB1_VOUT_S",
@@ -214,6 +201,7 @@
 "PG10": "NRST",
 "PB8": "BOOT0",
 "PC13": "BTN_USER",
+"PD15": "VBUS_USR_S",
 "PE2": "LED1",
 "PE3": "LED2",
 "PC8": "SYNC1",
@@ -328,9 +316,9 @@
 {
 "ref": "C107",
 "lid": "Device:C",
-"val": "10u",
-"fp": "Capacitor_SMD:C_0805_2012Metric",
-"lcsc": "C15850",
+"val": "4.7u",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"lcsc": "C19666",
 "nets": {
 "1": "+3V3",
 "2": "GND"
@@ -581,6 +569,19 @@
 "dnp": false
 },
 {
+"ref": "C117",
+"lid": "Device:C",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"lcsc": "C14663",
+"nets": {
+"1": "BTN_USER",
+"2": "GND"
+},
+"bloc": "microcontroleur",
+"dnp": false
+},
+{
 "ref": "R104",
 "lid": "Device:R",
 "val": "1k",
@@ -764,6 +765,32 @@
 "dnp": false
 },
 {
+"ref": "R110",
+"lid": "Device:R",
+"val": "10k",
+"fp": "Resistor_SMD:R_0603_1608Metric",
+"lcsc": "C25804",
+"nets": {
+"1": "VBUS_USR",
+"2": "VBUS_USR_S"
+},
+"bloc": "microcontroleur",
+"dnp": false
+},
+{
+"ref": "R111",
+"lid": "Device:R",
+"val": "15k",
+"fp": "Resistor_SMD:R_0603_1608Metric",
+"lcsc": "C22809",
+"nets": {
+"1": "VBUS_USR_S",
+"2": "GND"
+},
+"bloc": "microcontroleur",
+"dnp": false
+},
+{
 "ref": "J102",
 "lid": "Connector_Generic:Conn_02x10_Odd_Even",
 "val": "Extension",
@@ -919,9 +946,9 @@
 {
 "ref": "C205",
 "lid": "Device:C",
-"val": "10u",
-"fp": "Capacitor_SMD:C_0805_2012Metric",
-"lcsc": "C15850",
+"val": "4.7u",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"lcsc": "C19666",
 "nets": {
 "1": "+3V3",
 "2": "GND"
@@ -1028,6 +1055,19 @@
 "lcsc": "C25804",
 "nets": {
 "1": "F1_BOOT1",
+"2": "GND"
+},
+"bloc": "debogueur",
+"dnp": false
+},
+{
+"ref": "C209",
+"lid": "Device:C",
+"val": "1u",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"lcsc": "C15849",
+"nets": {
+"1": "+3V3",
 "2": "GND"
 },
 "bloc": "debogueur",
@@ -1343,9 +1383,9 @@
 {
 "ref": "D311",
 "lid": "Device:D_Zener",
-"val": "SMAJ22A",
+"val": "SMAJ20A",
 "fp": "Diode_SMD:D_SMA",
-"lcsc": "C41376403",
+"lcsc": "C41376408",
 "nets": {
 "1": "BB1_EXT_P",
 "2": "GND"
@@ -1937,9 +1977,9 @@
 {
 "ref": "C303",
 "lid": "Device:C",
-"val": "4.7n",
+"val": "1n",
 "fp": "Capacitor_SMD:C_0603_1608Metric",
-"lcsc": "C53987",
+"lcsc": "C1588",
 "nets": {
 "1": "BB1_GLA",
 "2": "BB1_SH"
@@ -1956,6 +1996,19 @@
 "nets": {
 "1": "BB1_VIN",
 "2": "BB1_GHA"
+},
+"bloc": "buckboost1",
+"dnp": false
+},
+{
+"ref": "C345",
+"lid": "Device:C",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"lcsc": "C14663",
+"nets": {
+"1": "BB1_VIN",
+"2": "BB1_SH"
 },
 "bloc": "buckboost1",
 "dnp": false
@@ -2156,6 +2209,19 @@
 "nets": {
 "1": "BB1_VOUT",
 "2": "BB1_GHB"
+},
+"bloc": "buckboost1",
+"dnp": false
+},
+{
+"ref": "C346",
+"lid": "Device:C",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"lcsc": "C14663",
+"nets": {
+"1": "BB1_VOUT",
+"2": "BB1_SH"
 },
 "bloc": "buckboost1",
 "dnp": false
@@ -2384,9 +2450,22 @@
 {
 "ref": "D312",
 "lid": "Device:D_Zener",
-"val": "SMAJ22A",
+"val": "SMAJ20A",
 "fp": "Diode_SMD:D_SMA",
-"lcsc": "C41376403",
+"lcsc": "C41376408",
+"nets": {
+"1": "BB1_VOUT",
+"2": "GND"
+},
+"bloc": "buckboost1",
+"dnp": false
+},
+{
+"ref": "R360",
+"lid": "Device:R",
+"val": "10k",
+"fp": "Resistor_SMD:R_0603_1608Metric",
+"lcsc": "C25804",
 "nets": {
 "1": "BB1_VOUT",
 "2": "GND"
@@ -2488,9 +2567,9 @@
 {
 "ref": "C502",
 "lid": "Device:C",
-"val": "10u",
-"fp": "Capacitor_SMD:C_0805_2012Metric",
-"lcsc": "C15850",
+"val": "1u",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"lcsc": "C15849",
 "nets": {
 "1": "+3V3",
 "2": "GND"
@@ -2630,9 +2709,9 @@
 {
 "ref": "C503",
 "lid": "Device:C",
-"val": "22u/25V",
-"fp": "Capacitor_SMD:C_1206_3216Metric",
-"lcsc": "C12891",
+"val": "10u",
+"fp": "Capacitor_SMD:C_0805_2012Metric",
+"lcsc": "C15850",
 "nets": {
 "1": "+3V3",
 "2": "GND"
@@ -2766,11 +2845,24 @@
 {
 "ref": "R601",
 "lid": "Device:R",
-"val": "100",
+"val": "1k",
 "fp": "Resistor_SMD:R_0603_1608Metric",
-"lcsc": "C22775",
+"lcsc": "C21190",
 "nets": {
 "1": "GEN1_B",
+"2": "GEN1_R"
+},
+"bloc": "signaux",
+"dnp": false
+},
+{
+"ref": "R602",
+"lid": "Device:R",
+"val": "1k",
+"fp": "Resistor_SMD:R_0603_1608Metric",
+"lcsc": "C21190",
+"nets": {
+"1": "GEN1_R",
 "2": "GEN1"
 },
 "bloc": "signaux",
@@ -2789,13 +2881,26 @@
 "dnp": false
 },
 {
-"ref": "R602",
+"ref": "R603",
 "lid": "Device:R",
-"val": "100",
+"val": "1k",
 "fp": "Resistor_SMD:R_0603_1608Metric",
-"lcsc": "C22775",
+"lcsc": "C21190",
 "nets": {
 "1": "GEN2_B",
+"2": "GEN2_R"
+},
+"bloc": "signaux",
+"dnp": false
+},
+{
+"ref": "R604",
+"lid": "Device:R",
+"val": "1k",
+"fp": "Resistor_SMD:R_0603_1608Metric",
+"lcsc": "C21190",
+"nets": {
+"1": "GEN2_R",
 "2": "GEN2"
 },
 "bloc": "signaux",
@@ -2814,7 +2919,7 @@
 "dnp": false
 },
 {
-"ref": "R603",
+"ref": "R605",
 "lid": "Device:R",
 "val": "10k",
 "fp": "Resistor_SMD:R_0603_1608Metric",
@@ -2854,7 +2959,7 @@
 "dnp": false
 },
 {
-"ref": "R604",
+"ref": "R606",
 "lid": "Device:R",
 "val": "10k",
 "fp": "Resistor_SMD:R_0603_1608Metric",
@@ -2996,9 +3101,9 @@
 {
 "ref": "C702",
 "lid": "Device:C",
-"val": "1n",
+"val": "10n",
 "fp": "Capacitor_SMD:C_0603_1608Metric",
-"lcsc": "C1588",
+"lcsc": "C57112",
 "nets": {
 "1": "ENC_A",
 "2": "GND"
@@ -3022,9 +3127,9 @@
 {
 "ref": "C703",
 "lid": "Device:C",
-"val": "1n",
+"val": "10n",
 "fp": "Capacitor_SMD:C_0603_1608Metric",
-"lcsc": "C1588",
+"lcsc": "C57112",
 "nets": {
 "1": "ENC_B",
 "2": "GND"
@@ -3048,9 +3153,9 @@
 {
 "ref": "C704",
 "lid": "Device:C",
-"val": "1n",
+"val": "10n",
 "fp": "Capacitor_SMD:C_0603_1608Metric",
-"lcsc": "C1588",
+"lcsc": "C57112",
 "nets": {
 "1": "ENC_SW",
 "2": "GND"

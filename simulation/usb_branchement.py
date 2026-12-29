@@ -3,7 +3,7 @@ Charge 0,35 A sur le 3,3 V. Régulateur LD39050 : chute maximale de la fiche, 0,
 import sys, os, concurrent.futures as cf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import buckboost as b
 ng, log, C = b.ng, b.log, b.C
-I = float(os.environ.get("I", .35)); MIN = 3.0   # 3,0 V : bas de la plage du F103 en USB ; le G474 se remet à zéro bien plus bas
+C5, C3 = os.environ.get("C5", "8u"), os.environ.get("C3", "18u"); I = float(os.environ.get("I", .35)); MIN = 3.0   # 3,0 V : bas de la plage du F103 en USB ; le G474 se remet à zéro bien plus bas
 def prise(k, v, ev, ecart):   # ev : [(temps, branché 1 / débranché 0)] ; 3 rebonds de 0,3 ms à chaque branchement
     pts = [(0, ev[0][1])]
     for t, e in ev[1:]:
@@ -26,11 +26,11 @@ C{k}v v{k} 0 20p
 def cas(a):
     nom, va, ea, vb, eb, ec = a; k = 2.718281828**(ec/25.85)
     mx = b.modeles(is8550=8.2e-14*k).split(".model q8550")[1].split("\n")[0]
-    net = f"* usb\n{prise('a', va, ea, ec)}{prise('b', vb, eb, ec)}" + f"""C5 v5 x5 20u
+    net = f"* usb\n{prise('a', va, ea, ec)}{prise('b', vb, eb, ec)}" + f"""C5 v5 x5 {C5}
 Rx5 x5 0 5m
 B3 v3 0 I=-min(1,max(0,min((3.3-v(v3))*50,(v(v5)-v(v3))/0.8)))
 B5 v5 0 I=min(1,max(0,min((3.3-v(v3))*50,(v(v5)-v(v3))/0.8)))
-C3 v3 x3 25u
+C3 v3 x3 {C3}
 Rx3 x3 0 5m
 Bl v3 0 I={I}*tanh(max(0,v(v3)))
 .model sw sw(vt=0.5 vh=0.1 ron=30m roff=50meg)

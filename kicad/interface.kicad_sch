@@ -7,7 +7,7 @@
 	(title_block
 		(title "Écran, encodeur, extension")
 		(date "2026-12-29")
-		(rev "0.4")
+		(rev "0.5")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x04"
@@ -2964,7 +2964,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1n"
+		(property "Value" "10n"
 			(at 43.18 121.92 0)
 			(effects
 				(font
@@ -2991,7 +2991,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1588"
+		(property "LCSC" "C57112"
 			(at 40.64 120.65 0)
 			(hide yes)
 			(effects
@@ -3227,7 +3227,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1n"
+		(property "Value" "10n"
 			(at 43.18 149.86 0)
 			(effects
 				(font
@@ -3254,7 +3254,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1588"
+		(property "LCSC" "C57112"
 			(at 40.64 148.59 0)
 			(hide yes)
 			(effects
@@ -3433,7 +3433,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1n"
+		(property "Value" "10n"
 			(at 111.76 121.92 0)
 			(effects
 				(font
@@ -3460,7 +3460,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1588"
+		(property "LCSC" "C57112"
 			(at 109.22 120.65 0)
 			(hide yes)
 			(effects
@@ -4129,7 +4129,7 @@
 		)
 		(uuid "c4df24bf-ec39-5754-a1c7-b983f8ecadf7")
 	)
-	(text "10 k et 1 nF par contact : ils effacent les rebonds de l'encodeur."
+	(text "10 k et 10 nF par contact (fiche ALPS) : ils effacent les rebonds de l'encodeur."
 		(exclude_from_sim no)
 		(at 144.78 131.826 0)
 		(effects

@@ -7,7 +7,7 @@
 	(title_block
 		(title "Générateur et mesures")
 		(date "2026-12-29")
-		(rev "0.4")
+		(rev "0.5")
 	)
 	(lib_symbols
 		(symbol "Amplifier_Operational:TLV9062xD"
@@ -1570,7 +1570,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 87.63 50.8 90)
+		(at 85.09 50.8 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1578,15 +1578,15 @@
 		(dnp no)
 		(uuid "2b7e91a1-1b84-5539-a612-bca2676fecfd")
 		(property "Reference" "R601"
-			(at 85.09 48.006 90)
+			(at 83.185 48.006 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "100"
-			(at 90.805 48.006 90)
+		(property "Value" "1k"
+			(at 88.265 48.006 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1594,7 +1594,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 87.63 50.8 90)
+			(at 85.09 50.8 90)
 			(hide yes)
 			(effects
 				(font
@@ -1603,7 +1603,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 87.63 50.8 90)
+			(at 85.09 50.8 90)
 			(hide yes)
 			(effects
 				(font
@@ -1611,8 +1611,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C22775"
-			(at 87.63 50.8 90)
+		(property "LCSC" "C21190"
+			(at 85.09 50.8 90)
 			(hide yes)
 			(effects
 				(font
@@ -1635,35 +1635,43 @@
 			)
 		)
 	)
+	(label "GEN1_R"
+		(at 89.535 50.8 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "7797da9f-5897-5b81-935c-7433b601c5a3")
+	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 101.6 50.8 0)
+		(lib_id "Device:R")
+		(at 100.33 50.8 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d01c655e-90d0-5d50-802b-82f59b89a463")
-		(property "Reference" "TP601"
-			(at 103.505 45.72 0)
+		(uuid "786e8036-e47f-5d07-a660-8ff625280753")
+		(property "Reference" "R602"
+			(at 98.425 48.006 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "GEN1"
-			(at 103.505 48.26 0)
+		(property "Value" "1k"
+			(at 103.505 48.006 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "carte:C5277086"
-			(at 101.6 50.8 0)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 100.33 50.8 90)
 			(hide yes)
 			(effects
 				(font
@@ -1672,7 +1680,76 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 101.6 50.8 0)
+			(at 100.33 50.8 90)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 100.33 50.8 90)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a1c6734d-2866-5c8e-bcb6-1cfcad4e6c07")
+		)
+		(pin "2"
+			(uuid "0670849e-66e7-55ba-a9e5-2ab342d5eadb")
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
+					(reference "R602")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 110.49 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d01c655e-90d0-5d50-802b-82f59b89a463")
+		(property "Reference" "TP601"
+			(at 112.395 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GEN1"
+			(at 112.395 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "carte:C5277086"
+			(at 110.49 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110.49 50.8 0)
 			(hide yes)
 			(effects
 				(font
@@ -1693,14 +1770,14 @@
 		)
 	)
 	(label "GEN1"
-		(at 109.22 50.8 0)
+		(at 116.84 50.8 0)
 		(effects
 			(font
 				(size 1.0 1.0)
 			)
 			(justify left bottom)
 		)
-		(uuid "7797da9f-5897-5b81-935c-7433b601c5a3")
+		(uuid "fefde64e-adba-546a-b7e5-5f7e9129b3fe")
 	)
 	(label "GEN1_B"
 		(at 58.42 60.96 0)
@@ -1710,7 +1787,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fefde64e-adba-546a-b7e5-5f7e9129b3fe")
+		(uuid "77613ac8-9e18-5fe8-9219-e7e928f1b8af")
 	)
 	(symbol
 		(lib_id "Amplifier_Operational:TLV9062xD")
@@ -1793,27 +1870,27 @@
 			)
 			(justify right)
 		)
-		(uuid "77613ac8-9e18-5fe8-9219-e7e928f1b8af")
+		(uuid "590da977-18c7-5000-aa17-f1c93d42370c")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 87.63 78.74 90)
+		(at 85.09 78.74 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "786e8036-e47f-5d07-a660-8ff625280753")
-		(property "Reference" "R602"
-			(at 85.09 75.946 90)
+		(uuid "e3f77d8f-ef11-504b-b0c3-8cf83c617db0")
+		(property "Reference" "R603"
+			(at 83.185 75.946 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "100"
-			(at 90.805 75.946 90)
+		(property "Value" "1k"
+			(at 88.265 75.946 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1821,7 +1898,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 87.63 78.74 90)
+			(at 85.09 78.74 90)
 			(hide yes)
 			(effects
 				(font
@@ -1830,7 +1907,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 87.63 78.74 90)
+			(at 85.09 78.74 90)
 			(hide yes)
 			(effects
 				(font
@@ -1838,8 +1915,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C22775"
-			(at 87.63 78.74 90)
+		(property "LCSC" "C21190"
+			(at 85.09 78.74 90)
 			(hide yes)
 			(effects
 				(font
@@ -1848,49 +1925,57 @@
 			)
 		)
 		(pin "1"
-			(uuid "a1c6734d-2866-5c8e-bcb6-1cfcad4e6c07")
+			(uuid "de220b0f-046a-5411-8c08-759707ebd026")
 		)
 		(pin "2"
-			(uuid "0670849e-66e7-55ba-a9e5-2ab342d5eadb")
+			(uuid "d9724a06-2bda-5875-82dd-cd407fc30efb")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
-					(reference "R602")
+					(reference "R603")
 					(unit 1)
 				)
 			)
 		)
 	)
+	(label "GEN2_R"
+		(at 89.535 78.74 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "fad3a222-24b2-5280-975a-a12326c9a41c")
+	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 101.6 78.74 0)
+		(lib_id "Device:R")
+		(at 100.33 78.74 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a8245b7f-66ac-5e94-a45b-9136fba97c97")
-		(property "Reference" "TP602"
-			(at 103.505 73.66 0)
+		(uuid "77964421-b877-57f4-bae5-985eee16a58e")
+		(property "Reference" "R604"
+			(at 98.425 75.946 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "GEN2"
-			(at 103.505 76.2 0)
+		(property "Value" "1k"
+			(at 103.505 75.946 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "carte:C5277086"
-			(at 101.6 78.74 0)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 100.33 78.74 90)
 			(hide yes)
 			(effects
 				(font
@@ -1899,7 +1984,76 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 101.6 78.74 0)
+			(at 100.33 78.74 90)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 100.33 78.74 90)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7cf6d984-db07-592e-9e6c-c924aa1c80b7")
+		)
+		(pin "2"
+			(uuid "1fa7468b-619c-54dd-b9c6-58600fd51fc9")
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
+					(reference "R604")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 110.49 78.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a8245b7f-66ac-5e94-a45b-9136fba97c97")
+		(property "Reference" "TP602"
+			(at 112.395 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GEN2"
+			(at 112.395 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "carte:C5277086"
+			(at 110.49 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110.49 78.74 0)
 			(hide yes)
 			(effects
 				(font
@@ -1920,14 +2074,14 @@
 		)
 	)
 	(label "GEN2"
-		(at 109.22 78.74 0)
+		(at 116.84 78.74 0)
 		(effects
 			(font
 				(size 1.0 1.0)
 			)
 			(justify left bottom)
 		)
-		(uuid "590da977-18c7-5000-aa17-f1c93d42370c")
+		(uuid "8572a271-e13d-5d81-81b7-4fa32fe6bd36")
 	)
 	(label "GEN2_B"
 		(at 58.42 88.9 0)
@@ -1937,7 +2091,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fad3a222-24b2-5280-975a-a12326c9a41c")
+		(uuid "10232972-73d8-530e-9db8-41ad8e1f22ee")
 	)
 	(symbol
 		(lib_id "Amplifier_Operational:TLV9062xD")
@@ -2017,7 +2171,7 @@
 			)
 			(justify left)
 		)
-		(uuid "8572a271-e13d-5d81-81b7-4fa32fe6bd36")
+		(uuid "0754b634-bbc1-5760-8e4f-f58df29bea1e")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2098,7 +2252,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "e7880fa9-e18d-5746-9630-a381b7445f3e")
+		(uuid "c53fb802-21a5-5d9e-bd7a-f0563a047b1c")
 	)
 	(text "Entrées de mesure, 0 à 2,9 V"
 		(exclude_from_sim no)
@@ -2111,7 +2265,7 @@
 			)
 			(justify left)
 		)
-		(uuid "99fb8b51-ecf4-5c93-a726-1178adddb70c")
+		(uuid "bd5fe9ac-8307-53fe-8ab5-19df64c92e64")
 	)
 	(label "AIN1_EXT"
 		(at 38.1 132.08 180)
@@ -2121,7 +2275,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "18f8ed19-b637-5d08-9eb1-7fcbe55b7790")
+		(uuid "c43a4cba-4dbf-54e8-ae22-8b34f86d6fc1")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2131,8 +2285,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e3f77d8f-ef11-504b-b0c3-8cf83c617db0")
-		(property "Reference" "R603"
+		(uuid "877fbcd9-661e-5869-889d-c3e22ced15c1")
+		(property "Reference" "R605"
 			(at 44.45 129.286 90)
 			(effects
 				(font
@@ -2176,15 +2330,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "de220b0f-046a-5411-8c08-759707ebd026")
+			(uuid "8122c418-ffc8-55d6-ac89-0c495eb7a8f3")
 		)
 		(pin "2"
-			(uuid "d9724a06-2bda-5875-82dd-cd407fc30efb")
+			(uuid "d41e733d-d3dd-5eea-a55e-8c9575d14786")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
-					(reference "R603")
+					(reference "R605")
 					(unit 1)
 				)
 			)
@@ -2339,8 +2493,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "065c0b55-5a75-5c22-83a8-70df6def12a1")
-		(property "Reference" "#PWRSIGNX009"
+		(uuid "654c5d9f-a6b4-5734-9b4a-1dd3bc11d70d")
+		(property "Reference" "#PWRSIGNX011"
 			(at 71.12 127 90)
 			(hide yes)
 			(effects
@@ -2377,12 +2531,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b4657291-7563-515e-b6ba-6d77ff1c53f9")
+			(uuid "0c691f13-bf4a-5c60-b14b-7c9da922a4cc")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
-					(reference "#PWRSIGNX009")
+					(reference "#PWRSIGNX011")
 					(unit 1)
 				)
 			)
@@ -2397,7 +2551,7 @@
 			)
 			(justify left)
 		)
-		(uuid "06cd2742-c2c3-5162-b9c2-f8ba6dc6f63e")
+		(uuid "453a0435-b3fc-5d25-ad05-b123fc27d994")
 	)
 	(global_label "AIN1"
 		(shape bidirectional)
@@ -2408,7 +2562,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c43a4cba-4dbf-54e8-ae22-8b34f86d6fc1")
+		(uuid "d3c008cc-cb2a-5c58-a23e-fd930cd00414")
 	)
 	(label "AIN2_EXT"
 		(at 38.1 162.56 180)
@@ -2418,7 +2572,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "453a0435-b3fc-5d25-ad05-b123fc27d994")
+		(uuid "dfbfb4b4-7040-50d0-ae8d-7bead6d90d7d")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2428,8 +2582,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "77964421-b877-57f4-bae5-985eee16a58e")
-		(property "Reference" "R604"
+		(uuid "d514256f-359f-5192-842b-fc9d77f4f227")
+		(property "Reference" "R606"
 			(at 44.45 159.766 90)
 			(effects
 				(font
@@ -2473,15 +2627,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "7cf6d984-db07-592e-9e6c-c924aa1c80b7")
+			(uuid "0db393f3-2de6-55b3-83d7-902673a1be27")
 		)
 		(pin "2"
-			(uuid "1fa7468b-619c-54dd-b9c6-58600fd51fc9")
+			(uuid "61545553-5981-5987-b084-208631b2d5b4")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
-					(reference "R604")
+					(reference "R606")
 					(unit 1)
 				)
 			)
@@ -2636,8 +2790,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "63ee4625-3e58-591b-be0a-4df504dc49d5")
-		(property "Reference" "#PWRSIGNX013"
+		(uuid "87567195-2a2d-5c6c-8c76-36788fd3ac22")
+		(property "Reference" "#PWRSIGNX015"
 			(at 71.12 157.48 90)
 			(hide yes)
 			(effects
@@ -2674,12 +2828,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0c4fd73b-c43e-519d-b245-9bb5ae87e53a")
+			(uuid "1534ac50-3d28-527b-8551-41d6296f0e3d")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
-					(reference "#PWRSIGNX013")
+					(reference "#PWRSIGNX015")
 					(unit 1)
 				)
 			)
@@ -2694,7 +2848,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d3c008cc-cb2a-5c58-a23e-fd930cd00414")
+		(uuid "a65a529d-1b11-51d6-8ab3-14e4509789e5")
 	)
 	(global_label "AIN2"
 		(shape bidirectional)
@@ -2705,7 +2859,7 @@
 			)
 			(justify left)
 		)
-		(uuid "dfbfb4b4-7040-50d0-ae8d-7bead6d90d7d")
+		(uuid "8ac9e7ba-a6de-5bed-bd1d-314ca3daa674")
 	)
 	(rectangle
 		(start 185.42 27.94)
@@ -2717,7 +2871,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "f281e2c2-f520-525c-ad1f-fd67ab2c0c74")
+		(uuid "3ee74311-8253-58a0-b114-3a21382f98e5")
 	)
 	(text "Connecteur"
 		(exclude_from_sim no)
@@ -2730,7 +2884,7 @@
 			)
 			(justify left)
 		)
-		(uuid "12446b99-a06c-5373-8768-ffd820377d43")
+		(uuid "a3f46aa1-2843-5a41-8228-b15d6830ac62")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")
@@ -2815,7 +2969,7 @@
 			)
 			(justify left)
 		)
-		(uuid "906256f2-8e82-5184-925b-5acfa56fb0f4")
+		(uuid "898c521f-7d8b-585a-ba70-6d7993945c95")
 	)
 	(text "Le G474 fabrique le signal, mais sa sortie est faible."
 		(exclude_from_sim no)
@@ -2827,7 +2981,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a3f46aa1-2843-5a41-8228-b15d6830ac62")
+		(uuid "8d3c66ea-9b30-5724-86df-8d77919aa2ae")
 	)
 	(text "Le MCP6002 (monté en suiveur) fournit le courant."
 		(exclude_from_sim no)
@@ -2839,9 +2993,9 @@
 			)
 			(justify left)
 		)
-		(uuid "898c521f-7d8b-585a-ba70-6d7993945c95")
+		(uuid "05177509-0c1d-5527-b832-e94417228b79")
 	)
-	(text "R601 et R602 (100 ohms) protègent la sortie d'un"
+	(text "Deux fois 1 k par voie : 20 V branchés par erreur"
 		(exclude_from_sim no)
 		(at 185.42 91.059 0)
 		(effects
@@ -2851,9 +3005,9 @@
 			)
 			(justify left)
 		)
-		(uuid "8d3c66ea-9b30-5724-86df-8d77919aa2ae")
+		(uuid "99a16f9f-a98d-5104-a552-c910fc3aa6a6")
 	)
-	(text "court-circuit et la gardent stable avec un câble."
+	(text "ne font passer que 8 mA (le MCP6002 en admet 30)."
 		(exclude_from_sim no)
 		(at 185.42 93.472 0)
 		(effects
@@ -2863,36 +3017,11 @@
 			)
 			(justify left)
 		)
-		(uuid "05177509-0c1d-5527-b832-e94417228b79")
-	)
-	(text "Entrées"
-		(exclude_from_sim no)
-		(at 185.42 98.298 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(bold yes)
-				(color 0 90 140 1)
-			)
-			(justify left)
-		)
-		(uuid "99a16f9f-a98d-5104-a552-c910fc3aa6a6")
-	)
-	(text "R603 et R604 (10 k) limitent le courant, les diodes"
-		(exclude_from_sim no)
-		(at 185.42 100.711 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 90 90 90 1)
-			)
-			(justify left)
-		)
 		(uuid "758ffea7-78d8-56ef-a77d-625587718728")
 	)
-	(text "renvoient toute tension trop haute ou négative"
+	(text "Impédance de sortie : 2 k, à compter dans les mesures."
 		(exclude_from_sim no)
-		(at 185.42 103.124 0)
+		(at 185.42 95.885 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2902,7 +3031,32 @@
 		)
 		(uuid "c5882c88-3f24-57d1-afba-1bd73882f0ae")
 	)
-	(text "vers les alimentations. 220 pF : filtre à 72 kHz."
+	(text "Entrées"
+		(exclude_from_sim no)
+		(at 185.42 100.711 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+				(color 0 90 140 1)
+			)
+			(justify left)
+		)
+		(uuid "c7f20fca-50e6-5542-98d8-937e636a925a")
+	)
+	(text "R605 et R606 (10 k) limitent le courant, les diodes"
+		(exclude_from_sim no)
+		(at 185.42 103.124 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 90 90 90 1)
+			)
+			(justify left)
+		)
+		(uuid "589aad97-f8d8-5ad0-b130-a74e5961975e")
+	)
+	(text "renvoient toute tension trop haute ou négative"
 		(exclude_from_sim no)
 		(at 185.42 105.537 0)
 		(effects
@@ -2912,11 +3066,23 @@
 			)
 			(justify left)
 		)
-		(uuid "c7f20fca-50e6-5542-98d8-937e636a925a")
+		(uuid "50168cf4-1d1f-5ee3-8fcb-9771117f7048")
+	)
+	(text "vers les alimentations. 220 pF : filtre à 72 kHz."
+		(exclude_from_sim no)
+		(at 185.42 107.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 90 90 90 1)
+			)
+			(justify left)
+		)
+		(uuid "6e09f640-cf02-5c54-aa15-d3fe37280b90")
 	)
 	(text "Alimenté en +3V3A pour rester loin du bruit numérique."
 		(exclude_from_sim no)
-		(at 185.42 110.363 0)
+		(at 185.42 112.776 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2925,7 +3091,7 @@
 			)
 			(justify left)
 		)
-		(uuid "589aad97-f8d8-5ad0-b130-a74e5961975e")
+		(uuid "80b46bf1-512c-5ad6-a2f2-381e779e5131")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2935,8 +3101,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "75a80f92-4173-5d54-980f-0f4ea3f91534")
-		(property "Reference" "#PWRSIGNX016"
+		(uuid "0d37824b-c614-5b47-aaa8-2fbe15571ddf")
+		(property "Reference" "#PWRSIGNX018"
 			(at 142.24 71.12 0)
 			(hide yes)
 			(effects
@@ -2973,12 +3139,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a9a5dc67-7bc9-5445-9a04-f18d13209b99")
+			(uuid "2e6319de-c2a4-5933-bb53-aba6142c5fe5")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
-					(reference "#PWRSIGNX016")
+					(reference "#PWRSIGNX018")
 					(unit 1)
 				)
 			)
@@ -2992,8 +3158,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "503e2690-09ca-5727-a0c7-4c81f633d1a9")
-		(property "Reference" "#PWRSIGNX017"
+		(uuid "5e7cb627-8432-51cd-97a9-b9d540478aaf")
+		(property "Reference" "#PWRSIGNX019"
 			(at 157.48 55.88 0)
 			(hide yes)
 			(effects
@@ -3030,12 +3196,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b9e0e075-06a5-58e5-9d29-7a5362875ee0")
+			(uuid "d7265352-b16e-57d9-b96d-38e55e2fa4af")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
-					(reference "#PWRSIGNX017")
+					(reference "#PWRSIGNX019")
 					(unit 1)
 				)
 			)
@@ -3049,8 +3215,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0d37824b-c614-5b47-aaa8-2fbe15571ddf")
-		(property "Reference" "#PWRSIGNX018"
+		(uuid "078d0c1c-f813-52ad-a266-705893edec9d")
+		(property "Reference" "#PWRSIGNX020"
 			(at 58.42 139.7 0)
 			(hide yes)
 			(effects
@@ -3087,12 +3253,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2e6319de-c2a4-5933-bb53-aba6142c5fe5")
+			(uuid "9fc66ccd-475a-52fd-bb76-3e6ea06a59c2")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
-					(reference "#PWRSIGNX018")
+					(reference "#PWRSIGNX020")
 					(unit 1)
 				)
 			)
@@ -3106,8 +3272,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5e7cb627-8432-51cd-97a9-b9d540478aaf")
-		(property "Reference" "#PWRSIGNX019"
+		(uuid "a56c5e5c-a598-5a7c-a816-0ada79bd225f")
+		(property "Reference" "#PWRSIGNX021"
 			(at 58.42 170.18 0)
 			(hide yes)
 			(effects
@@ -3144,12 +3310,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d7265352-b16e-57d9-b96d-38e55e2fa4af")
+			(uuid "43ea4f14-a12a-553b-9323-0f803e73453d")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
-					(reference "#PWRSIGNX019")
+					(reference "#PWRSIGNX021")
 					(unit 1)
 				)
 			)
@@ -3163,7 +3329,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "071c5f11-f649-5fac-95b0-a44d2846930c")
+		(uuid "4e17d913-af24-5600-a3bd-2299c7d9de3d")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3173,8 +3339,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a56c5e5c-a598-5a7c-a816-0ada79bd225f")
-		(property "Reference" "#PWRSIGNX021"
+		(uuid "e646f40c-35bf-5c63-aaf0-f75a0009bbb1")
+		(property "Reference" "#PWRSIGNX023"
 			(at 236.22 48.26 90)
 			(hide yes)
 			(effects
@@ -3211,12 +3377,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "43ea4f14-a12a-553b-9323-0f803e73453d")
+			(uuid "283a28eb-5a2c-5bfe-9c4e-e32ab36b9a22")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
-					(reference "#PWRSIGNX021")
+					(reference "#PWRSIGNX023")
 					(unit 1)
 				)
 			)
@@ -3230,7 +3396,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "87c68ccb-af5b-58be-a085-f7a30fa7a3bc")
+		(uuid "ca628979-0702-556f-ae86-37280e50bc22")
 	)
 	(label "AIN1_EXT"
 		(at 226.06 53.34 0)
@@ -3240,7 +3406,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1cc25323-f374-55aa-bd5f-aeab3e057bf0")
+		(uuid "c688d806-9171-5c6b-b2ff-f7ca0bb30e61")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3250,8 +3416,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "dfba3ec2-8fec-531e-b20f-cff22245d7b8")
-		(property "Reference" "#PWRSIGNX024"
+		(uuid "7c2bd9b8-7fd7-525e-bf02-6e1afd41d424")
+		(property "Reference" "#PWRSIGNX026"
 			(at 236.22 55.88 90)
 			(hide yes)
 			(effects
@@ -3288,12 +3454,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "44868421-fdd2-5e27-92af-d21449096aed")
+			(uuid "f4277599-24c5-5abb-a7d7-5e5875f2e34b")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
-					(reference "#PWRSIGNX024")
+					(reference "#PWRSIGNX026")
 					(unit 1)
 				)
 			)
@@ -3307,7 +3473,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4e17d913-af24-5600-a3bd-2299c7d9de3d")
+		(uuid "51f78eac-4d2e-5d6b-b4d8-5e9cd62b0960")
 	)
 	(wire
 		(pts
@@ -3378,7 +3544,7 @@
 	(wire
 		(pts
 			(xy 76.2 50.8)
-			(xy 83.82 50.8)
+			(xy 81.28 50.8)
 		)
 		(stroke
 			(width 0)
@@ -3388,14 +3554,25 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 50.8)
-			(xy 109.22 50.8)
+			(xy 88.9 50.8)
+			(xy 96.52 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "77aa12fe-caef-5c96-adb6-44299625f1a4")
+	)
+	(wire
+		(pts
+			(xy 104.14 50.8)
+			(xy 116.84 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aaec0a35-0a75-508b-9595-e9a6e50c8883")
 	)
 	(wire
 		(pts
@@ -3406,7 +3583,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aaec0a35-0a75-508b-9595-e9a6e50c8883")
+		(uuid "61a92284-2780-5e0a-889b-76eb1ee6a146")
 	)
 	(wire
 		(pts
@@ -3417,7 +3594,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "61a92284-2780-5e0a-889b-76eb1ee6a146")
+		(uuid "3ec0dcf3-6a5e-5a3a-a2e4-17c54c90e305")
 	)
 	(wire
 		(pts
@@ -3428,7 +3605,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3ec0dcf3-6a5e-5a3a-a2e4-17c54c90e305")
+		(uuid "3a179852-404b-5490-9618-d1f83c37a26c")
 	)
 	(wire
 		(pts
@@ -3439,7 +3616,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3a179852-404b-5490-9618-d1f83c37a26c")
+		(uuid "1782f285-de67-57c7-9223-e4dbfceda799")
 	)
 	(wire
 		(pts
@@ -3450,7 +3627,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1782f285-de67-57c7-9223-e4dbfceda799")
+		(uuid "441eb37e-f9a5-5a08-b0f9-c4ce67cabed6")
 	)
 	(wire
 		(pts
@@ -3461,29 +3638,40 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "441eb37e-f9a5-5a08-b0f9-c4ce67cabed6")
-	)
-	(wire
-		(pts
-			(xy 76.2 78.74)
-			(xy 83.82 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
 		(uuid "8d598fcc-4429-5e0d-a68e-0f9b9a2d211a")
 	)
 	(wire
 		(pts
-			(xy 91.44 78.74)
-			(xy 109.22 78.74)
+			(xy 76.2 78.74)
+			(xy 81.28 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "16d996ca-1e0b-5c9c-970a-3fd0c273657f")
+	)
+	(wire
+		(pts
+			(xy 88.9 78.74)
+			(xy 96.52 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e17f7125-077f-55ab-9e78-3817c4408f7a")
+	)
+	(wire
+		(pts
+			(xy 104.14 78.74)
+			(xy 116.84 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4c65460-ec1b-5777-8e58-52fa4d18e1dd")
 	)
 	(wire
 		(pts
@@ -3494,7 +3682,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e17f7125-077f-55ab-9e78-3817c4408f7a")
+		(uuid "6dc52529-19ab-5f46-8673-2312c148996a")
 	)
 	(wire
 		(pts
@@ -3505,7 +3693,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b4c65460-ec1b-5777-8e58-52fa4d18e1dd")
+		(uuid "b19e8116-84b7-542c-b6c4-2aefdfaba368")
 	)
 	(wire
 		(pts
@@ -3516,7 +3704,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6dc52529-19ab-5f46-8673-2312c148996a")
+		(uuid "962d9144-b801-5d48-8376-cf2021457379")
 	)
 	(wire
 		(pts
@@ -3527,7 +3715,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b19e8116-84b7-542c-b6c4-2aefdfaba368")
+		(uuid "172cbc85-4a34-57c1-be9c-04ee93e567bc")
 	)
 	(wire
 		(pts
@@ -3538,7 +3726,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "962d9144-b801-5d48-8376-cf2021457379")
+		(uuid "a40802a9-73a5-5a17-a9ef-a96547f14499")
 	)
 	(wire
 		(pts
@@ -3549,7 +3737,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "172cbc85-4a34-57c1-be9c-04ee93e567bc")
+		(uuid "ed4a6ddc-68fc-5483-adf8-a00bb83325de")
 	)
 	(wire
 		(pts
@@ -3560,7 +3748,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a40802a9-73a5-5a17-a9ef-a96547f14499")
+		(uuid "bd1944f9-6b6c-5535-b78b-f58199a2203d")
 	)
 	(wire
 		(pts
@@ -3571,7 +3759,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ed4a6ddc-68fc-5483-adf8-a00bb83325de")
+		(uuid "554fce62-9d0f-502b-bb9c-ca89e7c07754")
 	)
 	(wire
 		(pts
@@ -3582,7 +3770,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bd1944f9-6b6c-5535-b78b-f58199a2203d")
+		(uuid "647d5986-7ddb-5e5c-8c31-40b0a9a724cf")
 	)
 	(wire
 		(pts
@@ -3593,55 +3781,55 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "554fce62-9d0f-502b-bb9c-ca89e7c07754")
+		(uuid "828f4211-e7c2-576d-927b-601170b06c18")
 	)
 	(junction
-		(at 101.6 78.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b56188ad-be8a-54fe-a349-9fce000e2d99")
-	)
-	(junction
-		(at 101.6 50.8)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "21a8f695-79df-5ca9-a5fa-06f12bc552eb")
-	)
-	(junction
-		(at 76.2 78.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b61e51c9-0274-5208-a0e0-1666d3bd9237")
-	)
-	(junction
-		(at 76.2 50.8)
+		(at 110.49 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8c5b0d67-695b-518e-8cf5-8458cfb61a03")
 	)
 	(junction
-		(at 78.74 132.08)
+		(at 76.2 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f37c7d43-229a-5530-97e4-e2ff8c194f14")
 	)
 	(junction
-		(at 78.74 162.56)
+		(at 76.2 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1372c5f8-1c5d-57c8-b7bd-23adb1d34661")
 	)
 	(junction
-		(at 58.42 132.08)
+		(at 78.74 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d26cf44f-0dd8-539f-96b0-a6a4a8a3f38b")
 	)
 	(junction
-		(at 58.42 162.56)
+		(at 78.74 162.56)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fdd30656-c310-5e48-b6d7-fbd3311954b3")
+	)
+	(junction
+		(at 58.42 132.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9fa88c76-005b-5247-b0a5-57aa7b05535e")
+	)
+	(junction
+		(at 110.49 78.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "992ac9f4-3aaf-566c-997b-135835fe13ef")
+	)
+	(junction
+		(at 58.42 162.56)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5ce585e5-711a-5604-b0e3-f3b34942d187")
 	)
 	(text "Générateur et mesures"
 		(exclude_from_sim no)
@@ -3654,7 +3842,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d1042dc0-e35e-5842-86fc-cf9912ecaad6")
+		(uuid "32fc6a78-6317-5d18-82e2-fcc91223c583")
 	)
 	(embedded_fonts no)
 )

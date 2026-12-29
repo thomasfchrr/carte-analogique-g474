@@ -7,7 +7,7 @@
 	(title_block
 		(title "Débogueur STM32F103 (CMSIS-DAP)")
 		(date "2026-12-29")
-		(rev "0.4")
+		(rev "0.5")
 	)
 	(lib_symbols
 		(symbol "MCU_ST_STM32F1:STM32F103CBTx"
@@ -1096,148 +1096,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:+3V3"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "+3V3"
-				(at 0 3.556 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"+3V3\""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "+3V3_0_1"
-				(polyline
-					(pts
-						(xy -0.762 1.27)
-						(xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54)
-						(xy 0.762 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0)
-						(xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "+3V3_1_1"
-				(pin power_in line
-					(at 0 0 90)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -1385,6 +1243,148 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:+3V3"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+3V3"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+3V3\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+3V3_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+3V3_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2752,6 +2752,75 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 187.96 46.99 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "822c887c-0419-50bc-bcd0-445a33a6ed6c")
+		(property "Reference" "C209"
+			(at 190.5 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1u"
+			(at 190.5 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 187.96 46.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 46.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 187.96 46.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "effb57db-f02f-529c-b6c0-f1e0a2cc2fc5")
+		)
+		(pin "2"
+			(uuid "a03cf901-4934-58f9-ab6b-b9c3f550f12c")
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/7c6df03b-e7ae-5795-ba30-6c877d22b0b5"
+					(reference "C209")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 96.52 43.18 0)
 		(unit 1)
@@ -3102,7 +3171,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "4.7u"
 			(at 177.8 48.26 0)
 			(effects
 				(font
@@ -3111,7 +3180,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 175.26 46.99 0)
 			(hide yes)
 			(effects
@@ -3129,7 +3198,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C19666"
 			(at 175.26 46.99 0)
 			(hide yes)
 			(effects
@@ -5250,7 +5319,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 124.46 50.8 0)
+		(at 187.96 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5258,6 +5327,63 @@
 		(dnp no)
 		(uuid "185a6507-9453-5e2d-9d3a-364c6c649adc")
 		(property "Reference" "#PWRDEBOR031"
+			(at 187.96 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 187.96 55.372 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 187.96 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "da7b838c-f615-5f58-b9b4-8be9ecd32ae0")
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/7c6df03b-e7ae-5795-ba30-6c877d22b0b5"
+					(reference "#PWRDEBOR031")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 124.46 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "196c09be-41d3-5b6c-91f9-a3de293077c5")
+		(property "Reference" "#PWRDEBOR032"
 			(at 124.46 50.8 0)
 			(hide yes)
 			(effects
@@ -5294,12 +5420,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "da7b838c-f615-5f58-b9b4-8be9ecd32ae0")
+			(uuid "6ba9f036-f922-547b-b0cc-2f006bc51823")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/7c6df03b-e7ae-5795-ba30-6c877d22b0b5"
-					(reference "#PWRDEBOR031")
+					(reference "#PWRDEBOR032")
 					(unit 1)
 				)
 			)
@@ -5313,8 +5439,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "196c09be-41d3-5b6c-91f9-a3de293077c5")
-		(property "Reference" "#PWRDEBOR032"
+		(uuid "9dac1a78-1d88-5cbc-8c9d-e2199b8e984c")
+		(property "Reference" "#PWRDEBOR033"
 			(at 137.16 50.8 0)
 			(hide yes)
 			(effects
@@ -5351,12 +5477,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6ba9f036-f922-547b-b0cc-2f006bc51823")
+			(uuid "0b537673-d956-5fe3-96e8-9b8a4d480958")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/7c6df03b-e7ae-5795-ba30-6c877d22b0b5"
-					(reference "#PWRDEBOR032")
+					(reference "#PWRDEBOR033")
 					(unit 1)
 				)
 			)
@@ -5370,8 +5496,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9dac1a78-1d88-5cbc-8c9d-e2199b8e984c")
-		(property "Reference" "#PWRDEBOR033"
+		(uuid "38dda327-aeeb-55d4-b4ca-73f10f7e063a")
+		(property "Reference" "#PWRDEBOR034"
 			(at 149.86 50.8 0)
 			(hide yes)
 			(effects
@@ -5408,12 +5534,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b537673-d956-5fe3-96e8-9b8a4d480958")
+			(uuid "a69d068c-89a9-5f09-8303-beb7ed2cce9e")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/7c6df03b-e7ae-5795-ba30-6c877d22b0b5"
-					(reference "#PWRDEBOR033")
+					(reference "#PWRDEBOR034")
 					(unit 1)
 				)
 			)
@@ -5427,8 +5553,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "38dda327-aeeb-55d4-b4ca-73f10f7e063a")
-		(property "Reference" "#PWRDEBOR034"
+		(uuid "3a69ed6d-13dd-5ca3-8380-cdd0ce84bd3a")
+		(property "Reference" "#PWRDEBOR035"
 			(at 162.56 50.8 0)
 			(hide yes)
 			(effects
@@ -5465,12 +5591,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a69d068c-89a9-5f09-8303-beb7ed2cce9e")
+			(uuid "891c74f9-ead2-59ec-9060-520f108f2fa3")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/7c6df03b-e7ae-5795-ba30-6c877d22b0b5"
-					(reference "#PWRDEBOR034")
+					(reference "#PWRDEBOR035")
 					(unit 1)
 				)
 			)
@@ -5484,8 +5610,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3a69ed6d-13dd-5ca3-8380-cdd0ce84bd3a")
-		(property "Reference" "#PWRDEBOR035"
+		(uuid "df0481a5-1757-5dec-ab77-3be69f148aec")
+		(property "Reference" "#PWRDEBOR036"
 			(at 175.26 50.8 0)
 			(hide yes)
 			(effects
@@ -5522,12 +5648,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "891c74f9-ead2-59ec-9060-520f108f2fa3")
+			(uuid "d66ed5e2-8c87-5711-ae7b-bc5fafdd51a3")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/7c6df03b-e7ae-5795-ba30-6c877d22b0b5"
-					(reference "#PWRDEBOR035")
+					(reference "#PWRDEBOR036")
 					(unit 1)
 				)
 			)
@@ -5541,8 +5667,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "df0481a5-1757-5dec-ab77-3be69f148aec")
-		(property "Reference" "#PWRDEBOR036"
+		(uuid "23909469-180b-5b08-bef7-13b2b2899579")
+		(property "Reference" "#PWRDEBOR037"
 			(at 25.4 71.12 0)
 			(hide yes)
 			(effects
@@ -5579,12 +5705,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d66ed5e2-8c87-5711-ae7b-bc5fafdd51a3")
+			(uuid "83152822-3fc1-5d2c-b921-4254af6ff1ca")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/7c6df03b-e7ae-5795-ba30-6c877d22b0b5"
-					(reference "#PWRDEBOR036")
+					(reference "#PWRDEBOR037")
 					(unit 1)
 				)
 			)
@@ -5598,8 +5724,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "23909469-180b-5b08-bef7-13b2b2899579")
-		(property "Reference" "#PWRDEBOR037"
+		(uuid "3d357ef1-63bc-59dc-89fa-772c56206c73")
+		(property "Reference" "#PWRDEBOR038"
 			(at 248.92 50.8 90)
 			(hide yes)
 			(effects
@@ -5636,12 +5762,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "83152822-3fc1-5d2c-b921-4254af6ff1ca")
+			(uuid "04f87547-c184-52fa-bec4-6244f7a768a4")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/7c6df03b-e7ae-5795-ba30-6c877d22b0b5"
-					(reference "#PWRDEBOR037")
+					(reference "#PWRDEBOR038")
 					(unit 1)
 				)
 			)
@@ -5665,8 +5791,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "30bea10d-dfd2-5858-8bcc-e15268aeaeae")
-		(property "Reference" "#PWRDEBOR039"
+		(uuid "15668224-69ea-5a60-92f0-3f57835f78dd")
+		(property "Reference" "#PWRDEBOR040"
 			(at 248.92 55.88 90)
 			(hide yes)
 			(effects
@@ -5703,12 +5829,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "537e3412-d938-5092-9a9f-c33e51ea8005")
+			(uuid "bf1ab6f2-fd41-5f94-a285-79952a08f543")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/7c6df03b-e7ae-5795-ba30-6c877d22b0b5"
-					(reference "#PWRDEBOR039")
+					(reference "#PWRDEBOR040")
 					(unit 1)
 				)
 			)
@@ -5732,8 +5858,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4c621681-ad8c-53b8-ba3a-0ad2152993b6")
-		(property "Reference" "#PWRDEBOR041"
+		(uuid "18721ed4-2578-5474-a72c-274cb1aeaf32")
+		(property "Reference" "#PWRDEBOR042"
 			(at 248.92 73.66 90)
 			(hide yes)
 			(effects
@@ -5770,12 +5896,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "827f9be8-58a9-5f85-8b79-f3736ae32e29")
+			(uuid "18a75ebc-107a-5146-ba49-59be029479c8")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/7c6df03b-e7ae-5795-ba30-6c877d22b0b5"
-					(reference "#PWRDEBOR041")
+					(reference "#PWRDEBOR042")
 					(unit 1)
 				)
 			)
@@ -5800,8 +5926,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "323ae3b3-dfde-5dfd-960b-0fe4e2873c21")
-		(property "Reference" "#PWRDEBOR043"
+		(uuid "82c86dba-ce66-59bc-bd82-dcd8cd60fc60")
+		(property "Reference" "#PWRDEBOR044"
 			(at 248.92 78.74 90)
 			(hide yes)
 			(effects
@@ -5838,12 +5964,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fe9143d1-c12f-5fa6-be63-3621fe830a49")
+			(uuid "958ff52c-cd6f-59fc-b602-bcee6144bc7e")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/7c6df03b-e7ae-5795-ba30-6c877d22b0b5"
-					(reference "#PWRDEBOR043")
+					(reference "#PWRDEBOR044")
 					(unit 1)
 				)
 			)
@@ -5885,7 +6011,7 @@
 	(wire
 		(pts
 			(xy 96.52 43.18)
-			(xy 175.26 43.18)
+			(xy 187.96 43.18)
 		)
 		(stroke
 			(width 0)
@@ -6457,64 +6583,70 @@
 		(uuid "ebb5e945-1bdf-5d3d-91cd-48ba4c4d3f25")
 	)
 	(junction
-		(at 124.46 43.18)
+		(at 175.26 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "856aa08c-d796-5889-8f8d-f6919b2c06a5")
 	)
 	(junction
-		(at 62.23 121.92)
+		(at 124.46 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c8393906-de86-55fe-876a-b66ab92900a1")
 	)
 	(junction
-		(at 162.56 43.18)
+		(at 62.23 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "796842fd-c587-50cc-8831-cbd3857cb740")
 	)
 	(junction
-		(at 58.42 73.66)
+		(at 162.56 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "51255cb6-b39d-5907-9262-10c492911986")
 	)
 	(junction
-		(at 40.64 86.36)
+		(at 58.42 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c9ca2145-a4c5-5994-b491-7cbd62859424")
 	)
 	(junction
-		(at 149.86 43.18)
+		(at 40.64 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f1b8b5aa-5922-570b-91c0-c5213d3421ec")
 	)
 	(junction
-		(at 101.6 43.18)
+		(at 149.86 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "924dc532-64a8-54f3-a9d5-2b6eda886a36")
 	)
 	(junction
-		(at 106.68 43.18)
+		(at 101.6 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fc0e0384-a52b-501a-93b7-52289cbbc078")
 	)
 	(junction
-		(at 104.14 43.18)
+		(at 106.68 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1a54439a-5332-5138-8df6-83947d171ede")
 	)
 	(junction
-		(at 55.88 63.5)
+		(at 104.14 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f4b517eb-56c6-5e3a-bfee-d6e84703dbc6")
+	)
+	(junction
+		(at 55.88 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c5fe2e0a-61e0-5bf3-8da7-cd1fb27325f2")
 	)
 	(text "Débogueur STM32F103 (CMSIS-DAP)"
 		(exclude_from_sim no)
@@ -6527,7 +6659,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c0e49555-b8de-5262-935c-f1bfad65642a")
+		(uuid "d4451f8f-f30d-5283-949a-224365e2ee5b")
 	)
 	(embedded_fonts no)
 )

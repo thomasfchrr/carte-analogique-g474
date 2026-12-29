@@ -13,3 +13,5 @@ outils/.*.pid
 __pycache__/
 *.raw
 *.op.raw
+# calculs thermiques bruts
+simulation/donnees/_*

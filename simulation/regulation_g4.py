@@ -1,17 +1,26 @@
 """Sauts de tension d'entrée avec la régulation telle que le G474 la fera : une mesure et un calcul par période de 5 us, appliqués à la période suivante.
 Pont simulé par pas de 50 ns avec temps morts, mesures sur 12 bits, changement de mode avec hystérésis, anticipation de l'entrée.
 Retard : mesure ~1 us (3 conversions), calcul ~1 à 2 us à 170 MHz, puis attente de la période suivante. Variable : RETARD (nombre de périodes, 1 par défaut).
+Courant : le shunt ne voit la bobine que quand un transistor du bas conduit. Si aucun créneau n'atteint FEN (1,3 us : établissement de l'ampli interne), le firmware garde un courant
+calculé à partir des tensions et du rapport cyclique, recalé dès qu'une mesure est possible. MESURE=ideale donne l'ancien calcul, avec un courant toujours connu.
 shortcut: source de laboratoire idéale derrière 0,45 ohm ; bruit et décalage de l'ampli op non comptés, à mesurer sur la carte."""
-import concurrent.futures as cf, math, os, sys
+import concurrent.futures as cf, csv, math, os, random, sys
 T, NP = 5e-6, 100; DT = T/NP; L, CV, ESR, RS, TD = 22e-6, 220e-6, float(os.environ.get("ESR", .15)), .45, .1   # TD : un temps mort de 500 ns, en part de période
 RET, IMAX, FI, FV = int(os.environ.get("RETARD", 1)), 2.0, 8000, float(os.environ.get("FV", 1500))
+FEN, IDEAL, BRUIT = float(os.environ.get("FEN", 1.3e-6))/T, os.environ.get("MESURE") == "ideale", float(os.environ.get("BRUIT", .02))   # BRUIT : écart type de la mesure de courant, en ampères
 KPI = 2*math.pi*FI*L; KII = KPI*2*math.pi*FI/8*T; KPV = 2*math.pi*FV*(CV+15e-6); KIV = KPV*2*math.pi*FV/6*T
 adc = lambda v, k: round(v/k)*k
 def cas(a):
-    v1, v2, cons, io, front = a; vin = v1; c1 = v1; vo = c3 = cons; il = io*max(1, cons/v1); iv = io*max(1, cons/v1); ii = 0.; f = [vin, vo]; mode = "mixte"; ordre = [(None, None)]*(RET); modes = []; hist = []; ts = .012; N = int(.03/T)
+    v1, v2, cons, io, front = a; vin = v1; c1 = v1; vo = c3 = cons; il = io*max(1, cons/v1); iv = io*max(1, cons/v1); ii = 0.; f = [vin, vo]; mode = "mixte"; ordre = [(None, None)]*(RET); modes = []; hist = []; im = None; ie = il; vues = 0; alea = random.Random(1); d_ = None; ts = .012; N = int(.03/T)
     for n in range(N):
         # mesures (diviseurs 68k/10k : filtre de 2 us) puis calcul du firmware
         mv, mo, mi = adc(f[0], 2.9*7.8/4096), adc(f[1], 2.9*7.8/4096), adc(il, 2.9/4096/.2)
+        if not IDEAL:
+            if d_:   # courant attendu à la fin de la période écoulée, d'après les tensions mesurées
+                a_, b_ = d_; ua = mv-.06*ie if a_ >= 1 else a_*(mv-.06*ie)-(2*TD*.8+(1-a_-2*TD)*.04*ie); ub = mo+.06*ie if b_ >= 1 else b_*(mo+.06*ie)+2*TD*(mo+.4)+(1-b_-2*TD)*.04*ie
+                ie += (ua-ub-.076*ie)*T/L
+            if im is not None: ie += .5*(im-ie); vues += 1
+            mi = ie
         ev = cons-mo; ref = min(IMAX, max(-.2, KPV*ev*max(1, cons/max(1, mv))+iv))
         if not ((ref >= IMAX and ev > 0) or (ref <= -.2 and ev < 0)): iv += KIV*ev
         ei = ref-mi; u = KPI*ei+ii
@@ -25,7 +34,9 @@ def cas(a):
         else: e = min(.75, .74/m); d = (min(.77, e*m), e-2*TD)   # les temps morts prolongent la conduite du bras B
         ordre.append(d); da, db = ordre.pop(0); modes.append(mode)
         if da is None: da, db = d
+        d_ = (da, db); xm = 1-TD-.02 if max(0 if x >= 1 else 1-x-2*TD for x in d_) >= FEN else None; im = None
         for k in range(NP):
+            if xm and k == int(xm*NP): im = adc(il+alea.gauss(0, BRUIT), 2.9/4096/.2)
             t = n*T+k*DT; x = (k+.5)/NP; vs = v1 if t < ts else v1+(v2-v1)*min(1, (t-ts)/front)
             ha = da >= 1 or x < da; ba = da < 1 and da+TD < x < 1-TD; hb = db >= 1 or x < db; bb = db < 1 and db+TD < x < 1-TD
             sa = vin-.06*il if ha else -.04*il if ba else (-.8 if il > 0 else vin+.8); sb = vo+.06*il if hb else .04*il if bb else (vo+.4 if il > 0 else -.8)
@@ -37,12 +48,13 @@ def cas(a):
         hist.append((n*T, f[1], il))
     av = [v for t, v, _ in hist if .009 < t < ts]; ap = [(t, v) for t, v, _ in hist if t >= ts]; fin = [v for t, v in ap if t > .027]; moy = sum(fin)/len(fin); vm = sum(av)/len(av)
     bande = max(.01*cons, (max(fin)-min(fin))/2+.002*cons); ret = max([t-ts for t, v in ap if abs(v-moy) > bande] or [0])
-    return a, dict(avant=vm, haut=max(v for _, v in ap)-cons, bas=min(v for _, v in ap)-cons, retour=ret, fin=moy, osc=max(fin)-min(fin), il=max(i for t, _, i in hist if t > ts), modes=" -> ".join(m for i, m in enumerate(modes[int(.009/T):]) if i == 0 or m != modes[int(.009/T)+i-1]) if sum(x != y for x, y in zip(modes[int(.009/T):], modes[int(.009/T)+1:])) < 6 else "va-et-vient")
+    return a, dict(avant=vm, haut=max(v for _, v in ap)-cons, bas=min(v for _, v in ap)-cons, retour=ret, fin=moy, osc=max(fin)-min(fin), il=max(i for t, _, i in hist if t > ts), vues=vues/N, trace=[(t, v, i) for t, v, i in hist if ts-.001 < t < ts+.008], modes=" -> ".join(m for i, m in enumerate(modes[int(.009/T):]) if i == 0 or m != modes[int(.009/T)+i-1]) if sum(x != y for x, y in zip(modes[int(.009/T):], modes[int(.009/T)+1:])) < 6 else "va-et-vient")
 CAS = [(3.3, 5, 5, .3, 1e-5), (3.3, 5, 5, .3, 1e-3), (5, 3.3, 5, .3, 1e-5), (3.3, 5, 5, .03, 1e-5), (3.3, 12, 5, .3, 1e-5), (5, 12, 5, 1, 1e-5), (12, 5, 5, .8, 1e-5), (12, 20, 5, 1, 1e-5), (12, 20, 12, .8, 1e-5), (20, 12, 12, .8, 1e-5)]
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8"); ok = True
+    D = os.path.dirname(os.path.abspath(__file__))+"/donnees/"; os.makedirs(D, exist_ok=True); g = csv.writer(open(D+"regulation.csv", "w", newline="", encoding="utf-8")); g.writerow(["cas", "t_ms", "sortie_v", "bobine_a"])
     with cf.ProcessPoolExecutor(5) as e:
         for (v1, v2, c, io, fr), r in e.map(cas, CAS):
-            bon = abs(r["fin"]/c-1) < .01 and r["osc"] < .03*c and max(r["haut"], -r["bas"]) < .1*c; ok &= bon
-            print(f"entrée {v1:>4} -> {v2:>4} V en {fr*1e3:g} ms, sortie {c} V {io} A : écart {r['haut']*1e3:+4.0f} / {r['bas']*1e3:+4.0f} mV ({max(r['haut'], -r['bas'])/c*100:.1f} %), stable à 1 % en {r['retour']*1e3:.1f} ms, finit à {r['fin']:.2f} V, ondulation {r['osc']*1e3:.0f} mV, bobine {r['il']:.1f} A, {r['modes']} {'ok' if bon else 'À REVOIR'}", flush=True)
+            bon = abs(r["fin"]/c-1) < .01 and r["osc"] < .03*c and max(r["haut"], -r["bas"]) < .1*c; ok &= bon; [g.writerow([f"{v1:g} à {v2:g} V, sortie {c:g} V {io:g} A", "%.3f" % ((t-.012)*1e3), "%.3f" % v, "%.2f" % i]) for t, v, i in r["trace"]]
+            print(f"entrée {v1:>4} -> {v2:>4} V en {fr*1e3:g} ms, sortie {c} V {io} A : écart {r['haut']*1e3:+4.0f} / {r['bas']*1e3:+4.0f} mV ({max(r['haut'], -r['bas'])/c*100:.1f} %), stable à 1 % en {r['retour']*1e3:.1f} ms, finit à {r['fin']:.2f} V, ondulation {r['osc']*1e3:.0f} mV, bobine {r['il']:.1f} A, courant mesuré {r['vues']*100:.0f} % du temps, {r['modes']} {'ok' if bon else 'À REVOIR'}", flush=True)
     print("tout est bon" if ok else "À REVOIR"); raise SystemExit(not ok)

@@ -11,11 +11,13 @@ p = P(lambda s, i, u: log.append(s.decode(errors="replace")) or 0); x = X(lambda
 F, L, RL = 200e3, 22e-6, 66e-3
 RGB, CGB, DB = float(os.environ.get("RGB", 50)), float(os.environ.get("CGB", 10e-9)), float(os.environ.get("DB", .55))
 TDH, TDB = float(os.environ.get("TDH", 500e-9)), dict(a=float(os.environ.get("TDB", 500e-9)), b=float(os.environ.get("TDBB", 500e-9))); TDBB = TDB["b"]   # temps morts : après l'arrêt du haut, après l'arrêt du bas (bras A, bras B)
-CLA, CLB, RP = os.environ.get("CLA", "4.7n"), os.environ.get("CLB", "1p"), os.environ.get("RP", "0.1")
+CLA, CLB, RP = os.environ.get("CLA", "1n"), os.environ.get("CLB", "1p"), os.environ.get("RP", "0.1")
 RGA, CGA, RS = float(os.environ.get("RGA", 50)), float(os.environ.get("CGA", 10e-9)), os.environ.get("RS", "10k")
 DG, RBE = os.environ.get("DG", "bat"), os.environ.get("RBE", "1e9")   # diode de blocage ; résistance base-émetteur des suiveurs
 LPA, LPB, LSH, LG = (float(os.environ.get(k, 0))*1e-9 or 1e-13 for k in ("LPA", "LPB", "LSH", "LG"))   # inductances des pistes en nH : boucles de puissance A et B, shunt, grilles
 RPA, RPB, RSH = (os.environ.get(k, d) for k, d in (("RPA", "1u"), ("RPB", "1u"), ("RSH", "1u"))); RDA = os.environ.get("RDA", "10"); PISTES = "LPA" in os.environ   # résistances des mêmes boucles en ohms ; RDA : amortissement du cuivre à haute fréquence (estimé)
+CHA, CHB, LHF, RHF = os.environ.get("CHA", "100n"), os.environ.get("CHB", "100n"), os.environ.get("LHF", "4n"), os.environ.get("RHF", "20m")   # condensateurs collés entre les sources haut et bas de chaque bras : la commutation rapide évite le shunt
+DIODE = "DIODE" in os.environ   # haut B laissé éteint : le courant passe par la Schottky D313
 RX, RE = os.environ.get("RX", "470"), os.environ.get("RE", "47")
 ETAGE = """R{k}1 hi{k} b{k} 2.2k
 R{k}2 b{k} 0 1.5k
@@ -31,10 +33,11 @@ D{k}6 g{k} {s} {DG}
 R{k}7 x{k} o{k} {RBE}
 R{k}5 x{k} g{k} {RS}
 """
-def simule(vin, vout, da, db, il, n=160, m=8):
+def simule(vin, vout, da, db, il, n=160, m=8, trace=None):
     T = 1/F
     def cmd(k, d):   # d = part du temps où le haut conduit ; None = toujours passant
         if d >= .999: return f"Vh{k} hi{k} 0 3.3\nVl{k} li{k} 0 0\n"
+        if k == "b" and DIODE: return f"Vh{k} hi{k} 0 0\nVl{k} li{k} 0 PULSE(0 3.3 {d*T+TDH} 3n 3n {(1-d)*T-TDH-TDB[k]} {T})\n"
         return f"Vh{k} hi{k} 0 PULSE(0 3.3 0 3n 3n {d*T} {T})\nVl{k} li{k} 0 PULSE(0 3.3 {d*T+TDH} 3n 3n {(1-d)*T-TDH-TDB[k]} {T})\n"
     net = f"""* bb
 Vin vin 0 {vin}
@@ -65,6 +68,12 @@ Rpb sb pb1 {RPB}
 Lpb pb1 pb2 {LPB}
 Rdb pb1 pb2 {RDA}
 Vsb pb2 vo 0
+Cha sa ha1 {CHA}
+Lha ha1 ha2 {LHF}
+Rha ha2 sh {RHF}
+Chb sb hb1 {CHB}
+Lhb hb1 hb2 {LHF}
+Rhb hb2 sh {RHF}
 Vo vo 0 {vout}
 {ETAGE.format(k='a', s='vin', RS=RS, RP=RP, RX=RX, RE=RE, DG=DG, RBE=RBE, LG=LG)}{ETAGE.format(k='b', s='vo', RS=RS, RP=RP, RX=RX, RE=RE, DG=DG, RBE=RBE, LG=LG)}{cmd('a', da)}{cmd('b', db)}{modeles()}.options reltol=3e-3 abstol=1e-8 vntol=1e-4 method=gear itl4=50
 .tran {"1n" if PISTES else "5n"} {n*T} {(n-m)*T} {"2n" if PISTES else "8n"} uic
@@ -76,8 +85,9 @@ Vo vo 0 {vout}
         log.clear(); ng.ngSpice_Command(f"meas tran {k} {e}".encode()); t = [l for l in log if "=" in l and k in l]
         if not t: raise SystemExit("ngspice : " + " | ".join(suivi+log[-3:]))
         r[k] = float(t[-1].split("=")[1].split()[0])
+    if trace: ng.ngSpice_Command(f"wrdata {trace} v(swa) v(swb) i(la) i(vna) i(vnb)".encode())
     ng.ngSpice_Command(b"destroy all"); return r
-def cas(a):
+def point(a, trace=None):   # cherche le rapport cyclique, renvoie les mesures
     global DB   # mode mixte : bras B réduit pour que le bras A reste sous son maximum
     vin, vout, io = a; DB = min(float(os.environ.get("DB", .55)), round((1-(TDH+TDB["a"])*F-.08)*vin/vout-(TDH+TDBB)*F, 2)); mode = "buck" if vout < .74*vin else "boost" if vout > 1.15*vin else "mixte"
     # il : part de temps utile de chaque bras ; dans le mode mixte, le bras B garde 80 %
@@ -90,9 +100,12 @@ def cas(a):
         pente = (pts[-1][1]-pts[-2][1])/(pts[-1][0]-pts[-2][0]) if len(pts) > 1 and pts[-1][0] != pts[-2][0] else s*(vin if s > 0 else vout)/rt*.6
         dmax = 1-(TDH+TDB["a"])*F-.03 if mode != "boost" else 1-(TDH+TDBB)*F-.03   # le transistor du bas doit garder un créneau
         d = max(.01, min(dmax, d+max(-.04, min(.04, (io-r["io"])/pente))))
-    eta = r["zout"]/r["zin"]*100
+    if trace: r = simule(vin, vout, *f(d), il, trace=trace)
+    return dict(r, vin=vin, vout=vout, mode=mode, d=d, eta=r["zout"]/r["zin"]*100)
+def cas(a):
+    r = point(a); vin, vout, mode, d, eta = (r[k] for k in ("vin", "vout", "mode", "d", "eta"))
     return f"{vin:>4} V -> {vout:>4} V, {r['io']:.2f} A ({mode}, d={d:.2f}) : rendement {eta:.0f} %, haut A {r['qha']*1e3:.0f} mW, bas A {r['qba']*1e3:.0f}, haut B + diode {r['qhb']*1e3:.0f}, bas B {r['qbb']*1e3:.0f}, crête bobine {r['ipk']:.1f} A, grille P {r['vgmin']:.1f} V, pic bas A {r['croise']:.1f} A" + (f", tension max sur les transistors : {r['vha']:.1f} / {r['vla']:.1f} / {r['vhb']:.1f} / {r['vlb']:.1f} V" if PISTES else "")
-CAS = [(5, 3.3, 1), (12, 5, 1), (20, 5, 1), (20, 12, 1), (4.3, 9, .5), (12, 18, .7), (12, 12, .8), (20, 1.8, 1), (3.3, 1.8, .5), (3.3, 5, .3), (4, 3.3, .5), (4, 5, .5), (20, 18, .8), (18, 20, .7), (5, 20, .2)]
+CAS = [(5, 3.3, 1), (12, 5, 1), (20, 5, 1), (20, 12, 1), (4.3, 9, .5), (12, 18, .7), (12, 12, .8), (20, 1.8, 1), (3.3, 1.8, .5), (3.3, 5, .3), (4, 3.3, .5), (4, 5, .5), (20, 18, .8), (18, 20, .7), (5, 20, .2), (3.3, 12, .3), (9, 20, .5)]
 if __name__ == "__main__":
     with cf.ProcessPoolExecutor(4) as e:
         for l in e.map(cas, CAS if len(sys.argv) < 2 else [CAS[int(i)] for i in sys.argv[1:]]): print(l, flush=True)

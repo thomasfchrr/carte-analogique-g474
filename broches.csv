@@ -4,7 +4,7 @@ PB13,BB1 bras entrée bas,HRTIM1_CHC2,Convertisseur 1
 PB14,BB1 bras sortie haut,HRTIM1_CHD1,Convertisseur 1
 PB15,BB1 bras sortie bas,HRTIM1_CHD2,Convertisseur 1
 PA1,BB1 courant bobine + (ampli interne),OPAMP1_VINP,Convertisseur 1
-PA3,BB1 courant bobine - (ampli interne),OPAMP1_VINM0,Convertisseur 1
+PC5,BB1 courant bobine - (ampli interne),OPAMP1_VINM1,Convertisseur 1
 PA2,BB1 courant bobine amplifié,OPAMP1_VOUT;ADC1_IN3,Convertisseur 1
 PC0,BB1 tension entrée,ADC1_IN6,Convertisseur 1
 PC1,BB1 tension sortie,ADC2_IN7;COMP3_INP,Convertisseur 1
@@ -44,6 +44,7 @@ PE14,Flash QSPI IO2,QUADSPI1_BK1_IO2,Mémoire
 PE15,Flash QSPI IO3,QUADSPI1_BK1_IO3,Mémoire
 PE9,Encodeur bouton,,Interface
 PC13,Bouton USER,,Interface
+PD15,Câble USB du G474 branché,,USB
 PE2,LED 1,,Interface
 PE3,LED 2,,Interface
 PG10,Reset,,Débogage

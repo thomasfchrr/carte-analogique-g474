@@ -9,11 +9,14 @@ BJT = """.model q3904 npn(is=1e-14 vaf=100 bf=300 ikf=0.4 xtb=1.5 br=4 cjc=4p cj
 .model q8050 npn(is=8e-14 bf=175 vaf=60 ikf=0.7 xtb=1.5 rb=2 rc=0.15 re=0.05 cje=60p cjc=22p tf=0.8n tr=30n)
 .model q8550 pnp(is={is8550} bf=175 vaf=60 ikf=0.7 xtb=1.5 rb=2 rc=0.15 re=0.05 cje=60p cjc=36p tf=0.7n tr=30n)
 """
+if os.environ.get("BJT") == "22": BJT = BJT.split(".model q8050")[0] + """.model q8050 npn(is=1e-14 vaf=100 bf=200 ikf=0.3 xtb=1.5 br=3 cjc=8p cje=25p tr=100n tf=400p itf=1 vtf=2 xtf=3 rb=10 rc=.3 re=.2)
+.model q8550 pnp(is={is8550} vaf=120 bf=250 ikf=0.3 xtb=1.5 br=3 cjc=8p cje=30p tr=100n tf=400p itf=1 vtf=2 xtf=3 rb=10 rc=.3 re=.2)
+"""   # 2N2222 et 2N2907 de LTspice ; is8550=1e-14
 DIODES = """.model bat d(is=0.1u rs=2.2 n=1 cjo=12p m=0.3 eg=0.69 xti=2 bv=30)
 .model d4148 d(is=2.52n rs=0.568 n=1.752 cjo=4p m=0.4 tt=20n)
 .model ss34 d(is=3e-6 n=1.05 rs=40m cjo=300p)
 """
-def modeles(vtop=float(os.environ.get("VTP", -0.9)), is8550=8.2e-14, vton=float(os.environ.get("VTN", 1.05))): return (MOS+BJT+DIODES).format(vtop=vtop, is8550=is8550, vton=vton)   # VTP -0,5 à -1,3 ; VTN 0,65 à 1,45 : limites des fiches
+def modeles(vtop=float(os.environ.get("VTP", -0.9)), is8550=1e-14 if os.environ.get("BJT") == "22" else 8.2e-14, vton=float(os.environ.get("VTN", 1.05))): return (MOS+BJT+DIODES).format(vtop=vtop, is8550=is8550, vton=vton)   # VTP -0,5 à -1,3 ; VTN 0,65 à 1,45 : limites des fiches
 if __name__ == "__main__":
     import buckboost as b
     def op(net, *q):
