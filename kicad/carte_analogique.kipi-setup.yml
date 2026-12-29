@@ -1,0 +1,25 @@
+# Pire cas : 12 V en entrée, 1 A en sortie. Résistances des transistors = pertes simulées à 1 A (simulation/buckboost.py)
+format_version: 2
+nets: ["+3V3", "+5V", "/buckboost1/BB1_SWA", "/buckboost1/BB1_SWB", "/buckboost1/BB1_VOUT", "/buckboost_entree/BB1_EXT", "/buckboost_entree/BB1_EXT_P", "/buckboost_entree/BB1_EXT_S", "/buckboost_entree/BB1_FM", "/usb/VBUS_DBG", "BB1_VIN", "GND"]
+vrms:
+  - {name: Entree, kind: source, voltage: 12, output: {ref: J301, net: "/buckboost_entree/BB1_EXT", pins: []}, ground: {ref: J301, net: "GND", pins: []}}
+  - {name: USB, kind: source, voltage: 4.9, output: {ref: J201, net: "/usb/VBUS_DBG", pins: []}, ground: {ref: J201, net: "GND", pins: []}}
+  - {name: U1, kind: ldo, voltage: 3.3, dropout_v: 0.4, quiescent_a: 0.001, output: {ref: U1, net: "+3V3", pins: []}, input: {ref: U1, net: "+5V", pins: []}, ground: {ref: U1, net: "GND", pins: []}}
+links:
+  - {name: Q306, side_a: {ref: Q306, net: "/buckboost_entree/BB1_EXT", pins: []}, side_b: {ref: Q306, net: "/buckboost_entree/BB1_EXT_P", pins: []}, resistance: 0.05}
+  - {name: R341, side_a: {ref: R341, net: "/buckboost_entree/BB1_EXT_P", pins: []}, side_b: {ref: R341, net: "/buckboost_entree/BB1_FM", pins: []}, resistance: 0.1}
+  - {name: R342, side_a: {ref: R342, net: "/buckboost_entree/BB1_FM", pins: []}, side_b: {ref: R342, net: "/buckboost_entree/BB1_EXT_S", pins: []}, resistance: 0.1}
+  - {name: Q307, side_a: {ref: Q307, net: "/buckboost_entree/BB1_EXT_S", pins: []}, side_b: {ref: Q307, net: "BB1_VIN", pins: []}, resistance: 0.05}
+  - {name: Q301, side_a: {ref: Q301, net: "BB1_VIN", pins: []}, side_b: {ref: Q301, net: "/buckboost1/BB1_SWA", pins: []}, resistance: 0.22}
+  - {name: L301, side_a: {ref: L301, net: "/buckboost1/BB1_SWA", pins: []}, side_b: {ref: L301, net: "/buckboost1/BB1_SWB", pins: []}, resistance: 0.066}
+  - {name: Q303, side_a: {ref: Q303, net: "/buckboost1/BB1_SWB", pins: []}, side_b: {ref: Q303, net: "/buckboost1/BB1_VOUT", pins: []}, resistance: 0.12}
+  - {name: Q201, side_a: {ref: Q201, net: "/usb/VBUS_DBG", pins: []}, side_b: {ref: Q201, net: "+5V", pins: []}, resistance: 0.06}
+loads:
+  - {name: Sortie, supply: {ref: J302, net: "/buckboost1/BB1_VOUT", pins: []}, ground: {ref: J302, net: "GND", pins: []}, current: 1.0, tol_min: -7, tol_max: 5}
+  - {name: Pertes Q302, supply: {ref: Q302, net: "/buckboost1/BB1_SWA", pins: []}, ground: {ref: R350, net: "GND", pins: []}, current: 0.012, tol_min: -7, tol_max: 5}
+  - {name: Pertes Q304, supply: {ref: Q304, net: "/buckboost1/BB1_SWB", pins: []}, ground: {ref: R350, net: "GND", pins: []}, current: 0.026, tol_min: -7, tol_max: 5}
+  - {name: G474, supply: {ref: U101, net: "+3V3", pins: []}, ground: {ref: U101, net: "GND", pins: []}, current: 0.15, tol_min: -7, tol_max: 5}
+  - {name: F103, supply: {ref: U201, net: "+3V3", pins: []}, ground: {ref: U201, net: "GND", pins: []}, current: 0.05, tol_min: -7, tol_max: 5}
+  - {name: Extension, supply: {ref: J102, net: "+3V3", pins: []}, ground: {ref: J102, net: "GND", pins: []}, current: 0.1, tol_min: -7, tol_max: 5}
+via_current_limit_a: 1.0
+thermal: {enabled: true, ambient_c: 25.0, component_heat: true, max_temp_c: 85}

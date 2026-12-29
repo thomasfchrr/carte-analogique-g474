@@ -1,0 +1,475 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "6f3f797d-c651-5ed9-a768-26d9f34b7eff")
+	(paper "A4")
+	(title_block
+		(title "Carte analogique et puissance")
+		(date "2026-12-29")
+		(rev "0.4")
+	)
+	(lib_symbols)
+	(sheet
+		(at 20.32 45.72)
+		(size 76.2 22.86)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "aa8389a6-9f47-5ae2-a46e-fd8f9d73c072")
+		(property "Sheetname" "alimentation"
+			(at 20.32 44.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "alimentation.kicad_sch"
+			(at 20.32 70.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff"
+					(page "2")
+				)
+			)
+		)
+	)
+	(text "Alimentation 3,3 V"
+		(exclude_from_sim no)
+		(at 23.32 57.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "88823c65-6fe9-5c32-b3ff-92b1df2d9e60")
+	)
+	(sheet
+		(at 109.22 45.72)
+		(size 76.2 22.86)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3b665b9c-f0e1-5fd8-9002-37bdca8f579e")
+		(property "Sheetname" "usb"
+			(at 109.22 44.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "usb.kicad_sch"
+			(at 109.22 70.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff"
+					(page "3")
+				)
+			)
+		)
+	)
+	(text "Prises USB-C et sélection du 5 V"
+		(exclude_from_sim no)
+		(at 112.22 57.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "364450a5-7d55-56f7-90a0-767727772921")
+	)
+	(sheet
+		(at 198.12 45.72)
+		(size 76.2 22.86)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "45ca744f-efbe-5ddf-b678-854557e2e9b3")
+		(property "Sheetname" "microcontroleur"
+			(at 198.12 44.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "microcontroleur.kicad_sch"
+			(at 198.12 70.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff"
+					(page "4")
+				)
+			)
+		)
+	)
+	(text "Microcontrôleur STM32G474"
+		(exclude_from_sim no)
+		(at 201.12 57.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "16e18617-f7a6-5e92-9596-c34788b86c6c")
+	)
+	(sheet
+		(at 20.32 86.36)
+		(size 76.2 22.86)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7c6df03b-e7ae-5795-ba30-6c877d22b0b5")
+		(property "Sheetname" "debogueur"
+			(at 20.32 85.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "debogueur.kicad_sch"
+			(at 20.32 111.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff"
+					(page "5")
+				)
+			)
+		)
+	)
+	(text "Débogueur STM32F103 (CMSIS-DAP)"
+		(exclude_from_sim no)
+		(at 23.32 97.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1a9317f6-f4f8-5364-8c3e-2214eb230aed")
+	)
+	(sheet
+		(at 109.22 86.36)
+		(size 76.2 22.86)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9564adf6-b62e-5171-b23e-c89bbd96531a")
+		(property "Sheetname" "buckboost_entree"
+			(at 109.22 85.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "buckboost_entree.kicad_sch"
+			(at 109.22 111.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff"
+					(page "6")
+				)
+			)
+		)
+	)
+	(text "Buck-boost 1/2 : entrée et fusible"
+		(exclude_from_sim no)
+		(at 112.22 97.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4d226120-997f-556c-88aa-c257b87c3061")
+	)
+	(sheet
+		(at 198.12 86.36)
+		(size 76.2 22.86)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "622de3f7-13d2-58bb-b16c-f9ed0f390ea7")
+		(property "Sheetname" "buckboost1"
+			(at 198.12 85.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "buckboost1.kicad_sch"
+			(at 198.12 111.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff"
+					(page "7")
+				)
+			)
+		)
+	)
+	(text "Buck-boost 2/2 : puissance"
+		(exclude_from_sim no)
+		(at 201.12 97.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "399a4599-83ef-5c76-a23c-dd8f1a95ba7d")
+	)
+	(sheet
+		(at 20.32 127.0)
+		(size 76.2 22.86)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "192f884b-b147-50a4-9e96-2ac183fa0471")
+		(property "Sheetname" "audio"
+			(at 20.32 126.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "audio.kicad_sch"
+			(at 20.32 152.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff"
+					(page "8")
+				)
+			)
+		)
+	)
+	(text "Audio : micro et haut-parleur"
+		(exclude_from_sim no)
+		(at 23.32 138.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "06761add-2156-579f-a978-b12ff38cb739")
+	)
+	(sheet
+		(at 109.22 127.0)
+		(size 76.2 22.86)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "01ea786f-e944-57d4-9af7-b7ba6c039adb")
+		(property "Sheetname" "signaux"
+			(at 109.22 126.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "signaux.kicad_sch"
+			(at 109.22 152.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff"
+					(page "9")
+				)
+			)
+		)
+	)
+	(text "Générateur et mesures"
+		(exclude_from_sim no)
+		(at 112.22 138.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7b393f15-079a-54a2-bc94-45e492d828ae")
+	)
+	(sheet
+		(at 198.12 127.0)
+		(size 76.2 22.86)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "bb2f7f99-9624-53d9-bcda-6e32caa7b0e8")
+		(property "Sheetname" "interface"
+			(at 198.12 126.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "interface.kicad_sch"
+			(at 198.12 152.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "carte_analogique"
+				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff"
+					(page "10")
+				)
+			)
+		)
+	)
+	(text "Écran, encodeur, extension"
+		(exclude_from_sim no)
+		(at 201.12 138.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "719b5cfb-1821-538f-85ed-d8bcbb8738c4")
+	)
+	(text "Carte analogique : STM32G474, buck-boost, audio, mesures"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 0.5)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "228a7fc9-70a3-5723-87a8-b7e821b58b95")
+	)
+	(text "Une feuille par bloc. Double-cliquer sur un bloc pour ouvrir sa feuille."
+		(exclude_from_sim no)
+		(at 20.32 33 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1a47384f-55c0-564c-8c68-04eb8143facc")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

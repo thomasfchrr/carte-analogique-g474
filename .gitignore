@@ -1,0 +1,15 @@
+# KiCad
+*.lck
+~*
+*.kicad_prl
+*-backups/
+fp-info-cache
+_autosave-*
+# rapports et fichiers de travail régénérés par les scripts
+outils/*.json
+!outils/pieces.json
+outils/netlist.xml
+outils/.*.pid
+__pycache__/
+*.raw
+*.op.raw

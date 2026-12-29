@@ -1,0 +1,48 @@
+"""Sauts de tension d'entrée avec la régulation telle que le G474 la fera : une mesure et un calcul par période de 5 us, appliqués à la période suivante.
+Pont simulé par pas de 50 ns avec temps morts, mesures sur 12 bits, changement de mode avec hystérésis, anticipation de l'entrée.
+Retard : mesure ~1 us (3 conversions), calcul ~1 à 2 us à 170 MHz, puis attente de la période suivante. Variable : RETARD (nombre de périodes, 1 par défaut).
+shortcut: source de laboratoire idéale derrière 0,45 ohm ; bruit et décalage de l'ampli op non comptés, à mesurer sur la carte."""
+import concurrent.futures as cf, math, os, sys
+T, NP = 5e-6, 100; DT = T/NP; L, CV, ESR, RS, TD = 22e-6, 220e-6, float(os.environ.get("ESR", .15)), .45, .1   # TD : un temps mort de 500 ns, en part de période
+RET, IMAX, FI, FV = int(os.environ.get("RETARD", 1)), 2.0, 8000, float(os.environ.get("FV", 1500))
+KPI = 2*math.pi*FI*L; KII = KPI*2*math.pi*FI/8*T; KPV = 2*math.pi*FV*(CV+15e-6); KIV = KPV*2*math.pi*FV/6*T
+adc = lambda v, k: round(v/k)*k
+def cas(a):
+    v1, v2, cons, io, front = a; vin = v1; c1 = v1; vo = c3 = cons; il = io*max(1, cons/v1); iv = io*max(1, cons/v1); ii = 0.; f = [vin, vo]; mode = "mixte"; ordre = [(None, None)]*(RET); modes = []; hist = []; ts = .012; N = int(.03/T)
+    for n in range(N):
+        # mesures (diviseurs 68k/10k : filtre de 2 us) puis calcul du firmware
+        mv, mo, mi = adc(f[0], 2.9*7.8/4096), adc(f[1], 2.9*7.8/4096), adc(il, 2.9/4096/.2)
+        ev = cons-mo; ref = min(IMAX, max(-.2, KPV*ev*max(1, cons/max(1, mv))+iv))
+        if not ((ref >= IMAX and ev > 0) or (ref <= -.2 and ev < 0)): iv += KIV*ev
+        ei = ref-mi; u = KPI*ei+ii
+        if abs(u) < 6: ii += KII*ei
+        m = max(.02, (mo+u)/max(1, mv))
+        if mode == "abaisseur" and m > .76 or mode == "élévateur" and m < 1.03: mode = "mixte"
+        elif mode == "mixte" and m < .72: mode = "abaisseur"
+        elif mode == "mixte" and m > 1.07: mode = "élévateur"
+        if mode == "abaisseur": d = (min(m, .77), 1)
+        elif mode == "élévateur": d = (1, min(.97, max(.21, 1/m))-2*TD)
+        else: e = min(.75, .74/m); d = (min(.77, e*m), e-2*TD)   # les temps morts prolongent la conduite du bras B
+        ordre.append(d); da, db = ordre.pop(0); modes.append(mode)
+        if da is None: da, db = d
+        for k in range(NP):
+            t = n*T+k*DT; x = (k+.5)/NP; vs = v1 if t < ts else v1+(v2-v1)*min(1, (t-ts)/front)
+            ha = da >= 1 or x < da; ba = da < 1 and da+TD < x < 1-TD; hb = db >= 1 or x < db; bb = db < 1 and db+TD < x < 1-TD
+            sa = vin-.06*il if ha else -.04*il if ba else (-.8 if il > 0 else vin+.8); sb = vo+.06*il if hb else .04*il if bb else (vo+.4 if il > 0 else -.8)
+            iin = il if ha or (not ba and il < 0) else 0; iout = il if hb or (not bb and il > 0) else 0
+            il += (sa-sb-.076*il)*DT/L
+            isrc = max(0, (vs-vin)/RS); ic = (vin-c1)/.15; c1 += ic*DT/CV; vin += (isrc-iin-ic)*DT/12e-6
+            ic = (vo-c3)/ESR; c3 += ic*DT/CV; vo += (iout-io-ic)*DT/15e-6
+            f[0] += (vin-f[0])*DT/2e-6; f[1] += (vo-f[1])*DT/2e-6
+        hist.append((n*T, f[1], il))
+    av = [v for t, v, _ in hist if .009 < t < ts]; ap = [(t, v) for t, v, _ in hist if t >= ts]; fin = [v for t, v in ap if t > .027]; moy = sum(fin)/len(fin); vm = sum(av)/len(av)
+    bande = max(.01*cons, (max(fin)-min(fin))/2+.002*cons); ret = max([t-ts for t, v in ap if abs(v-moy) > bande] or [0])
+    return a, dict(avant=vm, haut=max(v for _, v in ap)-cons, bas=min(v for _, v in ap)-cons, retour=ret, fin=moy, osc=max(fin)-min(fin), il=max(i for t, _, i in hist if t > ts), modes=" -> ".join(m for i, m in enumerate(modes[int(.009/T):]) if i == 0 or m != modes[int(.009/T)+i-1]) if sum(x != y for x, y in zip(modes[int(.009/T):], modes[int(.009/T)+1:])) < 6 else "va-et-vient")
+CAS = [(3.3, 5, 5, .3, 1e-5), (3.3, 5, 5, .3, 1e-3), (5, 3.3, 5, .3, 1e-5), (3.3, 5, 5, .03, 1e-5), (3.3, 12, 5, .3, 1e-5), (5, 12, 5, 1, 1e-5), (12, 5, 5, .8, 1e-5), (12, 20, 5, 1, 1e-5), (12, 20, 12, .8, 1e-5), (20, 12, 12, .8, 1e-5)]
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8"); ok = True
+    with cf.ProcessPoolExecutor(5) as e:
+        for (v1, v2, c, io, fr), r in e.map(cas, CAS):
+            bon = abs(r["fin"]/c-1) < .01 and r["osc"] < .03*c and max(r["haut"], -r["bas"]) < .1*c; ok &= bon
+            print(f"entrée {v1:>4} -> {v2:>4} V en {fr*1e3:g} ms, sortie {c} V {io} A : écart {r['haut']*1e3:+4.0f} / {r['bas']*1e3:+4.0f} mV ({max(r['haut'], -r['bas'])/c*100:.1f} %), stable à 1 % en {r['retour']*1e3:.1f} ms, finit à {r['fin']:.2f} V, ondulation {r['osc']*1e3:.0f} mV, bobine {r['il']:.1f} A, {r['modes']} {'ok' if bon else 'À REVOIR'}", flush=True)
+    print("tout est bon" if ok else "À REVOIR"); raise SystemExit(not ok)
