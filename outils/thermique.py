@@ -11,7 +11,11 @@ import kipi.dc.thermal.cosim as cosim, numpy as np, matplotlib; matplotlib.use("
 from matplotlib.patches import Rectangle
 sys.stdout.reconfigure(encoding="utf-8"); ICI = os.path.dirname(os.path.abspath(__file__)); OX, OY = 98.5, 73
 # nom, entrée V, sortie V, sortie A, entrée A, bobine A, pertes mW (haut A, bas A, haut B + diode, bas B), 3,3 V : G474, F103, extension en A
-CAS = [l for l in csv.DictReader(open(ICI+"/../simulation/donnees/thermique_cas.csv", encoding="utf-8"))]
+R = [{k: float(v or 0) for k, v in l.items() if k != "mode"} for l in csv.DictReader(open(ICI+"/../simulation/donnees/rendement.csv", encoding="utf-8"))]
+def cas(v, o, i):
+    r = next(r for r in R if (r["entree_v"], r["sortie_v"], r["courant_a"]) == (v, o, i)); w = lambda k: r[k]*1e3
+    return dict(cas=f"{v:g} V vers {o:g} V, {i:g} A", vin=v, vout=o, iout=i, iin=o*i/v/r["rendement_pct"]*100, il=i*max(1, o/v)*(1.35 if .74 < o/v < 1.15 else 1), ha=w("haut_a_w"), ba=w("bas_a_w"), hb=w("haut_b_w"), bb=w("bas_b_w"), g474=.12, f103=.04, ext=0)
+CAS = [cas(12, 5, 1), cas(20, 5, 1), cas(18, 20, .75), cas(5, 20, .35)]
 def reglage(c):
     f = {k: float(v) for k, v in c.items() if k != "cas"}; N = lambda s: {"SWA": "/buckboost1/BB1_SWA", "SWB": "/buckboost1/BB1_SWB", "VOUT": "/buckboost1/BB1_VOUT", "SH": "/buckboost1/BB1_SH", "VIN": "BB1_VIN"}.get(s, s if s in ("GND", "+5V", "+3V3") else "/usb/"+s if s[:4] == "VBUS" else "/buckboost_entree/"+s)
     pt = lambda r, n: dict(ref=r, net=N(n), pins=[]); lien = lambda r, a, b, o: dict(name=r, side_a=pt(r, a), side_b=pt(r, b), resistance=o)
@@ -29,7 +33,7 @@ def reglage(c):
 def calcule(s, c):
     import yaml, tempfile
     p = os.path.join(tempfile.mkdtemp(), "r.yml"); open(p, "w", encoding="utf-8").write(yaml.safe_dump(reglage(c), allow_unicode=True)); st = PISetup.load(p); f = {k: float(v) for k, v in c.items() if k != "cas"}
-    chaleur = {"Sortie": 0, "Extension": 0, "Bobine côté A": .066*f["il"]**2}; orig = cosim.load_powers.__wrapped__ if hasattr(cosim.load_powers, "__wrapped__") else cosim.load_powers
+    chaleur = {"Sortie": 0, "Extension": 0, "G474": 0, "F103": 0, "Bobine côté A": .066*f["il"]**2}; orig = cosim.load_powers.__wrapped__ if hasattr(cosim.load_powers, "__wrapped__") else cosim.load_powers
     def puissances(*a):   # la sortie et l'extension chauffent ailleurs ; la bobine ne chauffe que de ses pertes dans le cuivre
         r = {}
         for k, v in orig(*a).items():
@@ -48,9 +52,11 @@ if __name__ == "__main__":
     for p in s.pads: pos.setdefault(p.footprint, {}).setdefault(p.net.rsplit("/", 1)[-1], []).append(p)
     p0 = s.pads[0]; print([k for k in dir(p0) if k[0] != "_"][:30]) if "-v" in a else None
     for i in ch:
-        c = CAS[i]; st, r = calcule(s, c); th = r.thermal; T = th.temps; x, y = th.x-OX, th.y-OY
-        print(f"== {c['cas']} : chaleur {th.heat_w:.2f} W"); [print(f"  {t.layer} : {t.t_max:.0f} °C en ({t.x-OX:.1f},{t.y-OY:.1f})") for t in layer_temps(r, s, st.thermal)]
+        c = CAS[i]; st, r = calcule(s, c); th = r.thermal; x, y = th.x-OX, th.y-OY; T = th.temps+3.3*(float(c["g474"])+float(c["f103"]))*np.nanmean(th.temps-25)/th.heat_w   # chaleur des processeurs étalée sur la carte : KiPI la mettrait sur trois broches
+        print(f"== {c['cas']} : chaleur {th.heat_w:.2f} W"); [print(f"  couche {k+1} : {np.nanmax(t):.0f} °C en ({x[np.nanargmax(t)%len(x)]:.1f},{y[np.nanargmax(t)//len(x)]:.1f})") for k, t in enumerate(T)]
+        pastille = {q: max(T[0][np.argmin(abs(y-(p.position[1]-OY))), np.argmin(abs(x-(p.position[0]-OX)))] for n in pos[q].values() for p in n) for q in ("Q301", "Q302", "Q303", "Q304", "D313")}
+        jonction = {q: pastille[q]+80*c[k]/1e3 for q, k in (("Q301", "ha"), ("Q302", "ba"), ("Q303", "hb"), ("Q304", "bb"))}; print("  jonctions :", {q: f"{v:.0f} °C" for q, v in jonction.items()}, "| moyenne de la carte %.0f °C" % np.nanmean(T))
         v = via_rows(r, s, 1.0); print(f"  via la plus chargée {v[0].current:.2f} A en ({v[0].x-OX:.1f},{v[0].y-OY:.1f})") if v else None
         masse = {}; [masse.setdefault(q.part, []).append(q.v) for q in pin_rows(r, s) if q.group.endswith("GND") or q.kind == "ground"]; masse = {k: sum(x)/len(x)*1e3 for k, x in masse.items()}
         print("  masse (mV, par rapport au G474) :", {k: round(x-masse["U101"], 2) for k, x in sorted(masse.items())} if "U101" in masse else masse)
-        np.savez_compressed(f"{ICI}/../simulation/donnees/_therm_{i}{"" if len(s.stackup.copper) > 2 else "_2c"}.npz", x=x, y=y, T=T)
+        np.savez_compressed(f"{ICI}/../simulation/donnees/_therm_{i}{"" if len(s.stackup.copper) > 2 else "_2c"}.npz", x=x, y=y, T=T, cas=c["cas"], jonction=max(jonction.values()), pire=max(jonction, key=jonction.get), pads=np.array([(min(a for a, _ in o.outline)-OX, min(b for _, b in o.outline)-OY, max(a for a, _ in o.outline)-OX, max(b for _, b in o.outline)-OY) for p in s.pads for k, v in list(p.shapes.items())[:1] for o in v]))

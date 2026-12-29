@@ -1,9 +1,10 @@
 """Trace les courbes de docs/figures à partir de simulation/donnees (Python système : matplotlib, numpy). Usage : figures.py [nom …]"""
-import csv, os, sys
+import csv, locale, os, sys
+locale.setlocale(locale.LC_NUMERIC, "fr_FR.UTF-8")   # virgule décimale sur les axes
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt, numpy as np
 sys.stdout.reconfigure(encoding="utf-8"); ICI = os.path.dirname(os.path.abspath(__file__)); D, F = ICI+"/donnees/", ICI+"/../docs/figures/"; os.makedirs(F, exist_ok=True)
 C = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]; ENCRE, GRIS, GRILLE = "#191919", "#666666", "#e6e6e6"
-plt.rcParams.update({"font.family": "Segoe UI", "font.size": 10, "axes.edgecolor": "#bbbbbb", "axes.labelcolor": GRIS, "xtick.color": GRIS, "ytick.color": GRIS, "text.color": ENCRE, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRILLE, "grid.linewidth": .8, "axes.axisbelow": True, "axes.titlelocation": "left", "axes.titlesize": 12, "axes.titleweight": "bold", "axes.titlepad": 26, "legend.frameon": False, "savefig.dpi": 160, "savefig.bbox": "tight", "lines.linewidth": 2, "figure.facecolor": "white"})
+plt.rcParams.update({"axes.formatter.use_locale": True, "font.family": "Segoe UI", "font.size": 10, "axes.edgecolor": "#bbbbbb", "axes.labelcolor": GRIS, "xtick.color": GRIS, "ytick.color": GRIS, "text.color": ENCRE, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRILLE, "grid.linewidth": .8, "axes.axisbelow": True, "axes.titlelocation": "left", "axes.titlesize": 12, "axes.titleweight": "bold", "axes.titlepad": 26, "legend.frameon": False, "savefig.dpi": 160, "savefig.bbox": "tight", "lines.linewidth": 2, "figure.facecolor": "white"})
 lire = lambda f: list(csv.DictReader(open(D+f, encoding="utf-8")))
 def titre(ax, t, st): ax.set_title(t); ax.text(0, 1.02, st, transform=ax.transAxes, color=GRIS, va="bottom", fontsize=9.5)
 def garde(fig, nom): fig.savefig(F+nom+".png"); plt.close(fig); print("figure", nom)
@@ -18,7 +19,7 @@ def rendement():
         ax.text(0, 1.03, f"{fr(v)} V vers {fr(o)} V", transform=ax.transAxes, fontweight="bold", fontsize=10.5)
     for ax in axs[1]: ax.set_xlabel("courant de sortie (A)")
     for ax in axs[:, 0]: ax.set_ylabel("rendement (%)")
-    fig.text(.125, .955, "Le convertisseur dépasse 85 % dès 0,3 A", fontsize=13, fontweight="bold"); fig.text(.125, .918, "Rendement simulé, transistors et inductances de la carte ; en gris, les autres conversions. Pertes fer de la bobine non comptées.", color=GRIS, fontsize=9.5)
+    fig.text(.125, .955, "À partir de 0,75 A, le rendement reste entre 85 et 93 %", fontsize=13, fontweight="bold"); fig.text(.125, .918, "Rendement simulé, transistors et inductances de la carte ; en gris, les autres conversions. Pertes fer de la bobine non comptées.", color=GRIS, fontsize=9.5)
     garde(fig, "rendement")
 def pertes():
     R = lire("rendement.csv"); L = [(20, 5, 1.), (12, 5, 1.), (12, 12, .75), (12, 18, .75), (18, 20, .75), (5, 20, .2)]; fig, ax = plt.subplots(figsize=(9, 4)); y = np.arange(len(L)); g = np.zeros(len(L))
@@ -27,7 +28,7 @@ def pertes():
         w = np.array([max(0, float(r[k]))*1e3 if r else 0 for r in pris]); ax.barh(y, w, left=g, color=c, label=n, height=.55, edgecolor="white", linewidth=2); g += w
     for i, t in enumerate(g): ax.text(t+8, i, f"{t:.0f} mW", va="center")
     ax.set_yticks(y, [f"{fr(v)} V vers {fr(o)} V, {fr(i)} A" for v, o, i in L]); ax.tick_params(axis="y", colors=ENCRE, length=0); ax.invert_yaxis(); ax.grid(axis="y", visible=False); ax.set_xlabel("puissance perdue dans les transistors (mW)"); ax.set_xlim(0, g.max()*1.15)
-    titre(ax, "Aucun transistor ne dépasse un demi-watt", "Pertes simulées par transistor ; un SOT-23 posé sur du cuivre évacue environ 1 W à 25 °C"); ax.legend(ncols=4, loc="upper center", bbox_to_anchor=(.45, -.16)); garde(fig, "pertes")
+    titre(ax, "Aucun transistor ne dépasse un demi-watt aux courants prévus", "Pertes simulées par transistor ; un SOT-23 posé sur du cuivre évacue environ 1 W à 25 °C"); ax.legend(ncols=4, loc="upper center", bbox_to_anchor=(.45, -.16)); garde(fig, "pertes")
 def ondes():
     fig, axs = plt.subplots(3, 3, figsize=(11, 6.4), sharex=True, sharey="row"); fig.subplots_adjust(hspace=.18, wspace=.1, top=.83)
     for j, (f, t) in enumerate((("12_5", "Abaisseur, 12 V vers 5 V, 1 A"), ("12_12", "Mixte, 12 V vers 12 V, 0,8 A"), ("12_18", "Élévateur, 12 V vers 18 V, 0,7 A"))):
@@ -43,9 +44,54 @@ def couches():
         for x, v in zip((0, 1), (a, b)): ax.text(x, v, fr(v)+u, ha="center", va="bottom", fontweight="bold")
         ax.text(0, 1.06, "\n".join(__import__("textwrap").wrap(t, 24)), transform=ax.transAxes, color=GRIS, fontsize=9.5, va="bottom")
     fig.text(.125, .97, "Le 2 couches marche, mais le 4 couches protège les mesures pour 3,74 € de plus", fontsize=13, fontweight="bold"); garde(fig, "couches")
+def thermique():
+    fig, axs = plt.subplots(2, 2, figsize=(10, 7.4)); fig.subplots_adjust(hspace=.16, wspace=.04, top=.86, right=.9); d = [np.load(D+f"_therm_{i}.npz") for i in range(4)]; h = max(np.nanmax(q["T"][0]) for q in d)
+    for ax, q in zip(axs.flat, d):
+        T = q["T"][0]; im = ax.pcolormesh(q["x"], q["y"], T, cmap=matplotlib.colors.LinearSegmentedColormap.from_list("t", ("#fff7f0", "#f9c39f", "#f47230", "#9c3a08", "#4a1500")), vmin=25, vmax=h, shading="nearest", rasterized=True)
+        ax.add_collection(matplotlib.collections.PatchCollection([plt.Rectangle((a, b), c-a, e-b) for a, b, c, e in q["pads"]], facecolor="none", edgecolor="#19191966", linewidth=.35)); ax.set_aspect("equal"); ax.set_xlim(0, 100); ax.set_ylim(64, 0); ax.axis("off")
+        k = np.nanargmax(T); X, Y = q["x"][k % len(q["x"])], q["y"][k//len(q["x"])]; ax.annotate(f"{np.nanmax(T):.0f} °C", (X, Y), (X+9, Y+17), fontweight="bold", arrowprops=dict(arrowstyle="-", color=ENCRE, lw=.8)); ax.text(0, -1.2, str(q["cas"]).replace(".", ","), fontweight="bold"); ax.text(100, -1.2, f"puce la plus chaude : {q['pire']}, {float(q['jonction']):.0f} °C", ha="right", color=GRIS, fontsize=9)
+    cb = fig.colorbar(im, cax=fig.add_axes((.92, .25, .013, .45))); cb.outline.set_visible(False); cb.set_label("cuivre du dessus (°C)")
+    fig.text(.125, .955, f"Le cuivre reste sous {np.ceil(h/5)*5:.0f} °C, même de 5 V vers 20 V", fontsize=13, fontweight="bold"); fig.text(.125, .922, "Air immobile à 25 °C, carte seule, régime établi", color=GRIS, fontsize=9.5); garde(fig, "thermique")
 def rebonds():
     R = lire("anti_rebond.csv"); fig, ax = plt.subplots(figsize=(8, 2.6)); v = [float(r["fronts_max"]) for r in R]; y = np.arange(len(R)); ax.barh(y, v, color=[C[0] if x == 2 else "#b5b5b5" for x in v], height=.5); [ax.text(x+.6, i, "%g" % x, va="center", fontweight="bold") for i, x in enumerate(v)]
     ax.set_yticks(y, [r["montage"] for r in R]); ax.tick_params(axis="y", colors=ENCRE, length=0); ax.invert_yaxis(); ax.grid(axis="y", visible=False); ax.set_xlabel("fronts vus par le G474 pour un appui (pire de 20 essais)"); titre(ax, "Avec 100 nF, un appui donne exactement deux fronts", "Rebonds de contact simulés pendant 5 ms ; deux fronts attendus : appui et relâchement"); garde(fig, "anti_rebond")
-T = dict(rendement=rendement, pertes=pertes, ondes=ondes, couches=couches, rebonds=rebonds)
+def fusible():
+    d = [np.genfromtxt(D+f"ondes_fusible_{k}.csv", delimiter=",", names=True) for k in ("branchement", "court", "rampe")]; fig, axs = plt.subplots(2, 3, figsize=(11, 5.2)); fig.subplots_adjust(hspace=.18, wspace=.28, top=.8)
+    for j, (x, t, k, u) in enumerate(((d[0], "Branchement sur 20 V", 1, "ms"), (d[1], "Court-circuit franc", 1e3, "µs"), (d[2], "Courant qui monte de 50 A/s", 1, "ms"))):
+        i = (x["entree_v"]-x["shunt_v"])/.2   # deux shunts R100
+        axs[0, j].plot(x["t_ms"]*k, x["entree_v"], color="#bbbbbb", lw=1.6); axs[0, j].plot(x["t_ms"]*k, x["sortie_v"], color=C[0], lw=1.8); axs[1, j].plot(x["t_ms"]*k, i, color=C[1], lw=1.8); axs[1, j].set_xlabel(f"temps ({u})"); axs[0, j].text(0, 1.05, t, transform=axs[0, j].transAxes, fontweight="bold"); axs[0, j].set_xticklabels([]); axs[0, j].set_ylim(0, 23)
+        m = np.argmax(i); axs[1, j].annotate(f"{i[m]:.1f} A".replace(".", ","), (x["t_ms"][m]*k, i[m]), (6, -2), textcoords="offset points", fontweight="bold")
+    [a.set_xlim(-10, 400) for a in axs[:, 0]]; axs[0, 0].set_ylabel("tension (V)"); axs[1, 0].set_ylabel("courant (A)"); axs[0, 0].text(8, 20.6, "entrée", color=GRIS, ha="left", va="bottom", fontsize=9); axs[0, 0].text(165, 16.5, "après le fusible", fontsize=9)
+    fig.text(.125, .94, "Le fusible électronique coupe seul et reste coupé", fontsize=13, fontweight="bold"); fig.text(.125, .895, "Simulé à 25 °C, transistors typiques", color=GRIS, fontsize=9.5); garde(fig, "fusible")
+def usb():
+    fig, axs = plt.subplots(1, 2, figsize=(11, 3.9), sharey=True); fig.subplots_adjust(wspace=.08, top=.76)
+    for ax, f, t in ((axs[0], "branche", "On branche la prise B"), (axs[1], "debranche", "On débranche la prise A")):
+        d = np.genfromtxt(D+f"ondes_usb_{f}.csv", delimiter=",", names=True)
+        for k, n, c, w in (("prise_a_v", "prise A", C[1], 1.4), ("prise_b_v", "prise B", C[3], 1.4), ("cinq_v", "5 V de la carte", C[0], 1.8), ("trois_v", "3,3 V", C[2], 1.8)): ax.plot(d["t_ms"], d[k], color=c, lw=w, label=n)
+        ax.text(0, 1.04, t, transform=ax.transAxes, fontweight="bold"); ax.set_xlabel("temps (ms)"); ax.set_ylim(-.2, 6.6); m = d["trois_v"].min(); ax.annotate(f"minimum {m:.2f} V".replace(".", ","), (44, m), (0, -13), textcoords="offset points", ha="right", fontsize=9)
+    axs[0].set_ylabel("tension (V)"); axs[1].legend(ncols=1, loc="upper right", fontsize=9, bbox_to_anchor=(1, .4))
+    fig.text(.125, .93, "Brancher ou débrancher une prise ne touche pas au 3,3 V", fontsize=13, fontweight="bold"); fig.text(.125, .875, "Deux prises à 5 V, câble de 1 m, trois rebonds de contact, 0,35 A consommés", color=GRIS, fontsize=9.5); garde(fig, "usb")
+def regulation():
+    R = lire("regulation.csv"); fig, axs = plt.subplots(2, 2, figsize=(10, 5.4), sharex=True, sharey=True); fig.subplots_adjust(hspace=.32, wspace=.08, top=.8)
+    for ax, (n, c) in zip(axs.flat, (("3.3 à 12 V, sortie 5 V 0.3 A", 5), ("5 à 12 V, sortie 5 V 1 A", 5), ("12 à 5 V, sortie 5 V 0.8 A", 5), ("12 à 20 V, sortie 12 V 0.8 A", 12))):
+        d = [(float(r["t_ms"]), (float(r["sortie_v"])/c-1)*100) for r in R if r["cas"] == n]; assert d, n; ax.axhspan(-5, 5, color="#f3f3f3", zorder=0); ax.plot(*zip(*d), color=C[0], lw=1.4); ax.set_ylim(-6, 6); ax.set_xlim(-1, 8)
+        ax.text(0, 1.04, "Entrée de "+n.replace(".", ",").replace(" 0,", ", 0,").replace(" 1 A", ", 1 A"), transform=ax.transAxes, fontweight="bold"); m = max(d, key=lambda x: abs(x[1])); ax.annotate(f"{m[1]:+.1f} %".replace(".", ","), m, (8, 0), textcoords="offset points", va="center", fontweight="bold")
+    for ax in axs[1]: ax.set_xlabel("temps après le saut (ms)")
+    for ax in axs[:, 0]: ax.set_ylabel("écart de la sortie (%)")
+    fig.text(.125, .95, "La sortie reste à moins de 4 % de la consigne quand l'entrée saute", fontsize=13, fontweight="bold"); fig.text(.125, .905, "Entrée changée en 10 µs ; calcul du G474 simulé période par période, avec son retard et une mesure de courant intermittente. Bande grise : ±5 %", color=GRIS, fontsize=9.5); garde(fig, "regulation")
+def domaine():
+    from matplotlib.colors import LinearSegmentedColormap
+    v, o = np.meshgrid(np.linspace(3.3, 20, 300), np.linspace(1.8, 20, 300)); i = np.minimum(1, .85*v*1.8/o); R = lire("limites.csv"); fig, ax = plt.subplots(figsize=(7.6, 5.6)); fig.subplots_adjust(top=.84)
+    m = ax.pcolormesh(v, o, i, cmap=LinearSegmentedColormap.from_list("b", ["#e8f1fc", "#9cc4f0", "#257de0"]), vmin=.2, vmax=1, shading="auto", rasterized=True); c = ax.contour(v, o, i, levels=[.3, .4, .5, .6, .8, .999], colors="white", linewidths=1.2); ax.clabel(c, fmt=lambda x: "1 A" if x > .99 else f"{x:.1f} A".replace(".", ","), fontsize=9, colors=ENCRE)
+    ax.scatter([float(r["entree_v"]) for r in R], [float(r["sortie_v"]) for r in R], s=46, color="white", edgecolor=ENCRE, zorder=4, clip_on=False, label="points simulés au transistor près"); ax.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="none")
+    ax.set_xlabel("tension d'entrée (V)"); ax.set_ylabel("tension de sortie (V)"); ax.set_xlim(3.3, 20); ax.set_ylim(1.8, 20); ax.grid(False); ax.set_xticks([3.3, 5, 9, 12, 15, 20]); ax.set_yticks([1.8, 5, 9, 12, 15, 20]); [s_.set_visible(False) for s_ in ax.spines.values()]
+    fig.text(.125, .94, "1 A partout en abaisseur, moins quand on élève la tension", fontsize=13, fontweight="bold"); fig.text(.125, .895, "Courant de sortie permis : 1,8 A à l'entrée, soit 0,3 A sous le seuil le plus bas du fusible", color=GRIS, fontsize=9.5); garde(fig, "domaine")
+def audio():
+    L = [("sans filtre", (304, 81, 7), "#b5b5b5"), ("10 nF seul", (970, 6, 5), C[1]), ("10 nF et 10 Ω (retenu)", (283, 31, 4), C[0])]; fig, axs = plt.subplots(1, 3, figsize=(10, 3.1)); fig.subplots_adjust(top=.66, wspace=.25)
+    for j, (ax, t) in enumerate(zip(axs, ("1 à 5 MHz", "5 à 20 MHz", "30 à 60 MHz"))):
+        v = [l[1][j] for l in L]; ax.barh(range(3), v, color=[l[2] for l in L], height=.55); ax.invert_yaxis(); ax.set_xlim(0, max(v)*1.22); ax.grid(False); ax.set_xticks([]); ax.spines["bottom"].set_visible(False); ax.text(0, 1.04, t, transform=ax.transAxes, fontweight="bold")
+        ax.set_yticks(range(3), [l[0] for l in L] if j == 0 else [""]*3); ax.tick_params(axis="y", length=0, colors=ENCRE); [ax.text(w+max(v)*.02, k, f"{w} mV", va="center") for k, w in enumerate(v)]
+    fig.text(.02, .93, "Un condensateur seul aurait triplé les parasites vers 1 à 5 MHz", fontsize=13, fontweight="bold"); fig.text(.02, .85, "Tension parasite envoyée dans les fils du haut-parleur, par bande de fréquence (simulation/filtre_hp.py)", color=GRIS, fontsize=9.5); garde(fig, "filtre_audio")
+T = dict(rendement=rendement, pertes=pertes, ondes=ondes, couches=couches, rebonds=rebonds, fusible=fusible, usb=usb, regulation=regulation, domaine=domaine, audio=audio, thermique=thermique)
 if __name__ == "__main__":
     for n in sys.argv[1:] or T: T[n]()

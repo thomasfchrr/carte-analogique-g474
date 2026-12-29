@@ -1,6 +1,6 @@
 # Carte de développement analogique et puissance
 
-Version 0.4, 29/12/2026. Prototype, jamais fabriqué ni testé.
+Version 0.6, 30/12/2026. Prototype, jamais fabriqué ni testé.
 
 ## But
 
@@ -22,7 +22,7 @@ Le schéma tient sur des feuilles A4, avec les raisons des choix écrites à cô
 | [Signaux](#bloc-signaux) | 6xx | Générateur 2 voies, 2 entrées de mesure |
 | [Interface](#bloc-interface) | 7xx | Module OLED, encodeur |
 
-Les raisons des choix et tous les résultats de simulation sont dans [conception.md](conception.md).
+Les raisons des choix sont dans [conception.md](conception.md), les résultats dans [simulations.md](simulations.md).
 
 Carte : 100 x 64 mm, coins arrondis de 4 mm, cuivre à au moins 0,8 mm du bord, 4 trous M3 reliés à la masse, 4 couches (signaux et puissance / masse / alimentations / signaux).
 
@@ -53,22 +53,22 @@ Carte : 100 x 64 mm, coins arrondis de 4 mm, cuivre à au moins 0,8 mm du bord, 
 |---|---|
 | Entrée | 3,3 à 20 V, uniquement par le bornier J301 (jamais plus de 20 V) |
 | Sortie réglable | 1,8 à 20 V, sur le bornier J302 |
-| Courant de sortie | 1 A max en abaisseur, moins en élévateur (0,5 A de 4,3 V vers 9 V) |
+| Courant de sortie | 1 A max en abaisseur, moins en élévateur (0,38 A de 5 V vers 20 V) |
 | Fréquence | 200 kHz |
 | Commande | directement par le G474, sans driver ni alimentation de grille |
 
 ### Sous-blocs
 
 1. **Entrée :** bornier, transistor contre l'inversion de polarité, protection contre les surtensions, fusible électronique, condensateurs.
-2. **Bras A** (côté entrée) **et bras B** (côté sortie) : en bas, un AO3400A commandé en 3,3 V par le G474 ; en haut, un AO3401A (type P) dont la grille est tirée vers le bas par un étage à 3 petits transistors. Cet étage est alimenté par l'entrée (bras A) ou par la sortie (bras B) et limite la commande à 6 V. Un condensateur de 100 nF et une diode BAT54WS ramènent la grille à la source pour bien bloquer le transistor ; 4,7 nF évitent son rallumage pendant les fronts.
-3. **Bobine :** 22 µH. Son courant se mesure côté masse (shunt 10 mΩ) avec l'ampli interne OPAMP1 du G474 : 0,2 V par ampère, 1,45 V à courant nul. **Relever le zéro au démarrage** : le décalage de l'ampli interne (3 mV) fausse la mesure de 0,3 A. **La mesure n'est valable que lorsqu'un transistor du bas conduit** : l'ADC doit être synchronisé sur la découpe.
+2. **Bras A** (côté entrée) **et bras B** (côté sortie) : en bas, un AO3400A commandé en 3,3 V par le G474 ; en haut, un AO3401A (type P) dont la grille est tirée vers le bas par un étage à 3 petits transistors. Cet étage est alimenté par l'entrée (bras A) ou par la sortie (bras B) et limite la commande à 6 V. Un condensateur de 100 nF et une diode BAT54WS ramènent la grille à la source pour bien bloquer le transistor ; 10 nF évitent son rallumage pendant les fronts. 100 nF collés à chaque bras referment la boucle rapide.
+3. **Bobine :** 22 µH. Son courant se mesure côté masse (shunt 10 mΩ) avec l'ampli interne OPAMP1 du G474 : 0,2 V par ampère, 1,49 V à courant nul. **Relever le zéro au démarrage** : le décalage de l'ampli interne (3 mV) fausse la mesure de 0,3 A. **La mesure n'est valable que lorsqu'un transistor du bas conduit** : l'ADC doit être synchronisé sur la découpe.
 4. **Sortie :** condensateurs, mesure de tension, protection, bornier. Pas de charge de test sur la carte.
 
 ### Fusible électronique
 
 Un MOSFET AO3401A coupe l'entrée quand le courant dépasse un seuil lu sur deux shunts R100. Le SS8550 et le MMBT3904 se verrouillent ensemble : la coupure est mémorisée, sans logiciel. **Pour réarmer, débrancher l'entrée une dizaine de secondes.**
 
-- Seuil simulé : 2,0 à 3,2 A selon la température (25 à 60 °C) et la tension. Coupure en quelques dizaines de microsecondes sur un court-circuit.
+- Seuil simulé : 2,1 à 2,9 A selon la température (25 à 60 °C) et la tension. Coupure en quelques dizaines de microsecondes sur un court-circuit.
 - Démarrage progressif : 0,45 A au plus pour charger les condensateurs. Ne charger la sortie qu'une fois l'entrée établie.
 - Perte : 0,25 V à 1 A.
 - **Limites :** sous 4 V, il peut limiter vers 3 A au lieu de couper. Branché sur un court-circuit déjà présent, il reste fermé : une précharge (R356) doit d'abord faire monter VIN à 2 V. Un court-circuit pendant les 0,1 s d'ouverture reste risqué. Il ne protège plus si Q307 meurt en court-circuit. **Garder une alimentation de laboratoire limitée à 1 A pour les premiers essais.**
@@ -77,15 +77,15 @@ Un MOSFET AO3401A coupe l'entrée quand le courant dépasse un seuil lu sur deux
 ### Sécurité
 
 - Résistances de rappel sur toutes les commandes : transistors à l'arrêt au démarrage.
-- **Temps morts imposés au timer :** 500 ns après chaque arrêt, sur les deux bras. Règles de passage entre abaisseur, mixte et élévateur : voir conception.md, section 6.
+- **Temps morts imposés au timer :** 500 ns après chaque arrêt, 800 ns après celui de Q302. Règles de passage entre abaisseur, mixte et élévateur : voir [firmware.md](firmware.md).
 - **Le firmware doit** limiter le courant de bobine à 2 A (chien de garde de l'ADC) et couper la sortie au-dessus de 20 V. En élévateur, une sortie débranchée monte toute seule si la régulation s'arrête.
-- Transistors donnés pour 30 V : la marge est faible à 20 V. Les écrêteurs SMAJ22A laissent monter jusqu'à 35 V environ sur une forte surtension : ils aident, sans garantir la survie des transistors. Vérifier les pointes de tension à l'oscilloscope sur SWA et SWB en montant l'entrée progressivement.
+- Transistors donnés pour 30 V : la marge est faible à 20 V. Les écrêteurs SMAJ20A laissent monter jusqu'à 32 V environ sur une forte surtension : ils aident, sans garantir la survie des transistors. Vérifier les pointes de tension à l'oscilloscope sur SWA et SWB en montant l'entrée progressivement.
 
 ### Simulation
 
 ngspice, régime établi, 22 µH, 200 kHz. Script : `simulation/buckboost.py`.
 
-Rendement simulé : 84 à 93 % sur presque toute la plage. Détails, dispersions et limites : [conception.md](conception.md).
+Rendement simulé : 85 à 93 % à partir de 0,75 A. Détails, tolérances et limites : [simulations.md](simulations.md).
 
 ## Bloc Audio
 
@@ -96,7 +96,7 @@ Rendement simulé : 84 à 93 % sur presque toute la plage. Détails, dispersions
 ## Bloc Signaux
 
 - 2 sorties DAC avec étage tampon (GEN1, GEN2), 0 à 2,9 V.
-- 2 entrées de mesure 0 à 2,9 V, protégées par 10 kΩ et diodes. Les sorties GEN ne sont pas protégées contre une tension externe.
+- 2 entrées de mesure 0 à 2,9 V, protégées par 10 kΩ et diodes. Les sorties GEN ont 2 kΩ en série : 20 V branchés par erreur ne détruisent pas l'ampli.
 
 ## Bloc Interface
 
@@ -119,7 +119,7 @@ Pris dans ton stock : connecteurs USB-C 16 broches, microcontrôleurs, régulate
 
 ## Résultats
 
-Simulations, limites et risques : [conception.md](conception.md).
+Simulations : [simulations.md](simulations.md). Risques : [conception.md](conception.md). Essais : [utilisation.md](utilisation.md).
 
 ## Régénérer
 

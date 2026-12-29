@@ -15,10 +15,10 @@ Rien n'a encore été fabriqué. Cette page rassemble ce qui peut mal tourner, c
 
 1. **À l'œil :** sens des puces, des diodes, des électrochimiques. Rien sous les processeurs.
 2. **Sans rien brancher, à l'ohmmètre :** 3V3 contre GND, 5V contre GND, entrée contre GND, sortie contre GND. Aucun ne doit être en court-circuit.
-3. **USB de la sonde seul**, limité à 0,5 A si possible. Mesurer 4,8 à 5,1 V sur TP1 puis 3,3 V sur TP2. La LED 3V3 s'allume.
+3. **USB de la sonde seul**, limité à 0,5 A si possible. Mesurer 4,8 à 5,1 V sur le point « +5V » puis 3,3 V sur « +3V3 ». La LED 3V3 s'allume.
 4. **Programmer la sonde** par J202, puis le G474 par la sonde.
-5. **Convertisseur, sortie vide :** alimentation de laboratoire à 5 V, limitée à **0,2 A**. Attendre l'ouverture du fusible (jusqu'à 1,4 s à 3,3 V). Regarder TP301 et TP302 à l'oscilloscope.
-6. **Monter par étapes :** 5, 12 puis 20 V, courant limité à 1 A, en vérifiant à chaque fois que les pointes sur TP301 et TP302 restent sous 25 V.
+5. **Convertisseur, sortie vide :** alimentation de laboratoire à 5 V, limitée à **0,2 A**. Attendre l'ouverture du fusible (jusqu'à 1,4 s à 3,3 V). Regarder les points « SWA » et « SWB » à l'oscilloscope.
+6. **Monter par étapes :** 5, 12 puis 20 V, courant limité à 1 A, en vérifiant à chaque fois que les pointes sur SWA et SWB restent sous 25 V.
 7. **Charger :** 0,1 A, puis 0,5 A, puis 1 A. Toucher les transistors, ou mieux, regarder à la caméra thermique.
 
 ## Problèmes prévus et réponses
@@ -49,8 +49,8 @@ Rien n'a encore été fabriqué. Cette page rassemble ce qui peut mal tourner, c
 
 ## Mesurer proprement
 
-- **Courant de bobine (TP303)** : sonde x10 seulement. Une sonde x1 ajoute 100 pF et fausse l'ampli.
-- **Nœuds de découpage (TP301, TP302)** : ressort de masse court sur TP304. Avec le fil de masse habituel de 15 cm, on voit des pointes qui n'existent pas.
-- **Synchronisation** : TP101 et TP102 donnent un front propre pour déclencher l'oscilloscope.
+- **Courant de bobine (point « IL »)** : sonde x10 seulement. Une sonde x1 ajoute 100 pF et fausse l'ampli.
+- **Nœuds de découpage (SWA, SWB)** : ressort de masse court sur le point GND voisin. Avec le fil de masse habituel de 15 cm, on voit des pointes qui n'existent pas.
+- **Synchronisation** : SYNC1 et SYNC2 donnent un front propre pour déclencher l'oscilloscope.
 - **Sorties GEN** : 2 kΩ d'impédance. Sur une charge de 10 kΩ, la tension perd 17 %.
 - **Zéro de la mesure de courant** : à relever à chaque démarrage, convertisseur arrêté. Le décalage de l'ampli interne vaut jusqu'à 0,3 A.

@@ -305,7 +305,7 @@
         ]
       }
     },
-    "records_rev": 4,
+    "records_rev": 5,
     "route_laps": [
       {
         "attackers": {},
@@ -331,6 +331,8 @@
           "/buckboost1/BB1_OA",
           "/buckboost1/BB1_OB",
           "/buckboost1/BB1_SH",
+          "/buckboost1/BB1_SH_N",
+          "/buckboost1/BB1_SH_P",
           "/buckboost1/BB1_VOUT",
           "/buckboost1/BB1_XA",
           "/buckboost1/BB1_XB",
@@ -439,7 +441,6 @@
           "SWO",
           "SYNC1",
           "SYNC2",
-          "UART_G4_RX",
           "UART_G4_TX",
           "USB_F1_D+",
           "USB_F1_D-",
@@ -447,6 +448,27 @@
           "USB_G4_D-",
           "VBUS_USR_S",
           "VREF"
+        ],
+        "lost": [],
+        "verdict": "accept"
+      },
+      {
+        "attackers": {},
+        "gained": [
+          "/debogueur/F1_LED1",
+          "/debogueur/F1_SWCLK",
+          "/microcontroleur/BOOT0",
+          "/microcontroleur/LED1",
+          "BB1_VIN_S",
+          "EXT_CAN_TX",
+          "EXT_MOSI",
+          "EXT_PD7",
+          "EXT_SCK",
+          "MIC_WS",
+          "SWCLK",
+          "SWDIO",
+          "UART_G4_RX",
+          "UART_G4_TX"
         ],
         "lost": [],
         "verdict": "accept"

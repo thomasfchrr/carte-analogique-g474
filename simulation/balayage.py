@@ -10,5 +10,5 @@ def un(a):
     return (nom, s, c), (m and (float(m[1]), int(m[2]), max(map(int, m.groups()[2:6])), float(m[7])))
 if __name__ == "__main__":
     R = [(a.split(":")[0], dict(x.split("=") for x in a.split(":")[1].split(",") if x)) for a in sys.argv[1:]]
-    with cf.ThreadPoolExecutor(7) as e: r = dict(e.map(un, [(n, d, s, c) for n, d in R for s in S for c in CAS]))
+    with cf.ThreadPoolExecutor(int(os.environ.get("N", 7))) as e: r = dict(e.map(un, [(n, d, s, c) for n, d in R for s in S for c in CAS]))
     for n, _ in R: print(f"{n:16}", " | ".join(s+" "+" ".join(f"{r[n, s, c][1]}%/{r[n, s, c][2]}mW" if r[n, s, c] and abs(r[n, s, c][0]/IO[c]-1) < .12 else "hors réglage" for c in CAS) for s in S), flush=True)

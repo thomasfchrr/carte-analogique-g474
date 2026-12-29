@@ -7,7 +7,7 @@
 	(title_block
 		(title "Générateur et mesures")
 		(date "2026-12-29")
-		(rev "0.5")
+		(rev "0.6")
 	)
 	(lib_symbols
 		(symbol "Amplifier_Operational:TLV9062xD"
@@ -418,129 +418,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Connector:TestPoint"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0.762)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "TP"
-				(at 0 6.858 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TestPoint"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "test point"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "test point tp"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Pin* Test*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TestPoint_0_1"
-				(circle
-					(center 0 3.302)
-					(radius 0.762)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "TestPoint_1_1"
-				(pin passive line
-					(at 0 0 90)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1712,63 +1589,6 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 110.49 50.8 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d01c655e-90d0-5d50-802b-82f59b89a463")
-		(property "Reference" "TP601"
-			(at 112.395 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GEN1"
-			(at 112.395 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "carte:C5277086"
-			(at 110.49 50.8 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 110.49 50.8 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7df35f95-438e-5f25-859d-4f5e94f33dae")
-		)
-		(instances
-			(project "carte_analogique"
-				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
-					(reference "TP601")
-					(unit 1)
-				)
-			)
-		)
-	)
 	(label "GEN1"
 		(at 116.84 50.8 0)
 		(effects
@@ -2011,63 +1831,6 @@
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
 					(reference "R604")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 110.49 78.74 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "a8245b7f-66ac-5e94-a45b-9136fba97c97")
-		(property "Reference" "TP602"
-			(at 112.395 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GEN2"
-			(at 112.395 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "carte:C5277086"
-			(at 110.49 78.74 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 110.49 78.74 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e42304d4-4fe2-5c15-9cd2-25f55eda3cd4")
-		)
-		(instances
-			(project "carte_analogique"
-				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/01ea786f-e944-57d4-9af7-b7ba6c039adb"
-					(reference "TP602")
 					(unit 1)
 				)
 			)
@@ -3784,52 +3547,40 @@
 		(uuid "828f4211-e7c2-576d-927b-601170b06c18")
 	)
 	(junction
-		(at 110.49 50.8)
+		(at 76.2 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8c5b0d67-695b-518e-8cf5-8458cfb61a03")
 	)
 	(junction
-		(at 76.2 78.74)
+		(at 76.2 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f37c7d43-229a-5530-97e4-e2ff8c194f14")
 	)
 	(junction
-		(at 76.2 50.8)
+		(at 78.74 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1372c5f8-1c5d-57c8-b7bd-23adb1d34661")
 	)
 	(junction
-		(at 78.74 132.08)
+		(at 78.74 162.56)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d26cf44f-0dd8-539f-96b0-a6a4a8a3f38b")
 	)
 	(junction
-		(at 78.74 162.56)
+		(at 58.42 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fdd30656-c310-5e48-b6d7-fbd3311954b3")
 	)
 	(junction
-		(at 58.42 132.08)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9fa88c76-005b-5247-b0a5-57aa7b05535e")
-	)
-	(junction
-		(at 110.49 78.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "992ac9f4-3aaf-566c-997b-135835fe13ef")
-	)
-	(junction
 		(at 58.42 162.56)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5ce585e5-711a-5604-b0e3-f3b34942d187")
+		(uuid "9fa88c76-005b-5247-b0a5-57aa7b05535e")
 	)
 	(text "Générateur et mesures"
 		(exclude_from_sim no)
@@ -3842,7 +3593,7 @@
 			)
 			(justify left)
 		)
-		(uuid "32fc6a78-6317-5d18-82e2-fcc91223c583")
+		(uuid "4bf3870c-71a8-50c4-a403-04733eed9c9d")
 	)
 	(embedded_fonts no)
 )

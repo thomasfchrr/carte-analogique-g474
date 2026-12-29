@@ -1,0 +1,4 @@
+modulation 90%, temps mort 100 ns : signal 113 mW dans 8 ohms, distorsion 1.1 %, alimentation 58 mA, crête 185 mA
+modulation 50%, temps mort 100 ns : signal 34 mW dans 8 ohms, distorsion 0.3 %, alimentation 34 mA, crête 144 mA
+modulation 10%, temps mort 100 ns : signal 1 mW dans 8 ohms, distorsion 0.6 %, alimentation 24 mA, crête 92 mA
+modulation 90%, temps mort 200 ns : signal 107 mW dans 8 ohms, distorsion 1.5 %, alimentation 41 mA, crête 183 mA

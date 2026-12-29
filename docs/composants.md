@@ -2,7 +2,7 @@
 
 Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse une pièce dont le choix n'est pas justifié.
 
-- **234 composants**, dont 193 montés par JLCPCB (51 références différentes). Les autres viennent du stock ou se soudent à la main.
+- **231 composants**, dont 193 montés par JLCPCB (51 références différentes). Les autres viennent du stock ou se soudent à la main.
 - **1 seule référence avec frais** : la bobine C475917. Toutes les autres sont au catalogue sans frais (« Basic » ou « Preferred »).
 - Pièces à faire monter : environ **3,45 $ par carte**, hors frais et montage. Prix du catalogue local, copié le 29/12/2026.
 - Résistances de 0603 à 1 %. Condensateurs de 0603, sauf indication.
@@ -61,7 +61,7 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | Références | Valeur | Pièce (LCSC) | Prix | Pourquoi |
 |---|---|---|---|---|
 | C1, C108, C503 | 10 µF | CL21A106KAYNNNE (C15850) | 0,022 $ | Réserve : 5 V des prises (11 µF au total, l'USB en admet 10 au branchement), ampli audio, et 3,3 V analogique, où il amortit la ferrite. |
-| C2, C5, C101 à C106, C109, C111, C113, C201 à C204, C208, C350, C360, C501, C601, C701 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Découplage : un par broche d'alimentation, au plus près, comme le demandent les fiches. |
+| C2, C5, C101 à C106, C109, C111, C113, C201 à C204, C208, C350, C360, C501, C601, C701, C704 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Découplage : un par broche d'alimentation, au plus près, comme le demandent les fiches. |
 | C3, C4, C110, C112, C209, C502 | 1 µF | CL10A105KB8NNNC (C15849) | 0,009 $ | Entrée et sortie du régulateur (1 µF demandé), VDDA et VREF+ (1,5 µF au plus pour la référence interne), VDDA du F103. |
 | C107, C205, C341 | 4,7 µF | CL10A475KO8NNNC (C19666) | 0,014 $ | Réserve de chaque processeur (valeur de la fiche ST), et retard d'ouverture du fusible. |
 | C114, C115 | 10 pF | CL10C100JB8NNNC (C1634) | 0,006 $ | Charge du quartz de 16 MHz : 5 pF en série plus 4 pF de pistes, pour 9 pF demandés. |
@@ -73,13 +73,13 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | C353, C364 | 220 µFF, 35V | à fournir |  | Réserve lente et amortissement de la régulation (30 à 500 mΩ de résistance interne admis). Empreinte 8 x 10 mm. **En stock**, à souder à la main. |
 | C301, C306, C602, C603 | 220 pF | CL10B221KB8NNNC (C1603) | 0,007 $ | Filtre des mesures devant l'ADC : fournit la charge que l'échantillonneur prend d'un coup. |
 | C302, C304 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Transmet les fronts à la grille du transistor P et permet de la pousser au-dessus de la source pour bien le bloquer. |
-| C303 | 1 nF | CL10B102KB8NNNC (C1588) | 0,005 $ | Grille de Q302. 4,7 nF en version 0.4 : trop lent quand la broche du G474 est à son minimum (57 % de rendement contre 83 %). |
+| C303 | 2.2 nF | 0603B222K500NT (C1604) | 0,004 $ | Grille de Q302 : empêche le découpage de le rallumer. 1 nF : pertes doublées avec un transistor au seuil bas. 4,7 nF : trop lent avec une broche du G474 faible. |
 | C305, C307 | 10 nF | 0603B103K500NT (C57112) | 0,004 $ | Grille des transistors P : empêche les fronts de l'autre transistor de les rallumer. |
 | C345, C346 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Boucle rapide de chaque bras, collés aux transistors : la commutation ne passe plus par le shunt. De 5 V vers 20 V, le rendement passe de 24 à 83 %. |
 | C340 | 100 pF | CL10C101JB8NNNC (C14858) | 0,005 $ | Filtre l'entrée de l'ampli de courant sans le ralentir. |
 | C504 à C506 | 22 µFF, 25V | CL31A226KAHNNNE (C12891) | 0,080 $ | 66 µF en série avec le haut-parleur : bloque la tension continue. Coupe sous 300 Hz. |
 | C507 | 10 nF | 0603B103K500NT (C57112) | 0,004 $ | Filtre du haut-parleur, avec 10 Ω en série pour éviter la résonance. |
-| C702 à C704 | 10 nF | 0603B103K500NT (C57112) | 0,004 $ | Contacts de l'encodeur (valeur de la fiche ALPS). |
+| C702, C703 | 10 nF | 0603B103K500NT (C57112) | 0,004 $ | Contacts de l'encodeur (valeur de la fiche ALPS). |
 
 ## Résistances
 
@@ -140,5 +140,6 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 
 | Références | Valeur | Pièce (LCSC) | Prix | Pourquoi |
 |---|---|---|---|---|
-| TP1 à TP4, TP101 à TP103, TP301 à TP304, TP501 à TP503, TP601, TP602 | Points de test | à fournir |  | Point de test pour pince d'oscilloscope. |
+| TP1 à TP4, TP101 à TP103, TP301 à TP304 | Points de test | à fournir |  | Point de test pour pince d'oscilloscope. |
+| NT301, NT302 | Kelvin | à fournir |  | Rien à souder : deux ponts de cuivre qui prennent la mesure sur les pastilles du shunt. |
 | H1 à H4 | M3 | à fournir |  | Trous reliés à la masse. |

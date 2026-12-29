@@ -28,7 +28,7 @@ Reste à faire à la main dans CubeMX ou dans le code : temps morts, sources de 
 
 ## Règles du convertisseur
 
-- **Temps morts : 500 ns** après chaque arrêt, sur les deux bras.
+- **Temps morts :** 500 ns après l'arrêt d'un transistor du haut et de Q304, **800 ns après l'arrêt de Q302**. Avec des transistors au seuil le plus bas et une broche faible, passer de 500 à 800 ns divise les pertes de Q302 par quatre (1,26 à 0,32 W, de 20 vers 5 V) ; un exemplaire typique n'y perd rien.
 - **Modes**, avec m = sortie / entrée et 3 % d'hystérésis :
 
 | m | Mode | Bras A | Bras B |

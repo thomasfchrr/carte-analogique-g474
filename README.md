@@ -1,11 +1,52 @@
 # Carte analogique STM32G474
 
-Carte de développement pour l'analogique et la puissance : buck-boost à 4 transistors commandé directement par un STM32G474, micro numérique, haut-parleur, générateur de signaux, mesures, et une sonde de débogage intégrée.
+Une carte pour jouer avec l'analogique et la puissance : un convertisseur buck-boost à 4 transistors piloté directement par un microcontrôleur, un micro, un haut-parleur, un générateur de signaux, des entrées de mesure et une sonde de débogage intégrée.
 
 ![Carte](docs/images/vue3d_oblique.png)
 
-**État :** prototype, version 0.4, jamais fabriqué ni mesuré. Tous les chiffres viennent de simulations ou de calculs.
+**État : prêt à relire, jamais fabriqué.** Tous les chiffres viennent de simulations. Le firmware n'est pas écrit.
 
-- [Cahier des charges](docs/cahier-des-charges.md)
-- [Choix de conception et simulations](docs/conception.md)
-- [Schéma en PDF](docs/schema.pdf)
+| | |
+|---|---|
+| Convertisseur | 3,3 à 20 V vers 1,8 à 20 V, 1 A au plus, 85 à 93 % de rendement simulé |
+| Cerveau | STM32G474VET6 à 170 MHz |
+| Débogage | sonde DAPLink et port série par USB-C, comme sur une Nucleo |
+| Carte | 100 x 64 mm, 4 couches, 7,48 € les cinq nues hors livraison |
+| Pièces | une seule référence avec frais chez JLCPCB, la bobine |
+
+![Rendement](docs/figures/rendement.png)
+
+## Par où commencer
+
+| Tu veux | Lis |
+|---|---|
+| Savoir ce que la carte doit faire | [Cahier des charges](docs/cahier-des-charges.md) |
+| Comprendre pourquoi elle est faite ainsi | [Choix de conception](docs/conception.md) |
+| Connaître le rôle et la raison de chaque pièce | [Composants](docs/composants.md) |
+| Voir les courbes et les tableaux | [Simulations](docs/simulations.md) |
+| Savoir pourquoi 4 couches et pas 2 | [2 ou 4 couches ?](docs/couches.md) |
+| La fabriquer | [Fabrication](docs/fabrication.md) |
+| L'allumer sans rien casser | [Utilisation](docs/utilisation.md) |
+| Écrire le programme | [Firmware](docs/firmware.md) |
+| Suivre ce qui a changé à chaque passe | [Journal](docs/journal.md) |
+
+Le schéma existe aussi en [PDF](docs/schema.pdf).
+
+## Dossiers
+
+| Dossier | Contenu |
+|---|---|
+| `kicad` | Projet KiCad 10 : schéma, carte, empreintes, modèles 3D |
+| `firmware/g474` | Projet CubeMX du G474 |
+| `outils` | Scripts qui génèrent le schéma, la carte et la nomenclature |
+| `simulation` | Simulations, données et courbes |
+| `docs` | Documentation |
+
+**Attention :** le schéma et la carte sont générés par `outils`. Une retouche faite dans KiCad est perdue si on relance les scripts : il faut la reporter dedans.
+
+```
+bash outils/erc.sh          # schéma, puis contrôle électrique
+bash outils/carte.sh sans   # placement et cuivre, sans routage
+bash outils/route_krt.sh    # routage, environ 10 minutes
+bash outils/installe.sh     # installe la carte routée et contrôle
+```

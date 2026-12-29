@@ -42,3 +42,43 @@ Chaque passe reprend tout : composants, placement, routage, puis contrôles et s
 - La mesure de courant longe une commande de grille à 0,4 mm.
 - Les résistances d'entrée de l'ampli de courant sont côté shunt : 50 mm de piste sensible derrière elles.
 - Le poussoir de l'encodeur garde des rebonds avec 10 nF.
+
+## Passe 2, version 0.6 (30/12/2026, 1 h)
+
+**Méthode :** corriger les défauts de la passe 1, puis rejouer les pires transistors et les pires broches du G474.
+
+### Ce qui a changé
+
+| Changement | Raison | Effet |
+|---|---|---|
+| Mesure du shunt à 4 fils | Le cuivre entre le shunt et l'ampli ajoutait son erreur | La tension est prise sur les pastilles du shunt |
+| R351 et R354 au pied du G474 | 50 mm de piste sensible longeaient une commande de grille à 0,4 mm | Partie sensible : 17 mm, à plus de 1 mm de toute grille |
+| C303 : 1 nF vers 2,2 nF | Avec un transistor au seuil bas, le découpage rallumait Q302 | Pertes de Q302, 20 vers 5 V : de 0,57 à 0,23 W |
+| Temps mort après Q302 : 500 vers 800 ns | Seuil bas et broche faible réunis : Q302 se fermait trop tard | Pertes de Q302 : de 1,26 à 0,32 W |
+| Poussoir de l'encodeur : 10 nF vers 100 nF | Rebonds | De 30-44 fronts à 2 par appui |
+| 5 points de test retirés | Doublons des connecteurs, longues pistes pour rien | Moins de vias, plan plus continu |
+| Point de masse à côté de SWA | Mesurer le découpage demande une masse à moins de 1 cm | Mesure fiable à l'oscilloscope |
+
+### Ce qui a été essayé puis rejeté
+
+- **Lire le courant de force toutes les 5 ou 20 périodes** : le convertisseur change de mode sans arrêt, ondulation jusqu'à 220 mV.
+- **Résistance de 22 à 100 Ω pour ralentir Q301** : ses pertes montent plus vite que celles de Q302 ne baissent.
+- **4,7 nF sur Q302** : meilleur au seuil bas, mais 57 % de rendement avec une broche faible.
+
+### Contrôles
+
+| Contrôle | Passe 1 | Passe 2 |
+|---|---|---|
+| ERC, DRC, liaisons ouvertes | 0, 0, 0 | 0, 0, 0 |
+| Composants | 234 | 231 |
+| Vias, tous à 0,3 mm | 444 | 415 |
+| Plan de masse d'un seul tenant | 5592 mm² | 5607 mm² |
+| Pistes sensibles avec un plan en face | 96 % | 95 % |
+| Inductance des boucles A et B | 5,8 et 4,7 nH | 5,8 et 4,7 nH |
+| Transistor le plus chaud, 5 vers 20 V à 0,35 A | non calculé | 121 °C pour 150 °C admis |
+
+### Défauts trouvés, à corriger en passe 3
+
+- 57 mm de pistes lentes (SWD, BOOT0, UART) passent sur la couche de masse.
+- Textes de la carte à relire un par un.
+- Relecture complète par un contrôleur indépendant.

@@ -101,7 +101,7 @@ broche("U101", 14, "C116", 1, .15, "NRST"); broche("U101", 37, "C109", 1, .25, "
 for r in "C101 C102 C103 C104 C105 C106 C201 C202 C203 C204 C209 C4".split(): via_pres(r, 1); via_pres(r, 2)
 for r in "C107 C108 C109 C110 C111 C112 C113 C116 C114 C115 C206 C207 C301 C306 C503 C601 C350 C360 C3".split(): via_pres(r, 2)
 for f in b.GetFootprints():
-    if f.GetReference()[0] in "QH" or f.GetReference() == "U1" or f.GetValue() in ("10u/50V", "10m 1%"):
+    if f.GetReference()[0] in "QH" or f.GetReference()[:2] == "NT" or f.GetReference() == "U1" or f.GetValue() in ("10u/50V", "10m 1%"):
         for p in f.Pads(): p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 for f in b.GetFootprints():
     if f.GetValue() == "220u/35V":   # contour JLC invalide : corps + pastilles

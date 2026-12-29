@@ -53,7 +53,7 @@ Rd vin 0 78k
 {charge}
 {b.modeles(VTO, IS)}.model dz5 d(is=1e-12 bv=5.6 ibv=1m rs=40)
 .model dz d(is=1e-12 bv=12 ibv=1m rs=20)
-.model dt d(is=1e-10 bv=25 ibv=1m rs=0.6)
+.model dt d(is=1e-10 bv=23.4 ibv=1m rs=0.5)
 .options reltol=3e-3 abstol=1e-9 vntol=1e-5 method=gear itl4=100 temp={temp}
 .tran {pas} {fin} 0 {pas} uic
 .end""".splitlines()

@@ -1977,9 +1977,9 @@
 {
 "ref": "C303",
 "lid": "Device:C",
-"val": "1n",
+"val": "2.2n",
 "fp": "Capacitor_SMD:C_0603_1608Metric",
-"lcsc": "C1588",
+"lcsc": "C1604",
 "nets": {
 "1": "BB1_GLA",
 "2": "BB1_SH"
@@ -2266,13 +2266,39 @@
 "dnp": false
 },
 {
+"ref": "NT301",
+"lid": "Device:NetTie_2",
+"val": "Kelvin",
+"fp": "NetTie:NetTie-2_SMD_Pad0.5mm",
+"lcsc": "",
+"nets": {
+"1": "BB1_SH",
+"2": "BB1_SH_P"
+},
+"bloc": "buckboost1",
+"dnp": false
+},
+{
+"ref": "NT302",
+"lid": "Device:NetTie_2",
+"val": "Kelvin",
+"fp": "NetTie:NetTie-2_SMD_Pad0.5mm",
+"lcsc": "",
+"nets": {
+"1": "GND",
+"2": "BB1_SH_N"
+},
+"bloc": "buckboost1",
+"dnp": false
+},
+{
 "ref": "R351",
 "lid": "Device:R",
 "val": "1k",
 "fp": "Resistor_SMD:R_0603_1608Metric",
 "lcsc": "C21190",
 "nets": {
-"1": "BB1_SH",
+"1": "BB1_SH_P",
 "2": "BB1_IP"
 },
 "bloc": "buckboost1",
@@ -2311,7 +2337,7 @@
 "fp": "Resistor_SMD:R_0603_1608Metric",
 "lcsc": "C21190",
 "nets": {
-"1": "GND",
+"1": "BB1_SH_N",
 "2": "BB1_IM"
 },
 "bloc": "buckboost1",
@@ -2591,42 +2617,6 @@
 "dnp": false
 },
 {
-"ref": "TP501",
-"lid": "Connector:TestPoint",
-"val": "MIC_SD",
-"fp": "carte:C5277086",
-"lcsc": "",
-"nets": {
-"1": "MIC_SD"
-},
-"bloc": "audio",
-"dnp": false
-},
-{
-"ref": "TP502",
-"lid": "Connector:TestPoint",
-"val": "MIC_WS",
-"fp": "carte:C5277086",
-"lcsc": "",
-"nets": {
-"1": "MIC_WS"
-},
-"bloc": "audio",
-"dnp": false
-},
-{
-"ref": "TP503",
-"lid": "Connector:TestPoint",
-"val": "MIC_SCK",
-"fp": "carte:C5277086",
-"lcsc": "",
-"nets": {
-"1": "MIC_SCK"
-},
-"bloc": "audio",
-"dnp": false
-},
-{
 "ref": "R502",
 "lid": "Device:R",
 "val": "47",
@@ -2869,18 +2859,6 @@
 "dnp": false
 },
 {
-"ref": "TP601",
-"lid": "Connector:TestPoint",
-"val": "GEN1",
-"fp": "carte:C5277086",
-"lcsc": "",
-"nets": {
-"1": "GEN1"
-},
-"bloc": "signaux",
-"dnp": false
-},
-{
 "ref": "R603",
 "lid": "Device:R",
 "val": "1k",
@@ -2902,18 +2880,6 @@
 "nets": {
 "1": "GEN2_R",
 "2": "GEN2"
-},
-"bloc": "signaux",
-"dnp": false
-},
-{
-"ref": "TP602",
-"lid": "Connector:TestPoint",
-"val": "GEN2",
-"fp": "carte:C5277086",
-"lcsc": "",
-"nets": {
-"1": "GEN2"
 },
 "bloc": "signaux",
 "dnp": false
@@ -3153,9 +3119,9 @@
 {
 "ref": "C704",
 "lid": "Device:C",
-"val": "10n",
+"val": "100n",
 "fp": "Capacitor_SMD:C_0603_1608Metric",
-"lcsc": "C57112",
+"lcsc": "C14663",
 "nets": {
 "1": "ENC_SW",
 "2": "GND"

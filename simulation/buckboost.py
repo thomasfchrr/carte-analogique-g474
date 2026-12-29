@@ -10,22 +10,23 @@ P = C.CFUNCTYPE(C.c_int, C.c_char_p, C.c_int, C.c_void_p); X = C.CFUNCTYPE(C.c_i
 p = P(lambda s, i, u: log.append(s.decode(errors="replace")) or 0); x = X(lambda *a: 0); ng.ngSpice_Init(p, p, x, None, None, None, None)
 F, L, RL = 200e3, 22e-6, 66e-3
 RGB, CGB, DB = float(os.environ.get("RGB", 50)), float(os.environ.get("CGB", 10e-9)), float(os.environ.get("DB", .55))
-TDH, TDB = float(os.environ.get("TDH", 500e-9)), dict(a=float(os.environ.get("TDB", 500e-9)), b=float(os.environ.get("TDBB", 500e-9))); TDBB = TDB["b"]   # temps morts : après l'arrêt du haut, après l'arrêt du bas (bras A, bras B)
-CLA, CLB, RP = os.environ.get("CLA", "1n"), os.environ.get("CLB", "1p"), os.environ.get("RP", "0.1")
+TDH, TDB = float(os.environ.get("TDH", 500e-9)), dict(a=float(os.environ.get("TDB", 800e-9)), b=float(os.environ.get("TDBB", 500e-9))); TDBB = TDB["b"]   # temps morts : après l'arrêt du haut, après l'arrêt du bas (bras A, bras B)
+CLA, CLB, RP = os.environ.get("CLA", "2.2n"), os.environ.get("CLB", "1p"), os.environ.get("RP", "0.1")
 RGA, CGA, RS = float(os.environ.get("RGA", 50)), float(os.environ.get("CGA", 10e-9)), os.environ.get("RS", "10k")
 DG, RBE = os.environ.get("DG", "bat"), os.environ.get("RBE", "1e9")   # diode de blocage ; résistance base-émetteur des suiveurs
 LPA, LPB, LSH, LG = (float(os.environ.get(k, 0))*1e-9 or 1e-13 for k in ("LPA", "LPB", "LSH", "LG"))   # inductances des pistes en nH : boucles de puissance A et B, shunt, grilles
 RPA, RPB, RSH = (os.environ.get(k, d) for k, d in (("RPA", "1u"), ("RPB", "1u"), ("RSH", "1u"))); RDA = os.environ.get("RDA", "10"); PISTES = "LPA" in os.environ   # résistances des mêmes boucles en ohms ; RDA : amortissement du cuivre à haute fréquence (estimé)
 CHA, CHB, LHF, RHF = os.environ.get("CHA", "100n"), os.environ.get("CHB", "100n"), os.environ.get("LHF", "4n"), os.environ.get("RHF", "20m")   # condensateurs collés entre les sources haut et bas de chaque bras : la commutation rapide évite le shunt
 DIODE = "DIODE" in os.environ   # haut B laissé éteint : le courant passe par la Schottky D313
-RX, RE = os.environ.get("RX", "470"), os.environ.get("RE", "47")
+RX, RE = os.environ.get("RX", "470"), os.environ.get("RE", "47"); RCA, RCB = os.environ.get("RCA", "0.1"), os.environ.get("RCB", "0.1")   # RCA, RCB : ralentissent seulement l'allumage du transistor du haut
 ETAGE = """R{k}1 hi{k} b{k} 2.2k
 R{k}2 b{k} 0 1.5k
 Q{k}1 x{k} b{k} e{k} q3904
 R{k}3 e{k} 0 {RE}
 R{k}4 {s} x{k} {RX}
 Q{k}2 {s} x{k} o{k} q8050
-Q{k}3 0 x{k} o{k} q8550
+Q{k}3 c{k} x{k} o{k} q8550
+R{k}8 c{k} 0 {RC}
 C{k}6 o{k} m{k} 100n
 R{k}6 m{k} n{k} {RP}
 L{k}6 n{k} g{k} {LG}
@@ -75,7 +76,7 @@ Chb sb hb1 {CHB}
 Lhb hb1 hb2 {LHF}
 Rhb hb2 sh {RHF}
 Vo vo 0 {vout}
-{ETAGE.format(k='a', s='vin', RS=RS, RP=RP, RX=RX, RE=RE, DG=DG, RBE=RBE, LG=LG)}{ETAGE.format(k='b', s='vo', RS=RS, RP=RP, RX=RX, RE=RE, DG=DG, RBE=RBE, LG=LG)}{cmd('a', da)}{cmd('b', db)}{modeles()}.options reltol=3e-3 abstol=1e-8 vntol=1e-4 method=gear itl4=50
+{ETAGE.format(k='a', s='vin', RS=RS, RP=RP, RX=RX, RE=RE, DG=DG, RBE=RBE, LG=LG, RC=RCA)}{ETAGE.format(k='b', s='vo', RS=RS, RP=RP, RX=RX, RE=RE, DG=DG, RBE=RBE, LG=LG, RC=RCB)}{cmd('a', da)}{cmd('b', db)}{modeles()}.options reltol=3e-3 abstol=1e-8 vntol=1e-4 method=gear itl4=50
 .tran {"1n" if PISTES else "5n"} {n*T} {(n-m)*T} {"2n" if PISTES else "8n"} uic
 .end""".splitlines()
     ng.ngSpice_Circ((C.c_char_p*(len(net)+1))(*[l.encode() for l in net], None)); log.clear(); ng.ngSpice_Command(b"run"); suivi = log[-4:]
@@ -100,6 +101,8 @@ def point(a, trace=None):   # cherche le rapport cyclique, renvoie les mesures
         pente = (pts[-1][1]-pts[-2][1])/(pts[-1][0]-pts[-2][0]) if len(pts) > 1 and pts[-1][0] != pts[-2][0] else s*(vin if s > 0 else vout)/rt*.6
         dmax = 1-(TDH+TDB["a"])*F-.03 if mode != "boost" else 1-(TDH+TDBB)*F-.03   # le transistor du bas doit garder un créneau
         d = max(.01, min(dmax, d+max(-.04, min(.04, (io-r["io"])/pente))))
+        bas, haut = [max(((i, q) for q, i in pts if i < io), default=None), min(((i, q) for q, i in pts if i >= io), default=None)]
+        if bas and haut and not min(bas[1], haut[1]) < d < max(bas[1], haut[1]): d = (bas[1]+haut[1])/2   # la réponse est raide près de zéro : on coupe l'intervalle en deux
     if trace: r = simule(vin, vout, *f(d), il, trace=trace)
     return dict(r, vin=vin, vout=vout, mode=mode, d=d, eta=r["zout"]/r["zin"]*100)
 def cas(a):

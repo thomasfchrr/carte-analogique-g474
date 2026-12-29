@@ -40,11 +40,12 @@ POURQUOI = [
  ("Condensateurs", "10u", None, "Réserve : 5 V des prises (11 µF au total, l'USB en admet 10 au branchement), ampli audio, et 3,3 V analogique, où il amortit la ferrite."),
  ("Condensateurs", "4.7u", None, "Réserve de chaque processeur (valeur de la fiche ST), et retard d'ouverture du fusible."),
  ("Condensateurs", "1u", None, "Entrée et sortie du régulateur (1 µF demandé), VDDA et VREF+ (1,5 µF au plus pour la référence interne), VDDA du F103."),
- ("Condensateurs", "10n", ("C702", "C703", "C704"), "Contacts de l'encodeur (valeur de la fiche ALPS)."),
+ ("Condensateurs", "10n", ("C702", "C703"), "Contacts de l'encodeur (valeur de la fiche ALPS)."),
+ ("Condensateurs", "100n", ("C704",), "Anti-rebond du poussoir de l'encodeur : 10 nF laissaient 30 à 44 fronts par appui."),
  ("Condensateurs", "10n", ("C305", "C307"), "Grille des transistors P : empêche les fronts de l'autre transistor de les rallumer."),
  ("Condensateurs", "10n", ("C507",), "Filtre du haut-parleur, avec 10 Ω en série pour éviter la résonance."),
  ("Condensateurs", "10n", None, "Fusible électronique : évite une coupure sur une pointe de quelques microsecondes."),
- ("Condensateurs", "1n", None, "Grille de Q302. 4,7 nF en version 0.4 : trop lent quand la broche du G474 est à son minimum (57 % de rendement contre 83 %)."),
+ ("Condensateurs", "2.2n", None, "Grille de Q302 : empêche le découpage de le rallumer. 1 nF : pertes doublées avec un transistor au seuil bas. 4,7 nF : trop lent avec une broche du G474 faible."),
  ("Condensateurs", "220p", None, "Filtre des mesures devant l'ADC : fournit la charge que l'échantillonneur prend d'un coup."),
  ("Condensateurs", "100p", None, "Filtre l'entrée de l'ampli de courant sans le ralentir."),
  ("Condensateurs", "10p", None, "Charge du quartz de 16 MHz : 5 pF en série plus 4 pF de pistes, pour 9 pF demandés."),
@@ -86,7 +87,7 @@ POURQUOI = [
  ("Connecteurs et commandes", "ENTREE", None, "Bornier à vis 5,08 mm."), ("Connecteurs et commandes", "SORTIE", None, "Bornier à vis 5,08 mm."), ("Connecteurs et commandes", "Haut-parleur", None, "Haut-parleur de 8 Ω, 0,25 W ou plus."),
  ("Connecteurs et commandes", "Generateur", None, "Barrette des générateurs et des entrées de mesure, avec une masse par voie."), ("Connecteurs et commandes", "OLED", None, "Barrette femelle : l'écran se retire. **Module en stock.**"),
  ("Connecteurs et commandes", "Module INMP441", None, "Deux barrettes femelles. Micro numérique : le bruit du découpage ne l'atteint pas. **Module en stock.**"), ("Connecteurs et commandes", "EC11", None, "Encodeur avec poussoir : règle la tension de sortie."),
- ("Mécanique et test", "M3", None, "Trous reliés à la masse."), ("Mécanique et test", "", "TP", "Point de test pour pince d'oscilloscope."),
+ ("Mécanique et test", "Kelvin", None, "Rien à souder : deux ponts de cuivre qui prennent la mesure sur les pastilles du shunt."), ("Mécanique et test", "M3", None, "Trous reliés à la masse."), ("Mécanique et test", "", "TP", "Point de test pour pince d'oscilloscope."),
 ]
 def raison(p):
     for fam, v, refs, t in POURQUOI:

@@ -71,7 +71,7 @@ def broches(s):
 
 # --- description du circuit
 R_ = dict(zip("0 15 4.7 10 22 47 100 330 470 1k 1.5k 2.2k 4.7k 5.1k 10k 15k 20k 33k 39k 47k 68k 100k 150k 1M".split(), "C21189 C22810 C23164 C22859 C23345 C23182 C22775 C23138 C23179 C21190 C22843 C4190 C23162 C23186 C25804 C22809 C4184 C4216 C23153 C25819 C23231 C25803 C22807 C22935".split()))
-C_ = {"100n": ("C14663", "0603"), "18p": ("C1647", "0603"), "33p": ("C1663", "0603"), "10p": ("C1634", "0603"), "1u": ("C15849", "0603"), "4.7u": ("C19666", "0603"), "10n": ("C57112", "0603"), "1n": ("C1588", "0603"), "4.7n": ("C53987", "0603"), "220p": ("C1603", "0603"), "100p": ("C14858", "0603"), "20p": ("C1648", "0603"), "10u": ("C15850", "0805"), "10u/50V": ("C13585", "1206"), "22u/25V": ("C12891", "1206")}
+C_ = {"100n": ("C14663", "0603"), "18p": ("C1647", "0603"), "33p": ("C1663", "0603"), "10p": ("C1634", "0603"), "1u": ("C15849", "0603"), "4.7u": ("C19666", "0603"), "10n": ("C57112", "0603"), "1n": ("C1588", "0603"), "2.2n": ("C1604", "0603"), "4.7n": ("C53987", "0603"), "220p": ("C1603", "0603"), "100p": ("C14858", "0603"), "20p": ("C1648", "0603"), "10u": ("C15850", "0805"), "10u/50V": ("C13585", "1206"), "22u/25V": ("C12891", "1206")}
 MET = {"0603": "1608", "0805": "2012", "1206": "3216"}
 pieces = []; cpt = collections.Counter(); bloc = None; TITRES = {}
 def piece(ref, lid, val, fp, lcsc, nets, dnp=False):
@@ -173,12 +173,13 @@ def blocs():
             bjt(f"Q{m}", "MMBT3904", (b+"B"+x, b+"E"+x, b+"X"+x)); R("2.2k", hi, b+"B"+x); R("1.5k", b+"B"+x, "GND"); R("47", b+"E"+x, "GND"); R("470", haut, b+"X"+x)
             bjt(f"Q{m+1}", "SS8050", (b+"X"+x, b+"O"+x, haut)); bjt(f"Q{m+2}", "SS8550", (b+"X"+x, b+"O"+x, "GND")); R("10k", b+"X"+x, gh)
             C("100n", b+"O"+x, gh); piece("D?", "Device:D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323", "C7502694", {1: haut, 2: gh})   # ramène la grille à la source : sans eux, le haut reste à moitié passant (simulation/buckboost.py)
-            C(*(("1n", gl, b+"SH") if x == "A" else ("10n", haut, gh)))   # contre le rallumage par le front de tension
+            C(*(("2.2n", gl, b+"SH") if x == "A" else ("10n", haut, gh)))   # contre le rallumage par le front de tension
             if x == "A": piece(f"C{r+7}", "Device:C", "10n", "Capacitor_SMD:C_0603_1608Metric", C_["10n"][0], {1: haut, 2: gh})
             piece(f"C{r+(45 if x == 'A' else 46)}", "Device:C", "100n", "Capacitor_SMD:C_0603_1608Metric", C_["100n"][0], {1: haut, 2: b+"SH"})   # boucle rapide du bras, sans passer par le shunt
             if x == "B": piece(f"D{r+13}", "Device:D_Schottky", "SS34", "Diode_SMD:D_SMA", "C8678", {1: haut, 2: sw})
         groupe("Bobine ; courant mesure cote masse par l ampli interne du G474 (0,2 V/A, 1,49 V a 0 A)"); piece("L?", "Device:L", "22u 5A", "carte:C475915", "C475917", {1: b+"SWA", 2: b+"SWB"}); piece(f"R{r+50}", "Device:R", "10m 1%", "Resistor_SMD:R_2512_6332Metric", "", {1: b+"SH", 2: "GND"})   # stock utilisateur (R010) ; neuf : C5375464
-        res(51, "1k", b+"SH", b+"IP"); res(52, "39k", "VREF", b+"IP"); res(53, "39k", b+"IP", "GND"); res(54, "1k", "GND", b+"IM"); res(55, "20k", b+"IM", b+"IL"); piece(f"C{r+40}", "Device:C", "100p", "Capacitor_SMD:C_0603_1608Metric", C_["100p"][0], {1: b+"IP", 2: b+"IM"})
+        [piece(f"NT{r+k}", "Device:NetTie_2", "Kelvin", "NetTie:NetTie-2_SMD_Pad0.5mm", "", {1: x_, 2: y_}) for k, x_, y_ in ((1, b+"SH", b+"SH_P"), (2, "GND", b+"SH_N"))]   # prises directement sur les pastilles du shunt : la chute dans le cuivre ne compte pas
+        res(51, "1k", b+"SH_P", b+"IP"); res(52, "39k", "VREF", b+"IP"); res(53, "39k", b+"IP", "GND"); res(54, "1k", b+"SH_N", b+"IM"); res(55, "20k", b+"IM", b+"IL"); piece(f"C{r+40}", "Device:C", "100p", "Capacitor_SMD:C_0603_1608Metric", C_["100p"][0], {1: b+"IP", 2: b+"IM"})
         groupe("Borne de sortie : condensateurs, mesure de tension, surtension"); cap(60, "100n", b+"VOUT"); [cap(k, "10u/50V", b+"VOUT") for k in (61, 62, 63)]; chimique(64, b+"VOUT"); pont(b+"VOUT", b+"VOUT_S"); tvs(12, b+"VOUT"); res(60, "10k", b+"VOUT", "GND")   # vide la sortie en quelques secondes après l'arrêt
         piece(f"J{r+2}", "Connector:Screw_Terminal_01x02", "SORTIE", "carte:C8465", "", {1: b+"VOUT", 2: "GND"})
         groupe("Points de test")
@@ -187,7 +188,7 @@ def blocs():
 
     debut("audio", "Audio : module micro I2S, haut-parleur", 500)
     groupe("Micro numerique : module INMP441 sur SAI1"); piece("MK?", "carte:INMP441", "Module INMP441", "carte:INMP441", "", {1: "GND", 2: "+3V3", 3: "MIC_SD", 4: "GND", 5: "MIC_WS", 6: "MIC_SCK"})
-    C("100n", "+3V3"); C("1u", "+3V3"); R("100k", "MIC_SD", "GND"); TP("MIC_SD"); TP("MIC_WS"); TP("MIC_SCK")
+    C("100n", "+3V3"); C("1u", "+3V3"); R("100k", "MIC_SD", "GND")
     # demi-pont commandé par HRTIM1 CHF1/CHF2, découpage 100 kHz : environ 0,1 W (simulation/ampli_classe_d.py)
     groupe("Ampli classe D fait par le G474, haut-parleur 8 ohms"); R("47", "HP_H", "HP_GH"); R("10k", "HP_GH", "+3V3"); R("47", "HP_L", "HP_GL"); R("10k", "HP_GL", "GND")
     piece("Q?", "Transistor_FET:AO3401A", "AO3401A", "Package_TO_SOT_SMD:SOT-23", "C15127", {1: "HP_GH", 2: "+3V3", 3: "HP_SW"}); piece("Q?", "Transistor_FET:AO3400A", "AO3400A", "Package_TO_SOT_SMD:SOT-23", "C20917", {1: "HP_GL", 2: "GND", 3: "HP_SW"})
@@ -197,7 +198,7 @@ def blocs():
 
     debut("signaux", "Generateur 2 voies et entrees de mesure protegees", 600)
     groupe("Generateur 2 voies"); piece("U?", "Amplifier_Operational:TLV9062xD", "MCP6002", "carte:C398355", "C7377", {3: "DAC1", 2: "GEN1_B", 1: "GEN1_B", 5: "DAC2", 6: "GEN2_B", 7: "GEN2_B", 8: "+3V3A", 4: "GND"}); C("100n", "+3V3A")
-    for n in "12": R("1k", f"GEN{n}_B", f"GEN{n}_R"); R("1k", f"GEN{n}_R", f"GEN{n}"); TP(f"GEN{n}")   # 20 V branchés par erreur : 8 mA, le MCP6002 en supporte 30
+    for n in "12": R("1k", f"GEN{n}_B", f"GEN{n}_R"); R("1k", f"GEN{n}_R", f"GEN{n}")   # 20 V branchés par erreur : 8 mA, le MCP6002 en supporte 30
     groupe("Entrees de mesure (0 a 2,9 V)")
     for n in "12":
         R("10k", f"AIN{n}_EXT", f"AIN{n}"); C("220p", f"AIN{n}")
@@ -207,7 +208,7 @@ def blocs():
     debut("interface", "Interface : module OLED, encodeur", 700)
     groupe("Module I2C : ecran OLED"); HDR("J701", 4, "OLED SSD1306", ["GND", "+3V3", "I2C_SCL", "I2C_SDA"], genre="Socket"); C("100n", "+3V3"); R("4.7k", "I2C_SCL", "+3V3"); R("4.7k", "I2C_SDA", "+3V3")
     groupe("Encodeur"); piece("SW?", "Device:RotaryEncoder_Switch", "EC11", "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm", "", {"A": "ENC_A", "B": "ENC_B", "C": "GND", "S1": "ENC_SW", "S2": "GND"})
-    for s in ("A", "B", "SW"): R("10k", "ENC_"+s, "+3V3"); C("10n", "ENC_"+s)
+    for s, v in (("A", "10n"), ("B", "10n"), ("SW", "100n")): R("10k", "ENC_"+s, "+3V3"); C(v, "ENC_"+s)   # 10 nF laissaient 30 à 44 fronts au poussoir, 100 nF en donnent 2
     groupe("Fixation")
     for i in range(1, 5): piece(f"H{i}", "Mechanical:MountingHole_Pad", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad", "", {1: "GND"})
 
@@ -236,7 +237,7 @@ class Feuille:
         def q(n, v, p, h, j):
             if (rot == 180 or m == "y" and rot == 0 or rot == 90 and m is None) and j in inv: j = inv[j]
             return f'(property "{n}" "{v}" (at {g_(p[0])} {g_(p[1])} {ang}) {"(hide yes) " if h else ""}(effects (font (size 1.27 1.27)){"" if j == "c" else f" (justify {j})"}))'
-        s.corps.append(f'(symbol (lib_id "{lid}") (at {g_(x)} {g_(y)} {rot}) {f"(mirror {m})" if m else ""} (unit {unite}) (exclude_from_sim no) (in_bom {"no" if ref[0] == "H" else "yes"}) (on_board yes) (dnp {"yes" if dnp else "no"}) (uuid "{uid(s.nom, cle, unite)}") {q("Reference", ref, pr, cache, jr)} {q("Value", val, pv, False, jv)} {q("Footprint", fp, (x, y), True, "c")} {q("Datasheet", "", (x, y), True, "c")} {q("LCSC", lcsc, (x, y), True, "c") if lcsc else ""} {" ".join(f"""(pin "{n}" (uuid "{uid(s.nom, cle, unite, n)}"))""" for n in nums)} (instances (project "{NOM}" (path "{s.chemin}" (reference "{ref}") (unit {unite})))))')
+        s.corps.append(f'(symbol (lib_id "{lid}") (at {g_(x)} {g_(y)} {rot}) {f"(mirror {m})" if m else ""} (unit {unite}) (exclude_from_sim no) (in_bom {"no" if ref[0] == "H" or ref[:2] == "NT" else "yes"}) (on_board yes) (dnp {"yes" if dnp else "no"}) (uuid "{uid(s.nom, cle, unite)}") {q("Reference", ref, pr, cache, jr)} {q("Value", val, pv, False, jv)} {q("Footprint", fp, (x, y), True, "c")} {q("Datasheet", "", (x, y), True, "c")} {q("LCSC", lcsc, (x, y), True, "c") if lcsc else ""} {" ".join(f"""(pin "{n}" (uuid "{uid(s.nom, cle, unite, n)}"))""" for n in nums)} (instances (project "{NOM}" (path "{s.chemin}" (reference "{ref}") (unit {unite})))))')
     def S(s, ref, x, y, rot=0, m=None, unite=1, tr=None, tv=None, jr="left", jv="left"):
         p = s.pc(ref); br = broches(symbole(p["lid"])); u = unite if unite in br else next(iter(br)); assert (ref, u) not in s.poses, ref; s.poses.add((ref, u))
         if tr is None:
@@ -323,7 +324,7 @@ class Feuille:
             k = sum((2 if p not in f else 1) for f in s.fils if sur(p, f))+len({b[4] for b in s.br if (b[0], b[1]) == p})
             if k >= 3: s.corps.append(f'(junction (at {g_(p[0])} {g_(p[1])}) (diameter 0) (color 0 0 0 0) (uuid "{s.uid("j")}"))')
         s._texte(feuilles.TITRES[s.nom], 12, 12.6, 2.5, True)
-        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-29") (rev "0.5")) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
+        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-29") (rev "0.6")) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
         open(f"{K}/{s.nom}.kicad_sch", "w", encoding="utf-8", newline="\n").write(ecrit(lire(t))+"\n")
 
 # module rond de 14 mm vu de dessus, inscriptions (et trou du micro) vers le haut : 2 barrettes femelles 1x3
@@ -360,7 +361,7 @@ if __name__ == "__main__":
         def finit(s): [where[b[3]].add(s.nom) for b in s.br if b[3] and b[4][0] != "#"]
     GLOBAUX = collections.defaultdict(int); [(lambda q: (getattr(feuilles, n)(q), q.finit()))(Sonde(n)) for n in feuilles.TITRES]
     GLOBAUX = {n for n, l in where.items() if len(l) > 1} | {"+3V3A"}
-    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-29") (rev "0.5")) (lib_symbols)'
+    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-29") (rev "0.6")) (lib_symbols)'
     poses = set()
     for i, n in enumerate(feuilles.TITRES):
         q = Feuille(n); getattr(feuilles, n)(q); q.finit(); poses |= q.poses; x, y = 20.32+(i % 3)*88.9, 45.72+(i//3)*40.64
