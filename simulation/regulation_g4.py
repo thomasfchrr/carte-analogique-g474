@@ -7,13 +7,13 @@ shortcut: source de laboratoire idéale derrière 0,45 ohm ; bruit et décalage 
 import concurrent.futures as cf, csv, math, os, random, sys
 DB = float(os.environ.get("DB", .15))   # élévateur : part minimale vers la sortie ; sous 0,2 Q303 reste ouvert, D313 conduit seule et Q304 tient jusqu'à 85 % de la période
 T, NP = 5e-6, 100; DT = T/NP; L, CV, ESR, RS, TD = 22e-6, 220e-6, float(os.environ.get("ESR", .15)), .45, .1; TDB = .16   # TD : temps mort de 500 ns en part de période ; TDB : 800 ns après Q302
-RET, IMAX, FI, FV = int(os.environ.get("RETARD", 1)), 2.0, 8000, float(os.environ.get("FV", 1500))
+RET, IMAX, FI, FV = int(os.environ.get("RETARD", 1)), 2.0, 8000, float(os.environ.get("FV", 2200))
 ESRE, CE, CS = float(os.environ.get("ESRE", .15)), float(os.environ.get("CE", CV)), float(os.environ.get("CS", CV))   # condensateurs réellement soudés : résistance interne et valeur côté entrée (E), valeur côté sortie (S) ; le firmware, lui, compte sur CV
 PAUSE = os.environ.get("PAUSE", "1") == "1"   # 0 : ancien calcul, qui laisse la sortie s'échapper à vide
 FEN, IDEAL, BRUIT, DECAL = float(os.environ.get("FEN", 1.3e-6))/T, os.environ.get("MESURE") == "ideale", float(os.environ.get("BRUIT", .02)), float(os.environ.get("DECAL", 0))   # BRUIT : écart type de la mesure de courant, en ampères ; DECAL : son décalage
 KPI = 2*math.pi*FI*L; KII = KPI*2*math.pi*FI/8*T; KPV = 2*math.pi*FV*(CV+15e-6); KIV = KPV*2*math.pi*FV/6*T
 adc = lambda v, k: round(v/k)*k
-def cas(a, o={}):   # o (demarrage.py) : rampe de consigne en V/ms depuis v0, limite de l'alimentation en A, résistive, vmin d'arrêt sur l'entrée puis relance après ce délai en s, duree en s
+def cas(a, o={}):   # o (demarrage.py) : rampe de consigne en V/ms depuis v0, limite de l'alimentation en A, résistive, vmin d'arrêt sur l'entrée puis relance après ce délai en s, retrait de la surcharge en s, duree en s
     v1, v2, cons, io, front, io2 = (*a, a[3])[:6]; vin = v1; c1 = v1; but = cons; vo = c3 = cons = o.get("v0", but); il = io*max(1, cons/v1); iv = io*max(1, cons/v1); ii = 0.; f = [vin, vo]; mode = "mixte"; ordre = [(None, None)]*(RET); modes = []; hist = []; entree = []; im = None; pause = False; ie = il; vues = 0; alea = random.Random(1); d_ = None; ts = .012; N = int(o.get("duree", .03)/T); arret = False; reprise = 0; base, debut = cons, int(.001/T)
     for n in range(N):
         # mesures (diviseurs 68k/10k : filtre de 2 us) puis calcul du firmware
@@ -47,7 +47,7 @@ def cas(a, o={}):   # o (demarrage.py) : rampe de consigne en V/ms depuis v0, li
         da, db = d or (0, 0); d_ = d; wa, wb = (0 if da >= 1 else 1-da-TD-TDB), (0 if db >= 1 else 1-db-2*TD); xm = None if max(wa, wb) < FEN else 1-TDB-.02 if wa >= FEN else 1-TD-.02; im = None
         for k in range(NP):
             if xm and k == int(xm*NP): im = adc(il+DECAL+alea.gauss(0, BRUIT), 2.9/4096/.2)
-            t = n*T+k*DT; x = (k+.5)/NP; vs = v1 if t < ts else v1+(v2-v1)*min(1, (t-ts)/front); charge = (io if t < ts else io2)*(vo/but if o.get('resistive') else min(1, max(0, vo)))
+            t = n*T+k*DT; x = (k+.5)/NP; vs = v1 if t < ts else v1+(v2-v1)*min(1, (t-ts)/front); charge = (io if t < ts or t > o.get("retrait", 9) else io2)*(vo/but if o.get('resistive') else min(1, max(0, vo)))
             ha = da >= 1 or x < da; ba = not off and da < 1 and da+TD < x < 1-TDB; hb = db >= 1 or x < db; bb = not off and db < 1 and db+TD < x < 1-TD
             sa = vin-.06*il if ha else -.04*il if ba else (-.8 if il > 0 else vin+.8); sb = vo+.06*il if hb else .04*il if bb else (vo+.4 if il > 0 else -.8)
             fa, fb = not (ha or ba), not (hb or bb)   # bras sans transistor passant : à courant nul ses diodes ne conduisent plus, il suit l'autre côté

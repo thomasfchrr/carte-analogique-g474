@@ -13,6 +13,7 @@ def ouverte(a):   # premier essai du guide : bras A à d sans régulation, Q303 
             x = (j+.5)/NP; ha = x < dd; ba = dd+r.TD < x < 1-r.TDB; sa = vin-.06*il if ha else -.04*il if ba else vo if il == 0 else -.8 if il > 0 else vin+.8
             avant = il; il += (sa-vo-.14*il)*DT/r.L; il = 0. if not (ha or ba) and avant*il < 0 else il; vo += (il-min(io, 10*vo*io)-vo/8860)*DT/(r.CV+15e-6); haut = max(haut, il); bas = min(bas, il)
     return a, vo, haut, bas
+RETOURS = [(a, dict(limite=l, duree=.12, retrait=.03, **dict(ARRET, relance=.03))) for a, l in FAIBLES if len(a) > 5]   # surcharge retirée après 18 ms : la carte doit repartir seule
 def un(x): return x, r.cas(*x)
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8"); ok = True; f = lambda i: "à vide" if i == V else f"{i:g} A"
@@ -25,5 +26,8 @@ if __name__ == "__main__":
             else:
                 bon = "vmin" not in o or haut < 1.04*c+.05 and (a[1] < 3 or max(fe) > .9*a[1]); ok &= bon
                 print(f"entrée {a[0]} V{f' puis {a[1]} V' if a[0] != a[1] else ''}{'' if o['limite'] == 99 else ', limitée à '+str(o['limite'])+' A'}, sortie {c} V {f(a[3])}{' puis '+f(a[5]) if len(a) > 5 else ''}, {'avec' if 'vmin' in o else 'sans'} arrêt : entrée {min(fe):.1f} à {max(fe):.1f} V, sortie {min(fs):.1f} à {max(fs):.1f} V, bobine {im:.1f} A au plus {'ok' if bon else 'À REVOIR'}")
+        for (a, o), (_, h, en, _) in e.map(un, RETOURS):
+            fin, haut = h[-1][1], max(v for _, v, _ in h); creux = min(v for t, v, _ in h if t > .012); bon = abs(fin/a[2]-1) < .035 and haut < 1.04*a[2]+.05 and en[-1] > .9*a[1]; ok &= bon
+            print(f"surcharge retirée : entrée {a[0]} V limitée à {o['limite']} A, sortie {a[2]} V, {a[5]:g} A pendant 18 ms puis {a[3]:g} A : tombe à {creux:.1f} V, repart seule et finit à {fin:.2f} V, au plus {haut:.2f} V {'ok' if bon else 'À REVOIR'}")
         for (v, d, i), vo, haut, bas in e.map(ouverte, [(v, .4, i) for v in (5, 12, 20) for i in (0, .5)]): print(f"sans régulation, entrée {v} V, bras A à {d*100:.0f} %, {i:g} A : sortie {vo:.1f} V, bobine {bas:.1f} à {haut:.1f} A")
     print("tout est bon" if ok else "À REVOIR"); raise SystemExit(not ok)

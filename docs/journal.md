@@ -300,11 +300,14 @@ Question de départ : qu'est-ce qui n'a jamais été simulé ? Réponse : la sor
 | L'entrée AIN2 partageait l'ADC2 avec la tension de sortie : jusqu'à 23 % d'erreur sur la sortie, donc une mauvaise régulation ou une coupure à tort | Haute | AIN1 sur PD9 (ADC4), AIN2 sur PB0 (ADC3). Deux fins de piste redessinées, AIN1 raccourcie de 19 mm, aucune pièce ajoutée |
 | L'arrêt à 75 % de l'entrée, écrit en passe 7, bloquait la carte quand on baisse l'entrée de 12 à 5 V | Haute | Seuil fixe de 2,4 V, vérifié sur 16 cas |
 | COMP3 à 1,15 fois la consigne pouvait couper à tort à 1,8 V | Moyenne | Au moins 0,5 V au-dessus de la consigne |
-| « 7 % de creux au plus » et « moins de 5 % avec un zéro faux » : faux à basse tension | Moyenne | Chiffres refaits sur 32 cas : jusqu'à 23 % à 1,8 V, 15 % avec un zéro faux |
+| « 7 % de creux au plus » et « moins de 5 % avec un zéro faux » : faux à basse tension | Moyenne | Chiffres refaits sur 32 cas : jusqu'à 23 % à 1,8 V |
+| Ce creux de 23 % était évitable : boucle de tension trop lente | Moyenne | De 1,5 à 2,2 kHz : 16 % à 1,8 V, 6 % à 5 V au lieu de 11 %. Rien à changer sur la carte |
 | Rien ne disait comment repartir après une coupure, ni combien de courant négatif est permis | Moyenne | Deux règles ajoutées |
 
 **Broches écartées :** PB13 et PB14 étaient les plus proches, mais ST signale qu'elles perturbent la référence interne (ES0430, 2.8.1).
 
 **L'autorouteur annonçait des réussites fausses** : vias de 0,15 mm, pistes de 0,09 mm, ou broche non reliée. Les deux bouts de piste ont été dessinés à la main et contrôlés par KiCad : 0 erreur, 491 vias de 0,3 mm, comme avant.
+
+**Relecture indépendante de la version 1.0 : bonne.** Broches, cuivre, gerbers et calculs refaits de son côté. Quatre détails de documentation corrigés. Il manquait une preuve, ajoutée : après une surcharge retirée, la carte repart seule.
 
 **Deux cas d'utilisation ajoutés :** USB débranché alors que 20 V restent à l'entrée (sans danger, vérifié dans la fiche du G474), et fils du haut-parleur en court-circuit (reset, sans casse).

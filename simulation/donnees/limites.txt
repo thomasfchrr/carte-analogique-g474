@@ -1,64 +1,61 @@
 Charge changée d'un coup | Creux | Pointe | COMP3 coupe au plus tôt à
-3,3 V vers 1,8 V, à vide puis 1,0 A | -0,42 V (-23 %) | 0,01 V | 2,14 V 
+3,3 V vers 1,8 V, à vide puis 1,0 A | -0,28 V (-16 %) | 0,01 V | 2,14 V 
 3,3 V vers 1,8 V, 1,0 A puis à vide | 0,02 V (1 %) | 0,16 V | 2,14 V 
-12,0 V vers 1,8 V, à vide puis 1,0 A | -0,41 V (-23 %) | 0,01 V | 2,14 V 
-12,0 V vers 1,8 V, 1,0 A puis à vide | 0,02 V (1 %) | 0,16 V | 2,14 V 
-20,0 V vers 1,8 V, à vide puis 1,0 A | -0,41 V (-23 %) | 0,01 V | 2,14 V 
+12,0 V vers 1,8 V, à vide puis 1,0 A | -0,28 V (-15 %) | 0,01 V | 2,14 V 
+12,0 V vers 1,8 V, 1,0 A puis à vide | 0,02 V (1 %) | 0,15 V | 2,14 V 
+20,0 V vers 1,8 V, à vide puis 1,0 A | -0,27 V (-15 %) | 0,01 V | 2,14 V 
 20,0 V vers 1,8 V, 1,0 A puis à vide | 0,02 V (1 %) | 0,16 V | 2,14 V 
-3,3 V vers 3,3 V, à vide puis 1,0 A | -0,51 V (-16 %) | 0,00 V | 3,64 V 
-3,3 V vers 3,3 V, 1,0 A puis à vide | 0,03 V (1 %) | 0,18 V | 3,64 V 
-5,0 V vers 3,3 V, à vide puis 1,0 A | -0,39 V (-12 %) | 0,00 V | 3,64 V 
+3,3 V vers 3,3 V, à vide puis 1,0 A | -0,32 V (-10 %) | 0,01 V | 3,64 V 
+3,3 V vers 3,3 V, 1,0 A puis à vide | 0,04 V (1 %) | 0,18 V | 3,64 V 
+5,0 V vers 3,3 V, à vide puis 1,0 A | -0,25 V (-8 %) | 0,00 V | 3,64 V 
 5,0 V vers 3,3 V, 1,0 A puis à vide | 0,03 V (1 %) | 0,16 V | 3,64 V 
-20,0 V vers 3,3 V, à vide puis 1,0 A | -0,35 V (-11 %) | 0,01 V | 3,64 V 
-20,0 V vers 3,3 V, 1,0 A puis à vide | 0,03 V (1 %) | 0,15 V | 3,64 V 
-3,3 V vers 5,0 V, à vide puis 0,8 A | -0,40 V (-8 %) | 0,04 V | 5,59 V 
-3,3 V vers 5,0 V, 0,8 A puis à vide | -0,14 V (-3 %) | 0,17 V | 5,59 V 
-5,0 V vers 5,0 V, à vide puis 1,0 A | -0,57 V (-11 %) | 0,01 V | 5,59 V 
+20,0 V vers 3,3 V, à vide puis 1,0 A | -0,24 V (-7 %) | 0,01 V | 3,64 V 
+20,0 V vers 3,3 V, 1,0 A puis à vide | 0,03 V (1 %) | 0,16 V | 3,64 V 
+3,3 V vers 5,0 V, à vide puis 0,8 A | -0,29 V (-6 %) | 0,04 V | 5,59 V 
+3,3 V vers 5,0 V, 0,8 A puis à vide | -0,14 V (-3 %) | 0,16 V | 5,59 V 
+5,0 V vers 5,0 V, à vide puis 1,0 A | -0,31 V (-6 %) | 0,01 V | 5,59 V 
 5,0 V vers 5,0 V, 1,0 A puis à vide | 0,05 V (1 %) | 0,19 V | 5,59 V 
-12,0 V vers 5,0 V, à vide puis 1,0 A | -0,35 V (-7 %) | 0,01 V | 5,59 V 
+12,0 V vers 5,0 V, à vide puis 1,0 A | -0,24 V (-5 %) | 0,01 V | 5,59 V 
 12,0 V vers 5,0 V, 1,0 A puis à vide | 0,05 V (1 %) | 0,18 V | 5,59 V 
-20,0 V vers 5,0 V, à vide puis 1,0 A | -0,32 V (-6 %) | 0,01 V | 5,59 V 
+20,0 V vers 5,0 V, à vide puis 1,0 A | -0,22 V (-4 %) | 0,02 V | 5,59 V 
 20,0 V vers 5,0 V, 1,0 A puis à vide | 0,05 V (1 %) | 0,18 V | 5,59 V 
-5,0 V vers 12,0 V, à vide puis 0,5 A | -0,54 V (-5 %) | 0,00 V | 13,64 V 
+5,0 V vers 12,0 V, à vide puis 0,5 A | -0,48 V (-4 %) | 0,01 V | 13,64 V 
 5,0 V vers 12,0 V, 0,5 A puis à vide | 0,05 V (0 %) | 0,37 V | 13,64 V 
-12,0 V vers 12,0 V, à vide puis 1,0 A | -0,67 V (-6 %) | 0,13 V | 13,64 V 
-12,0 V vers 12,0 V, 1,0 A puis à vide | 0,18 V (1 %) | 0,37 V | 13,64 V 
-20,0 V vers 12,0 V, à vide puis 1,0 A | -0,34 V (-3 %) | 0,17 V | 13,64 V 
-20,0 V vers 12,0 V, 1,0 A puis à vide | 0,15 V (1 %) | 0,38 V | 13,64 V 
-5,0 V vers 20,0 V, à vide puis 0,3 A | -0,36 V (-2 %) | 0,55 V | 21,84 V 
+12,0 V vers 12,0 V, à vide puis 1,0 A | -0,48 V (-4 %) | 0,13 V | 13,64 V 
+12,0 V vers 12,0 V, 1,0 A puis à vide | 0,07 V (1 %) | 0,36 V | 13,64 V 
+20,0 V vers 12,0 V, à vide puis 1,0 A | -0,15 V (-1 %) | 0,17 V | 13,64 V 
+20,0 V vers 12,0 V, 1,0 A puis à vide | 0,07 V (1 %) | 0,38 V | 13,64 V 
+5,0 V vers 20,0 V, à vide puis 0,3 A | -0,31 V (-2 %) | 0,55 V | 21,84 V 
 5,0 V vers 20,0 V, 0,3 A puis à vide | 0,03 V (0 %) | 0,60 V | 21,84 V 
-12,0 V vers 20,0 V, à vide puis 0,7 A | -0,84 V (-4 %) | 0,07 V | 21,84 V 
-12,0 V vers 20,0 V, 0,7 A puis à vide | 0,07 V (0 %) | 0,61 V | 21,84 V 
-20,0 V vers 20,0 V, à vide puis 1,0 A | -0,73 V (-4 %) | 0,34 V | 21,84 V 
-20,0 V vers 20,0 V, 1,0 A puis à vide | 0,11 V (1 %) | 0,55 V | 21,84 V 
+12,0 V vers 20,0 V, à vide puis 0,7 A | -0,75 V (-4 %) | 0,05 V | 21,84 V 
+12,0 V vers 20,0 V, 0,7 A puis à vide | 0,08 V (0 %) | 0,61 V | 21,84 V 
+20,0 V vers 20,0 V, à vide puis 1,0 A | -0,54 V (-3 %) | 0,34 V | 21,84 V 
+20,0 V vers 20,0 V, 1,0 A puis à vide | 0,15 V (1 %) | 0,53 V | 21,84 V 
 
-Pire par sortie : 1,8 V branchée -0,42 V (-23 %) ; 1,8 V débranchée 0,16 V (9 %) ; 3,3 V branchée -0,51 V (-16 %) ; 3,3 V débranchée 0,18 V (5 %) ; 5,0 V branchée -0,57 V (-11 %) ; 5,0 V débranchée 0,19 V (4 %) ; 12,0 V branchée -0,67 V (-6 %) ; 12,0 V débranchée 0,38 V (3 %) ; 20,0 V branchée -0,84 V (-4 %) ; 20,0 V débranchée 0,61 V (3 %)
+Pire par sortie : 1,8 V branchée -0,28 V (-16 %) ; 1,8 V débranchée 0,16 V (9 %) ; 3,3 V branchée -0,32 V (-10 %) ; 3,3 V débranchée 0,18 V (6 %) ; 5,0 V branchée -0,31 V (-6 %) ; 5,0 V débranchée 0,19 V (4 %) ; 12,0 V branchée -0,48 V (-4 %) ; 12,0 V débranchée 0,38 V (3 %) ; 20,0 V branchée -0,75 V (-4 %) ; 20,0 V débranchée 0,61 V (3 %)
 
 Zéro de courant faux de 0,3 A
 3,3 V vers 5 V, à vide puis 0,8 A, +0,3 A : creux -0,59 V (-12 %), pointe -0,08 V, finit à 4,41 V 
 3,3 V vers 5 V, 0,8 A puis à vide, -0,3 A : creux 0,08 V (2 %), pointe 0,27 V, finit à 5,09 V 
-3,3 V vers 5 V, 0,8 A puis à vide, +0,3 A : creux -0,50 V (-10 %), pointe 0,16 V, finit à 5,10 V 
-5,0 V vers 5 V, à vide puis 1,0 A, -0,3 A : creux -0,37 V (-7 %), pointe 0,04 V, finit à 4,99 V 
-5,0 V vers 5 V, à vide puis 1,0 A, +0,3 A : creux -0,73 V (-15 %), pointe 0,01 V, finit à 4,99 V 
-12,0 V vers 5 V, à vide puis 1,0 A, +0,3 A : creux -0,45 V (-9 %), pointe 0,01 V, finit à 5,00 V 
-20,0 V vers 5 V, à vide puis 1,0 A, +0,3 A : creux -0,43 V (-9 %), pointe 0,01 V, finit à 5,00 V 
-Au pire : -15 % et +5 %
+3,3 V vers 5 V, 0,8 A puis à vide, +0,3 A : creux -0,50 V (-10 %), pointe 0,15 V, finit à 5,11 V 
+5,0 V vers 5 V, à vide puis 1,0 A, +0,3 A : creux -0,43 V (-9 %), pointe 0,01 V, finit à 5,00 V 
+Au pire : -12 % et +5 %
 
 Entrée baissée exprès, ou 3,3 V chargés, avec l'arrêt sous 2,4 V
-12,0 vers 5,0 V en 0.01 ms, sortie 5,0 V 0,5 A : entrée au plus bas 4,74 V, creux 4,90 V, finit à 4,98 V ok
-12,0 vers 5,0 V en 5 ms, sortie 5,0 V 0,5 A : entrée au plus bas 4,74 V, creux 4,90 V, finit à 4,99 V ok
-20,0 vers 12,0 V en 0.01 ms, sortie 12,0 V 0,5 A : entrée au plus bas 11,65 V, creux 11,75 V, finit à 11,83 V ok
-20,0 vers 12,0 V en 5 ms, sortie 12,0 V 0,5 A : entrée au plus bas 11,65 V, creux 11,75 V, finit à 12,05 V ok
-20,0 vers 5,0 V en 0.01 ms, sortie 5,0 V 0,5 A : entrée au plus bas 4,74 V, creux 4,90 V, finit à 5,02 V ok
-20,0 vers 5,0 V en 5 ms, sortie 5,0 V 0,5 A : entrée au plus bas 4,74 V, creux 4,90 V, finit à 5,02 V ok
-5,0 vers 3,3 V en 0.01 ms, sortie 5,0 V 0,3 A : entrée au plus bas 3,05 V, creux 4,93 V, finit à 5,00 V ok
-5,0 vers 3,3 V en 5 ms, sortie 5,0 V 0,3 A : entrée au plus bas 3,06 V, creux 4,96 V, finit à 5,00 V ok
-12,0 vers 3,3 V en 0.01 ms, sortie 5,0 V 0,3 A : entrée au plus bas 3,06 V, creux 4,93 V, finit à 5,00 V ok
-12,0 vers 3,3 V en 5 ms, sortie 5,0 V 0,3 A : entrée au plus bas 3,06 V, creux 4,93 V, finit à 5,00 V ok
-12,0 vers 5,0 V en 0.01 ms, sortie 12,0 V 0,2 A : entrée au plus bas 4,74 V, creux 11,93 V, finit à 12,00 V ok
-12,0 vers 5,0 V en 5 ms, sortie 12,0 V 0,2 A : entrée au plus bas 4,74 V, creux 11,93 V, finit à 12,00 V ok
-3,3 vers 3,3 V en 0.01 ms, sortie 1,8 V 1,0 A : entrée au plus bas 3,00 V, creux 1,38 V, finit à 1,81 V ok
-3,3 vers 3,3 V en 0.01 ms, sortie 3,3 V 1,0 A : entrée au plus bas 2,65 V, creux 2,79 V, finit à 3,30 V ok
-3,3 vers 3,3 V en 0.01 ms, sortie 5,0 V 0,8 A : entrée au plus bas 2,44 V, creux 4,60 V, finit à 4,78 V ok
-3,3 vers 3,3 V en 0.01 ms, sortie 12,0 V 0,3 A : entrée au plus bas 2,47 V, creux 11,59 V, finit à 12,00 V ok
+12,0 vers 5,0 V en 0.01 ms, sortie 5,0 V 0,5 A : entrée au plus bas 4,74 V, creux 4,93 V, finit à 4,98 V ok
+12,0 vers 5,0 V en 5 ms, sortie 5,0 V 0,5 A : entrée au plus bas 4,74 V, creux 4,93 V, finit à 4,98 V ok
+20,0 vers 12,0 V en 0.01 ms, sortie 12,0 V 0,5 A : entrée au plus bas 11,70 V, creux 11,88 V, finit à 11,96 V ok
+20,0 vers 12,0 V en 5 ms, sortie 12,0 V 0,5 A : entrée au plus bas 11,71 V, creux 11,88 V, finit à 11,96 V ok
+20,0 vers 5,0 V en 0.01 ms, sortie 5,0 V 0,5 A : entrée au plus bas 4,74 V, creux 4,93 V, finit à 5,00 V ok
+20,0 vers 5,0 V en 5 ms, sortie 5,0 V 0,5 A : entrée au plus bas 4,74 V, creux 4,93 V, finit à 5,00 V ok
+5,0 vers 3,3 V en 0.01 ms, sortie 5,0 V 0,3 A : entrée au plus bas 3,06 V, creux 4,96 V, finit à 5,00 V ok
+5,0 vers 3,3 V en 5 ms, sortie 5,0 V 0,3 A : entrée au plus bas 3,06 V, creux 4,98 V, finit à 5,00 V ok
+12,0 vers 3,3 V en 0.01 ms, sortie 5,0 V 0,3 A : entrée au plus bas 3,06 V, creux 4,95 V, finit à 5,00 V ok
+12,0 vers 3,3 V en 5 ms, sortie 5,0 V 0,3 A : entrée au plus bas 3,06 V, creux 4,95 V, finit à 5,00 V ok
+12,0 vers 5,0 V en 0.01 ms, sortie 12,0 V 0,2 A : entrée au plus bas 4,74 V, creux 11,95 V, finit à 12,00 V ok
+12,0 vers 5,0 V en 5 ms, sortie 12,0 V 0,2 A : entrée au plus bas 4,74 V, creux 11,95 V, finit à 12,00 V ok
+3,3 vers 3,3 V en 0.01 ms, sortie 1,8 V 1,0 A : entrée au plus bas 3,00 V, creux 1,52 V, finit à 1,80 V ok
+3,3 vers 3,3 V en 0.01 ms, sortie 3,3 V 1,0 A : entrée au plus bas 2,64 V, creux 2,98 V, finit à 3,30 V ok
+3,3 vers 3,3 V en 0.01 ms, sortie 5,0 V 0,8 A : entrée au plus bas 2,44 V, creux 4,71 V, finit à 4,78 V ok
+3,3 vers 3,3 V en 0.01 ms, sortie 12,0 V 0,3 A : entrée au plus bas 2,47 V, creux 11,64 V, finit à 12,00 V ok
 tout est bon

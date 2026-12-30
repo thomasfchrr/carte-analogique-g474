@@ -45,7 +45,7 @@ Reste à faire dans le code : rapports cycliques (comparateur 1 de chaque timer)
 | **2.8.1** : PB10, PB11, PB13, PB14 et PD14 qui commutent perturbent la référence interne | Toutes les mesures bougent au rythme du découpage | **Brochage changé en version 0.7** : ces cinq broches ne servent plus à rien et restent à 0 |
 | 2.7.11 : un ADC peut fausser la mesure d'un autre | Courant et tensions lus en même temps par ADC1 et ADC2 | Horloge asynchrone non divisée, réglée dans le projet CubeMX : ce cas est annoncé sans effet. L'horloge synchrone divisée par 4 demanderait en plus un déclencheur calé sur 4 cycles, or 200 kHz en font 850 |
 | 2.7.9 : première mesure fausse après plus de 1 ms sans conversion | Lecture lente des entrées AIN | Convertir deux fois, jeter la première |
-| 2.9.1 : comparateurs décalés de -20 à +3 mV | Le seuil de surtension se déclenche jusqu'à 0,16 V à côté | Au moins 0,5 V entre la consigne et le seuil : en débranchant 1 A, la sortie ne monte que de 0,16 V à 1,8 V, et de 0,61 V à 20 V ([données](../simulation/donnees/limites.txt)) |
+| 2.9.1 : comparateurs décalés de -20 à +3 mV | Le seuil de surtension se déclenche jusqu'à 0,16 V à côté | Au moins 0,5 V entre la consigne et le seuil : en débranchant la charge maximale, la sortie ne monte que de 0,16 V à 1,8 V, et de 0,61 V à 20 V ([données](../simulation/donnees/limites.txt)) |
 | 2.10.1 : ampli perturbé par la broche PA3 | Mesure du courant | PA3 est libre, et l'ampli est en gain externe : non concerné |
 | 2.6.3 : le Quad-SPI peut se bloquer | Flash muette | Suivre la séquence donnée par ST après chaque reset, et à chaque sortie du mode « mémoire mappée » |
 | 2.7.4 : l'alarme de l'ADC s'efface sur les autres voies | Limite de courant par l'ADC (voir plus bas) | Le défaut du timer reste mémorisé : un seul passage suffit |
@@ -78,7 +78,7 @@ Reste à faire dans le code : rapports cycliques (comparateur 1 de chaque timer)
 - **Arrêt si l'entrée s'effondre.** Sous **2,4 V**, ouvrir les quatre transistors, attendre 1 s, puis remonter la consigne à 0,5 V/ms depuis la tension présente en sortie. Sans cette règle, une alimentation limitée trop bas reste bloquée près de 0 V ([simulation](simulations.md#démarrage-et-alimentation-trop-faible)). Seuil fixe, et non une part de l'entrée : on peut ainsi baisser l'entrée de 20 à 5 V en marche.
 - **Après une coupure par COMP3 ou par une alarme :** lire quel défaut a coupé, attendre que la sortie repasse sous la consigne, effacer le défaut, puis reprendre l'[ordre de démarrage](#ordre-de-démarrage). Après trois coupures en 10 s, rester arrêté et l'afficher.
 - **Courant de bobine négatif :** 0,2 A au plus. Il sert à faire redescendre la sortie, mais renvoie son énergie vers l'entrée.
-- **Deux boucles** à chaque période : courant (8 kHz) et tension (1,5 kHz), avec anticipation de la tension d'entrée.
+- **Deux boucles** à chaque période : courant (8 kHz) et tension (2,2 kHz), avec anticipation de la tension d'entrée.
 - **Entrée :** 1,8 A au plus, 1,5 A en continu. Elle se calcule : courant de bobine × part du temps où Q301 conduit.
 - **Limites :** bobine à 2 A en moyenne (2,5 A en crête avec l'ondulation), alarme de l'ADC à 3 A, sortie à 20 V, consigne qui monte de 0,5 V/ms au plus.
 
@@ -113,7 +113,7 @@ Ne pas le placer au milieu du créneau : l'ampli n'aurait pas le temps de s'éta
 2. Faire de même pour la sortie, en l'alimentant de l'extérieur, convertisseur toujours arrêté.
 3. Garder pente et zéro dans la dernière page de la flash interne.
 4. Relever le zéro du courant à chaque arrêt : il dérive avec la température.
-5. Garder les mesures à 200 kHz pendant l'étalonnage : l'ADC1 passe du courant à la tension d'entrée, ce qui la décale de 70 mV environ. Relevé dans les mêmes conditions, ce décalage disparaît.
+5. Garder les mesures à 200 kHz pendant l'étalonnage : l'ADC1 passe du courant à la tension d'entrée, ce qui la décale de 60 mV au plus, selon la tension. Relevé dans les mêmes conditions, ce décalage disparaît ([données](../simulation/donnees/echantillonnage.txt)).
 
 ## Ordre de démarrage
 

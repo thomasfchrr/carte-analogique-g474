@@ -1,3 +1,4 @@
+Ancien brochage, AIN2 et tension de sortie sur l'ADC2
 sortie  1.8 V, AIN2 à 0 V : lue à chaque période   36 mV d'erreur ( 2.0 %), avec relecture   14 mV (0.8 %) ; lecture isolée puis relecture : 1re période  13 mV, 2e  1.2 mV, 3e 0.11 mV
 sortie  1.8 V, AIN2 à 2.9 V : lue à chaque période  419 mV d'erreur (23.3 %), avec relecture  161 mV (8.9 %) ; lecture isolée puis relecture : 1re période 149 mV, 2e 13.6 mV, 3e 1.25 mV
 sortie    5 V, AIN2 à 0 V : lue à chaque période  101 mV d'erreur ( 2.0 %), avec relecture   39 mV (0.8 %) ; lecture isolée puis relecture : 1re période  36 mV, 2e  3.3 mV, 3e 0.30 mV
@@ -6,9 +7,13 @@ sortie   12 V, AIN2 à 0 V : lue à chaque période  242 mV d'erreur ( 2.0 %), a
 sortie   12 V, AIN2 à 2.9 V : lue à chaque période  214 mV d'erreur ( 1.8 %), avec relecture   82 mV (0.7 %) ; lecture isolée puis relecture : 1re période  76 mV, 2e  7.0 mV, 3e 0.64 mV
 sortie   20 V, AIN2 à 0 V : lue à chaque période  403 mV d'erreur ( 2.0 %), avec relecture  155 mV (0.8 %) ; lecture isolée puis relecture : 1re période 143 mV, 2e 13.1 mV, 3e 1.20 mV
 sortie   20 V, AIN2 à 2.9 V : lue à chaque période   53 mV d'erreur ( 0.3 %), avec relecture   20 mV (0.1 %) ; lecture isolée puis relecture : 1re période  19 mV, 2e  1.7 mV, 3e 0.16 mV
-AIN à 2,9 V, échantillonnage   2.5 cycles ( 0.06 us) : erreur  -33.9 mV convertisseur en marche, -0.00 mV à l'arrêt
-AIN à 2,9 V, échantillonnage  12.5 cycles ( 0.29 us) : erreur  -30.6 mV convertisseur en marche, -0.00 mV à l'arrêt
-AIN à 2,9 V, échantillonnage  47.5 cycles ( 1.12 us) : erreur  -21.2 mV convertisseur en marche, -0.00 mV à l'arrêt
-AIN à 2,9 V, échantillonnage  92.5 cycles ( 2.18 us) : erreur  -13.3 mV convertisseur en marche,  0.00 mV à l'arrêt
-AIN à 2,9 V, échantillonnage 247.5 cycles ( 5.82 us) : erreur   -2.6 mV convertisseur en marche (trop long : interrompue à chaque période),  0.00 mV à l'arrêt
-AIN à 2,9 V, échantillonnage 640.5 cycles (15.07 us) : erreur   -0.0 mV convertisseur en marche (trop long : interrompue à chaque période),  0.00 mV à l'arrêt
+AIN1 : ancien brochage (avec le courant, ADC1) et brochage actuel (seule sur son ADC)
+AIN à 2,9 V, échantillonnage   2.5 cycles ( 0.06 us) : erreur  -33.9 mV avec le courant, -0.00 mV seule
+AIN à 2,9 V, échantillonnage  12.5 cycles ( 0.29 us) : erreur  -30.6 mV avec le courant, -0.00 mV seule
+AIN à 2,9 V, échantillonnage  47.5 cycles ( 1.12 us) : erreur  -21.2 mV avec le courant, -0.00 mV seule
+AIN à 2,9 V, échantillonnage  92.5 cycles ( 2.18 us) : erreur  -13.3 mV avec le courant,  0.00 mV seule
+AIN à 2,9 V, échantillonnage 247.5 cycles ( 5.82 us) : erreur   -2.6 mV avec le courant (trop long : interrompue à chaque période),  0.00 mV seule
+AIN à 2,9 V, échantillonnage 640.5 cycles (15.07 us) : erreur   -0.0 mV avec le courant (trop long : interrompue à chaque période),  0.00 mV seule
+Tension d'entrée, qui reste sur l'ADC1 après le courant, 92,5 cycles
+3.3 V : +66 mV ; 4 V : +60 mV ; 5 V : +52 mV ; 12 V : -3 mV ; 18 V : -50 mV ; 20 V : -66 mV
+après étalonnage à 4 et 18 V : 0.0 mV au plus

@@ -75,7 +75,7 @@ def regulation():
     R = lire("regulation.csv"); fig, axs = plt.subplots(2, 2, figsize=(10, 5.4), sharex=True, sharey=True); fig.subplots_adjust(hspace=.32, wspace=.08, top=.8)
     for ax, (n, c) in zip(axs.flat, (("3.3 à 12 V, sortie 5 V 0.3 A", 5), ("5 à 12 V, sortie 5 V 1 A", 5), ("12 à 5 V, sortie 5 V 0.8 A", 5), ("12 à 20 V, sortie 12 V 0.8 A", 12))):
         d = [(float(r["t_ms"]), (float(r["sortie_v"])/c-1)*100) for r in R if r["cas"] == n]; assert d, n; ax.axhspan(-5, 5, color="#f3f3f3", zorder=0); ax.plot(*zip(*d), color=C[0], lw=1.4); ax.set_ylim(-6, 6); ax.set_xlim(-1, 8)
-        ax.text(0, 1.04, "Entrée de "+n.replace(".", ",").replace(" 0,", ", 0,").replace(" 1 A", ", 1 A"), transform=ax.transAxes, fontweight="bold"); m = max(d, key=lambda x: abs(x[1])); ax.annotate(f"{m[1]:+.1f} %".replace(".", ","), m, (8, 0), textcoords="offset points", va="center", fontweight="bold")
+        ax.text(0, 1.04, "Entrée de "+n.replace(".", ",").replace(" 0,", ", 0,").replace(" 1 A", ", 1 A"), transform=ax.transAxes, fontweight="bold"); m = max(d, key=lambda x: abs(x[1])); ax.annotate(f"{m[1]:+.1f} %".replace(".", ","), m, (4, 9 if m[1] > 0 else -11), textcoords="offset points", va="center", fontweight="bold")
     for ax in axs[1]: ax.set_xlabel("temps après le saut (ms)")
     for ax in axs[:, 0]: ax.set_ylabel("écart de la sortie (%)")
     fig.text(.125, .95, "La sortie reste à moins de 4 % de la consigne quand l'entrée saute", fontsize=13, fontweight="bold"); fig.text(.125, .905, "Entrée changée en 10 µs ; calcul du G474 simulé période par période, avec son retard et une mesure de courant intermittente. Bande grise : ±5 %", color=GRIS, fontsize=9.5); garde(fig, "regulation")
@@ -87,7 +87,7 @@ def court():
     ax.set_xlim(-10, 100); ax.set_ylim(0, 52); ax.set_xlabel("temps après le court-circuit (µs)"); ax.set_ylabel("courant dans la bobine (A)")
     titre(ax, "Les alarmes coupent un court-circuit avant que la bobine s'emballe", "Pire des neuf points : 18 V vers 20 V, 0,7 A, sortie court-circuitée à t = 0 ; Q301 est donné pour 27 A en impulsion"); garde(fig, "court_circuit")
 def condensateurs():
-    L = lire("condensateurs_trace.csv"); fig, ax = plt.subplots(figsize=(9, 4)); fig.subplots_adjust(top=.84); ax.axhspan(4.5, 5.5, color="#f2f2f2", zorder=0); ax.text(-.95, 5.53, "± 10 %", color=GRIS, fontsize=9)
+    L = lire("condensateurs_trace.csv"); fig, ax = plt.subplots(figsize=(9, 4)); fig.subplots_adjust(top=.84); ax.axhspan(4.5, 5.5, color="#f2f2f2", zorder=0); ax.text(4.05, 5.5, "± 10 %", color=GRIS, fontsize=9, va="center")
     for n, t, c, w in (("Sortie oubliée", "oublié", C[1], 1.2), ("Sortie 220 µF, 2 Ω (sec)", "sec, 2 Ω", C[2], 1.6), ("Prévu : 220 µF, 0,15 Ω", "prévu, 0,15 Ω", C[0], 2)):
         d = np.array([(float(r["t_ms"]), float(r["sortie_v"])) for r in L if r["condensateurs"] == n and float(r["t_ms"]) <= 4]); ax.plot(*d.T, color=c, lw=w, label=t); print(n, d[:, 1].min(), d[:, 1].max())
     ax.set_xlim(-1, 4); ax.set_xlabel("temps après le saut (ms)"); ax.set_ylabel("tension de sortie (V)"); ax.legend(title="C364", ncols=3, frameon=False, loc="lower center", bbox_to_anchor=(.5, -.36))

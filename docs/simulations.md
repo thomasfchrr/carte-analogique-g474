@@ -116,21 +116,23 @@ Le calcul du G474 est simulé période par période : mesures sur 12 bits, une p
 
 | Saut d'entrée | Sortie | Écart maximal | Retour à 1 % | Ondulation ensuite | Courant lu |
 |---|---|---|---|---|---|
-| 3,3 vers 5 V | 5 V, 0,3 A | 1,9 % | 1,2 ms | 51 mV | 40 % |
-| 5 vers 3,3 V | 5 V, 0,3 A | 1,4 % | 1,4 ms | 6 mV | 58 % |
-| 3,3 vers 5 V | 5 V, 0,03 A | 2,4 % | 2,6 ms | 46 mV | 63 % |
-| 3,3 vers 12 V | 5 V, 0,3 A | 3,1 % | 1,7 ms | 4 mV | 99 % |
-| 5 vers 12 V | 5 V, 1 A | 3,1 % | 0,8 ms | 16 mV | 59 % |
-| 12 vers 5 V | 5 V, 0,8 A | 2,8 % | 3,3 ms | 50 mV | 42 % |
+| 3,3 vers 5 V | 5 V, 0,3 A | 1,2 % | 0,4 ms | 45 mV | 40 % |
+| 5 vers 3,3 V | 5 V, 0,3 A | 0,8 % | aussitôt | 7 mV | 58 % |
+| 3,3 vers 5 V | 5 V, 0,03 A | 2,4 % | 2,2 ms | 39 mV | 64 % |
+| 3,3 vers 12 V | 5 V, 0,3 A | 3,7 % | 1,0 ms | 3 mV | 99 % |
+| 5 vers 12 V | 5 V, 1 A | 3,1 % | 0,1 ms | 13 mV | 59 % |
+| 12 vers 5 V | 5 V, 0,8 A | 2,0 % | 3,3 ms | 44 mV | 42 % |
 | 12 vers 20 V | 5 V, 1 A | 1,1 % | aussitôt | 22 mV | 100 % |
-| 12 vers 20 V | 12 V, 0,8 A | 1,0 % | 18 ms | 196 mV | 1 % |
-| 20 vers 12 V | 12 V, 0,8 A | 1,4 % | 13 ms | 0 mV | 1 % |
-| 12 vers 5 V | 20 V, 0,2 A | 0,7 % | aussitôt | 9 mV | 100 % |
-| 5 vers 12 V | 20 V, 0,2 A | 1,3 % | 0,9 ms | 3 mV | 100 % |
+| 12 vers 20 V | 12 V, 0,8 A | 0,9 % | aussitôt | 193 mV | 1 % |
+| 20 vers 12 V | 12 V, 0,8 A | 1,0 % | aussitôt | 108 mV | 1 % |
+| 12 vers 5 V | 20 V, 0,2 A | 0,4 % | aussitôt | 8 mV | 100 % |
+| 5 vers 12 V | 20 V, 0,2 A | 1,0 % | aussitôt | 3 mV | 100 % |
 
 **Essayé puis écarté :** forcer une lecture du courant toutes les 5 ou 20 périodes. Le retour est plus rapide dans les cas à 1 %, mais le convertisseur change de mode sans arrêt et l'ondulation monte jusqu'à 220 mV.
 
-Stabilité : la boucle supporte un condensateur de 30 à 500 mΩ de résistance interne, et trois fois le retard prévu (`regulation.py`).
+**Vitesse de la boucle de tension : 2,2 kHz.** La première version, à 1,5 kHz, laissait la sortie creuser deux fois plus quand on branche une charge (0,57 V au lieu de 0,31 V à 5 V). À 3 kHz le creux diminue encore, mais un condensateur de sortie petit et usé fait osciller la carte. 2,2 kHz est le compromis.
+
+Marge vérifiée sur les 22 cas : retard doublé ou triplé, condensateur de sortie de 47 à 470 µF, résistance interne de 30 mΩ. À 500 mΩ, un seul saut dépasse 10 % (3,3 vers 12 V).
 
 ### À vide, ou charge débranchée
 
@@ -144,14 +146,14 @@ Stabilité : la boucle supporte un condensateur de 30 à 500 mΩ de résistance 
 |---|---|---|---|---|
 | 5 V, 12 vers 20 V | à vide | 5,09 V | 5,06 V | 5,06 V |
 | 5 V, 3,3 vers 5 V | à vide | 5,12 V | 5,09 V | 5,09 V |
-| 12 V, 12 vers 20 V | à vide | 12,39 V | 12,23 V | 12,31 V |
+| 12 V, 12 vers 20 V | à vide | 12,37 V | 12,23 V | 12,30 V |
 | 20 V, 5 vers 12 V | à vide | 20,58 V | 20,54 V | 20,54 V |
 | 5 V, 12 V | 1 A puis à vide | 5,18 V | 5,05 V | 5,10 V |
-| 12 V, 12 V | 0,8 A puis à vide | 12,36 V | 12,07 V | 12,32 V |
-| 20 V, 5 V | 0,3 A puis à vide | 20,60 V | 20,03 V | 20,56 V |
-| 5 V, 12 V | à vide puis 1 A | 5,01 V | 4,66 V | 5,00 V |
-| 12 V, 12 V | à vide puis 0,8 A | 12,15 V | 11,42 V | 12,00 V |
-| 20 V, 5 V | à vide puis 0,3 A | 20,55 V | 19,64 V | 20,00 V |
+| 12 V, 12 V | 0,8 A puis à vide | 12,28 V | 12,07 V | 12,28 V |
+| 20 V, 5 V | 0,3 A puis à vide | 20,61 V | 20,03 V | 20,57 V |
+| 5 V, 12 V | à vide puis 1 A | 5,01 V | 4,76 V | 5,00 V |
+| 12 V, 12 V | à vide puis 0,8 A | 12,15 V | 11,58 V | 12,00 V |
+| 20 V, 5 V | à vide puis 0,3 A | 20,55 V | 19,69 V | 20,00 V |
 
 ### Charge branchée ou débranchée d'un coup
 
@@ -159,20 +161,20 @@ Stabilité : la boucle supporte un condensateur de 30 à 500 mΩ de résistance 
 
 | Sortie | Creux en branchant | Pointe en débranchant | COMP3 coupe au plus tôt à |
 |---|---|---|---|
-| 1,8 V | **0,42 V, soit 23 %** | 0,16 V | 2,14 V |
-| 3,3 V | 0,51 V, soit 16 % | 0,18 V | 3,64 V |
-| 5 V | 0,57 V, soit 11 % | 0,19 V | 5,59 V |
-| 12 V | 0,67 V, soit 6 % | 0,38 V | 13,64 V |
-| 20 V | 0,84 V, soit 4 % | 0,61 V | 21,84 V |
+| 1,8 V | 0,28 V, soit 16 % | 0,16 V | 2,14 V |
+| 3,3 V | 0,32 V, soit 10 % | 0,18 V | 3,64 V |
+| 5 V | 0,31 V, soit 6 % | 0,19 V | 5,59 V |
+| 12 V | 0,48 V, soit 4 % | 0,38 V | 13,64 V |
+| 20 V | 0,75 V, soit 4 % | 0,61 V | 21,84 V |
 
 - **Ne pas alimenter un circuit numérique en 1,8 ou 3,3 V avec de fortes variations de courant** : le creux peut le redémarrer. Ajouter 470 µF chez lui, ou un petit régulateur.
 - COMP3 ne coupe jamais à tort, même décalé de 0,16 V au pire.
-- Un zéro de courant faux de 0,3 A aggrave le creux jusqu'à 15 %. À 3,3 V en entrée et pleine charge, la sortie peut alors rester à 4,4 V au lieu de 5 V. D'où le relevé du zéro à chaque arrêt.
+- Un zéro de courant faux de 0,3 A aggrave le creux : 12 % à 5 V, au lieu de 6 %. À 3,3 V en entrée et pleine charge, la sortie peut alors rester à 4,4 V au lieu de 5 V. D'où le relevé du zéro à chaque arrêt.
 - Au transistor près ([données](../simulation/donnees/pause.txt), `pause.py`), la reprise après 1 ms d'arrêt reste sans danger : 12 cas, dont les transistors aux seuils les plus bas. La plus forte hausse va de 0,9 à 1,4 A.
 
 ### Démarrage et alimentation trop faible
 
-[Données complètes](../simulation/donnees/demarrage.txt), 21 démarrages et 16 essais avec une alimentation faible (`demarrage.py`).
+[Données complètes](../simulation/donnees/demarrage.txt), 21 démarrages et 21 essais avec une alimentation faible (`demarrage.py`).
 
 - **Démarrage à 0,5 V/ms :** 3,3 % de dépassement au plus, de 3,3 à 20 V en entrée et de 1,8 à 20 V en sortie, à vide ou à 0,2 A. Même résultat si la sortie est déjà chargée. Bobine à 1,8 A au plus.
 - **Alimentation de laboratoire limitée trop bas :** quand la charge demande plus que la limite, l'entrée s'écroule.
@@ -183,7 +185,7 @@ Stabilité : la boucle supporte un condensateur de 30 à 500 mΩ de résistance 
 | 12 V | 0,3 A | 5 V, 1 A | bloquée à 0,1 V | revient à 12 V, puis nouvel essai |
 | 20 V | 0,2 A | 5 V, 1 A | bloquée à 0,1 V | revient à 20 V, puis nouvel essai |
 
-Avec l'arrêt, la carte réessaie toute seule et repart dès que la charge redevient raisonnable. Le seuil ne gêne pas l'usage normal : 12 baisses volontaires de l'entrée (jusqu'à 20 vers 5 V et 12 vers 3,3 V) passent sans coupure, et une entrée de 3,3 V chargée au maximum descend à 2,44 V : elle tient, mais sans marge. Depuis 3,3 V, rester un peu sous le courant maximal.
+Avec l'arrêt, la carte réessaie toute seule. Si on retire la surcharge, elle repart sans aide : 5 cas simulés sur 5. Le seuil ne gêne pas l'usage normal : 12 baisses volontaires de l'entrée (jusqu'à 20 vers 5 V et 12 vers 3,3 V) passent sans coupure, et une entrée de 3,3 V chargée au maximum descend à 2,44 V : elle tient, mais sans marge. Depuis 3,3 V, rester un peu sous le courant maximal.
 
 ### Deux voies sur un même ADC
 
@@ -205,20 +207,20 @@ C353 et C364 viennent de ton stock. Le programme, lui, croit toujours qu'ils fon
 
 | Condensateur | Écart maximal | Ondulation maximale | Sauts d'entrée hors limites |
 |---|---|---|---|
-| Prévu : 220 µF, 0,15 Ω | 3,1 % | 1,6 % | 0 sur 12 |
-| Sortie 220 µF, 0,03 Ω | 3,0 % | 1,9 % | 0 sur 12 |
-| Sortie 220 µF, 0,5 Ω | 7,0 % | 1,6 % | 0 sur 12 |
-| Sortie 220 µF, 1 Ω | 12,0 % | 16,8 % | 1 sur 12 |
-| Sortie 220 µF, 2 Ω (sec) | 15,5 % | 20,7 % | 5 sur 12 |
-| Sortie 220 µF, 5 Ω (très sec) | 19,2 % | 23,9 % | 7 sur 12 |
-| Sortie oubliée | 21,6 % | 28,8 % | 11 sur 12 |
-| Sortie 47 µF | 5,4 % | 2,6 % | 0 sur 12 |
-| Sortie 100 µF | 4,0 % | 1,9 % | 0 sur 12 |
-| Sortie 470 µF | 2,9 % | 1,6 % | 0 sur 12 |
-| Sortie 1000 µF | 2,7 % | 1,6 % | 0 sur 12 |
-| Entrée 220 µF, 5 Ω (très sec) | 7,1 % | 2,1 % | 0 sur 12 |
-| Entrée oubliée | 7,4 % | 2,1 % | 0 sur 12 |
-| Les deux oubliés | 36,8 % | 27,6 % | 11 sur 12 |
+| Prévu : 220 µF, 0,15 Ω | 3,7 % | 1,6 % | 0 sur 12 |
+| Sortie 220 µF, 0,03 Ω | 2,6 % | 1,8 % | 0 sur 12 |
+| Sortie 220 µF, 0,5 Ω | 7,4 % | 1,6 % | 0 sur 12 |
+| Sortie 220 µF, 1 Ω | 12,5 % | 16,5 % | 3 sur 12 |
+| Sortie 220 µF, 2 Ω (sec) | 16,4 % | 21,0 % | 8 sur 12 |
+| Sortie 220 µF, 5 Ω (très sec) | 19,2 % | 23,7 % | 9 sur 12 |
+| Sortie oubliée | 21,1 % | 28,7 % | 11 sur 12 |
+| Sortie 47 µF | 5,0 % | 2,0 % | 0 sur 12 |
+| Sortie 100 µF | 4,7 % | 1,8 % | 0 sur 12 |
+| Sortie 470 µF | 3,3 % | 1,5 % | 0 sur 12 |
+| Sortie 1000 µF | 3,1 % | 1,4 % | 0 sur 12 |
+| Entrée 220 µF, 5 Ω (très sec) | 7,1 % | 1,7 % | 0 sur 12 |
+| Entrée oubliée | 7,3 % | 1,7 % | 0 sur 12 |
+| Les deux oubliés | 38,9 % | 27,6 % | 11 sur 12 |
 
 - **En sortie, C364 est indispensable** : de 47 à 1000 µF, et 0,5 Ω de résistance interne au plus. Un vieux condensateur sec dépasse souvent 1 Ω : la sortie oscille.
 - **En entrée, C353 est peu critique** : même oublié, la régulation tient.
