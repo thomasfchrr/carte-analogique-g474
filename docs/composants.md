@@ -47,7 +47,7 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | Références | Valeur | Pièce (LCSC) | Prix | Pourquoi |
 |---|---|---|---|---|
 | FB101 | 600 Ω | GZ1608D601TF (C1002) | 0,011 $ | Sépare le 3,3 V analogique du 3,3 V numérique, comme le demande le guide ST AN5093. La valeur est notre choix : 600 Ω à 100 MHz, chute négligeable à quelques mA. |
-| L301 | 22 µH, 5 A | à fournir |  | **En stock** : récupérée sur une carte de moniteur, marquée « 220 », 12 x 12 mm, à souder à la main. Montée par JLCPCB, une bobine ajouterait 4,15 € pour cinq cartes, dont 2,90 € de frais fixes. 22 µH à 200 kHz donnent 1 A d'ondulation au pire cas. **Saturation inconnue**, 3 A nécessaires : premiers essais avec la limite de courant à 3 A. |
+| L301 | 22 µH | à fournir |  | **En stock** : récupérée sur une carte de moniteur, marquée « 220 », 12 x 12 mm, à souder à la main. Montée par JLCPCB, une bobine ajouterait 4,15 € pour cinq cartes, dont 2,90 € de frais fixes. 22 µH à 200 kHz donnent 1 A d'ondulation au pire cas. **Saturation inconnue**, 3 A nécessaires : premiers essais avec la limite de courant à 3 A. |
 | FB501 | 600 Ω, 500 mA | GZ2012D601TF (C1017) | 0,015 $ | Filtre de sortie du haut-parleur : arrête les fronts du classe D avant les fils. 500 mA pour 210 mA de crête. |
 
 ## Quartz

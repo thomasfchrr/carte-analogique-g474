@@ -16,7 +16,7 @@ Les calculs sont des estimations. Ils négligent certains effets, comme la rési
 Grandeur & Valeur & Source \\
 \midrule
 Fréquence de découpage $f$ & \SI{200}{\kilo\hertz}, soit $T = \SI{5}{\micro\second}$ & Documentation, schéma (commandes HRTIM) \\
-Bobine $L$ & \SI{22}{\micro\henry}, saturation \SI{5}{\ampere} & Composant L301, FXL1040-220 \\
+Bobine $L$ & \SI{22}{\micro\henry}, saturation inconnue (\SI{3}{\ampere} au moins exigés) & Composant L301, pièce de récupération de \SI{12}{} x \SI{12}{\milli\meter} \\
 Shunt $R_{\mathrm{sh}}$ & \SI{10}{\milli\ohm} & Composant R350 \\
 Gain de l'amplificateur de courant & 20 ($R_{f} = \SI{20}{\kilo\ohm}$, $R_{g} = \SI{1}{\kilo\ohm}$) & Composants R355, R354 \\
 Référence de l'ADC $V_{\mathrm{ref}}$ & \SI{2,9}{\volt} & Référence interne du G474 \\
@@ -105,7 +105,7 @@ Bobine $L$ & Ondulation $\Delta I$ \\
 \end{tabular}
 \end{table}
 
-\textbf{Choix de \SI{22}{\micro\henry}.} Une bobine de \SI{10}{\micro\henry} produit une ondulation de presque \SI{2}{\ampere} ; avec la limite de \SI{2}{\ampere} en moyenne, la crête atteindrait près de \SI{3}{\ampere}, trop près de la saturation. Une bobine de \SI{47}{\micro\henry} réduit l'ondulation, mais devient plus grosse et plus lente à répondre. Le choix de \SI{22}{\micro\henry} avec \SI{200}{\kilo\hertz} donne une ondulation de \SI{1,1}{\ampere} au pire cas, et reste compatible avec une bobine courante. La documentation indique qu'aucune bobine sans frais au-dessus de \SI{10}{\micro\henry} ne tient \SI{2}{\ampere} ; ce point relève du catalogue du fabricant et n'a pas été vérifié ici.
+\textbf{Choix de \SI{22}{\micro\henry}.} Une bobine de \SI{10}{\micro\henry} produit une ondulation de presque \SI{2}{\ampere} ; avec la limite de \SI{2}{\ampere} en moyenne, la crête atteindrait près de \SI{3}{\ampere}, trop près de la saturation. Une bobine de \SI{47}{\micro\henry} réduit l'ondulation, mais devient plus grosse et plus lente à répondre. Le choix de \SI{22}{\micro\henry} avec \SI{200}{\kilo\hertz} donne une ondulation de \SI{1,1}{\ampere} au pire cas, et reste compatible avec une bobine courante. En version 1.1, la bobine était une FXL1040, avec frais chez le fabricant. En version 1.2, c'est une bobine de récupération prise dans le stock : sa saturation n'est pas connue (voir plus bas).
 
 \section{Courant de crête et saturation}
 \label{sec:crete}
@@ -143,7 +143,7 @@ Entrée & Sortie & $\Iout$ & $m$ & $\eta$ & Mode & $I_{L,\mathrm{moy}}$ & $\Delt
 
 Le calcul et la documentation concordent à \SI{0,1}{\ampere} près pour neuf cas sur dix. Le dixième, \SI{20}{\volt} vers \SI{20}{\volt} en mixte, s'explique par l'ondulation : à $m = 1$, les deux bras ont la même durée de conduction, et le modèle idéal annule l'ondulation. Avec $\dB \approx 0{,}66$, le courant moyen vaut environ \SI{1,5}{\ampere} ; la crête simulée de \SI{2,09}{\ampere} y ajoute une demi-ondulation d'environ \SI{0,6}{\ampere}, créée par les temps morts et la compensation de la loi de commande. Le calcul idéal ne la voit pas : la valeur retenue est celle de la simulation.
 
-\textbf{Saturation.} La bobine sature vers \SI{5}{\ampere}. Avec la limite de \SI{2}{\ampere} en moyenne et une ondulation de \SI{1,1}{\ampere} au pire cas, la crête atteint environ \SI{2,6}{\ampere}, soit la moitié de la saturation.
+\textbf{Saturation.} La saturation de la bobine de récupération n'est pas connue. Avec la limite de \SI{2}{\ampere} en moyenne et une ondulation de \SI{1,1}{\ampere} au pire cas, la crête atteint environ \SI{2,6}{\ampere}. La bobine doit donc tenir au moins \SI{3}{\ampere} : ce point reste à mesurer avant la commande.
 
 \section{Condensateurs d'entrée et de sortie}
 \label{sec:condensateurs}

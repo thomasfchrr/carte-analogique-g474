@@ -5387,14 +5387,14 @@
 		(dnp no)
 		(uuid "7678ff04-3992-517d-bad6-b1e585eed569")
 		(property "Reference" "L301"
-			(at 139.065 65.786 90)
+			(at 140.97 65.786 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "22u 5A"
+		(property "Value" "22u"
 			(at 146.685 65.786 90)
 			(effects
 				(font

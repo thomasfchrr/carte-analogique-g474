@@ -104,7 +104,7 @@ Une carte Nucleo offre un débogueur intégré, qui permet de programmer et de d
 \item Un STM32F103CBT6 : \SI{128}{\kibi\byte} de mémoire, ce qui suffit au firmware officiel de DAPLink. Un STM32F103C8T6 n'en a que \SI{64}{\kibi\byte}.
 \item Un quartz de \SI{8}{\mega\hertz}, multiplié par la PLL pour donner \SI{72}{\mega\hertz}.
 \item Une résistance de \SI{1,5}{\kilo\ohm} sur D+, commandée par une broche : le PC voit la sonde se débrancher sans que le câble soit touché.
-\item Deux connecteurs de secours : J202 pour la première programmation du F103, J203 pour une sonde externe.
+\item Deux connexions de secours : J202 pour la première programmation du F103, et J203, quatre pastilles nues, pour une sonde externe sur le G474.
 \item Une liaison série reliée à l'USART1 du G474 (broches PE0 et PE1).
 \end{itemize}
 
@@ -220,7 +220,7 @@ Le convertisseur ne peut être régulé que si le programme connaît la tension 
 \item Un shunt de \SI{10}{\milli\ohm} côté masse, avec des prises Kelvin : deux ponts de cuivre prennent la tension directement sur les pastilles du shunt.
 \item Un amplificateur interne du G474 (OPAMP1), de gain 20, réglé par deux résistances de \SI{1}{\kilo\ohm} et \SI{20}{\kilo\ohm}.
 \item La référence interne de \SI{2,9}{\volt} (VREFBUF) du G474, sans puce de référence supplémentaire.
-\item Deux entrées de mesure externes, AIN1 et AIN2, chacune sur un convertisseur différent, protégées par \SI{10}{\kilo\ohm} et des diodes.
+\item Deux entrées de mesure externes, AIN1 et AIN2, protégées par \SI{10}{\kilo\ohm} et des diodes. AIN1 (PE8) va sur le convertisseur ADC4 et n'a pas d'amplificateur interne. AIN2 (PB0) va sur ADC3 et peut passer par l'amplificateur interne OPAMP3.
 \end{itemize}
 
 \subsection{Principe}
@@ -249,7 +249,7 @@ Les deux entrées de mesure, AIN1 et AIN2, acceptent \SI{0}{} à \SI{2,9}{\volt}
 
 \begin{itemize}
 \item \textbf{Écran OLED.} Un module SSD1306 se connecte par une barrette femelle, en I2C, avec les signaux dans l'ordre GND, VCC, SCL, SDA. Certains modules inversent les deux premiers : il faut vérifier l'ordre marqué sur le module avant de le brancher.
-\item \textbf{Encodeur.} Un encodeur EC11 avec un poussoir. Les deux voies de rotation sont lues par le compteur en quadrature du G474 (TIM4), ce qui annule les rebonds d'une voie. Le poussoir est sur une broche séparée.
+\item \textbf{Encodeur.} Un encodeur EC11 avec un poussoir. Les deux voies de rotation sont lues par le compteur en quadrature du G474 (TIM3, sur PE2 et PE3), ce qui annule les rebonds d'une voie. Le poussoir est sur une broche séparée.
 \item \textbf{Boutons.} RST, BOOT et USER. Un condensateur de \SI{100}{\nano\farad} sur RST et sur USER transforme les rebonds en un seul front.
 \item \textbf{LED.} Cinq LED : 3V3 (alimentation présente), LED1 et LED2 (libres), DAP (sonde connectée) et ACT (activité de la sonde).
 \item \textbf{Flash.} Une mémoire W25Q64JV de \SI{8}{\mebi\byte}, reliée en Quad-SPI sur six broches (PE10 à PE15). Elle permet d'enregistrer des sons ou des mesures.

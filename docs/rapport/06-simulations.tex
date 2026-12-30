@@ -67,7 +67,7 @@ Une case vide signifie un courant au-delà du permis, ou un point que le calcul 
 
 \section{Domaine d'emploi}
 
-La limite de sortie vient de l'entrée : \SI{1,8}{\ampere} au plus, pour rester sous le seuil le plus bas du fusible. En continu, il faut viser \SI{1,5}{\ampere} à l'entrée (voir la section sur la température). La figure~\ref{fig:domaine} montre les points limites. La bobine sature vers \SI{5}{\ampere} : la marge est large. Le tableau~\ref{tab:domaine} du chapitre~\ref{chap:calculs} compare la crête de bobine à la valeur de la simulation.
+La limite de sortie vient de l'entrée : \SI{1,8}{\ampere} au plus, pour rester sous le seuil le plus bas du fusible. En continu, il faut viser \SI{1,5}{\ampere} à l'entrée (voir la section sur la température). La figure~\ref{fig:domaine} montre les points limites. La saturation de la bobine de récupération n'est pas connue : il lui faut au moins \SI{3}{\ampere}. Le tableau~\ref{tab:domaine} du chapitre~\ref{chap:calculs} compare la crête de bobine à la valeur de la simulation.
 
 \begin{figure}[htbp]
 \centering
@@ -104,7 +104,7 @@ Conversion & Seuils au plus bas & Seuils bas, puce à \SI{125}{\celsius} & Typiq
 
 \begin{itemize}
 \item \textbf{Broche faible du G474} (\SI{65}{\ohm}, limite de la fiche) : \SI{20}{\volt} vers \SI{5}{\volt} perd encore 3 points.
-\item \textbf{Inductance des boucles rapides} de \SI{1,5}{} à \SI{6}{\nano\henry} : rendement inchangé. Les pointes atteignent \SI{21}{} à \SI{22}{\volt} sur les transistors, donnés pour \SI{30}{\volt}.
+\item \textbf{Inductance des boucles rapides} de \SI{1,5}{} à \SI{6}{\nano\henry} : rendement inchangé. Les pointes atteignent \SI{21}{} à \SI{22}{\volt} sur les transistors, donnés pour \SI{30}{\volt}. Avec le routage de la version 1.2, le pire pic simulé atteint \SI{21,7}{\volt}.
 \end{itemize}
 
 \section{Résistance de grille des transistors du bas}
@@ -419,7 +419,7 @@ Le dernier cas demande un court-circuit sur la carte elle-même, entre le fusibl
 \label{fig:courtcircuit}
 \end{figure}
 
-Le convertisseur est en marche derrière le fusible, la bobine sature à \SI{5,5}{\ampere}, et la sortie est court-circuitée juste après une mesure (le pire instant). Le tableau~\ref{tab:courtcircuit} donne la pointe de courant dans Q301.
+Le convertisseur est en marche derrière le fusible, la bobine est modélisée comme saturant à \SI{5,5}{\ampere} (saturation réelle inconnue), et la sortie est court-circuitée juste après une mesure (le pire instant). Le tableau~\ref{tab:courtcircuit} donne la pointe de courant dans Q301.
 
 \begin{table}[htbp]
 \centering
@@ -571,28 +571,29 @@ Entrée AIN & \SI{2,8}{\volt} & $\pm$\,\SI{25}{\milli\volt}, 0,9 \% & $\pm$\,\SI
 
 \begin{table}[htbp]
 \centering
-\caption{Températures simulées, air immobile à \SI{25}{\celsius}}
+\caption{Températures simulées en version 1.2, air immobile à \SI{25}{\celsius}}
 \label{tab:temperature}
 \small
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.4cm}X}
 \toprule
 Cas & Cuivre le plus chaud & Transistor le plus chaud & Moyenne de la carte \\
 \midrule
-\SI{12}{\volt} vers \SI{5}{\volt}, \SI{1}{\ampere} & \SI{64}{\celsius} (régulateur \SI{3,3}{\volt}) & Q301 et Q302, \SI{58}{\celsius} & \SI{35}{\celsius} \\
-\SI{20}{\volt} vers \SI{5}{\volt}, \SI{1}{\ampere} & \SI{64}{\celsius} (régulateur \SI{3,3}{\volt}) & Q301, \SI{70}{\celsius} & \SI{35}{\celsius} \\
-\SI{12}{\volt} vers \SI{18}{\volt}, \SI{1}{\ampere} & \SI{92}{\celsius} (shunts du fusible) & Q304, \SI{115}{\celsius} & \SI{46}{\celsius} \\
-\SI{5}{\volt} vers \SI{20}{\volt}, \SI{0,35}{\ampere} & \SI{103}{\celsius} (shunts du fusible) & Q304, \SI{136}{\celsius} & \SI{48}{\celsius} \\
+\SI{12}{\volt} vers \SI{5}{\volt}, \SI{1}{\ampere} & \SI{55}{\celsius} (régulateur \SI{3,3}{\volt}) & Q301, \SI{57}{\celsius} & \SI{34}{\celsius} \\
+\SI{20}{\volt} vers \SI{5}{\volt}, \SI{1}{\ampere} & \SI{55}{\celsius} (régulateur \SI{3,3}{\volt}) & Q301, \SI{70}{\celsius} & \SI{34}{\celsius} \\
+\SI{12}{\volt} vers \SI{18}{\volt}, \SI{1}{\ampere} & \SI{78}{\celsius} (Q306, à l'entrée) & Q304, \SI{109}{\celsius} & \SI{43}{\celsius} \\
+\SI{5}{\volt} vers \SI{20}{\volt}, \SI{0,35}{\ampere} & \SI{86}{\celsius} (Q306, à l'entrée) & Q304, \SI{129}{\celsius} & \SI{45}{\celsius} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{itemize}
 \item La température d'une puce est celle de sa pastille, plus ses pertes multipliées par \SI{80}{\kelvin\per\watt}, valeur maximale de la fiche.
-\item \textbf{Dans un boîtier à \SI{40}{\celsius}}, ajouter \SI{15}{\celsius} : le cas de \SI{5}{} vers \SI{20}{\volt} atteint alors la limite de \SI{150}{\celsius}.
+\item \textbf{Calcul refait en version 1.2 :} \SI{7}{\celsius} de moins sur Q304 et \SI{9}{\celsius} de moins sur le régulateur que dans la version 1.1, grâce aux plans de cuivre plus larges. Refait après le changement d'empreinte de la bobine : \SI{1}{\celsius} d'écart au plus. Pertes des transistors reprises de la version 1.1.
+\item \textbf{Dans un boîtier à \SI{40}{\celsius}}, ajouter \SI{15}{\celsius} : le cas de \SI{5}{} vers \SI{20}{\volt} atteint alors environ \SI{145}{\celsius}, tout près de la limite de \SI{150}{\celsius}.
 \item \textbf{Courant d'entrée conseillé :} \SI{1,5}{\ampere} en continu, \SI{1,8}{\ampere} pendant quelques secondes. De \SI{5}{} vers \SI{20}{\volt}, \SI{1,5}{\ampere} à l'entrée donnent \SI{0,29}{\ampere} en sortie et Q304 vers \SI{120}{\celsius}.
 \item \textbf{Les shunts du fusible} perdent \SI{0,34}{\watt} chacun à \SI{1,85}{\ampere}, pour \SI{1}{\watt} admis.
 \item \textbf{Limite du calcul :} la chaleur des deux processeurs (\SI{0,5}{\watt}) est étalée sur toute la carte, et celle du régulateur est concentrée sur sa patte de sortie, donc surestimée.
-\item \textbf{Chute dans la masse :} \SI{0,8}{\milli\volt} au plus entre deux points de la carte.
+\item \textbf{Chute dans la masse :} \SI{0,5}{\milli\volt} au plus entre deux points de la carte. Via la plus chargée : \SI{0,64}{\ampere}.
 \end{itemize}
 
 \section{Limites des simulations}

@@ -2252,7 +2252,7 @@
 {
 "ref": "L301",
 "lid": "Device:L",
-"val": "22u 5A",
+"val": "22u",
 "fp": "carte:L_12x12mm_stock",
 "lcsc": "",
 "nets": {

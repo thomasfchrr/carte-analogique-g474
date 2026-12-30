@@ -29,9 +29,9 @@ Les contraintes sont de deux sortes. Les contraintes techniques découlent de la
 \item \textbf{Puissance.} Les transistors sont donnés pour \SI{30}{\volt}. La marge est faible à \SI{20}{\volt}, ce qui limite la tension d'entrée à \SI{20}{\volt} au bornier.
 \item \textbf{Commande.} La broche d'un microcontrôleur fournit peu de courant. Le montage doit donc tenir avec une commande directe en \SI{3,3}{\volt}.
 \item \textbf{Bruit.} Les mesures de tension se font au pas de \SI{5,5}{\milli\volt} ; le bruit du découpage à \SI{200}{\kilo\hertz} ne doit pas les fausser.
-\item \textbf{Coût.} Les pièces standard sont commandées sans frais chez le fabricant. Une exception est acceptée : la bobine.
-\item \textbf{Stock.} Une partie des pièces vient du stock de l'auteur : microcontrôleurs, régulateur, flash, prises USB, shunts et condensateurs électrolytiques.
-\item \textbf{Forme.} La carte mesure \SI{100}{\milli\meter} sur \SI{64}{\milli\meter}, avec quatre couches. Les blocs doivent être identifiables sur la carte et dans le schéma.
+\item \textbf{Coût.} Les pièces standard sont commandées sans frais chez le fabricant. Aucune pièce avec frais n'est retenue.
+\item \textbf{Stock.} Une partie des pièces vient du stock de l'auteur : microcontrôleurs, régulateur, flash, prises USB, shunts, condensateurs électrolytiques et bobine.
+\item \textbf{Forme.} La carte mesure \SI{100}{\milli\meter} sur \SI{74}{\milli\meter}, avec quatre couches. Rien n'est placé à moins de \SI{1}{\milli\meter} du bord. Les blocs doivent être identifiables sur la carte et dans le schéma.
 \end{itemize}
 
 \section{Tableau des exigences}
@@ -41,7 +41,7 @@ Le tableau~\ref{tab:exigences} résume les exigences. La dernière colonne indiq
 
 \begin{table}[htbp]
 \centering
-\caption{Exigences de la version 1.1}
+\caption{Exigences de la version 1.2}
 \label{tab:exigences}
 \small
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X}
@@ -63,7 +63,7 @@ E12 & Programmation sans sonde externe & Par le débogueur intégré ou par le p
 E13 & Audio & Micro I2S, classe D, haut-parleur de 8 \si{\ohm} & Chap.~\ref{chap:simulations} \\
 E14 & Interface & Écran OLED, encodeur, trois boutons & Chap.~\ref{chap:theorie} \\
 E15 & Mémoire & Flash Quad-SPI de \SI{8}{\mebi\byte} & Chap.~\ref{chap:theorie} \\
-E16 & Carte & \SI{100}{\milli\meter} $\times$ \SI{64}{\milli\meter}, 4 couches & Chap.~\ref{chap:routage} \\
+E16 & Carte & \SI{100}{\milli\meter} $\times$ \SI{74}{\milli\meter}, 4 couches & Chap.~\ref{chap:routage} \\
 E17 & Alimentation du 3,3 V & 255 mA au pire, moitié du régulateur & Chap.~\ref{chap:calculs}, section~\ref{sec:echauffement} \\
 \bottomrule
 \end{tabularx}

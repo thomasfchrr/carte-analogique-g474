@@ -10,7 +10,7 @@ Aucune carte n'a encore été fabriquée. Ce chapitre rassemble ce qui peut mal 
 \item \textbf{Plus de \SI{5,5}{\volt}} sur la broche \SI{5}{\volt} de la barrette d'extension : le régulateur \SI{3,3}{\volt} n'en supporte pas plus.
 \item \textbf{Une batterie branchée à l'envers sur la sortie :} l'écrêteur D312 la court-circuite. L'entrée, elle, est protégée contre l'inversion.
 \item \textbf{Inverser l'entrée à chaud.} La protection fonctionne si la carte était déchargée. Si les condensateurs sont encore à \SI{20}{\volt}, le transistor Q306 voit \SI{40}{\volt}.
-\item \textbf{Deux sondes à la fois :} rien sur J203 pendant que la sonde de la carte débogue.
+\item \textbf{Deux sondes à la fois :} rien sur J203 (quatre pastilles nues) pendant que la sonde de la carte débogue.
 \end{itemize}
 
 \section{Première mise sous tension}
@@ -61,7 +61,7 @@ Démarrage du processeur & un transistor de puissance s'ouvre seul & rappel sur 
 Programme bloqué & le timer continue seul avec le dernier réglage & surtension (COMP3) et surintensité (alarme de l'ADC) coupées sans programme & activer le chien de garde \\
 Court-circuit en sortie & jusqu'à \SI{53}{\ampere} dans Q301 et Q303, donnés pour \SI{27}{\ampere} & alarmes de l'ADC : \SI{10}{\ampere} au pire, coupure en \SI{5}{} à \SI{15}{\micro\second} & vérifier que l'alarme coupe avant de brancher une charge \\
 Court-circuit pendant l'ouverture du fusible & transistor Q307 à \SI{333}{\celsius} dans le pire cas simulé & rien & ne brancher la charge qu'après l'ouverture \\
-Fort courant longtemps en élévation & Q304 à \SI{136}{\celsius}, shunts à \SI{103}{\celsius} & limite d'entrée à \SI{1,8}{\ampere} & rester sous \SI{1,5}{\ampere} à l'entrée en continu \\
+Fort courant longtemps en élévation & Q304 à \SI{129}{\celsius} (calcul de la version 1.2), shunts de \SI{0,34}{\watt} chacun à \SI{1,85}{\ampere} & limite d'entrée à \SI{1,8}{\ampere} & rester sous \SI{1,5}{\ampere} à l'entrée en continu \\
 Sortie à vide, ou charge débranchée en marche & la sortie peut monter à la tension d'entrée & COMP3 coupe sans programme & programmer la règle de pause, régler COMP3 à \SI{1,15}{} fois la consigne \\
 Alimentation de laboratoire limitée trop bas & l'entrée s'écroule & rien sur la carte : c'est au programme de s'arrêter & programmer l'arrêt sous \SI{2,4}{\volt}, et l'afficher \\
 Grosse charge branchée d'un coup & la sortie creuse pendant environ \SI{1}{\milli\second} & \SI{220}{\micro\farad} en sortie, boucle à \SI{2,2}{\kilo\hertz} & pour un circuit sensible, ajouter \SI{470}{\micro\farad} chez lui \\

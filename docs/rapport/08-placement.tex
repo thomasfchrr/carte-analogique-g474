@@ -3,12 +3,12 @@
 
 Le placement décide de la longueur des pistes. Pour un convertisseur qui commute \SI{20}{\volt} en quelques nanosecondes, les boucles de courant doivent être courtes : une piste longue se comporte comme une inductance parasite, qui fait sonner les tensions de commutation. Les mesures, elles, doivent rester loin des fronts rapides.
 
-Le placement de la carte suit donc quelques principes, appliqués dans cet ordre.
+La version 1.2 a été placée pièce par pièce, en pensant au routage. En version 1.1, l'autorouteur montrait que 34 signaux du G474 partaient dos à leur destination. Les principes suivants ont guidé la version 1.2, dans cet ordre.
 
 \section{Principes}
 
 \begin{itemize}
-\item \textbf{Buck-boost en ligne.} L'entrée est à gauche, la bobine au centre, la sortie à droite. Le courant suit un chemin direct, sans retour.
+\item \textbf{Buck-boost en ligne.} L'entrée est à gauche, la bobine au centre, la sortie à droite. Le courant suit un chemin direct, sans retour. Les rectangles de cuivre ont été dessinés d'abord, et les pièces posées dessus ensuite.
 \item \textbf{Chaque petite pièce sur le trajet de son signal.} Une résistance de commande est proche de la grille qu'elle commande ; un condensateur de découplage est proche de la broche qu'il alimente.
 \item \textbf{Les diviseurs de mesure au pied du G474.} La partie sensible de la piste de mesure reste courte.
 \item \textbf{Chaque bloc dans son cadre.} Sur la carte, chaque bloc est entouré d'un cadre de sérigraphie, pour que la lecture soit directe.
@@ -16,22 +16,23 @@ Le placement de la carte suit donc quelques principes, appliqués dans cet ordre
 
 Le découpage en blocs du schéma, reproduit en annexe~\ref{fig:sch01}, se retrouve sur la carte : chaque bloc y a son cadre.
 
-
 \section{Placement du convertisseur}
 
-Les deux bras sont alignés sur la bobine. Chaque bras comporte deux transistors et leur étage de commande, avec les condensateurs de \SI{100}{\nano\farad} collés aux transistors. Ces condensateurs referment la boucle rapide du bras : la commutation ne passe plus par le shunt. Sur le modèle de la carte routée, les boucles rapides des deux bras mesurent \SI{12}{\milli\meter} et \SI{11}{\milli\meter}, et les boucles complètes \SI{26}{\milli\meter} et \SI{17}{\milli\meter}.
+Les deux bras sont alignés sur la bobine. Chaque bras comporte deux transistors et leur étage de commande, avec les condensateurs de \SI{100}{\nano\farad} collés aux transistors. Ces condensateurs referment la boucle rapide du bras : la commutation ne passe plus par le shunt. Sur la carte routée en version 1.2, l'inductance des boucles des bras A et B est calculée à \SI{6,2}{\nano\henry} et \SI{4,8}{\nano\henry}. En version 1.1, elle était de 4 à \SI{6}{\nano\henry}.
 
 Le shunt est placé côté masse, avec ses deux prises Kelvin qui prennent la tension directement sur ses pastilles. Les résistances de l'amplificateur sont au pied du G474. La chute dans le cuivre entre le shunt et l'amplificateur ne compte donc plus dans la mesure.
 
 \section{Placement du microcontrôleur}
 
-Le G474 occupe le centre de la carte. Ses condensateurs de découplage sont au plus près des broches d'alimentation. Les condensateurs du quartz de \SI{16}{\mega\hertz} sont placés entre le processeur et le quartz. Les pistes du quartz mesurent \SI{6}{\milli\meter} et \SI{4}{\milli\meter}, sans via.
+Le G474 est tourné d'un quart de tour par rapport à la version 1.1. L'extension et le débogage sont en bas, les commandes des transistors et l'USB à gauche, les mesures en haut, et le quartz et le micro à droite. Il réduit d'un tiers les croisements de signaux.
 
-Les pistes USB du G474 mesurent \SI{23}{\milli\meter} et \SI{26}{\milli\meter}.
+Ses condensateurs de découplage sont au plus près des broches d'alimentation. Les condensateurs du quartz de \SI{16}{\mega\hertz} sont placés entre le processeur et le quartz. Les pistes du quartz mesurent \SI{6}{\milli\meter} et \SI{4}{\milli\meter}, sans via.
+
+Les pistes USB du G474 forment une paire de \SI{42,0}{\milli\meter} et \SI{42,4}{\milli\meter}, posées côte à côte.
 
 \section{Placement du débogueur}
 
-Le STM32F103 est tourné pour que ses broches USB fassent face à la prise de la sonde. L'écran OLED se pose au-dessus du débogueur : ses composants bas occupent la place perdue.
+Le STM32F103 est tourné pour que ses broches USB fassent face à la prise de la sonde. L'écran OLED se pose au-dessus du débogueur : ses composants bas occupent la place perdue. Le régulateur \SI{3,3}{\volt} est placé entre les deux prises USB, là où arrive le \SI{5}{\volt}.
 
 \section{Placement de l'audio et de l'interface}
 
@@ -39,16 +40,24 @@ Le micro INMP441 se pose \emph{trou du micro vers le haut}. Ses broches se branc
 
 Une règle découle de l'encombrement : un bouton d'encodeur de \SI{13}{\milli\meter} de diamètre au plus, sinon il touche l'écran monté au-dessus de lui.
 
+\section{Ajustements de la version 1.2}
+
+\begin{itemize}
+\item \textbf{Fusible électronique groupé} entre ses shunts et la borne de sortie.
+\item \textbf{Rien à moins de \SI{1}{\milli\meter} du bord.} La carte est passée de \SI{64}{\milli\meter} à \SI{74}{\milli\meter} de hauteur, sans surcoût au devis.
+\item \textbf{Référence écrite à côté de chaque pièce} quand la place le permet : \num{188} références sur \num{207}. Les fonctions des boutons, des LED, des bornes et des points de test sont toutes écrites.
+\item \textbf{Bobine de récupération} : son empreinte est de \SI{12}{} $\times$ \SI{12}{\milli\meter}, relevée sur la pièce du stock. Elle est plus grande que la FXL1040 prévue en version 1.1, et deux condensateurs du filtre analogique (C110 et C112) ont été décalés.
+\end{itemize}
+
 \section{Vue d'ensemble}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.6\textwidth]{../images/vue3d.png}
-\caption{Vue de dessus de la carte, en trois dimensions}
+\caption{Vue de dessus de la carte version 1.2, en trois dimensions}
 \label{fig:vue3d}
 \end{figure}
 
+\section{Contrôle du placement}
 
-\section{Optimisation automatique}
-
-Une étape d'optimisation échange les pièces d'un même bloc pour raccourcir les pistes. Elle ne change pas les connexions : le script \texttt{outils/compare\_net.py} vérifie qu'une retouche de mise en page ne modifie aucune connexion. Les liaisons critiques et courtes, comme les grilles, le découplage, le reset, le \SI{3,3}{\volt} analogique, le quartz, l'USB, le \SI{5}{\volt} et l'entrée de l'amplificateur de courant, sont placées à la main par le script \texttt{outils/cuivre.py}.
+La version 1.2 ne relève aucun écart avec le schéma, aucune erreur électrique, aucune erreur de règle et aucune liaison ouverte. Ces contrôles ont été faits dans KiCad ; les scripts \texttt{outils/erc.sh} et \texttt{outils/drc.sh} les refont.

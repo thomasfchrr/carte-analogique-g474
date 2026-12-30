@@ -105,7 +105,7 @@ Le tableau ci-dessous est généré à partir du fichier \texttt{broches.csv}. I
 \chapter{Liste des pièces}
 \label{annexe:pieces}
 
-Le tableau suivant liste les pièces montées par le fabricant. Il est généré à partir de la nomenclature du dossier \texttt{fabrication}. Les pièces du stock, les pièces à souder à la main et les borniers ne figurent pas dans ce fichier : ils sont traités au chapitre~\ref{chap:composants}.
+Le tableau suivant liste les pièces montées par le fabricant. Il est généré à partir de la nomenclature du dossier \texttt{fabrication}. Les pièces du stock, la bobine, les pièces à souder à la main et les borniers ne figurent pas dans ce fichier : ils sont traités au chapitre~\ref{chap:composants}.
 
 \input{annexe_pieces}
 
@@ -120,4 +120,4 @@ Les commandes suivantes reconstruisent les calculs et les tableaux à partir du 
 \item \texttt{pdflatex -disable-installer} \texttt{-interaction=nonstopmode rapport.tex}, à lancer deux fois pour les renvois : produit \texttt{rapport.pdf}. Les paquets LaTeX nécessaires doivent déjà être installés.
 \end{itemize}
 
-Les simulations se refont avec les scripts du dossier \texttt{simulation}, comme le décrit le chapitre~\ref{chap:simulations}. Les scripts du dossier \texttt{outils} réécrivent les fichiers KiCad : une retouche faite à la main dans KiCad est perdue si l'on relance \texttt{outils/erc.sh} ou \texttt{outils/carte.sh}. Le script \texttt{erc.sh} régénère le schéma en premier lieu.
+Les simulations se refont avec les scripts du dossier \texttt{simulation}, comme le décrit le chapitre~\ref{chap:simulations}. Le schéma est généré par \texttt{outils/schema.py} : une retouche faite à la main dans KiCad serait perdue. Le script \texttt{outils/erc.sh} régénère le schéma en premier lieu, puis le contrôle électrique. La carte version 1.2, elle, a été tracée à la main : le fichier \texttt{kicad/carte\_analogique.kicad\_pcb} fait foi. Ne pas relancer \texttt{outils/carte.sh} ni \texttt{outils/installe.sh}, qui la remplaceraient.

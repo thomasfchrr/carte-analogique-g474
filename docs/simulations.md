@@ -28,7 +28,7 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 | [Audio](#audio) | 0,11 W, 1 % de distorsion | `ampli_classe_d.py`, `filtre_hp.py` |
 | [Rebonds](#rebonds-des-boutons) | un seul front par appui | `anti_rebond.py` |
 | [Précision](#précision-des-mesures) | ± 1,7 % sur les tensions, ± 45 mA sur le courant | `precision.py` |
-| [Température](#température) | 130 °C au pire pour 150 °C admis | `outils/thermique.py` |
+| [Température](#température) | 129 °C au pire pour 150 °C admis | `outils/thermique.py` |
 
 ## Rendement
 
@@ -429,7 +429,7 @@ Tirage au sort de 20 000 cartes dans les tolérances des fiches, avec 30 °C d'�
 - Température d'une puce : celle de sa pastille, plus ses pertes fois 80 °C/W, la valeur maximale de la fiche.
 - **Dans un boîtier à 40 °C**, ajouter 15 °C : le cas de 5 vers 20 V atteint alors environ 145 °C, tout près de la limite de 150 °C.
 - **Courant d'entrée conseillé : 1,5 A en continu**, 1,8 A pendant quelques secondes. De 5 vers 20 V, 1,5 A à l'entrée donnent 0,29 A en sortie et Q304 vers 120 °C ; à 0,26 A, vers 105 °C (estimé à partir des pertes simulées).
-- **Calcul refait en version 1.2** : 6 °C de moins sur Q304 et 9 °C de moins sur le régulateur que la 1.1, grâce aux plans de cuivre plus larges. Refait après le changement d'empreinte de la bobine : 1 °C d'écart au plus. Pertes des transistors reprises de la 1.1.
+- **Calcul refait en version 1.2** : 7 °C de moins sur Q304 et 9 °C de moins sur le régulateur que la 1.1, grâce aux plans de cuivre plus larges. Refait après le changement d'empreinte de la bobine : 1 °C d'écart au plus. Pertes des transistors reprises de la 1.1.
 - **Résistance des transistors à chaud** (+30 à 50 %) : Q304 perd environ 8 % de plus de 12 vers 18 V, soit quelques degrés. Ses pertes viennent surtout de la commutation.
 - **Les shunts du fusible** perdent 0,34 W chacun à 1,85 A, pour 1 W admis.
 - **Limite du calcul :** la chaleur des deux processeurs (0,5 W) est étalée sur toute la carte, et celle du régulateur est concentrée sur sa patte de sortie, donc surestimée.

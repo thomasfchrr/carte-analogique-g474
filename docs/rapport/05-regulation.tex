@@ -120,7 +120,7 @@ Après trois coupures en \SI{10}{\second}, le programme reste arrêté et l'affi
 \toprule
 Grandeur & Limite \\
 \midrule
-Courant de bobine, moyenne & \SI{2}{\ampere} (crête d'environ \SI{2,5}{\ampere} avec l'ondulation) \\
+Courant de bobine, moyenne & \SI{2}{\ampere} (crête d'environ \SI{2,6}{\ampere} avec l'ondulation) \\
 Alarme de surintensité & \SI{3}{\ampere} \\
 Courant d'entrée & \SI{1,8}{\ampere} au plus, \SI{1,5}{\ampere} en continu \\
 Courant de bobine négatif & \SI{0,2}{\ampere} au plus \\
@@ -182,12 +182,12 @@ OPAMP1 & PA1, PC5, PA2 & courant de bobine, gain fixé par les résistances de l
 ADC1 & IN3 et IN6 & courant de bobine et tension d'entrée \\
 Alarme de courant & ADC1, IN3, deux fois par période ; chien de garde entre \num{1257} et \num{2951} & événement 1, défaut 1 \\
 Alarme de sortie & ADC2, IN7, seuil bas à \num{0} au départ & événement 4, défaut 4 \\
-ADC3, ADC4 & IN12 (PB0), IN13 (PD9) & entrées AIN2 et AIN1, lisibles au même instant \\
+ADC3, ADC4 & IN12 (PB0), IN6 (PE8) & entrées AIN2 et AIN1, lisibles au même instant \\
 Horloge des ADC & asynchrone, \SI{42,5}{\mega\hertz} & \SI{52}{\mega\hertz} au plus avec plusieurs ADC ; CubeMX propose \SI{85}{\mega\hertz} par défaut \\
 COMP3 et DAC3 & PC1 contre DAC3, hystérésis \SI{20}{\milli\volt} & surtension, coupure sans programme \\
 SAI1 & maître, réception, 32 bits, \SI{48,3}{\kilo\hertz} & micro INMP441 \\
 QUADSPI1 & \SI{56,7}{\mega\hertz}, \SI{8}{\mebi\byte} & flash W25Q64JV \\
-TIM4 & mode codeur, filtre maximal & encodeur en quadrature \\
+TIM3 & mode codeur sur PE2 et PE3, filtre maximal & encodeur en quadrature \\
 FDCAN1 & \SI{500}{\kilo\bit\per\second} & extension \\
 SPI3 & \SI{10,6}{\mega\hertz} & extension \\
 UCPD & « dead battery » désactivé & sinon PA9 active une résistance de \SI{5,1}{\kilo\ohm} sur PB6 \\

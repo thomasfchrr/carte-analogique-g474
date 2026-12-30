@@ -1,12 +1,12 @@
 \chapter{Routage et quatre couches}
 \label{chap:routage}
 
-Le routage relie les broches entre elles par des pistes de cuivre. Ici, il doit aussi protéger les mesures analogiques du bruit du convertisseur. Le routage a été fait en deux étapes : un autorouteur pour la majorité des liaisons, puis une pose manuelle des liaisons critiques.
+Le routage relie les broches entre elles par des pistes de cuivre. Ici, il doit aussi protéger les mesures analogiques du bruit du convertisseur. Le routage de la version 1.2 a été fait en grande partie à la main : les liaisons critiques sont tracées dans KiCad, et le reste passe par un autorouteur, puis est repris à la main.
 
 \section{Empilage des couches}
 \label{sec:empilage}
 
-La carte comporte quatre couches. Le tableau~\ref{tab:couches} donne le rôle de chacune. La couche de masse est presque entière : elle ne porte aucune piste, ce qui en fait un plan de référence continu.
+La carte comporte quatre couches, empilées dans l'ordre signaux, masse, puissance, signaux. Le tableau~\ref{tab:couches} donne le rôle de chacune. La couche de masse est entière : elle ne porte aucune piste, ce qui en fait un plan de référence continu.
 
 \begin{table}[htbp]
 \centering
@@ -16,39 +16,39 @@ La carte comporte quatre couches. Le tableau~\ref{tab:couches} donne le rôle de
 \toprule
 Couche & Contenu & Remarque \\
 \midrule
-1, dessus & signaux et puissance & pistes de signaux et de puissance \\
-2 & masse & plan continu, aucune piste ; un seul morceau de \SI{5764}{\milli\meter\squared} \\
-3 & \SI{3,3}{\volt} et puissance & pas de mesure ni de signal rapide : voir la règle ci-dessous \\
-4, dessous & signaux & signaux, mesures comprises \\
+1, dessus & signaux sensibles et courant fort & nœuds de découpage SWA et SWB en rectangles pleins \\
+2 & masse & plan continu, aucune piste ; un seul morceau de \SI{6639}{\milli\meter\squared} \\
+3 & puissance & cinq plans : \SI{3,3}{\volt}, \SI{5}{\volt}, entrée, sortie et masse ; aucune piste \\
+4, dessous & signaux lents et masse & signaux lents \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-L'épaisseur de la carte est de \SI{1,6}{\milli\meter}, avec un empilage standard du fabricant (JLC04161H-7628). Le cuivre des couches extérieures fait \SI{35}{\micro\meter}, celui des couches intérieures \SI{15}{\micro\meter}. Les couches 2 et 1 sont séparées de \SI{0,21}{\milli\meter} ; les couches 3 et 4 sont proches l'une de l'autre, sans plan entre elles.
+L'épaisseur de la carte est de \SI{1,6}{\milli\meter}, avec un empilage standard du fabricant (JLC04161H-7628). Le cuivre des couches extérieures fait \SI{35}{\micro\meter}, celui des couches intérieures \SI{15}{\micro\meter}. Les couches 2 et 1 sont séparées de \SI{0,21}{\milli\meter}.
 
 \begin{figure}[htbp]
 \centering
 \begin{minipage}[t]{0.48\textwidth}
 \centering
 \includegraphics[width=\linewidth]{../images/couches/1.png}\\[2pt]
-{\small Couche 1 : signaux et puissance}
+{\small Couche 1 : dessus, signaux sensibles et courant fort}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.48\textwidth}
 \centering
 \includegraphics[width=\linewidth]{../images/couches/2.png}\\[2pt]
-{\small Couche 2 : masse}
+{\small Couche 2 : masse seule}
 \end{minipage}
 
 \vspace{0.6em}
 \begin{minipage}[t]{0.48\textwidth}
 \centering
 \includegraphics[width=\linewidth]{../images/couches/3.png}\\[2pt]
-{\small Couche 3 : \SI{3,3}{\volt} et puissance}
+{\small Couche 3 : puissance}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.48\textwidth}
 \centering
 \includegraphics[width=\linewidth]{../images/couches/4.png}\\[2pt]
-{\small Couche 4 : signaux}
+{\small Couche 4 : dessous, signaux lents et masse}
 \end{minipage}
 \caption{Les quatre couches de la carte, vues depuis le dessus}
 \label{fig:couches}
@@ -60,26 +60,34 @@ Trois règles sont écrites dans KiCad, qui les contrôle lors de la vérificati
 
 \begin{enumerate}
 \item \textbf{\SI{0,5}{\milli\meter} au moins} entre les mesures et tout ce qui commute : transistors, horloges et amplificateur audio.
-\item \textbf{Ni mesure ni signal rapide sur la couche 3.} Cette couche touche presque la couche 4, sans plan entre les deux : deux pistes superposées s'y perturberaient. Les lignes lentes peuvent y passer : \SI{507}{\milli\meter} de lignes lentes y sont routés. Interdire toute piste sur cette couche laisserait neuf liaisons ouvertes.
+\item \textbf{Aucune piste sur les couches intérieures.} La couche 2 est la masse entière, et la couche 3 porte les plans de puissance. En version 1.1, \SI{507}{\milli\meter} de lignes lentes passaient sur la couche 3 ; la version 1.2 n'en garde aucune.
 \item \textbf{Perçages de \SI{0,3}{\milli\meter} au moins}, pour le prix (chapitre~\ref{chap:fabrication}).
 \end{enumerate}
 
+\section{Tracé de la version 1.2}
+
+\begin{itemize}
+\item \textbf{Rectangles pleins} pour toute liaison de courant fort, jamais des pistes parallèles en « doigts » entre les vias.
+\item \textbf{Nœuds de découpage SWA et SWB sur le dessus seulement}, en rectangles pleins : plus grands, ils rayonneraient davantage.
+\item \textbf{USB du G474 en paire} : \SI{42,0}{\milli\meter} et \SI{42,4}{\milli\meter}, côte à côte. USB de la sonde : \SI{17,3}{\milli\meter} chacune, sans via.
+\item \textbf{Gouttes d'eau} (teardrops) à chaque jonction entre piste, pastille et via : la jonction supporte mieux un perçage un peu décalé.
+\end{itemize}
+
 \section{Déroulement du routage}
 
-Le routage utilise l'outil KiCadRoutingTools, lancé par le script \texttt{outils/route\_krt.sh}. Il dure environ dix minutes. L'ordre donné à l'autorouteur est le suivant :
+Les liaisons critiques sont tracées à la main. Le reste est passé à l'autorouteur KiCadRoutingTools, puis repris. L'ordre suivi, de la puissance au signal lent, est le suivant :
 
 \begin{enumerate}
+\item plans de puissance ;
 \item USB ;
 \item quartz ;
-\item mesure de courant et grilles ;
-\item références de tension ;
-\item mesures de tension ;
-\item le reste.
+\item découplage ;
+\item mesure de courant ;
+\item grilles ;
+\item signaux lents.
 \end{enumerate}
 
-Les liaisons critiques et courtes sont posées à la main par \texttt{outils/cuivre.py} : grilles, découplage, reset, \SI{3,3}{\volt} analogique, quartz, USB, \SI{5}{\volt} et entrée de l'amplificateur de courant.
-
-Le script \texttt{outils/installe.sh} installe la carte routée dans le projet KiCad, puis lance les contrôles. Le script \texttt{outils/erc.sh} contrôle le schéma électriquement, et \texttt{outils/drc.sh} vérifie les règles de la carte.
+La carte version 1.2 n'est pas régénérée par des scripts : le fichier \texttt{kicad/carte\_analogique.kicad\_pcb} fait foi. Ne pas relancer \texttt{outils/carte.sh} ni \texttt{outils/installe.sh}, qui la remplaceraient. Les scripts \texttt{outils/erc.sh} et \texttt{outils/drc.sh} contrôlent le schéma électriquement et les règles de la carte.
 
 \section{Résultats sur le modèle routé}
 
@@ -87,27 +95,26 @@ Les valeurs suivantes sont relevées sur le fichier de la carte routée, dans Ki
 
 \begin{table}[htbp]
 \centering
-\caption{Caractéristiques géométriques de la carte routée (CAO)}
+\caption{Caractéristiques géométriques des cartes routées, versions 1.1 et 1.2 (CAO)}
 \label{tab:routage-resultats}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{7.0cm}X}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{3.6cm}X}
 \toprule
-Grandeur & Valeur \\
+Grandeur & Version 1.1 & Version 1.2 \\
 \midrule
-Boucles rapides des deux bras & \SI{12}{\milli\meter} et \SI{11}{\milli\meter} \\
-Boucles complètes des bras A et B & \SI{26}{\milli\meter} et \SI{17}{\milli\meter} \\
-Plan de masse & \SI{5764}{\milli\meter\squared}, un seul morceau, aucune piste dessus \\
-Pistes sensibles avec un plan en face & 99 \,\% \\
-Commandes des transistors, du G474 aux étages de grille & \SI{11}{} à \SI{31}{\milli\meter} \\
-Entrées de l'amplificateur de courant & \SI{17}{\milli\meter} et \SI{12}{\milli\meter} \\
-Quartz du G474 & \SI{6}{\milli\meter} et \SI{4}{\milli\meter}, sans via \\
-USB du G474 & \SI{23}{\milli\meter} et \SI{26}{\milli\meter} \\
-Vias & 491, tous percés à \SI{0,3}{\milli\meter} \\
-Pistes et vias, version 1.1 & 2\,465, identiques à la version 1.0 \\
+Taille & \SI{100}{} $\times$ \SI{64}{\milli\meter} & \SI{100}{} $\times$ \SI{74}{\milli\meter} \\
+Vias, tous percés à \SI{0,3}{\milli\meter} & 491 & 415 \\
+Pistes sur les couches intérieures & \SI{507}{\milli\meter} & aucune \\
+Plan de masse & \SI{5764}{\milli\meter\squared} & \SI{6639}{\milli\meter\squared} \\
+Inductance des boucles des bras (calculée) & 4 à \SI{6}{\nano\henry} & \SI{6,2}{} et \SI{4,8}{\nano\henry} \\
+Entrées de l'amplificateur de courant & \SI{17}{\milli\meter} et \SI{12}{\milli\meter} & \SI{16}{\milli\meter} et \SI{13}{\milli\meter} \\
+Quartz du G474, sans via & \SI{6}{\milli\meter} et \SI{4}{\milli\meter} & \SI{6}{\milli\meter} et \SI{4}{\milli\meter} \\
+USB du G474 & \SI{23}{\milli\meter} et \SI{26}{\milli\meter} & \SI{42,0}{\milli\meter} et \SI{42,4}{\milli\meter} \\
+Transistor le plus chaud, de \SI{5}{} vers \SI{20}{\volt} & \SI{136}{\celsius} & \SI{129}{\celsius} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Le journal de conception indique, pour la version 1.1, \num{0} erreur électrique et \num{0} erreur de règle, et aucun écart avec le schéma. Ces contrôles ont été faits dans KiCad ; ils ne remplacent pas une relecture par le fabricant.
+Le journal de conception indique, pour la version 1.2, \num{0} erreur électrique, \num{0} erreur de règle, \num{0} liaison ouverte et aucun écart avec le schéma. Ces contrôles ont été faits dans KiCad ; ils ne remplacent pas une relecture par le fabricant. Restent \num{19} petites références sans place sur la carte, lisibles dans KiCad.
 
 \section{Pourquoi quatre couches et non deux}
 

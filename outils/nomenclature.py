@@ -24,7 +24,7 @@ POURQUOI = [
  ("Diodes", "BZT52C5V6", None, "Limite la grille du transistor du fusible : son courant de court-circuit reste borné."),
  ("Diodes", "SMAJ20A", None, "Écrête les surtensions aux deux borniers. Ne conduit pas à 20 V (claquage à 22,2 V au moins) et limite plus tôt que la SMAJ22A de la version 0.4."),
  ("Diodes", "rouge", None, "LED indicatrices. Une seule couleur pour une seule référence ; 1 kΩ donne environ 1,3 mA."),
- ("Bobine et ferrites", "22u 5A", None, "**En stock** : récupérée sur une carte de moniteur, marquée « 220 », 12 x 12 mm, à souder à la main. Montée par JLCPCB, une bobine ajouterait 4,15 € pour cinq cartes, dont 2,90 € de frais fixes. 22 µH à 200 kHz donnent 1 A d'ondulation au pire cas. **Saturation inconnue**, 3 A nécessaires : premiers essais avec la limite de courant à 3 A."),
+ ("Bobine et ferrites", "22u", None, "**En stock** : récupérée sur une carte de moniteur, marquée « 220 », 12 x 12 mm, à souder à la main. Montée par JLCPCB, une bobine ajouterait 4,15 € pour cinq cartes, dont 2,90 € de frais fixes. 22 µH à 200 kHz donnent 1 A d'ondulation au pire cas. **Saturation inconnue**, 3 A nécessaires : premiers essais avec la limite de courant à 3 A."),
  ("Bobine et ferrites", "600R 500mA", None, "Filtre de sortie du haut-parleur : arrête les fronts du classe D avant les fils. 500 mA pour 210 mA de crête."),
  ("Bobine et ferrites", "600R", None, "Sépare le 3,3 V analogique du 3,3 V numérique, comme le demande le guide ST AN5093. La valeur est notre choix : 600 Ω à 100 MHz, chute négligeable à quelques mA."),
  ("Quartz", "16MHz", None, "Horloge du G474 : 16 / 4 x 85 / 2 = 170 MHz. Boîtier 3225 à 4 pastilles, blindage à la masse."),

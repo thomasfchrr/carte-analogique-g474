@@ -19501,7 +19501,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 5A"
+		(property "Value" "22u"
 			(at 0 7.5 0)
 			(layer "F.Fab")
 			(hide yes)

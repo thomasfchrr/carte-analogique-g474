@@ -1,6 +1,8 @@
 \section{Analyses de la version 1.1}
 \label{sec:analyses-finales}
 
+Ces analyses ont été faites sur la version 1.1. En version 1.2, les pics de tension et les températures ont été recalculés sur la carte finale ; les résultats de la version 1.1 sont gardés ici comme comparaison, et le texte le précise.
+
 \subsection{Marge de stabilité}
 Une boucle peut réussir tous ses essais et rester proche de l'oscillation. On ajoute donc une petite sinusoïde $d$ à une mesure. Avec $y$ le signal avant l'ajout et $x = y + d$ le signal après, le gain de boucle vaut
 \begin{equation}
@@ -41,7 +43,7 @@ Aucun montage n'oscille. Deux consignes en sortent : C364 ne doit pas dépasser 
 L'ondulation du courant est inversement proportionnelle à $L$ : passer de 22 à 23 µH la réduit de 4 \%. De 15,4 à 26,4 µH, le rendement simulé varie de 0,2 point au plus. Le courant de crête, lui, passe de 1,63 à 1,39 A de 20 vers 5 V. Pour une bobine de remplacement, la résistance et le courant de saturation comptent donc plus que la valeur exacte : il faut au moins 3 A, le seuil de l'alarme de courant.
 
 \subsection{Pics de tension}
-L'inductance du cuivre ajoute un pic à chaque commutation. Avec les inductances estimées sur le routage 1.1, le pire pic simulé atteint 21,6 V sur Q301, pour 30 V admis. Avec une inductance doublée et presque aucun amortissement, il atteint 22,3 V. Ce calcul ne couvre pas une surtension venue de l'alimentation.
+L'inductance du cuivre ajoute un pic à chaque commutation. Avec les inductances estimées sur le routage 1.1, le pire pic simulé atteint 21,6 V sur Q301, pour 30 V admis. Sur le routage 1.2, il atteint 21,7 V, toujours sur Q301 de 20 vers 5 V. Avec une inductance doublée et presque aucun amortissement, il atteint 22,3 V. Ce calcul ne couvre pas une surtension venue de l'alimentation.
 
 \subsection{Températures}
-Le calcul refait sur la version 1.1 donne 2 °C d'écart au plus avec la version 1.0. Le pire cas reste Q304, à 136 °C pour 150 °C admis, de 5 vers 20 V à 0,35 A. Ce cas dépasse le courant d'entrée conseillé en continu, 1,5 A.
+Le calcul refait sur la version 1.1 donnait 2 °C d'écart au plus avec la version 1.0. Sur la version 1.2, le pire cas reste Q304, à 129 °C pour 150 °C admis (136 °C en version 1.1), de 5 vers 20 V à 0,35 A. Ce cas dépasse le courant d'entrée conseillé en continu, 1,5 A.

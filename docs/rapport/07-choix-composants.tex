@@ -1,12 +1,12 @@
 \chapter{Choix des composants}
 \label{chap:composants}
 
-Ce chapitre explique pourquoi chaque composant principal a été choisi. Le détail de chaque référence est dans la liste des pièces (annexe~\ref{annexe:pieces}). La nomenclature compte 231 composants, dont 193 montés par le fabricant (52 références différentes). Les autres sont des pièces du stock ou des pièces à souder à la main.
+Ce chapitre explique pourquoi chaque composant principal a été choisi. Le détail de chaque référence est dans la liste des pièces (annexe~\ref{annexe:pieces}). La nomenclature compte 235 composants, dont 193 montés par le fabricant (61 références différentes). Les autres sont des pièces du stock ou des pièces à souder à la main.
 
 Trois règles ont guidé ces choix :
 
 \begin{itemize}
-\item \textbf{Pièces sans frais.} Le fabricant ne facture aucun frais de référence pour les pièces de son catalogue standard. Une seule exception est acceptée : la bobine.
+\item \textbf{Pièces sans frais.} Le fabricant ne facture aucun frais de référence pour les pièces de son catalogue standard. Aucune pièce avec frais n'est retenue : la bobine vient du stock.
 \item \textbf{Une seule référence de transistor P et de transistor N.} Le même AO3401A sert partout, et le même AO3400A aussi. Cela réduit le nombre de références et simplifie l'approvisionnement.
 \item \textbf{Le stock d'abord.} Les pièces déjà possédées (microcontrôleurs, régulateur, flash, prises USB, shunts, condensateurs de \SI{220}{\micro\farad}) ne sont pas commandées.
 \end{itemize}
@@ -32,7 +32,7 @@ Transistors d'étage & SS8050, SS8550, MMBT3904 & SS8050 : \SI{1,5}{\ampere} de 
 Écrêteurs d'entrée et de sortie & SMAJ20A & ne conduit pas à \SI{20}{\volt}, claquage à \SI{22,2}{\volt} au moins & SMAJ22A (protège plus tard, en réserve) \\
 Diode du verrou du fusible & 1N4148WS & fuite assez faible pour ne pas ouvrir le transistor du fusible & BAT54 : fuite suffisante à chaud pour l'ouvrir \\
 Diode du bras B & SS34 & Schottky \SI{40}{\volt}, \SI{3}{\ampere} : conduit pendant les temps morts, et seule à fort rapport élévateur & — \\
-Bobine & FXL1040-220 (\SI{22}{\micro\henry}, \SI{5}{\ampere}) & seule pièce avec frais ; aucune bobine sans frais au-dessus de \SI{10}{\micro\henry} ne tient \SI{2}{\ampere} (selon la documentation) & bobine de \SI{10}{\micro\henry} : ondulation de presque \SI{2}{\ampere} \\
+Bobine & Récupérée, \SI{22}{\micro\henry}, \SI{12}{} $\times$ \SI{12}{\milli\meter} & pièce du stock ; saturation inconnue, \SI{3}{\ampere} au moins nécessaires. La FXL1040 de la version 1.1 (\SI{5}{\ampere}) était avec frais & bobine de \SI{10}{\micro\henry} : ondulation de presque \SI{2}{\ampere} \\
 Quartz & \SI{16}{\mega\hertz} et \SI{8}{\mega\hertz}, boîtiers \SI{3,2}{} et \SI{5}{\milli\meter} & horloges du G474 (\SI{170}{\mega\hertz} par PLL) et du F103 (\SI{72}{\mega\hertz}) & — \\
 Shunt de bobine & \SI{10}{\milli\ohm}, 1 \% & \SI{20}{\milli\watt} à \SI{1,4}{\ampere} ; pièce du stock (R010) & — \\
 Amplificateur de signaux & MCP6002 & rail à rail, \SI{1}{\mega\hertz}, sortie de \SI{30}{\milli\ampere} & — \\
@@ -61,25 +61,72 @@ W25Q64JVSSIQ & U102 & flash de \SI{8}{\mebi\byte} \\
 Connecteurs USB-C 16 broches & J101, J201 & \\
 Shunts & R350 (\SI{10}{\milli\ohm}), R341 et R342 (\SI{100}{\milli\ohm}, \SI{1}{\watt}) & R350 et R341–R342 sont en stock \\
 Condensateurs électrolytiques & C353, C364 & \SI{220}{\micro\farad}, \SI{35}{\volt} au moins, boîtier de 8 $\times$ \SI{10}{\milli\meter} ; dimensions à confirmer \\
+Bobine de récupération & L301 & \SI{22}{\micro\henry}, \SI{12}{} $\times$ \SI{12}{\milli\meter} ; saturation à mesurer, \SI{3}{\ampere} au moins \\
 Modules INMP441 et OLED & MK501, J701 & un module de chaque en stock \\
 Borniers, barrettes, encodeur, points de test & J301, J302, J102, J501, SW701, TP & à souder à la main \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-La documentation précise que la bobine est probablement en stock, mais elle reste une pièce avec frais dans le devis. Le calcul du coût est au chapitre~\ref{chap:fabrication}.
+La bobine de récupération est prise dans le stock. Son gain est détaillé plus bas, et le chapitre~\ref{chap:fabrication} donne le devis.
 
-\section{La seule pièce avec frais}
+\section{Le stock comme critère de choix}
 
-La bobine FXL1040-220 est la seule référence du catalogue du fabricant qui entraîne des frais : environ \SI{3}{\dollar} par commande de cette référence. Le choix est contraint par deux points : il faut une valeur d'au moins \SI{22}{\micro\henry} pour une ondulation acceptable (chapitre~\ref{chap:calculs}), et un courant de saturation d'au moins \SI{3}{\ampere}, au-dessus de la crête d'environ \SI{2,6}{\ampere} ; la bobine retenue en tient \SI{5}{\ampere}. D'après la documentation, aucune bobine sans frais au-dessus de \SI{10}{\micro\henry} ne satisfait ces deux points.
+Choix assumé : partir des pièces déjà possédées, et dessiner la carte autour. C'est un critère d'ingénierie comme un autre, tant que la pièce tient le cahier des charges.
+
+La bobine doit valoir au moins \SI{22}{\micro\henry} pour une ondulation acceptable (chapitre~\ref{chap:calculs}), et tenir au moins \SI{3}{\ampere}, au-dessus de la crête d'environ \SI{2,6}{\ampere}. La bobine de récupération répond à la valeur. Sa saturation n'est pas connue : c'est le point à mesurer avant commande.
+
+Le gain est chiffré par deux devis réels, pour cinq cartes montées :
+
+\begin{table}[htbp]
+\centering
+\caption{Gain de la bobine de récupération, pour cinq cartes montées}
+\label{tab:gain-bobine}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r}
+\toprule
+Solution & Total \\
+\midrule
+Bobine FXL1040 montée par le fabricant & \SI{40,93}{\euro} \\
+Bobine de récupération, soudée à la main & \SI{36,78}{\euro} \\
+\midrule
+Gain & \SI{4,15}{\euro}, dont \SI{2,90}{\euro} de frais fixes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les puces et les prises du stock évitent aussi un prix de catalogue JLCPCB, par carte :
+
+\begin{table}[htbp]
+\centering
+\caption{Prix de catalogue évité par carte pour les pièces du stock}
+\label{tab:gain-puces}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r}
+\toprule
+Pièce du stock & Prix évité par carte \\
+\midrule
+STM32G474VET6 & \SI{13,74}{\dollar} \\
+W25Q64JVSSIQ & \SI{2,04}{\dollar} \\
+STM32F103CBT6 & \SI{1,99}{\dollar} \\
+LD39050PU33 & \SI{1,36}{\dollar} \\
+2 prises USB-C & \SI{0,37}{\dollar} \\
+\midrule
+Total & \SI{19,50}{\dollar} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Pour deux cartes, cela fait environ \SI{39}{\dollar}, plus une quinzaine de dollars de frais fixes pour cinq références. Ce montant est plus élevé que le total de la commande de circuits. Les shunts, les condensateurs de \SI{220}{\micro\farad}, l'écran et le micro viennent aussi du stock, sans être chiffrés ici.
+
+\textbf{La contrepartie :} plusieurs heures de soudure à la main, et des pièces de récupération à contrôler avant de les poser. La saturation de la bobine reste à vérifier.
 
 \section{Coût des pièces}
 
-Selon la nomenclature, les pièces à faire monter coûtent environ \SI{3,43}{\dollar} par carte, hors frais et hors montage, aux prix du catalogue relevés le 29/12/2026. Ce chiffre est donné dans la documentation en dollars ; le devis en euros du chapitre~\ref{chap:fabrication} est la référence pour le coût final.
+Selon la nomenclature, les pièces à faire monter coûtent environ \SI{3,20}{\dollar} par carte, hors frais et hors montage, aux prix du catalogue relevés le 29/12/2026. Ce chiffre est donné dans la documentation en dollars ; le devis en euros du chapitre~\ref{chap:fabrication} est la référence pour le coût final.
 
 \section{Points à vérifier avant de commander}
 
 \begin{itemize}
+\item La saturation de la bobine de récupération (\SI{3}{\ampere} au moins) et sa hauteur.
 \item La taille de l'écran (\SI{27,3}{\milli\meter} sur \SI{27,3}{\milli\meter}), du micro (rond, deux rangées de trois broches écartées de \SI{7,62}{\milli\meter}) et des condensateurs de \SI{220}{\micro\farad} (\SI{8}{} $\times$ \SI{10}{\milli\meter}).
 \item Le marquage du régulateur récupéré : « 3905 33 ».
 \item L'ordre des broches de l'écran : la carte attend GND, VCC, SCL, SDA.

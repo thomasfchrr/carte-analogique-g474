@@ -11,6 +11,10 @@ L'élément principal est un convertisseur buck-boost à quatre transistors. Il 
 \fbox{\parbox{0.9\textwidth}{\textbf{État du projet.} La carte n'a pas été fabriquée. Aucune mesure n'a été faite sur une carte réelle. Le programme du microcontrôleur n'est pas écrit. Tous les chiffres de ce rapport viennent de calculs et de simulations (ngspice, KiPI, scripts Python). Chaque chiffre simulé est désigné comme tel dans le texte, et un chapitre entier est consacré à leurs limites. Les valeurs à confirmer sur la carte sont listées au chapitre~\ref{chap:conclusion}.}}
 \end{center}
 
+\section{Pourquoi ce projet}
+
+C'est le premier projet publié sur le GitHub de son auteur. J'y ai investi quelques euros pour avoir une vraie carte à montrer. Le projet permet de toucher à tout : analogique, numérique, puissance et audio. La validation prévue se fera à l'oscilloscope 4 voies, sur la carte réelle, une fois le programme écrit.
+
 \section{Ce que contient la carte}
 
 \begin{itemize}
@@ -24,14 +28,14 @@ L'élément principal est un convertisseur buck-boost à quatre transistors. Il 
 \item une mémoire flash Quad-SPI de \SI{8}{\mebi\byte}.
 \end{itemize}
 
-La carte mesure \SI{100}{\milli\meter} sur \SI{64}{\milli\meter} et comporte quatre couches de cuivre.
+La carte mesure \SI{100}{\milli\meter} sur \SI{74}{\milli\meter} et comporte quatre couches de cuivre.
 
 \section{Chiffres clés}
 \label{sec:chiffres}
 
 \begin{table}[htbp]
 \centering
-\caption{Chiffres clés de la version 1.1 (calculés ou simulés, jamais mesurés)}
+\caption{Chiffres clés de la version 1.2 (calculés ou simulés, jamais mesurés)}
 \label{tab:chiffres}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}X}
 \toprule
@@ -40,12 +44,13 @@ Grandeur & Valeur \\
 Entrée du convertisseur & \SI{3,3}{\volt} à \SI{20}{\volt}, par le bornier uniquement \\
 Sortie du convertisseur & \SI{1,8}{\volt} à \SI{20}{\volt}, \SI{1}{\ampere} au plus en abaissage \\
 Fréquence de découpage & \SI{200}{\kilo\hertz} \\
-Bobine & \SI{22}{\micro\henry}, saturation à \SI{5}{\ampere} \\
+Bobine & \SI{22}{\micro\henry}, pièce de récupération ; saturation inconnue, \SI{3}{\ampere} au moins nécessaires \\
 Rendement simulé, borne à borne & 84 à 92 \,\% à partir de \SI{9}{\volt} et \SI{0,75}{\ampere} ; 76 à 87 \,\% avec \SI{5}{\volt} en entrée \\
 Limite de courant d'entrée & \SI{1,8}{\ampere} au plus, \SI{1,5}{\ampere} en continu \\
 Précision simulée des tensions & $\pm$\,1,7 \,\% sans étalonnage, environ 0,6 \,\% après étalonnage à deux points \\
-Carte & \SI{100}{\milli\meter} $\times$ \SI{64}{\milli\meter}, 4 couches, perçages de \SI{0,3}{\milli\meter} \\
-Pièces hors stock & 52 références JLCPCB, dont une seule avec frais (la bobine) \\
+Carte & \SI{100}{\milli\meter} $\times$ \SI{74}{\milli\meter}, 4 couches, perçages de \SI{0,3}{\milli\meter} \\
+Prix & \SI{25,98}{\euro} les cinq circuits, dont deux montés, hors livraison et taxes \\
+Pièces montées par JLCPCB & 61 références, aucune avec frais ; la bobine vient du stock \\
 \bottomrule
 \end{tabularx}
 \end{table}
