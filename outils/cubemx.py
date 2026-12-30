@@ -41,15 +41,19 @@ ip("TIM4", EncoderMode="TIM_ENCODERMODE_TI12", IC1Filter=15, IC2Filter=15, Perio
 # ADC à 42,5 MHz (340 / 8) : par défaut CubeMX met 85 MHz, au-delà des 52 de la fiche. Horloge asynchrone non divisée : l'autre choix permis par ES0430 2.7.11, synchrone / 4, impose un déclencheur calé sur 4 cycles, or 200 kHz en font 850
 ip("RCC", ADC12CLockSelection="RCC_ADC12CLKSOURCE_PLL", PLLP="RCC_PLLP_DIV8")
 for a in ("ADC1", "ADC2"): ip(a, ClockPrescaler="ADC_CLOCK_ASYNC_DIV1")
+# courant de bobine (IN3) mesuré à chaque période sur ordre du timer ; hors de +/- 3 A, l'alarme 1 de l'ADC1 passe par l'événement 1 et le défaut 1 du HRTIM et ouvre tout, sans programme
+seuil = lambda a: round((1.49+.2*a)/2.9*4095); J = r"-1\#ChannelInjectedConversion"
+ip("ADC1", EnableInjectedConversion="ENABLE", InjNumberOfConversion=1, ExternalTrigInjecConv="ADC_EXTERNALTRIGINJEC_HRTIM_TRG2", ExternalTrigInjecConvEdge="ADC_EXTERNALTRIGINJECCONV_EDGE_RISING", **{"InjectedChannel"+J: "ADC_CHANNEL_3", "InjectedRank"+J: 1, "InjectedSamplingTime"+J: "ADC_SAMPLETIME_12CYCLES_5"},
+   EnableAnalogWatchDog1="true", WatchdogMode="ADC_ANALOGWATCHDOG_SINGLE_INJEC", WatchdogChannel="ADC_CHANNEL_3", AWD1HighThreshold=seuil(3), AWD1LowThreshold=seuil(-3))
 ip("COMP3", InvertingInput="COMP_INPUT_MINUS_DAC3_CH1", Hysteresis="COMP_HYSTERESIS_20MV")   # surtension de sortie, seuil donné par le DAC3 interne
 met("VP_DAC3_VS_DACI1.Mode", "DAC_OUT1_Int"); met("VP_DAC3_VS_DACI1.Signal", "DAC3_VS_DACI1")
 for k in [k for k in E if k.startswith("HRTIM1.")]: del E[k]   # réglages des anciens timers
 ip("HRTIM1", **{f"Periode_T{t}": 27200 for t in "AE"}, **{f"PrescalerRatio_T{t}": "HRTIM_PRESCALERRATIO_MUL32" for t in "AE"})   # 170 MHz x 32 / 27200 = 200 kHz
 for t, x, montee in (("A", "Output_TA1TA2", "0x88"), ("E", "Output_TE1TE2", "0x55")):   # convertisseur : 0x88 = 800 ns après Q302, 0x55 = 500 ns ailleurs ; COMP3 (défaut 5) ouvre tout
-    ip("HRTIM1", **{f"{k}-{x}": v for k, v in {"DeadTimeInsertion": "HRTIM_TIMDEADTIMEINSERTION_ENABLED", "Deadtimeconfig": f"HRTIM_TIMERINDEX_TIMER_{t}", "PrescalerDead": "HRTIM_TIMDEADTIME_PRESCALERRATIO_DIV1", "RisingValue": montee, "FallingValue": "0x55", "NumberFaultEnable": 1, "FaultEnable_Source1": "HRTIM_TIMFAULTENABLE_FAULT5", "FaultLevel1": "HRTIM_OUTPUTFAULTLEVEL_INACTIVE", "FaultLevel2": "HRTIM_OUTPUTFAULTLEVEL_INACTIVE"}.items()})
+    ip("HRTIM1", **{f"{k}-{x}": v for k, v in {"DeadTimeInsertion": "HRTIM_TIMDEADTIMEINSERTION_ENABLED", "Deadtimeconfig": f"HRTIM_TIMERINDEX_TIMER_{t}", "PrescalerDead": "HRTIM_TIMDEADTIME_PRESCALERRATIO_DIV1", "RisingValue": montee, "FallingValue": "0x55", "NumberFaultEnable": 2, "FaultEnable_Source1": "HRTIM_TIMFAULTENABLE_FAULT5", "FaultEnable_Source2": "HRTIM_TIMFAULTENABLE_FAULT1", "FaultLevel1": "HRTIM_OUTPUTFAULTLEVEL_INACTIVE", "FaultLevel2": "HRTIM_OUTPUTFAULTLEVEL_INACTIVE"}.items()})
     ip("HRTIM1", **{f"{k}-{x}": v for k, v in {"NumberSetSource1": 1, "SetOutput1_Source1": "HRTIM_OUTPUTSET_TIMPER", "NumberResetSource1": 1, "ResetOutput1_Source1": "HRTIM_OUTPUTRESET_TIMCMP1"}.items()})
 ip("HRTIM1", **{"Polarity1-Output_TF1TF2": "HRTIM_OUTPUTPOLARITY_LOW", "IdleLevel1-Output_TF1TF2": "HRTIM_OUTPUTIDLELEVEL_INACTIVE", "IdleLevel2-Output_TF1TF2": "HRTIM_OUTPUTIDLELEVEL_INACTIVE"})   # ampli : PC6 commande un transistor P, bloqué à l'état haut
-ip("HRTIM1", Fault_Line5="HRTIM_FAULT_5", Source_FaultLine5="HRTIM_FAULTSOURCE_INTERNAL")
+ip("HRTIM1", Fault_Line5="HRTIM_FAULT_5", Source_FaultLine5="HRTIM_FAULTSOURCE_INTERNAL", Polarity_FaultLine5="HRTIM_FAULTPOLARITY_HIGH", Fault_Line1="HRTIM_FAULT_1", Source_FaultLine1="HRTIM_FAULTSOURCE_EEVINPUT", Polarity_FaultLine1="HRTIM_FAULTPOLARITY_HIGH", Event_EEV1="HRTIM_EVENT_1", Source_EEV1="HRTIM_EEV1SRC_ADC1_AWD1")
 for p, n in G.items():   # étiquettes à jour
     q = {"PF0": "PF0-OSC_IN", "PF1": "PF1-OSC_OUT"}.get(p, p)
     if q+".GPIO_Label" in E: E[q+".GPIO_Label"] = re.sub(r"[^A-Za-z0-9_]", "", n.replace("+", "P").replace("-", "N"))

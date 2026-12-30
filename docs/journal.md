@@ -237,3 +237,14 @@ La carte n'est pas moins bonne qu'avant : c'est le calcul qui était trop optimi
 ### Reste à améliorer
 
 - L'alarme de courant de l'ADC n'est pas encore dans le projet CubeMX, alors qu'elle devient la protection principale.
+
+## Passe 6 (30/12/2026, 4 h 30)
+
+La carte ne change pas : cette passe règle ce que la précédente laissait ouvert.
+
+| Changement | Pourquoi |
+|---|---|
+| Alarme de courant ajoutée au projet CubeMX : ADC1, chien de garde à ± 3 A, événement 1, défaut 1 | Un court-circuit en sortie est coupé à 8 A au lieu de 46, sans attendre le programme |
+| Polarité des défauts 1 et 5 écrite dans le projet | Elle n'était que sous-entendue |
+
+CubeMX a relu et gardé les 24 réglages ajoutés. Le code C, lui, n'a pas été généré : la bibliothèque G4 de ST n'est pas sur ce PC.

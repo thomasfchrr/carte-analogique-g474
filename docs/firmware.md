@@ -10,11 +10,12 @@ Le firmware n'est pas écrit. Cette page fixe les réglages dont les simulations
 |---|---|---|
 | Horloge | Quartz 16 MHz, PLL à 170 MHz, tension de cœur « boost » | Vitesse maximale du G474 |
 | USB | 48 MHz par l'oscillateur interne HSI48 | Le quartz et la PLL à 170 MHz ne donnent pas 48 MHz |
-| HRTIM1 A et E | PA8, PA9, PC8, PC9 : 200 kHz (période 27200 à 5,44 GHz), temps morts de 800 et 500 ns, sorties coupées par le défaut 5 | Bras A et B du convertisseur |
+| HRTIM1 A et E | PA8, PA9, PC8, PC9 : 200 kHz (période 27200 à 5,44 GHz), temps morts de 800 et 500 ns, sorties coupées par les défauts 1 (courant) et 5 (tension) | Bras A et B du convertisseur |
 | HRTIM1 F | PC6, PC7 : PC6 inversée, donc à 1 au repos | Ampli classe D : PC6 commande un transistor P |
 | HRTIM1 B, C, D | PA10, PB12, PB15 | SYNC1 et les deux PWM libres de l'extension |
 | OPAMP1 | PA1, PC5, PA2 | Courant de bobine, gain fixé par les résistances de la carte |
 | ADC1 | IN1, IN3, IN6 | AIN1, courant, tension d'entrée |
+| Alarme de courant | ADC1, IN3 en mesure « injectée » sur le déclencheur 2 du HRTIM, chien de garde 1 entre 1257 et 2951, soit ± 3 A | Événement 1 puis défaut 1 : les quatre transistors s'ouvrent sans programme |
 | ADC2 | IN4, IN7 | AIN2, tension de sortie |
 | ADC1 et ADC2 | Horloge asynchrone à 42,5 MHz (PLL « P », 340 / 8), non divisée | 52 MHz au plus dans la fiche avec plusieurs ADC. **Par défaut, CubeMX met 85 MHz** |
 | COMP3 et DAC3 | PC1 contre DAC3, hystérésis 20 mV | Surtension : coupe le timer sans passer par le programme. 22 V = 3983 sur le DAC3 |
@@ -29,7 +30,9 @@ Pourquoi **PC5** et pas PA3 pour l'ampli : PA3 est aussi l'entrée série du pro
 
 `outils/cubemx.py` vérifie aussi chaque valeur dans la base de CubeMX : le logiciel refuse un nom de réglage inconnu, mais garde sans rien dire une valeur fausse.
 
-Reste à faire dans le code : rapport cyclique (comparateur 1 de chaque timer), périodes et temps morts du timer F, séquences des ADC, gel du timer au débogage, chien de garde, seuil du DAC3, polarité du défaut 5 et alarme de courant.
+Reste à faire dans le code : rapport cyclique (comparateur 1 de chaque timer), périodes et temps morts du timer F, instant du déclencheur 2 (milieu du créneau où un transistor du bas conduit), autres séquences des ADC, gel du timer au débogage, chien de garde, seuil du DAC3. Recentrer les deux seuils de l'alarme sur le zéro mesuré au démarrage.
+
+**Pas encore vérifié :** le code généré. La bibliothèque G4 de ST n'est pas installée sur le PC qui a servi à préparer ce projet. À la première génération, contrôler que `HAL_HRTIM_FaultConfig` et `HAL_HRTIM_EventConfig` portent bien les deux sources du tableau.
 
 ## Erreurs connues du G474 (document ST ES0430, révision 10)
 
@@ -48,7 +51,7 @@ Reste à faire dans le code : rapport cyclique (comparateur 1 de chaque timer), 
 | Protection | Chemin | Vérifié dans |
 |---|---|---|
 | Surtension en sortie | PC1, COMP3, défaut 5 du HRTIM : les quatre transistors s'ouvrent sans programme | RM0440, table 228 |
-| Surintensité | alarme de l'ADC1 sur IN3, événement externe 1, défaut 1. Agit au plus tard à la mesure suivante | Chemin lu dans RM0440, table 228. **À écrire :** absent du projet CubeMX |
+| Surintensité | alarme de l'ADC1 sur IN3, événement externe 1, défaut 1. Agit au plus tard à la mesure suivante. **Protection principale contre un court-circuit** ([simulation](simulations.md#court-circuit-en-sortie)) | RM0440, table 228. Réglée dans le projet CubeMX depuis la passe 6 |
 | Programme bloqué | chien de garde indépendant (IWDG), 10 ms : il remet la puce à zéro, donc toutes les commandes au repos | à écrire |
 | Arrêt au débogueur | bit `DBG_HRTIM_STOP` : un point d'arrêt ouvre les transistors, comme un défaut | RM0440, 28.3.14 |
 | Chute du 3,3 V | seuil de remise à zéro (BOR) réglé à 2,8 V dans les options de la puce | à écrire |
