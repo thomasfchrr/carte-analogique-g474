@@ -264,3 +264,5 @@ CubeMX a relu et gardé les 24 réglages ajoutés. Le code C, lui, n'a pas été
 | 86 et 333 °C cités sans donnée enregistrée | **Oui** | Balayage refait et enregistré. Il montre aussi que le rebranchement chauffe jusqu'à 95 °C de plus, et non 40 |
 | 0,38 A de 5 vers 20 V dans le cahier des charges | **Oui** | 0,34 A |
 | 24,4 µF marqués sur le 3,3 V, pour 22 admis | Oui, en valeur marquée | Gardé : environ 20 µF utiles sous 3,3 V, et réduire C205 irait contre la recommandation de ST pour le F103 |
+
+**Déclencheur des alarmes :** il manquait aussi dans le projet CubeMX. Sans lui, les deux ADC n'auraient jamais mesuré, et les alarmes seraient restées muettes sans aucun signe. Il est réglé, avec des rapports cycliques de départ sans danger (Q301 bloqué).

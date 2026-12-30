@@ -31,7 +31,9 @@ Pourquoi **PC5** et pas PA3 pour l'ampli : PA3 est aussi l'entrée série du pro
 
 `outils/cubemx.py` vérifie aussi chaque valeur dans la base de CubeMX : le logiciel refuse un nom de réglage inconnu, mais garde sans rien dire une valeur fausse.
 
-Reste à faire dans le code : rapport cyclique (comparateur 1 de chaque timer), périodes et temps morts du timer F, instant du déclencheur 2 ([tableau](#mesurer-le-courant-au-bon-moment)), seuil bas de l'alarme de sortie, autres séquences des ADC, gel du timer au débogage, chien de garde, seuil du DAC3. Recentrer les deux seuils de l'alarme sur le zéro mesuré au démarrage.
+Au démarrage, les rapports cycliques sont sans danger : Q301 jamais passant (comparateur 1 du timer A à 0), Q303 toujours passant (comparateur 1 du timer E au-delà de la période). Le déclencheur des alarmes est réglé pour les modes abaisseur et mixte.
+
+Reste à faire dans le code : rapports cycliques (comparateur 1 de chaque timer), périodes et temps morts du timer F, avance du déclencheur 2 en mode élévateur ([tableau](#mesurer-le-courant-au-bon-moment)), seuil bas de l'alarme de sortie, autres séquences des ADC, gel du timer au débogage, chien de garde, seuil du DAC3. Recentrer les deux seuils de l'alarme sur le zéro mesuré au démarrage.
 
 **Pas encore vérifié :** le code généré. La bibliothèque G4 de ST n'est pas installée sur le PC qui a servi à préparer ce projet. À la première génération, contrôler que `HAL_HRTIM_FaultConfig` et `HAL_HRTIM_EventConfig` portent bien les défauts 1, 4 et 5.
 
@@ -87,12 +89,12 @@ Le shunt ne voit la bobine que quand un transistor du bas conduit. L'ampli inter
 
 Quand aucun créneau ne dure 1,3 µs, le courant se calcule à partir des tensions et du rapport cyclique, et se recale à la mesure suivante. Ce fonctionnement est simulé (`simulation/regulation_g4.py`) : la sortie reste à moins de 4 % de la consigne, même quand le courant n'est lu que 1 % du temps. Contrepartie : une ondulation lente dans quelques cas, jusqu'à 200 mV.
 
-**Instant du déclencheur 2.** L'ADC1 enchaîne deux mesures de 0,59 µs : la première sert à la régulation, la seconde à l'alarme.
+**Instant du déclencheur 2** (comparateur 2 du timer A, 21216 au départ). L'ADC1 enchaîne deux mesures de 0,59 µs : la première sert à la régulation, la seconde à l'alarme.
 
 | Mode | Déclencheur 2 | La seconde mesure tombe |
 |---|---|---|
 | abaisseur et mixte | 1,1 µs avant la fin de la période | dans le dernier temps mort : la diode de Q302 conduit encore à travers le shunt |
-| élévateur | 1,1 µs avant l'arrêt de Q304, donc 1,6 µs avant la fin de la période | à la fin du créneau de Q304 |
+| élévateur | 1,1 µs avant l'arrêt de Q304, donc 1,6 µs avant la fin de la période (comparateur à 18496) | à la fin du créneau de Q304 |
 
 Ne pas le placer au milieu du créneau : l'ampli n'aurait pas le temps de s'établir et l'alarme verrait le court-circuit trop tard.
 
