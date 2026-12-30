@@ -278,7 +278,7 @@ class Feuille:
         if glob_:
             rot, j = {"g": (180, "right"), "d": (0, "left"), "h": (90, "left"), "b": (270, "right"), None: (0, "left")}[cote]
             s.corps.append(f'(global_label "{net}" (shape bidirectional) (at {g_(x)} {g_(y)} {rot}) (effects (font (size 1.27 1.27)) (justify {j})) (uuid "{s.uid("et")}"))')
-        else: s.corps.append(f'(label "{net}" (at {g_(x)} {g_(y)} {180 if cote == "g" else 0}) (effects (font (size 1.0 1.0)) (justify {"right bottom" if cote == "g" else "left top" if cote == "hb" else "left bottom"})) (uuid "{s.uid("et")}"))')
+        else: s.corps.append(f'(label "{net}" (at {g_(x)} {g_(y)} {180 if cote == "g" else 0}) (effects (font (size 1.0 1.0)) (justify {"right bottom" if cote == "g" else "left bottom"})) (uuid "{s.uid("et")}"))')
     def cadre(s, x0, y0, x1, y1, t):
         s.corps.append(f'(rectangle (start {g_(x0)} {g_(y0)}) (end {g_(x1)} {g_(y1)}) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "{s.uid("cadre")}"))'); s._texte(t, x0, y0-1.4, 1.8, True)
     def _texte(s, t, x, y, h, gras=False, coul=""): s.corps.append(f'(text "{t}" (exclude_from_sim no) (at {g_(x)} {g_(y)} 0) (effects (font (size {h} {h}){" (thickness 0.3) (bold yes)" if gras else ""}{coul}) (justify left)) (uuid "{s.uid("t")}"))')

@@ -3858,7 +3858,7 @@
 			(font
 				(size 1.0 1.0)
 			)
-			(justify left top)
+			(justify left bottom)
 		)
 		(uuid "014bc0ba-a6c6-5d60-a374-8bfe737e80b1")
 	)
@@ -4963,7 +4963,7 @@
 			(font
 				(size 1.0 1.0)
 			)
-			(justify left top)
+			(justify left bottom)
 		)
 		(uuid "d3afd594-9ac4-5c4c-8277-2feee80d48d7")
 	)

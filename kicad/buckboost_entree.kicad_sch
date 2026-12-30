@@ -2152,7 +2152,7 @@
 			(font
 				(size 1.0 1.0)
 			)
-			(justify left top)
+			(justify left bottom)
 		)
 		(uuid "b0e4e5b1-0b1b-5596-94ab-34dcbb028637")
 	)

@@ -3571,7 +3571,7 @@
 		(dnp no)
 		(uuid "88f4c51d-256d-5a01-ab5e-356a3a7618a1")
 		(property "Reference" "Y201"
-			(at 62.23 81.28 90)
+			(at 62.23 79.502 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3580,7 +3580,7 @@
 			)
 		)
 		(property "Value" "8MHz"
-			(at 62.23 83.82 90)
+			(at 62.23 81.788 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3837,7 +3837,7 @@
 			(font
 				(size 1.0 1.0)
 			)
-			(justify left top)
+			(justify left bottom)
 		)
 		(uuid "d8b28afa-639f-5097-9743-428def9fba58")
 	)
@@ -4628,7 +4628,7 @@
 			(font
 				(size 1.0 1.0)
 			)
-			(justify left top)
+			(justify left bottom)
 		)
 		(uuid "b73b4225-2632-5a6d-943f-df9fbb4ca4b1")
 	)
@@ -4648,7 +4648,7 @@
 			(font
 				(size 1.0 1.0)
 			)
-			(justify left top)
+			(justify left bottom)
 		)
 		(uuid "f55f3f4c-86f5-5ba2-b964-36a91a110402")
 	)
@@ -4747,7 +4747,7 @@
 			(font
 				(size 1.0 1.0)
 			)
-			(justify left top)
+			(justify left bottom)
 		)
 		(uuid "4b973059-9f7d-56fc-bcbd-59874d95f4b3")
 	)
