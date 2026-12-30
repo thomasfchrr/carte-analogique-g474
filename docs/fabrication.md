@@ -29,7 +29,9 @@ La règle de 0,3 mm est donc écrite dans le projet KiCad : le contrôle de règ
 
 ## Prix du montage
 
-Devis réels du 30/12/2026, carte 0.9, **hors livraison et taxes**. Rien n'a été commandé. La version 1.0 garde la même liste de pièces, la même taille et les mêmes perçages.
+Devis réels du 30/12/2026, carte 0.9, **hors livraison et taxes**. Rien n'a été commandé. La version 1.1 garde la taille, les perçages et le nombre de pièces. Seules quatre petites pièces changent, pour des références sans frais : moins de 5 centimes d'écart par carte. Le devis n'a pas été refait.
+
+**Stock vérifié chez JLCPCB le 30/12/2026** : les 52 références sont disponibles. La plus juste est l'écrêteur SMAJ20A, avec 2 300 pièces pour 10 nécessaires. En cas de rupture : SMAJ22A (C41376403, 157 000 pièces), même boîtier, qui protège un peu plus tard. La BAT54WS, passée de 10 900 à 2 500 pièces en un jour, n'est plus utilisée.
 
 | Ligne du devis | 5 cartes, 2 montées | 5 cartes, 5 montées |
 |---|---|---|

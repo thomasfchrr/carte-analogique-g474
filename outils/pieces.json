@@ -1949,11 +1949,11 @@
 "dnp": false
 },
 {
-"ref": "C302",
-"lid": "Device:C",
-"val": "100n",
-"fp": "Capacitor_SMD:C_0603_1608Metric",
-"lcsc": "C14663",
+"ref": "R361",
+"lid": "Device:R",
+"val": "0",
+"fp": "Resistor_SMD:R_0603_1608Metric",
+"lcsc": "C21189",
 "nets": {
 "1": "BB1_OA",
 "2": "BB1_GHA"
@@ -1963,10 +1963,10 @@
 },
 {
 "ref": "D301",
-"lid": "Device:D_Schottky",
-"val": "BAT54WS",
+"lid": "Device:D",
+"val": "1N4148WS",
 "fp": "Diode_SMD:D_SOD-323",
-"lcsc": "C7502694",
+"lcsc": "C2128",
 "nets": {
 "1": "BB1_VIN",
 "2": "BB1_GHA"
@@ -2175,11 +2175,11 @@
 "dnp": false
 },
 {
-"ref": "C304",
-"lid": "Device:C",
-"val": "100n",
-"fp": "Capacitor_SMD:C_0603_1608Metric",
-"lcsc": "C14663",
+"ref": "R362",
+"lid": "Device:R",
+"val": "0",
+"fp": "Resistor_SMD:R_0603_1608Metric",
+"lcsc": "C21189",
 "nets": {
 "1": "BB1_OB",
 "2": "BB1_GHB"
@@ -2189,10 +2189,10 @@
 },
 {
 "ref": "D302",
-"lid": "Device:D_Schottky",
-"val": "BAT54WS",
+"lid": "Device:D",
+"val": "1N4148WS",
 "fp": "Diode_SMD:D_SOD-323",
-"lcsc": "C7502694",
+"lcsc": "C2128",
 "nets": {
 "1": "BB1_VOUT",
 "2": "BB1_GHB"

@@ -1,0 +1,75 @@
+1N4148WS   12 -> 20 V, sortie à zéro en  1 us, phase 0.1 : grille  -5.9 à   0.1 V, diode    1 mA ; après la chute, source à 0.7 V au plus
+1N4148WS   12 -> 20 V, sortie à zéro en  1 us, phase 0.8 : grille  -5.9 à   0.1 V, diode   50 mA ; après la chute, source à 0.8 V au plus
+1N4148WS   12 -> 20 V, sortie à zéro en  5 us, phase 0.1 : grille  -5.9 à   0.1 V, diode    1 mA ; après la chute, source à 0.8 V au plus
+1N4148WS   12 -> 20 V, sortie à zéro en  5 us, phase 0.8 : grille  -5.9 à   0.1 V, diode    7 mA ; après la chute, source à 0.7 V au plus
+1N4148WS   12 -> 20 V, sortie à zéro en 50 us, phase 0.1 : grille  -5.9 à   0.1 V, diode   15 mA ; après la chute, source à 0.0 V au plus
+1N4148WS   12 -> 20 V, sortie à zéro en 50 us, phase 0.8 : grille  -5.9 à   0.1 V, diode   47 mA ; après la chute, source à 0.0 V au plus
+1N4148WS   20 -> 12 V, sortie à zéro en  1 us, phase 0.1 : grille  -5.8 à  -0.2 V, diode   27 mA ; après la chute, source à 0.5 V au plus
+1N4148WS   20 -> 12 V, sortie à zéro en  1 us, phase 0.8 : grille  -5.8 à  -0.3 V, diode   26 mA ; après la chute, source à 0.6 V au plus
+1N4148WS   20 -> 12 V, sortie à zéro en  5 us, phase 0.1 : grille  -5.8 à  -0.2 V, diode   23 mA ; après la chute, source à 0.5 V au plus
+1N4148WS   20 -> 12 V, sortie à zéro en  5 us, phase 0.8 : grille  -5.8 à  -0.2 V, diode   29 mA ; après la chute, source à 0.6 V au plus
+1N4148WS   20 -> 12 V, sortie à zéro en 50 us, phase 0.1 : grille  -5.8 à  -0.6 V, diode   17 mA ; après la chute, source à 0.0 V au plus
+1N4148WS   20 -> 12 V, sortie à zéro en 50 us, phase 0.8 : grille  -5.8 à  -1.4 V, diode    8 mA ; après la chute, source à 0.0 V au plus
+1N4148WS    5 -> 20 V, sortie à zéro en  1 us, phase 0.1 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.4 V au plus
+1N4148WS    5 -> 20 V, sortie à zéro en  1 us, phase 0.8 : grille  -5.9 à   0.1 V, diode    1 mA ; après la chute, source à 0.5 V au plus
+1N4148WS    5 -> 20 V, sortie à zéro en  5 us, phase 0.1 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.5 V au plus
+1N4148WS    5 -> 20 V, sortie à zéro en  5 us, phase 0.8 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.4 V au plus
+1N4148WS    5 -> 20 V, sortie à zéro en 50 us, phase 0.1 : grille  -5.9 à   0.1 V, diode    1 mA ; après la chute, source à 0.0 V au plus
+1N4148WS    5 -> 20 V, sortie à zéro en 50 us, phase 0.8 : grille  -5.9 à   0.1 V, diode    1 mA ; après la chute, source à 0.0 V au plus
+1N4148WS   20 -> 20 V, sortie à zéro en  1 us, phase 0.1 : grille  -5.9 à  -0.0 V, diode   48 mA ; après la chute, source à 0.7 V au plus
+1N4148WS   20 -> 20 V, sortie à zéro en  1 us, phase 0.8 : grille  -5.9 à   0.0 V, diode   25 mA ; après la chute, source à 0.7 V au plus
+1N4148WS   20 -> 20 V, sortie à zéro en  5 us, phase 0.1 : grille  -5.9 à  -0.0 V, diode   24 mA ; après la chute, source à 0.8 V au plus
+1N4148WS   20 -> 20 V, sortie à zéro en  5 us, phase 0.8 : grille  -5.9 à  -0.0 V, diode   37 mA ; après la chute, source à 0.7 V au plus
+1N4148WS   20 -> 20 V, sortie à zéro en 50 us, phase 0.1 : grille  -5.9 à  -0.0 V, diode   34 mA ; après la chute, source à 0.0 V au plus
+1N4148WS   20 -> 20 V, sortie à zéro en 50 us, phase 0.8 : grille  -5.9 à   0.0 V, diode   37 mA ; après la chute, source à 0.0 V au plus
+BAT54WS    12 -> 20 V, sortie à zéro en  1 us, phase 0.1 : grille  -5.9 à   0.1 V, diode   40 mA ; après la chute, source à 0.7 V au plus
+BAT54WS    12 -> 20 V, sortie à zéro en  1 us, phase 0.8 : grille  -5.9 à   0.1 V, diode   50 mA ; après la chute, source à 0.8 V au plus
+BAT54WS    12 -> 20 V, sortie à zéro en  5 us, phase 0.1 : grille  -5.9 à   0.1 V, diode   11 mA ; après la chute, source à 0.8 V au plus
+BAT54WS    12 -> 20 V, sortie à zéro en  5 us, phase 0.8 : grille  -5.9 à   0.1 V, diode   47 mA ; après la chute, source à 0.7 V au plus
+BAT54WS    12 -> 20 V, sortie à zéro en 50 us, phase 0.1 : grille  -5.9 à   0.1 V, diode   97 mA ; après la chute, source à 0.0 V au plus
+BAT54WS    12 -> 20 V, sortie à zéro en 50 us, phase 0.8 : grille  -5.9 à   0.1 V, diode  111 mA ; après la chute, source à 0.0 V au plus
+BAT54WS    20 -> 12 V, sortie à zéro en  1 us, phase 0.1 : grille  -5.8 à  -0.3 V, diode    8 mA ; après la chute, source à 0.5 V au plus
+BAT54WS    20 -> 12 V, sortie à zéro en  1 us, phase 0.8 : grille  -5.8 à  -0.3 V, diode    8 mA ; après la chute, source à 0.5 V au plus
+BAT54WS    20 -> 12 V, sortie à zéro en  5 us, phase 0.1 : grille  -5.8 à  -0.2 V, diode    7 mA ; après la chute, source à 0.5 V au plus
+BAT54WS    20 -> 12 V, sortie à zéro en  5 us, phase 0.8 : grille  -5.8 à  -0.2 V, diode    9 mA ; après la chute, source à 0.5 V au plus
+BAT54WS    20 -> 12 V, sortie à zéro en 50 us, phase 0.1 : grille  -5.8 à  -0.6 V, diode    5 mA ; après la chute, source à 0.0 V au plus
+BAT54WS    20 -> 12 V, sortie à zéro en 50 us, phase 0.8 : grille  -5.8 à  -1.4 V, diode    5 mA ; après la chute, source à 0.0 V au plus
+BAT54WS     5 -> 20 V, sortie à zéro en  1 us, phase 0.1 : grille  -5.9 à   0.1 V, diode   25 mA ; après la chute, source à 0.4 V au plus
+BAT54WS     5 -> 20 V, sortie à zéro en  1 us, phase 0.8 : grille  -5.9 à   0.1 V, diode   27 mA ; après la chute, source à 0.4 V au plus
+BAT54WS     5 -> 20 V, sortie à zéro en  5 us, phase 0.1 : grille  -5.9 à   0.1 V, diode    2 mA ; après la chute, source à 0.5 V au plus
+BAT54WS     5 -> 20 V, sortie à zéro en  5 us, phase 0.8 : grille  -5.9 à   0.1 V, diode   10 mA ; après la chute, source à 0.4 V au plus
+BAT54WS     5 -> 20 V, sortie à zéro en 50 us, phase 0.1 : grille  -5.9 à   0.1 V, diode    7 mA ; après la chute, source à 0.0 V au plus
+BAT54WS     5 -> 20 V, sortie à zéro en 50 us, phase 0.8 : grille  -5.9 à   0.1 V, diode    5 mA ; après la chute, source à 0.0 V au plus
+BAT54WS    20 -> 20 V, sortie à zéro en  1 us, phase 0.1 : grille  -5.9 à  -0.0 V, diode   33 mA ; après la chute, source à 0.7 V au plus
+BAT54WS    20 -> 20 V, sortie à zéro en  1 us, phase 0.8 : grille  -5.9 à  -0.0 V, diode   48 mA ; après la chute, source à 0.7 V au plus
+BAT54WS    20 -> 20 V, sortie à zéro en  5 us, phase 0.1 : grille  -5.9 à  -0.0 V, diode   16 mA ; après la chute, source à 0.8 V au plus
+BAT54WS    20 -> 20 V, sortie à zéro en  5 us, phase 0.8 : grille  -5.9 à  -0.0 V, diode   44 mA ; après la chute, source à 0.7 V au plus
+BAT54WS    20 -> 20 V, sortie à zéro en 50 us, phase 0.1 : grille  -5.9 à  -0.0 V, diode   57 mA ; après la chute, source à 0.0 V au plus
+BAT54WS    20 -> 20 V, sortie à zéro en 50 us, phase 0.8 : grille  -5.9 à  -0.0 V, diode   53 mA ; après la chute, source à 0.0 V au plus
+sans diode 12 -> 20 V, sortie à zéro en  1 us, phase 0.1 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.7 V au plus
+sans diode 12 -> 20 V, sortie à zéro en  1 us, phase 0.8 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.8 V au plus
+sans diode 12 -> 20 V, sortie à zéro en  5 us, phase 0.1 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.8 V au plus
+sans diode 12 -> 20 V, sortie à zéro en  5 us, phase 0.8 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.7 V au plus
+sans diode 12 -> 20 V, sortie à zéro en 50 us, phase 0.1 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.0 V au plus
+sans diode 12 -> 20 V, sortie à zéro en 50 us, phase 0.8 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.0 V au plus
+sans diode 20 -> 12 V, sortie à zéro en  1 us, phase 0.1 : grille  -5.8 à  -0.2 V, diode    0 mA ; après la chute, source à 0.5 V au plus
+sans diode 20 -> 12 V, sortie à zéro en  1 us, phase 0.8 : grille  -5.8 à  -0.3 V, diode    0 mA ; après la chute, source à 0.5 V au plus
+sans diode 20 -> 12 V, sortie à zéro en  5 us, phase 0.1 : grille  -5.8 à  -0.2 V, diode    0 mA ; après la chute, source à 0.5 V au plus
+sans diode 20 -> 12 V, sortie à zéro en  5 us, phase 0.8 : grille  -5.8 à  -0.2 V, diode    0 mA ; après la chute, source à 0.5 V au plus
+sans diode 20 -> 12 V, sortie à zéro en 50 us, phase 0.1 : grille  -5.8 à  -0.6 V, diode    0 mA ; après la chute, source à 0.0 V au plus
+sans diode 20 -> 12 V, sortie à zéro en 50 us, phase 0.8 : grille  -5.8 à  -1.4 V, diode    0 mA ; après la chute, source à 0.0 V au plus
+sans diode  5 -> 20 V, sortie à zéro en  1 us, phase 0.1 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.4 V au plus
+sans diode  5 -> 20 V, sortie à zéro en  1 us, phase 0.8 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.5 V au plus
+sans diode  5 -> 20 V, sortie à zéro en  5 us, phase 0.1 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.5 V au plus
+sans diode  5 -> 20 V, sortie à zéro en  5 us, phase 0.8 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.4 V au plus
+sans diode  5 -> 20 V, sortie à zéro en 50 us, phase 0.1 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.0 V au plus
+sans diode  5 -> 20 V, sortie à zéro en 50 us, phase 0.8 : grille  -5.9 à   0.1 V, diode    0 mA ; après la chute, source à 0.0 V au plus
+sans diode 20 -> 20 V, sortie à zéro en  1 us, phase 0.1 : grille  -5.9 à  -0.0 V, diode    0 mA ; après la chute, source à 0.7 V au plus
+sans diode 20 -> 20 V, sortie à zéro en  1 us, phase 0.8 : grille  -5.9 à   0.0 V, diode    0 mA ; après la chute, source à 0.7 V au plus
+sans diode 20 -> 20 V, sortie à zéro en  5 us, phase 0.1 : grille  -5.9 à  -0.0 V, diode    0 mA ; après la chute, source à 0.8 V au plus
+sans diode 20 -> 20 V, sortie à zéro en  5 us, phase 0.8 : grille  -5.9 à  -0.0 V, diode    0 mA ; après la chute, source à 0.7 V au plus
+sans diode 20 -> 20 V, sortie à zéro en 50 us, phase 0.1 : grille  -5.9 à  -0.0 V, diode    0 mA ; après la chute, source à 0.0 V au plus
+sans diode 20 -> 20 V, sortie à zéro en 50 us, phase 0.8 : grille  -5.9 à   0.0 V, diode    0 mA ; après la chute, source à 0.0 V au plus
+1N4148WS   au pire : grille -5.9 à 0.1 V pour 12 V permis, diode 0.05 A
+BAT54WS    au pire : grille -5.9 à 0.1 V pour 12 V permis, diode 0.11 A
+sans diode au pire : grille -5.9 à 0.1 V pour 12 V permis, diode 0.00 A

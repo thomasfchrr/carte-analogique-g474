@@ -4,7 +4,7 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 
 - **231 composants**, dont 193 montés par JLCPCB (52 références différentes). Les autres viennent du stock ou se soudent à la main.
 - **1 seule référence avec frais** : la bobine C475917. Toutes les autres sont au catalogue sans frais (« Basic » ou « Preferred »).
-- Pièces à faire monter : environ **3,44 $ par carte**, hors frais et montage. Prix du catalogue local, copié le 29/12/2026.
+- Pièces à faire monter : environ **3,43 $ par carte**, hors frais et montage. Prix du catalogue local, copié le 29/12/2026.
 - Résistances de 0603 à 1 %. Condensateurs de 0603, sauf indication.
 
 ## Puces
@@ -37,7 +37,7 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | D311, D312 | SMAJ20A | SMAJ20A (C41376408) | 0,040 $ | Écrête les surtensions aux deux borniers. Ne conduit pas à 20 V (claquage à 22,2 V au moins) et limite plus tôt que la SMAJ22A de la version 0.4. |
 | D306 | BZT52C5V6 | BZT52C5V6 (C19077402) | 0,017 $ | Limite la grille du transistor du fusible : son courant de court-circuit reste borné. |
 | D307 | 1N4148WS | 1N4148WS (C2128) | 0,010 $ | Verrou du fusible. Une BAT54 fuit assez à chaud pour ouvrir le transistor, pas une 1N4148. |
-| D301, D302 | BAT54WS | BAT54WS (C7502694) | 0,013 $ | Ramène la grille des transistors P à leur source : sans elle, les deux transistors d'un bras conduisent ensemble et le rendement tombe à 44 %. |
+| D301, D302 | 1N4148WS | 1N4148WS (C2128) | 0,010 $ | Sécurité : la grille d'un transistor P ne peut pas dépasser sa source. En simulation, la carte marche aussi sans elles. |
 | D313 | SS34 | SS34 (C8678) | 0,034 $ | Schottky 40 V, 3 A : conduit pendant les temps morts du bras B, et seule à fort rapport élévateur (5 V vers 20 V). |
 | D601, D602 | BAT54S | BAT54S (C7420333) | 0,013 $ | Deux diodes en série entre masse et 3,3 V analogique : limite la tension sur les broches de mesure. |
 
@@ -73,7 +73,6 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | C351, C352, C361 à C363 | 10 µF, 50 V | CL31A106KBHNNNE (C13585) | 0,067 $ | Réserve rapide du convertisseur. 50 V pour 20 V utiles, car une céramique perd plus de la moitié de sa valeur près de sa tension maximale. |
 | C353, C364 | 220 µF, 35 V | à fournir |  | Réserve lente et amortissement de la régulation (C364 : 30 à 500 mΩ de résistance interne, 47 µF au moins, [simulé](simulations.md#condensateurs-du-stock--secs-trop-petits-ou-oubliés) ; C353 peu critique). Empreinte 8 x 10 mm. **En stock**, à souder à la main. |
 | C301, C306, C602, C603 | 220 pF | CL10B221KB8NNNC (C1603) | 0,007 $ | Filtre des mesures devant l'ADC : fournit la charge que l'échantillonneur prend d'un coup. |
-| C302, C304 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Transmet les fronts à la grille du transistor P et permet de la pousser au-dessus de la source pour bien le bloquer. |
 | C303 | 2,2 nF | 0603B222K500NT (C1604) | 0,004 $ | Grille de Q302 : empêche le découpage de le rallumer. 1 nF : pertes doublées avec un transistor au seuil bas. 4,7 nF : trop lent avec une broche du G474 faible. |
 | C305, C307 | 10 nF | 0603B103K500NT (C57112) | 0,004 $ | Grille des transistors P : empêche les fronts de l'autre transistor de les rallumer. |
 | C345, C346 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Boucle rapide de chaque bras, collés aux transistors : la commutation ne passe plus par le shunt. De 5 V vers 20 V, le rendement passe de 24 à 83 %. |
@@ -109,7 +108,8 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | R306, R313 | 1,5 kΩ | 0603WAF1501T5E (C22843) | 0,002 $ | Étage de grille : fixe la limite de 6 V. |
 | R307, R314 | 47 Ω | 0603WAF470JT5E (C23182) | 0,002 $ | Étage de grille : courant du décaleur, limite la commande à 6 V. |
 | R308, R315 | 470 Ω | 0603WAF4700T5E (C23179) | 0,002 $ | Étage de grille : rapide sans trop consommer (1 kΩ coupait deux fois moins vite). |
-| R309, R316 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Fixent la grille des transistors P au repos : C302 et C304 ne transmettent que les fronts. |
+| R309, R316 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Tirent la grille des transistors P vers leur source au repos, une fois Q312 et Q315 bloqués. |
+| R361, R362 | 0 Ω | 0603WAF0000T5E (C21189) | 0,002 $ | Relient les grilles des transistors P à leur étage de commande. Un condensateur de 100 nF à cette place, jusqu'à la version 1.0, laissait la grille dériver : un transistor à seuil bas chauffait jusqu'à s'emballer. |
 | R311 | 4,7 kΩ | 0603WAF4701T5E (C23162) | 0,002 $ | Rappel de grille de Q304, plus fort que celui de Q302 : en mode BOOT, le G474 tire sa broche vers le haut (I2C3). |
 | R350 | 10 mΩ, 1 % | à fournir |  | Mesure du courant de bobine : 20 mW à 1,4 A. **En stock** (R010, 1 W). |
 | R351, R354 | 1 kΩ | 0603WAF1001T5E (C21190) | 0,002 $ | Entrées de l'ampli de courant. |

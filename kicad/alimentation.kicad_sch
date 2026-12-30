@@ -7,7 +7,7 @@
 	(title_block
 		(title "Alimentation 3,3 V")
 		(date "2026-12-30")
-		(rev "1.0")
+		(rev "1.1")
 	)
 	(lib_symbols
 		(symbol "power:+5V"

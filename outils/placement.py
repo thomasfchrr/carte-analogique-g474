@@ -24,7 +24,7 @@ FIXE = {"J301": (13.5, 6, 0), "J302": (36.5, 6, 0), "Q306": (20.8, 4.2, 90), "R3
         "D1": (89.4, 23.2, 0), "D101": (93.4, 23.2, 0), "D102": (97.4, 23.2, 0), "D201": (89.4, 27.4, 0), "D202": (93.4, 27.4, 0), "MK501": (84.4, 8.8, 0)}
 # pièces à coller à une broche précise ; commandes de grille à placer avant tout le reste, dans leur zone
 CIBLE = {"C113": ("U102", "8"), "C503": ("Q501", "2"), "C116": ("U101", "14"), "C301": ("U101", "15"), "C306": ("U101", "16"), "C117": ("SW103", "1")}
-GRILLES = (((0.5, 25.4, 15.2, 36.4), "D301 C302 Q312 Q313 R309 Q311 R308 R307 R306 R305"), ((33.8, 26.6, 50.4, 37.9), "D302 C304 R316 R315 R314 R313 R312"))
+GRILLES = (((0.5, 25.4, 15.2, 36.4), "D301 R361 Q312 Q313 R309 Q311 R308 R307 R306 R305"), ((33.8, 26.6, 50.4, 37.9), "D302 R362 R316 R315 R314 R313 R312"))
 RAILS = {"GND", "+3V3", "+3V3A", "+5V", "VREF"}
 
 b = pcbnew.NewBoard(K+NOM+".kicad_pcb"); b.SetCopperLayerCount(4)
@@ -221,7 +221,7 @@ for r, (noms, sens, titre) in NOMS.items():
         print("noms devant :", r); textes += devant
         if r in ("J301", "J302"): textes.append(ecris("IN" if r == "J301" else "OUT", (ps[0][1]+ps[1][1])/2-(r == "J302")*.45, 11.4, 0, False))
     ecris(titre[0], titre[1], titre[2], 0, True, 1.0)
-ecris("CARTE ANALOGIQUE  V1.0", 74, 47, 0, True, 1.5); ecris("USB G474", 13.8, 53.2, 0, True, 1.0); ecris("USB SONDE", 71, 53.2, 0, True, 1.0)
+ecris("CARTE ANALOGIQUE  V1.1", 74, 47, 0, True, 1.5); ecris("USB G474", 13.8, 53.2, 0, True, 1.0); ecris("USB SONDE", 71, 53.2, 0, True, 1.0)
 for q in ((63.5, 35, 90.9, 35), (90.9, 35, 90.9, 62.3), (90.9, 62.3, 63.5, 62.3), (63.5, 62.3, 63.5, 35)): trait(pcbnew.Dwgs_User, *q, .1)   # place de l'écran OLED, au-dessus du débogueur
 for r, f in sorted(fps.items(), key=lambda q: (q[0] not in BOUTONS and q[0] not in LED, not q[0].startswith("TP"))):   # les boutons choisissent leur place en premier
     t = f.Value() if r.startswith("TP") or r in BOUTONS else f.Reference(); t.SetTextSize(V(.8, .8)); t.SetTextThickness(mm(.15)); t.SetVisible(True); t.SetLayer(pcbnew.F_SilkS)

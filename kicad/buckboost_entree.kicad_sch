@@ -7,7 +7,7 @@
 	(title_block
 		(title "Buck-boost 1/2 : entrée et fusible")
 		(date "2026-12-30")
-		(rev "1.0")
+		(rev "1.1")
 	)
 	(lib_symbols
 		(symbol "Connector:Screw_Terminal_01x02"

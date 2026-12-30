@@ -173,7 +173,8 @@ def blocs():
             fet("AO3401A", gh, haut, sw); fet("AO3400A", gl, b+"SH", sw); R("10", li, gl); R("10k" if x == "A" else "4.7k", gl, "GND")   # 4,7 k : en mode BOOT, le G474 tire PC9 vers le haut (AN2606, I2C3)
             bjt(f"Q{m}", "MMBT3904", (b+"B"+x, b+"E"+x, b+"X"+x)); R("2.2k", hi, b+"B"+x); R("1.5k", b+"B"+x, "GND"); R("47", b+"E"+x, "GND"); R("470", haut, b+"X"+x)
             bjt(f"Q{m+1}", "SS8050", (b+"X"+x, b+"O"+x, haut)); bjt(f"Q{m+2}", "SS8550", (b+"X"+x, b+"O"+x, "GND")); R("10k", b+"X"+x, gh)
-            C("100n", b+"O"+x, gh); piece("D?", "Device:D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323", "C7502694", {1: haut, 2: gh})   # ramène la grille à la source : sans eux, le haut reste à moitié passant (simulation/buckboost.py)
+            piece(f"R{r+61+k}", "Device:R", "0", "Resistor_SMD:R_0603_1608Metric", R_["0"], {1: b+"O"+x, 2: gh}); cpt["C?"] += 1   # liaison directe : un condensateur ici laissait la grille dériver et chauffait un transistor P à seuil bas (simulation/buckboost.py). Le numéro sauté garde ceux des autres condensateurs
+            piece("D?", "Device:D", "1N4148WS", "Diode_SMD:D_SOD-323", "C2128", {1: haut, 2: gh})   # filet de sécurité : la grille ne dépasse pas la source
             C(*(("2.2n", gl, b+"SH") if x == "A" else ("10n", haut, gh)))   # contre le rallumage par le front de tension
             if x == "A": piece(f"C{r+7}", "Device:C", "10n", "Capacitor_SMD:C_0603_1608Metric", C_["10n"][0], {1: haut, 2: gh})
             piece(f"C{r+(45 if x == 'A' else 46)}", "Device:C", "100n", "Capacitor_SMD:C_0603_1608Metric", C_["100n"][0], {1: haut, 2: b+"SH"})   # boucle rapide du bras, sans passer par le shunt
@@ -325,7 +326,7 @@ class Feuille:
             k = sum((2 if p not in f else 1) for f in s.fils if sur(p, f))+len({b[4] for b in s.br if (b[0], b[1]) == p})
             if k >= 3: s.corps.append(f'(junction (at {g_(p[0])} {g_(p[1])}) (diameter 0) (color 0 0 0 0) (uuid "{s.uid("j")}"))')
         s._texte(feuilles.TITRES[s.nom], 12, 12.6, 2.5, True)
-        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-30") (rev "1.0")) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
+        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-30") (rev "1.1")) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
         open(f"{K}/{s.nom}.kicad_sch", "w", encoding="utf-8", newline="\n").write(ecrit(lire(t))+"\n")
 
 # module rond de 14 mm vu de dessus, inscriptions (et trou du micro) vers le haut : 2 barrettes femelles 1x3
@@ -362,7 +363,7 @@ if __name__ == "__main__":
         def finit(s): [where[b[3]].add(s.nom) for b in s.br if b[3] and b[4][0] != "#"]
     GLOBAUX = collections.defaultdict(int); [(lambda q: (getattr(feuilles, n)(q), q.finit()))(Sonde(n)) for n in feuilles.TITRES]
     GLOBAUX = {n for n, l in where.items() if len(l) > 1} | {"+3V3A"}
-    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-30") (rev "1.0")) (lib_symbols)'
+    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-30") (rev "1.1")) (lib_symbols)'
     poses = set()
     for i, n in enumerate(feuilles.TITRES):
         q = Feuille(n); getattr(feuilles, n)(q); q.finit(); poses |= q.poses; x, y = 20.32+(i % 3)*88.9, 45.72+(i//3)*40.64

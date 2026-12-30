@@ -7,7 +7,7 @@
 	(title_block
 		(title "Microcontrôleur STM32G474")
 		(date "2026-12-30")
-		(rev "1.0")
+		(rev "1.1")
 	)
 	(lib_symbols
 		(symbol "MCU_ST_STM32G4:STM32G474VETx"

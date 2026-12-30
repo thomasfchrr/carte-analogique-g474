@@ -19,7 +19,7 @@ def rendement():
         ax.text(0, 1.03, f"{fr(v)} V vers {fr(o)} V", transform=ax.transAxes, fontweight="bold", fontsize=10.5)
     for ax in axs[1]: ax.set_xlabel("courant de sortie (A)")
     for ax in axs[:, 0]: ax.set_ylabel("rendement (%)")
-    fig.text(.125, .955, "De 84 à 92 % à partir de 9 V et de 0,75 A, de 76 à 88 % avec 5 V en entrée", fontsize=13, fontweight="bold"); fig.text(.125, .918, "Rendement simulé d'une borne à l'autre, fusible électronique compris ; en gris, les autres conversions. Pertes fer de la bobine non comptées.", color=GRIS, fontsize=9.5)
+    fig.text(.125, .955, "De 84 à 92 % à partir de 9 V et de 0,75 A, de 76 à 87 % avec 5 V en entrée", fontsize=13, fontweight="bold"); fig.text(.125, .918, "Rendement simulé d'une borne à l'autre, fusible électronique compris ; en gris, les autres conversions. Pertes fer de la bobine non comptées.", color=GRIS, fontsize=9.5)
     garde(fig, "rendement")
 def pertes():
     R = lire("rendement.csv"); L = [(20, 5, 1.), (12, 5, 1.), (12, 12, .75), (12, 18, .75), (18, 20, .75), (5, 20, .2)]; fig, ax = plt.subplots(figsize=(9, 4)); y = np.arange(len(L)); g = np.zeros(len(L))
@@ -111,17 +111,25 @@ def audio():
         v = [l[1][j] for l in L]; ax.barh(range(3), v, color=[l[2] for l in L], height=.55); ax.invert_yaxis(); ax.set_xlim(0, max(v)*1.22); ax.grid(False); ax.set_xticks([]); ax.spines["bottom"].set_visible(False); ax.text(0, 1.04, t, transform=ax.transAxes, fontweight="bold")
         ax.set_yticks(range(3), [l[0] for l in L] if j == 0 else [""]*3); ax.tick_params(axis="y", length=0, colors=ENCRE); [ax.text(w+max(v)*.02, k, f"{w} mV", va="center") for k, w in enumerate(v)]
     fig.text(.02, .93, "Un condensateur seul aurait triplé les parasites vers 1 à 5 MHz", fontsize=13, fontweight="bold"); fig.text(.02, .85, "Tension parasite envoyée dans les fils du haut-parleur, par bande de fréquence (simulation/filtre_hp.py)", color=GRIS, fontsize=9.5); garde(fig, "filtre_audio")
+def emballement():
+    R = lire("emballement.csv"); fig, axs = plt.subplots(1, 3, figsize=(10, 3.9), sharey=True); fig.subplots_adjust(top=.72, wspace=.1, bottom=.15); t = np.array([25, 150])
+    for ax, (v, o, i) in zip(axs, (("20", "5", "1"), ("20", "12", "1"), ("18", "20", "0.7"))):
+        ax.plot(t, (t-25)/125, color="#8a8a8a", lw=1.5, ls=(0, (4, 3)))
+        for m, c in (("100 nF et BAT54WS", C[1]), ("0 ohm", C[0])): ax.plot(*zip(*[(float(r["puce_c"]), float(r["pire_transistor_w"])) for r in R if r["seuils"] == "bas" and (r["montage"], r["entree_v"], r["sortie_v"], r["courant_a"]) == (m, v, o, i)]), color=c, marker="o", ms=5)
+        ax.text(0, 1.03, f"{fr(float(v))} V vers {fr(float(o))} V, {fr(float(i))} A", transform=ax.transAxes, fontweight="bold", fontsize=10.5); ax.set_ylim(0, 2); ax.set_xlabel("température de la puce (°C)")
+    axs[0].set_ylabel("pertes du transistor (W)"); fig.legend(handles=[plt.Line2D([], [], color=C[1], marker="o", ms=5, label="chaleur produite, version 1.0"), plt.Line2D([], [], color=C[0], marker="o", ms=5, label="chaleur produite, version 1.1"), plt.Line2D([], [], color="#8a8a8a", ls=(0, (4, 3)), label="chaleur évacuée, air à 25 °C")], loc="upper left", bbox_to_anchor=(.118, .87), ncol=3, frameon=False, fontsize=9.5)
+    fig.text(.125, .945, "La version 1.1 trouve un équilibre, la 1.0 s'emballait", fontsize=13, fontweight="bold"); fig.text(.125, .885, "Transistors au seuil le plus bas de la fiche. La température se stabilise là où les courbes croisent la ligne grise", color=GRIS, fontsize=9.5); garde(fig, "emballement")
 def tableaux():   # réécrit dans docs/simulations.md les tableaux tirés des données
     import re
     p = ICI+"/../docs/simulations.md"; s = open(p, encoding="utf-8").read(); f = lambda x: fr(float(x)); R = {}; I = (.1, .2, .35, .5, .75, 1); nom = {"buck": "abaisseur", "boost": "élévateur", "mixte": "mixte"}
     for r in lire("rendement.csv"): R.setdefault((r["entree_v"], r["sortie_v"], r["mode"].split()[0]), {})[float(r["courant_a"])] = round(float(r["rendement_pct"]))
     t1 = [f"| {f(a)} vers {f(b)} V | {nom[m]} | "+" | ".join(f"{d[i]} %" if i in d else "" for i in I)+" |\n" for (a, b, m), d in R.items()]
     t2 = [f"| {f(r['entree_v'])} vers {f(r['sortie_v'])} V | {f(r['courant_a'])} A | {float(r['rendement_pct']):.0f} % | {float(r['pire_transistor_w']):.2f} W | {float(r['crete_bobine_a']):.1f} A |\n".replace(".", ",") for r in lire("limites.csv")]
-    q = [[x.split("%/") for x in re.findall(r"[\d]+%/\d+(?=mW)", b)] for b in open(D+"dispersion.txt", encoding="utf-8").read().split("|")]
+    q = [[x.split("%/") for x in re.findall(r"[\d]+%/\d+(?=mW)", b)] for b in open(D+"dispersion.txt", encoding="utf-8").readline().split("|")]; q[:2] = q[1::-1]   # ligne 1 : montage actuel, ordre du fichier : chaud, bas, typique, haut
     t3 = [f"| {n} | "+" | ".join(f"{b[k][0]} %, {int(b[k][1])/1e3:.2f} W".replace(".", ",") for b in q)+" |\n" for k, n in enumerate(("12 vers 5 V, 1 A", "20 vers 5 V, 1 A", "20 vers 12 V, 1 A", "12 vers 18 V, 0,7 A", "12 vers 12 V, 0,8 A", "20 vers 1,8 V, 1 A", "20 vers 18 V, 0,8 A", "18 vers 20 V, 0,7 A", "5 vers 20 V, 0,2 A"))]; assert all(len(b) == 9 for b in q)
     for entete, t in (("| Conversion | Mode | 0,1 A |", t1), ("| Conversion au bord du domaine |", t2), ("| Conversion | Seuils au plus bas |", t3)):
         s, n = re.subn(re.escape(entete)+r"([^\n]*\n\|[-|]+\n)(?:\|[^\n]*\n)+", lambda m: entete+m[1]+"".join(t), s); assert n == 1, entete
     open(p, "w", encoding="utf-8", newline="\n").write(s); print("tableaux de simulations.md")
-T = dict(tableaux=tableaux, rendement=rendement, pertes=pertes, ondes=ondes, couches=couches, rebonds=rebonds, fusible=fusible, usb=usb, regulation=regulation, court=court, condensateurs=condensateurs, a_vide=a_vide, domaine=domaine, audio=audio, thermique=thermique)
+T = dict(tableaux=tableaux, emballement=emballement, rendement=rendement, pertes=pertes, ondes=ondes, couches=couches, rebonds=rebonds, fusible=fusible, usb=usb, regulation=regulation, court=court, condensateurs=condensateurs, a_vide=a_vide, domaine=domaine, audio=audio, thermique=thermique)
 if __name__ == "__main__":
     for n in sys.argv[1:] or T: T[n]()

@@ -1,11 +1,11 @@
-seuils bas       20 ->  5 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 1.0 / 0.1 / 0.0 / 0.8 A, à la reprise 1.0 / 0.1 / 0.0 / 0.8 A ok
+seuils bas       20 ->  5 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.9 / 0.1 / 0.0 / 0.8 A, à la reprise 0.9 / 0.2 / 0.0 / 0.8 A ok
 seuils bas       12 ->  5 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.7 / 0.1 / 0.0 / 0.7 A, à la reprise 0.7 / 0.1 / 0.0 / 0.7 A ok
-seuils bas        5 ->  9 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.7 / 0.0 / 1.2 / 0.6 A, à la reprise 0.7 / 0.0 / 1.2 / 0.6 A ok
-seuils bas       12 -> 12 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.5 / 0.0 / 0.9 / 0.1 A, à la reprise 0.6 / 0.0 / 1.4 / 0.1 A ok
-seuils typique   20 ->  5 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.8 / 0.0 / 0.0 / 0.8 A, à la reprise 0.7 / 0.1 / 0.0 / 0.8 A ok
+seuils bas        5 ->  9 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.7 / 0.0 / 0.9 / 0.6 A, à la reprise 0.7 / 0.0 / 1.0 / 0.6 A ok
+seuils bas       12 -> 12 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.6 / 0.0 / 0.8 / 0.1 A, à la reprise 0.6 / 0.0 / 1.0 / 0.1 A ok
+seuils typique   20 ->  5 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.8 / 0.0 / 0.0 / 0.8 A, à la reprise 0.8 / 0.1 / 0.0 / 0.8 A ok
 seuils typique   12 ->  5 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.6 / 0.0 / 0.0 / 0.6 A, à la reprise 0.6 / 0.1 / 0.0 / 0.7 A ok
 seuils typique    5 ->  9 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.5 / 0.0 / 0.5 / 0.5 A, à la reprise 0.6 / 0.0 / 0.5 / 0.5 A ok
-seuils typique   12 -> 12 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.6 / 0.0 / 0.3 / 0.0 A, à la reprise 0.6 / 0.0 / 0.3 / 0.1 A ok
+seuils typique   12 -> 12 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.6 / 0.0 / 0.3 / 0.0 A, à la reprise 0.6 / 0.1 / 0.3 / 0.1 A ok
 seuils haut      20 ->  5 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.7 / 0.0 / 0.0 / 0.8 A, à la reprise 0.7 / 0.1 / 0.0 / 0.8 A ok
 seuils haut      12 ->  5 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.6 / 0.0 / 0.0 / 0.6 A, à la reprise 0.6 / 0.0 / 0.0 / 0.7 A ok
 seuils haut       5 ->  9 V : crêtes Q301 / Q302 / Q304 / bobine, en marche 0.5 / 0.0 / 0.5 / 0.5 A, à la reprise 0.6 / 0.0 / 0.5 / 0.5 A ok

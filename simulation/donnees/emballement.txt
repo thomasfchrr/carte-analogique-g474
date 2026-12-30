@@ -1,0 +1,20 @@
+0 ohm              seuils bas      20 ->  5 V, 1    A : air à 25 °C : 55 °C (Q301) ; air à 40 °C : 75 °C (Q302) ; 6 points
+0 ohm              seuils bas      20 -> 12 V, 1    A : air à 25 °C : 57 °C (Q301) ; air à 40 °C : 74 °C (Q301) ; 6 points
+0 ohm              seuils bas      12 -> 18 V, 0.5  A : air à 25 °C : 86 °C (Q304) ; air à 40 °C : 107 °C (Q304) ; 6 points
+0 ohm              seuils bas      12 -> 18 V, 0.7  A : air à 25 °C : 107 °C (Q304) ; air à 40 °C : EMBALLEMENT (Q303 + D313) ; 6 points
+0 ohm              seuils bas      20 -> 18 V, 0.6  A : air à 25 °C : 89 °C (Q304) ; air à 40 °C : EMBALLEMENT (Q303 + D313) ; 6 points
+0 ohm              seuils bas      20 -> 18 V, 0.8  A : air à 25 °C : 110 °C (Q304) ; air à 40 °C : EMBALLEMENT (Q303 + D313) ; 6 points
+0 ohm              seuils bas      18 -> 20 V, 0.7  A : air à 25 °C : 93 °C (Q304) ; air à 40 °C : 115 °C (Q304) ; 6 points
+100 nF et BAT54WS  seuils bas      20 ->  5 V, 1    A : air à 25 °C : EMBALLEMENT (Q301) ; air à 40 °C : EMBALLEMENT (Q301) ; 6 points
+100 nF et BAT54WS  seuils bas      20 -> 12 V, 1    A : air à 25 °C : EMBALLEMENT (Q301) ; air à 40 °C : EMBALLEMENT (Q301) ; 6 points
+100 nF et BAT54WS  seuils bas      12 -> 18 V, 0.5  A : air à 25 °C : EMBALLEMENT (Q303 + D313) ; air à 40 °C : EMBALLEMENT (Q304) ; 6 points
+100 nF et BAT54WS  seuils bas      12 -> 18 V, 0.7  A : air à 25 °C : EMBALLEMENT (Q304) ; air à 40 °C : EMBALLEMENT (Q304) ; 6 points
+100 nF et BAT54WS  seuils bas      20 -> 18 V, 0.6  A : air à 25 °C : EMBALLEMENT (Q303 + D313) ; air à 40 °C : EMBALLEMENT (Q304) ; 6 points
+100 nF et BAT54WS  seuils bas      20 -> 18 V, 0.8  A : air à 25 °C : EMBALLEMENT (Q303 + D313) ; air à 40 °C : EMBALLEMENT (Q304) ; 6 points
+100 nF et BAT54WS  seuils bas      18 -> 20 V, 0.7  A : air à 25 °C : EMBALLEMENT (Q304) ; air à 40 °C : EMBALLEMENT (Q304) ; 6 points
+0 ohm              seuils typique  12 -> 18 V, 1    A : air à 25 °C : 83 °C (Q304) ; air à 40 °C : 100 °C (Q304) ; 6 points
+0 ohm              seuils typique  12 -> 20 V, 0.9  A : air à 25 °C : 100 °C (Q304) ; air à 40 °C : 120 °C (Q304) ; 6 points
+0 ohm              seuils typique  20 -> 18 V, 0.8  A : air à 25 °C : 71 °C (Q304) ; air à 40 °C : 87 °C (Q304) ; 6 points
+0 ohm              seuils typique  20 -> 20 V, 1    A : air à 25 °C : 100 °C (Q304) ; air à 40 °C : 117 °C (Q304) ; 6 points
+0 ohm              seuils typique   5 -> 20 V, 0.3  A : air à 25 °C : 91 °C (Q304) ; air à 40 °C : 109 °C (Q304) ; 6 points
+0 ohm              seuils typique   5 -> 20 V, 0.35 A : air à 25 °C : 98 °C (Q304) ; air à 40 °C : 114 °C (Q304) ; 6 points

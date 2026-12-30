@@ -10,9 +10,10 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 
 | Sujet | Résultat | Script |
 |---|---|---|
-| [Rendement](#rendement) | 84 à 92 % à partir de 9 V et 0,75 A ; 76 à 88 % avec 5 V en entrée | `campagne.py` |
+| [Rendement](#rendement) | 84 à 92 % à partir de 9 V et 0,75 A ; 76 à 87 % avec 5 V en entrée | `campagne.py` |
 | [Domaine d'emploi](#domaine-demploi) | 1 A en abaisseur, moins en élévateur | `campagne.py limites` |
-| [Tolérances](#tolérances-des-transistors) | jusqu'à 5 points de moins au seuil le plus bas, aucun emballement | `balayage.py` |
+| [Tolérances](#tolérances-des-transistors) | jusqu'à 3 points de moins au seuil le plus bas | `balayage.py` |
+| [Transistor chaud](#un-transistor-chaud-semballe-t-il-) | pire tirage : 110 °C au plus dans un air à 25 °C ; à 40 °C, moins de courant près de 18 V | `emballement.py` |
 | [Régulation](#régulation) | moins de 4 % d'écart sur un saut d'entrée | `regulation_g4.py` |
 | [À vide](#à-vide-ou-charge-débranchée) | 4 % au-dessus de la consigne au plus, grâce à une règle à programmer | `regulation_g4.py`, `pause.py` |
 | [Bruit de mesure](#et-si-les-mesures-sont-bruitées-) | tient jusqu'à 20 mV efficaces sur les tensions | `regulation_g4.py`, `BRUITV` |
@@ -32,15 +33,15 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 
 | Conversion | Mode | 0,1 A | 0,2 A | 0,35 A | 0,5 A | 0,75 A | 1 A |
 |---|---|---|---|---|---|---|---|
-| 5 vers 3,3 V | abaisseur | 78 % | 85 % | 88 % | 88 % | 87 % | 85 % |
-| 12 vers 3,3 V | abaisseur | 57 % | 71 % | 80 % | 82 % | 84 % | 85 % |
-| 12 vers 5 V | abaisseur | 60 % | 77 % | 83 % | 87 % | 88 % | 88 % |
-| 20 vers 5 V | abaisseur | 52 % | 70 % | 80 % | 81 % | 84 % | 85 % |
-| 20 vers 12 V | abaisseur | 64 % | 78 % | 87 % | 89 % | 91 % | 92 % |
-| 12 vers 12 V | mixte | 69 % | 80 % | 84 % | 86 % | 86 % | 86 % |
-| 5 vers 12 V | élévateur | 79 % | 83 % | 83 % | 80 % |  |  |
-| 12 vers 18 V | élévateur | 72 % | 85 % | 88 % | 89 % | 90 % | 89 % |
-| 18 vers 20 V | élévateur | 72 % | 84 % | 88 % | 90 % | 92 % | 92 % |
+| 5 vers 3,3 V | abaisseur | 76 % | 83 % | 86 % | 87 % | 86 % | 84 % |
+| 12 vers 3,3 V | abaisseur | 56 % | 70 % | 78 % | 81 % | 84 % | 84 % |
+| 12 vers 5 V | abaisseur | 63 % | 76 % | 82 % | 85 % | 87 % | 88 % |
+| 20 vers 5 V | abaisseur | 51 % | 69 % | 79 % | 81 % | 84 % | 86 % |
+| 20 vers 12 V | abaisseur | 63 % | 77 % | 86 % | 89 % | 91 % | 91 % |
+| 12 vers 12 V | mixte | 66 % | 78 % | 83 % | 85 % | 86 % | 86 % |
+| 5 vers 12 V | élévateur | 78 % | 83 % | 82 % | 80 % |  |  |
+| 12 vers 18 V | élévateur | 72 % | 84 % | 88 % | 89 % | 90 % | 89 % |
+| 18 vers 20 V | élévateur | 71 % | 84 % | 89 % | 91 % | 92 % | 92 % |
 | 5 vers 20 V | élévateur | 85 % | 83 % | 76 % |  |  |  |
 
 Case vide : courant au-delà du permis, ou point que le calcul n'a pas réussi à régler.
@@ -61,38 +62,65 @@ La limite vient de l'entrée : 1,8 A au plus, pour rester sous le seuil le plus 
 
 | Conversion au bord du domaine | Courant de sortie | Rendement | Transistor le plus chargé | Crête dans la bobine |
 |---|---|---|---|---|
-| 3,3 vers 5 V | 0,83 A | 70 % | 0,20 W | 1,9 A |
-| 3,3 vers 9 V | 0,42 A | 70 % | 0,23 W | 1,9 A |
-| 3,3 vers 12 V | 0,32 A | 70 % | 0,31 W | 1,9 A |
+| 3,3 vers 5 V | 0,82 A | 70 % | 0,19 W | 1,9 A |
+| 3,3 vers 9 V | 0,42 A | 69 % | 0,23 W | 1,9 A |
+| 3,3 vers 12 V | 0,32 A | 69 % | 0,31 W | 1,9 A |
 | 5 vers 9 V | 0,78 A | 79 % | 0,23 W | 2,0 A |
-| 5 vers 12 V | 0,59 A | 78 % | 0,33 W | 2,1 A |
+| 5 vers 12 V | 0,59 A | 77 % | 0,33 W | 2,1 A |
 | 5 vers 20 V | 0,34 A | 77 % | 0,58 W | 2,1 A |
 | 9 vers 12 V | 1 A | 88 % | 0,24 W | 1,8 A |
 | 9 vers 20 V | 0,68 A | 85 % | 0,58 W | 2,3 A |
-| 12 vers 20 V | 0,94 A | 88 % | 0,57 W | 2,3 A |
-| 20 vers 20 V | 1,02 A | 88 % | 0,57 W | 2,1 A |
+| 12 vers 20 V | 0,94 A | 88 % | 0,56 W | 2,3 A |
+| 20 vers 20 V | 1 A | 88 % | 0,55 W | 2,1 A |
 
 La bobine sature vers 5 A : la marge est large.
 
 ## Tolérances des transistors
 
-Rendement, puis pertes du transistor le plus chargé, avec les trois tirages extrêmes de la fiche :
+Rendement, puis pertes du transistor le plus chargé, avec les tirages extrêmes de la fiche :
 
-| Conversion | Seuils au plus bas | Typiques | Seuils au plus haut |
-|---|---|---|---|
-| 12 vers 5 V, 1 A | 88 %, 0,16 W | 88 %, 0,15 W | 88 %, 0,16 W |
-| 20 vers 5 V, 1 A | 83 %, 0,27 W | 85 %, 0,21 W | 85 %, 0,21 W |
-| 20 vers 12 V, 1 A | 90 %, 0,42 W | 92 %, 0,23 W | 92 %, 0,23 W |
-| 12 vers 18 V, 0,7 A | 87 %, 0,55 W | 90 %, 0,35 W | 90 %, 0,28 W |
-| 12 vers 12 V, 0,8 A | 85 %, 0,33 W | 86 %, 0,24 W | 86 %, 0,27 W |
-| 20 vers 1,8 V, 1 A | 67 %, 0,23 W | 70 %, 0,18 W | 68 %, 0,17 W |
-| 20 vers 18 V, 0,8 A | 83 %, 0,74 W | 88 %, 0,37 W | 88 %, 0,34 W |
-| 18 vers 20 V, 0,7 A | 87 %, 0,62 W | 92 %, 0,28 W | 92 %, 0,21 W |
-| 5 vers 20 V, 0,2 A | 80 %, 0,44 W | 83 %, 0,31 W | 84 %, 0,27 W |
+| Conversion | Seuils au plus bas | Au plus bas, puce à 125 °C | Typiques | Seuils au plus haut |
+|---|---|---|---|---|
+| 12 vers 5 V, 1 A | 88 %, 0,14 W | 87 %, 0,19 W | 88 %, 0,14 W | 87 %, 0,17 W |
+| 20 vers 5 V, 1 A | 85 %, 0,23 W | 83 %, 0,35 W | 86 %, 0,22 W | 86 %, 0,21 W |
+| 20 vers 12 V, 1 A | 91 %, 0,24 W | 90 %, 0,34 W | 91 %, 0,23 W | 91 %, 0,22 W |
+| 12 vers 18 V, 0,7 A | 88 %, 0,49 W | 84 %, 0,80 W | 90 %, 0,34 W | 90 %, 0,28 W |
+| 12 vers 12 V, 0,8 A | 85 %, 0,30 W | 82 %, 0,44 W | 86 %, 0,24 W | 86 %, 0,27 W |
+| 20 vers 1,8 V, 1 A | 69 %, 0,20 W | 64 %, 0,40 W | 70 %, 0,18 W | 68 %, 0,17 W |
+| 20 vers 18 V, 0,8 A | 87 %, 0,51 W | 82 %, 0,81 W | 88 %, 0,35 W | 88 %, 0,33 W |
+| 18 vers 20 V, 0,7 A | 90 %, 0,42 W | 88 %, 0,56 W | 92 %, 0,25 W | 92 %, 0,21 W |
+| 5 vers 20 V, 0,2 A | 81 %, 0,41 W | 79 %, 0,46 W | 83 %, 0,31 W | 84 %, 0,27 W |
 
-- **Cas à surveiller :** 20 vers 18 V à 0,8 A avec des transistors au seuil le plus bas. Q301 perd 0,74 W. Un tel tirage est rare ; le vérifier au premier essai.
 - **Broche du G474 au plus faible en plus** (65 Ω, limite de la fiche) : 20 vers 5 V perd encore 3 points.
 - **Inductance des boucles rapides** de 1,5 à 6 nH : rendement inchangé. Pointes de 21 à 22 V sur les transistors, donnés pour 30 V.
+
+## Un transistor chaud s'emballe-t-il ?
+
+Quand un MOSFET chauffe, son seuil baisse. Il se bloque moins bien, perd plus, donc chauffe encore. La carte est saine si la chaleur évacuée rattrape la chaleur produite.
+
+![Pertes selon la température](figures/emballement.png)
+
+Température où la puce la plus chaude se stabilise, avec des transistors au seuil le plus bas de la fiche :
+
+| Conversion | Version 1.0, air à 25 °C | Version 1.1, air à 25 °C | Version 1.1, air à 40 °C |
+|---|---|---|---|
+| 20 vers 5 V, 1 A | s'emballe | 55 °C | 75 °C |
+| 20 vers 12 V, 1 A | s'emballe | 57 °C | 74 °C |
+| 18 vers 20 V, 0,7 A | s'emballe | 93 °C | 115 °C |
+| 12 vers 18 V, 0,5 A | s'emballe | 86 °C | 107 °C |
+| 12 vers 18 V, 0,7 A | s'emballe | 107 °C | **s'emballe** |
+| 20 vers 18 V, 0,6 A | s'emballe | 89 °C | **s'emballe** |
+| 20 vers 18 V, 0,8 A | s'emballe | 110 °C | **s'emballe** |
+
+- **Cause en 1.0 :** le condensateur de 100 nF entre la commande et la grille laissait celle-ci descendre d'une période à l'autre. Avec 0,2 V de seuil en moins, les pertes montaient jusqu'à 4,7 W.
+- **Correction en 1.1 :** 0 Ω à la place du condensateur. Même boîtier, aucune piste déplacée. Avec un exemplaire typique, le rendement baisse de 2 points au plus à partir de 0,35 A, et de 3 points en dessous.
+- **Un exemplaire typique se stabilise partout**, même dans un air à 40 °C : 120 °C au plus sur les six conversions les plus dures.
+- **Il reste une limite :** un mauvais tirage, dans un air à 40 °C, avec une sortie proche de 18 V. Q304 chauffe le plus, puis Q303 s'emballe. Aérer la carte, ou rester sous 0,5 A.
+- **Hypothèses dures :** les quatre transistors au pire seuil en même temps, 2 mV perdus par degré, 125 °C/W, Q303 et D313 comptés comme une seule puce.
+- **Non compté :** la résistance des transistors, qui monte aussi avec la température, et la chaleur des pièces voisines (voir [Température](#température)).
+- **Pistes écartées :** 220 Ω à la place de R308 et R315 bloquerait encore mieux, mais la résistance dissiperait 186 mW pour 100 admis. Moins de 10 nF sur les grilles augmente les pertes à chaud.
+
+Un court-circuit en sortie ne menace pas la grille de Q303 : 5,9 V au plus pour 12 admis (72 cas, `grille_sortie.py`).
 
 ## Résistance de grille des transistors du bas
 
@@ -105,7 +133,7 @@ Q302 et Q304 sont commandés en direct par une broche du G474. La fiche ST limit
 | 60 Ω | 33 mA | 86 %, 0,19 W | 86 %, 0,43 W | 92 %, 0,47 W | 79 %, 0,59 W |
 | 125 Ω | 20 mA | **61 %, 2,1 W** | 84 %, 0,72 W | 90 %, 0,75 W | 71 %, 1,1 W |
 
-Transistors typiques, broche comptée pour 40 Ω, calcul fait en version 0.8 sans le circuit d'entrée. Pourcentage : rendement. Watts : transistor le plus chaud.
+Transistors typiques, broche comptée pour 40 Ω, calcul fait en version 0.8, sans le circuit d'entrée et avec l'ancienne liaison des grilles du haut. Pourcentage : rendement. Watts : transistor le plus chaud.
 
 **Conclusion : 10 Ω.** Avec 125 Ω, les deux transistors du bras A conduisent ensemble de 20 vers 5 V. La crête dure environ 0,1 µs et la moyenne reste vers 3 mA.
 
@@ -351,7 +379,7 @@ Tirage au sort de 20 000 cartes dans les tolérances des fiches, avec 30 °C d'�
 
 - Température d'une puce : celle de sa pastille, plus ses pertes fois 80 °C/W, la valeur maximale de la fiche.
 - **Dans un boîtier à 40 °C**, ajouter 15 °C : le cas de 5 vers 20 V atteint alors la limite de 150 °C.
-- **Courant d'entrée conseillé : 1,5 A en continu**, 1,8 A pendant quelques secondes. À 0,3 A de 5 vers 20 V (1,4 A à l'entrée), Q304 redescend vers 100 °C (estimé à partir des pertes simulées).
+- **Courant d'entrée conseillé : 1,5 A en continu**, 1,8 A pendant quelques secondes. De 5 vers 20 V, 1,5 A à l'entrée donnent 0,29 A en sortie et Q304 vers 120 °C ; à 0,26 A, vers 105 °C (estimé à partir des pertes simulées).
 - **Les shunts du fusible** perdent 0,34 W chacun à 1,85 A, pour 1 W admis.
 - **Limite du calcul :** la chaleur des deux processeurs (0,5 W) est étalée sur toute la carte, et celle du régulateur est concentrée sur sa patte de sortie, donc surestimée.
 - **Chute dans la masse :** 0,8 mV au plus entre deux points de la carte. Via la plus chargée : 0,50 A.

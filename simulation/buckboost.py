@@ -14,7 +14,8 @@ RGB, CGB, DB = float(os.environ.get("RGB", 50)), float(os.environ.get("CGB", 10e
 TDH, TDB = float(os.environ.get("TDH", 500e-9)), dict(a=float(os.environ.get("TDB", 800e-9)), b=float(os.environ.get("TDBB", 500e-9))); TDBB = TDB["b"]   # temps morts : après l'arrêt du haut, après l'arrêt du bas (bras A, bras B)
 CLA, CLB, RP = os.environ.get("CLA", "2.2n"), os.environ.get("CLB", "1p"), os.environ.get("RP", "0.1")
 RGA, CGA, RS = float(os.environ.get("RGA", 50)), float(os.environ.get("CGA", 10e-9)), os.environ.get("RS", "10k")
-DG, RBE = os.environ.get("DG", "bat"), os.environ.get("RBE", "1e9")   # diode de blocage ; résistance base-émetteur des suiveurs
+DG, RBE = os.environ.get("DG", "d4148"), os.environ.get("RBE", "1e9")   # diode de sécurité D301, D302 ; résistance base-émetteur des suiveurs
+LIAISON = "C{k}6 o{k} m{k} 100n" if os.environ.get("LIAISON") == "100n" else "R{k}9 o{k} m{k} 1m"   # R361, R362 : 0 ohm. LIAISON=100n et DG=bat : montage de la version 1.0, qui chauffe avec un transistor P à seuil bas
 LPA, LPB, LSH, LG = (float(os.environ.get(k, d))*1e-9 or 1e-13 for k, d in (("LPA", 5.8), ("LPB", 4.7), ("LSH", 1.6), ("LG", 5.6)))   # inductances des pistes en nH, carte 0.8 routée (pistes.py) : boucles de puissance A et B, shunt, grilles
 RPA, RPB, RSH = (os.environ.get(k, d) for k, d in (("RPA", "1u"), ("RPB", "1u"), ("RSH", "10m"))); RDA = os.environ.get("RDA", "10"); PISTES = LPA > 1e-12   # résistances des mêmes boucles en ohms ; RDA : amortissement du cuivre à haute fréquence (estimé)
 CHA, CHB, LHF, RHF = os.environ.get("CHA", "100n"), os.environ.get("CHB", "100n"), os.environ.get("LHF", "4n"), os.environ.get("RHF", "20m")   # condensateurs collés entre les sources haut et bas de chaque bras : la commutation rapide évite le shunt
@@ -28,13 +29,13 @@ R{k}4 {s} x{k} {RX}
 Q{k}2 {s} x{k} o{k} q8050
 Q{k}3 c{k} x{k} o{k} q8550
 R{k}8 c{k} 0 {RC}
-C{k}6 o{k} m{k} 100n
+{LIAISON}
 R{k}6 m{k} n{k} {RP}
 L{k}6 n{k} g{k} {LG}
 D{k}6 g{k} {s} {DG}
 R{k}7 x{k} o{k} {RBE}
 R{k}5 x{k} g{k} {RS}
-"""
+""".replace("{LIAISON}", LIAISON)
 def simule(vin, vout, da, db, il, n=160, m=8, trace=None, pause=None, mesures=()):   # pause : (début, fin) en périodes, quatre transistors ouverts entre les deux
     T = 1/F
     def cmd(k, d):

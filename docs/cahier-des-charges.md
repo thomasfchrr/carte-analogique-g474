@@ -62,7 +62,7 @@ Carte : 100 x 64 mm, coins arrondis de 4 mm, cuivre à au moins 0,8 mm du bord, 
 ### Sous-blocs
 
 1. **Entrée :** bornier, transistor contre l'inversion de polarité, protection contre les surtensions, fusible électronique, condensateurs.
-2. **Bras A** (côté entrée) **et bras B** (côté sortie) : en bas, un AO3400A commandé en 3,3 V par le G474 ; en haut, un AO3401A (type P) dont la grille est tirée vers le bas par un étage à 3 petits transistors. Cet étage est alimenté par l'entrée (bras A) ou par la sortie (bras B) et limite la commande à 6 V. Un condensateur de 100 nF et une diode BAT54WS ramènent la grille à la source pour bien bloquer le transistor ; 10 nF évitent son rallumage pendant les fronts. 100 nF collés à chaque bras referment la boucle rapide.
+2. **Bras A** (côté entrée) **et bras B** (côté sortie) : en bas, un AO3400A commandé en 3,3 V par le G474 ; en haut, un AO3401A (type P) dont la grille est tirée vers le bas par un étage à 3 petits transistors. Cet étage est alimenté par l'entrée (bras A) ou par la sortie (bras B) et limite la commande à 6 V. La grille est reliée directement à cet étage, et une 1N4148WS l'empêche de dépasser la source ; 10 nF évitent son rallumage pendant les fronts. 100 nF collés à chaque bras referment la boucle rapide.
 3. **Bobine :** 22 µH. Son courant se mesure côté masse (shunt 10 mΩ) avec l'ampli interne OPAMP1 du G474 : 0,2 V par ampère, 1,49 V à courant nul. **Relever le zéro au démarrage** : le décalage de l'ampli interne (3 mV) fausse la mesure de 0,3 A. **La mesure n'est valable que lorsqu'un transistor du bas conduit** : l'ADC doit être synchronisé sur la découpe.
 4. **Sortie :** condensateurs, mesure de tension, protection, bornier. Pas de charge de test sur la carte.
 
@@ -88,7 +88,7 @@ Un MOSFET AO3401A coupe l'entrée quand le courant dépasse un seuil lu sur deux
 
 ngspice, régime établi, 22 µH, 200 kHz. Script : `simulation/buckboost.py`.
 
-Rendement simulé, d'un bornier à l'autre : 84 à 92 % à partir de 9 V d'entrée et 0,75 A, 76 à 88 % avec 5 V, 70 % à 3,3 V ou de 20 vers 1,8 V à pleine charge. Détails, tolérances et limites : [simulations.md](simulations.md).
+Rendement simulé, d'un bornier à l'autre : 84 à 92 % à partir de 9 V d'entrée et 0,75 A, 76 à 87 % avec 5 V, 70 % à 3,3 V ou de 20 vers 1,8 V à pleine charge. Détails, tolérances et limites : [simulations.md](simulations.md).
 
 ## Bloc Audio
 

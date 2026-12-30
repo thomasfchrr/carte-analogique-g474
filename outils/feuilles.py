@@ -89,7 +89,7 @@ def buckboost_entree(f):
 
 def buckboost1(f):
     f.W((38, 34), (98, 34)); f.W((120, 34), (188, 34)); f.L("BB1_VIN", 38, 34, "g"); f.L("BB1_VOUT", 188, 34, "d")
-    for k, s, r, q, c, d, hi, m in (("A", 1, 303, 311, 302, "D301", "BB1_VIN", None), ("B", -1, 310, 314, 304, "D302", "BB1_VOUT", "y")):
+    for k, s, r, q, c, d, hi, m in (("A", 1, 303, 311, 361, "D301", "BB1_VIN", None), ("B", -1, 310, 314, 362, "D302", "BB1_VOUT", "y")):
         X = lambda v: v if s > 0 else 226-v
         W = lambda *p: f.W(*[(X(a), b) for a, b in p])
         ori = lambda vert: ({"m": "x"} if vert else {}) if s > 0 else ({"rot": 180} if vert else {"m": "y"})
@@ -100,7 +100,7 @@ def buckboost1(f):
         f.S(f"Q{q}", X(36), 60, **ori(0)); W((38, 64), (38, 67)); f.V(f"R{r+4}", X(38), 67); f.L(n("E"), X(38), 66, None if s > 0 else "g"); f.L(n("B"), X(26)-(0 if s > 0 else 6), 60); W((38, 34), (38, 38)); f.V(f"R{r+5}", X(38), 38, hi); W((38, 44), (38, 56))
         f.L(n("HI"), X(20), 60, g); H(f"R{r+2}", 20, 60, n("HI")); W((26, 60), (32, 60)); f.V(f"R{r+3}", X(28), 60)
         W((38, 50), (50, 50)); W((52, 44), (50, 44), (50, 56), (52, 56)); f.S(f"Q{q+1}", X(56), 44, **ori(0)); f.S(f"Q{q+2}", X(56), 56, **ori(1)); W((58, 40), (58, 34)); W((58, 48), (58, 52)); f.P("GND", X(58), 60)
-        W((58, 50), (62, 50)); H(f"C{c}", 62, 50, n("O"), bas=True); W((68, 50), (89, 50), (89, 44), (92, 44))
+        W((58, 50), (62, 50)); H(f"R{c}", 62, 50, n("O"), bas=True); W((68, 50), (89, 50), (89, 44), (92, 44))
         W((50, 44), (50, 38), (62, 38)); H(f"R{r+6}", 62, 38, n("X"), bas=True); W((68, 38), (72, 38), (72, 50)); f.V(d, X(78), 40, hi, t=dr); W((78, 34), (78, 40)); W((78, 46), (78, 50))
         W((92, 64), (78, 64)); H(f"R{r}", 72, 64, n("LI")); f.L(n("LI"), X(72), 64, g); f.V(f"R{r+1}", X(80), 64)
         f.L(n("X"), X(44)-(0 if s > 0 else 5), 50); f.L(n("GH"), X(80)-(0 if s > 0 else 6), 50); f.L(n("GL"), X(82)-(0 if s > 0 else 6), 64)
@@ -114,7 +114,7 @@ def buckboost1(f):
     f.L("BB1_SH", 20, 120, "g"); f.S("NT301", 22, 120, tr=(-2, 2), tv=(-2, 4)); f.W((24, 120), (34, 120)); f.L("BB1_SH_P", 25, 120); f.H("R351", 34, 120, "BB1_SH_P"); f.W((40, 120), (62, 120)); f.L("BB1_IP", 62, 120, "d"); f.V("R352", 44, 114, "VREF"); f.L("VREF", 44, 114, "h"); f.V("R353", 44, 120); f.V("C340", 54, 123, "BB1_IP"); f.W((54, 120), (54, 123)); f.W((54, 129), (54, 133))
     f.P("GND", 20, 133, 270); f.S("NT302", 22, 133, tr=(-2, 2), tv=(-2, 4)); f.W((24, 133), (34, 133)); f.L("BB1_SH_N", 25, 133); f.H("R354", 34, 133, "BB1_SH_N"); f.W((40, 133), (62, 133)); f.L("BB1_IM", 62, 133, "d"); f.W((44, 133), (44, 142), (48, 142)); f.H("R355", 48, 142, "BB1_IM"); f.W((54, 142), (62, 142)); f.L("BB1_IL", 62, 142, "d"); f.S("TP303", 58, 142); f.S("TP304", 84, 92)
     f.cadre(10, 17, 222, 83, "Pont de puissance : le bras A abaisse, le bras B élève"); f.cadre(10, 87, 76, 102, "Condensateurs d'entrée"); f.cadre(98, 87, 222, 112, "Sortie : condensateurs, surtension, mesure de tension"); f.cadre(10, 106.5, 76, 150, "Mesure du courant de la bobine, à 4 fils")
-    f.note(12, 19.5, ["Commande des transistors", "Q301 et Q303 sont de type P : pas besoin d'une tension plus haute que l'entrée. Q311 et Q314, avec R307 et R314, limitent leur commande à 6 V.", "Q312/Q313 et Q315/Q316 chargent les grilles vite. C302/C304 et D301/D302 bloquent franchement le transistor : sans eux, 44 % de rendement au lieu de 85 % de 20 vers 5 V.", "C303, C305 et C307 évitent que le découpage rallume un transistor. D313 conduit pendant les temps morts du bras B. C345 et C346 : boucle rapide de chaque bras, sans passer par le shunt."])
+    f.note(12, 19.5, ["Commande des transistors", "Q301 et Q303 sont de type P : pas besoin d'une tension plus haute que l'entrée. Q311 et Q314, avec R307 et R314, limitent leur commande à 6 V.", "Q312/Q313 et Q315/Q316 chargent les grilles vite. R361 et R362 (0 ohm) relient les grilles : un condensateur à cette place les laissait dériver, et un transistor P à seuil bas chauffait. D301 et D302 : sécurité, la grille ne dépasse pas la source.", "C303, C305 et C307 évitent que le découpage rallume un transistor. D313 conduit pendant les temps morts du bras B. C345 et C346 : boucle rapide de chaque bras, sans passer par le shunt."])
     f.note(80, 116, ["Abaisseur : le bras A découpe, Q303 reste passant.", "Élévateur : le bras B découpe, Q301 reste passant.", "200 kHz, 22 uH : ondulation d'environ 1 A au pire cas.", "", "Mesure du courant : R350 (10 milliohms) côté masse,", "amplifiée 20 fois par l'ampli interne du G474 :", "0,2 V par ampère, 1,49 V à courant nul.", "Valable seulement quand Q302 ou Q304 conduit.", "Relever le zéro au démarrage : l'ampli peut", "décaler la mesure de 0,3 A.", "", "Limites : 1 A en sortie, 20 V au plus.", "Les transistors tiennent 30 V. Alarme à 3 A dans la bobine :", "elle ouvre les quatre transistors sans le programme."])
 
 def audio(f):

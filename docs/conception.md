@@ -109,7 +109,8 @@ Sources : [LD39050](https://www.st.com/resource/en/datasheet/ld39050.pdf), table
 - **Transistors du haut de type P** : pas besoin d'une tension plus haute que l'entrée, donc ni driver ni alimentation de grille.
 - **Transistors du bas** commandés directement en 3,3 V par le G474, avec 10 Ω. **Écart assumé :** la crête de courant atteint 66 mA pendant 0,1 µs, alors que ST limite une broche à 20 mA sans préciser la durée. La moyenne est de 3 mA. Respecter 20 mA en crête demanderait 125 Ω, qui font conduire les deux transistors ensemble, ou un étage de plus. Voir [la comparaison](simulations.md#résistance-de-grille-des-transistors-du-bas).
 - **Étage de grille** (MMBT3904, SS8050, SS8550) : décale la commande et la limite à 6 V.
-- **100 nF et BAT54WS sur chaque grille du haut** : bloquent franchement le transistor. Sans eux, les deux transistors d'un bras conduisent ensemble (44 % de rendement de 20 vers 5 V).
+- **Liaison directe vers les grilles du haut (R361 et R362, 0 Ω)**. Jusqu'à la version 1.0, un condensateur de 100 nF et une BAT54WS devaient mieux bloquer ces transistors. À chaud, ils faisaient l'inverse : la grille dérivait, et un transistor au seuil le plus bas s'emballait ([simulation](simulations.md#un-transistor-chaud-semballe-t-il-)).
+- **1N4148WS entre grille et source (D301, D302)** : simple sécurité. En simulation, même un court-circuit en sortie ne la fait presque pas travailler (50 mA).
 - **10 nF sur les grilles du haut, 2,2 nF sur Q302** : empêchent le découpage de rallumer un transistor bloqué.
 - **100 nF collés à chaque bras** : la commutation se referme sur 12 mm au lieu de traverser le shunt. De 5 vers 20 V, le rendement passe de 24 à 83 %.
 - **200 kHz et 22 µH** : ondulation d'environ 1 A au pire cas, avec une bobine courante.

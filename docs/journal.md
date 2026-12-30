@@ -330,3 +330,21 @@ La carte ne change pas. Deux questions jamais posées :
 | Les deux quartz démarrent-ils à coup sûr ? Jamais calculé | Oui : 0,5 mA/V demandés pour 1,5 admis (G474), et une marge de 42 pour 5 demandés (F103) |
 
 La carte ne change pas : version 1.0 confirmée.
+
+## Passe 11, version 1.1 (30/12/2026, 8 h 45)
+
+**Un vrai défaut trouvé : une carte tirée avec des transistors P à seuil bas pouvait s'emballer à chaud.** Il a été découvert en cherchant à remplacer une diode dont le stock fondait.
+
+| Constat | Gravité | Correction |
+|---|---|---|
+| Avec le seuil le plus bas de la fiche et une puce chaude, les pertes montaient jusqu'à 4,7 W. Les passes précédentes testaient les seuils extrêmes, mais seulement à 25 °C | Haute | C302 et C304 (100 nF) remplacés par R361 et R362 (0 Ω) |
+| La documentation disait que la BAT54WS évitait un rendement de 44 %. C'était vrai d'un ancien montage, plus de celui-ci | Basse | Texte corrigé |
+| Stock de BAT54WS divisé par quatre en un jour | Basse | 1N4148WS, déjà sur la carte pour le verrou du fusible |
+
+**Contrôles :** 0 erreur électrique, 0 erreur de règle, 0 écart avec le schéma. Les 2 465 pistes et vias sont identiques à la version 1.0. Rendements, formes d'onde, reprise après pause et tolérances recalculés. Températures non recalculées : à pleine charge, les pertes d'un exemplaire typique ne changent presque pas.
+
+**Relecture indépendante :** carte, schéma, liste de pièces et gerbers bons. Quatre textes corrigés, et un calcul refait : l'équilibre est maintenant cherché transistor par transistor. Résultat : même le pire tirage se stabilise dans un air à 25 °C, à 110 °C au plus.
+
+**Vérifié aussi :** un exemplaire typique se stabilise dans les six conversions les plus dures, même à 40 °C. De 5 vers 20 V avec 1,5 A à l'entrée, Q304 est vers 120 °C : le texte disait 100, corrigé.
+
+**Ce qui reste limité :** le pire tirage dans un air à 40 °C, avec une sortie proche de 18 V. Consigne ajoutée au mode d'emploi.
