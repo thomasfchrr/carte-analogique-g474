@@ -320,3 +320,13 @@ La carte ne change pas. Deux questions jamais posées :
 |---|---|
 | Le dépôt suffit-il à tout refaire ? | Oui. Depuis une copie neuve de GitHub : schéma régénéré identique, 0 erreur, et cinq jeux de données de simulation retrouvés à la ligne près. Le README dit maintenant ce qu'il faut installer |
 | La régulation tient-elle avec des mesures bruitées ? | Oui jusqu'à 20 mV efficaces. **Un défaut trouvé :** une seule mesure fausse sous 2,4 V coupait la sortie quand l'entrée est à 3,3 V. L'arrêt demande 10 mesures de suite |
+
+## Passe 10 (30/12/2026, 6 h)
+
+| Question | Réponse |
+|---|---|
+| Le régulateur 3,3 V suffit-il à tout ? Jamais chiffré jusqu'ici | Oui : 255 mA au pire pour 500 disponibles, et 27 °C d'échauffement. Il reste 240 mA pour l'extension |
+| Ses condensateurs sont-ils dans la plage de ST ? | Presque : 24 µF en nominal pour 22 conseillés, environ 20 en réalité. Stable selon la courbe de la fiche. Rien à changer, mais le texte annonçait 22 au plus : corrigé |
+| Les deux quartz démarrent-ils à coup sûr ? Jamais calculé | Oui : 0,5 mA/V demandés pour 1,5 admis (G474), et une marge de 42 pour 5 demandés (F103) |
+
+La carte ne change pas : version 1.0 confirmée.

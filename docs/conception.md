@@ -53,6 +53,29 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 - **11 µF sur le 5 V** : la norme USB admet 10 µF environ au branchement.
 - **Pas de fusible réarmable** sur le 5 V : le port du PC limite déjà, et la pièce ajouterait une chute de tension.
 
+### Bilan du 3,3 V
+
+Tout allumé en même temps, au pire :
+
+| Consommateur | Courant | D'où vient le chiffre |
+|---|---|---|
+| STM32G474 à 170 MHz | 42 mA | maximum de la fiche à 85 °C, périphériques arrêtés |
+| Ses périphériques | 31 mA | somme du tableau 35 pour ceux qu'on utilise, dont 12 mA pour le timer HRTIM |
+| Ses parties analogiques et ses broches | 20 mA | amplis internes, ADC, grilles des transistors ; estimé |
+| STM32F103 à 72 MHz | 50 mA | maximum de la fiche à 85 °C, tous périphériques actifs |
+| Haut-parleur à plein volume | 41 mA | simulé |
+| Écran, tous les points allumés | 30 mA | six modules mesurés entre 11 et 29 mA |
+| Flash, pendant une lecture ou une écriture | 25 mA | valeur du revendeur, fiche non relue |
+| LED, rappels, micro, ampli de signaux | 16 mA | calculé, micro estimé à 2 mA |
+| **Total** | **255 mA** | **la moitié des 500 mA du régulateur** |
+
+- **Il reste environ 240 mA pour tes ajouts**, 3,3 V et 5 V de la barrette d'extension réunis : un port USB classique donne 500 mA en tout.
+- **Le régulateur ne chauffe pas trop** : + 27 °C à 255 mA, + 54 °C à 500 mA (55 °C par watt, avec 5,25 V à l'USB). Il se protège tout seul vers 160 °C.
+- **Un USB faible suffit** : le régulateur demande 3,7 V au pire, une prise USB en donne au moins 4,4.
+- **24 µF au total sur le 3,3 V**, dont 6 derrière la ferrite. ST conseille 1 à 22 µF. Sous 3,3 V, ces condensateurs perdent une partie de leur valeur et font environ 20 µF ; la courbe de stabilité de la fiche reste plate jusqu'à 22. Ne pas ajouter de gros condensateur sur le 3,3 V de l'extension.
+
+Sources : [LD39050](https://www.st.com/resource/en/datasheet/ld39050.pdf), tableaux 3 et 6, figure 34 ; [STM32G474](https://www.st.com/resource/en/datasheet/stm32g474ve.pdf), tableaux 21 et 35 ; [STM32F103](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf), tableau 13 ; [écrans mesurés](https://www.thethingsnetwork.org/forum/t/big-esp32-sx127x-topic-part-2/11973/646) ; [flash, chez RS](https://ie.rs-online.com/web/p/flash-memory/1882537).
+
 ## Microcontrôleur
 
 ![Schéma : microcontrôleur](images/schema/04.png)
@@ -61,6 +84,7 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 - **Ferrite de 600 Ω** entre le 3,3 V et le 3,3 V analogique, amortie par 4,7 µF. ST demande une ferrite sans donner de valeur : 600 Ω est notre choix.
 - **Référence interne de 2,9 V** : pas de puce de référence à ajouter.
 - **Quartz 16 MHz**, 2 x 10 pF : 5 pF en série plus environ 4 pF de pistes, pour 9 pF demandés.
+- **Démarrage des quartz vérifié** avec la formule de ST (AN2867). Celui du G474 demande 0,5 mA/V, et 1,2 au pire (80 Ω et 3 pF de pistes en trop) : ST admet 1,5. Celui du F103 demande 0,6 mA/V, soit 42 fois moins que ce que donne la puce ; ST veut au moins 5 fois. Capacité propre des quartz supposée de 7 pF, absente des pages du vendeur.
 - **Flash en Quad-SPI** : 4 lignes de données au lieu d'une.
 - **Broches du convertisseur : PA8, PA9, PC8, PC9.** Trois raisons :
   - Avant la version 0.7, PB13 et PB14 commandaient les transistors. ST signale que ces broches perturbent la référence interne quand elles commutent (ES0430, 2.8.1), donc toutes les mesures.
