@@ -15,6 +15,7 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 | [Tolérances](#tolérances-des-transistors) | jusqu'à 5 points de moins au seuil le plus bas, aucun emballement | `balayage.py` |
 | [Régulation](#régulation) | moins de 4 % d'écart sur un saut d'entrée | `regulation_g4.py` |
 | [À vide](#à-vide-ou-charge-débranchée) | 4 % au-dessus de la consigne au plus, grâce à une règle à programmer | `regulation_g4.py`, `pause.py` |
+| [Bruit de mesure](#et-si-les-mesures-sont-bruitées-) | tient jusqu'à 20 mV efficaces sur les tensions | `regulation_g4.py`, `BRUITV` |
 | [Démarrage, alimentation faible](#démarrage-et-alimentation-trop-faible) | 3,3 % de dépassement au plus ; arrêt sous 2,4 V à l'entrée, à programmer | `demarrage.py` |
 | [Condensateurs du stock](#condensateurs-du-stock--secs-trop-petits-ou-oubliés) | 0,5 Ω au plus en sortie | `condensateurs.py` |
 | [Fusible](#fusible-électronique) | coupe entre 2,1 et 2,9 A | `fusible.py` |
@@ -133,6 +134,20 @@ Le calcul du G474 est simulé période par période : mesures sur 12 bits, une p
 **Vitesse de la boucle de tension : 2,2 kHz.** La première version, à 1,5 kHz, laissait la sortie creuser deux fois plus quand on branche une charge (0,57 V au lieu de 0,31 V à 5 V). À 3 kHz le creux diminue encore, mais un condensateur de sortie petit et usé fait osciller la carte. 2,2 kHz est le compromis.
 
 Marge vérifiée sur les 22 cas : retard doublé ou triplé, condensateur de sortie de 47 à 470 µF, résistance interne de 30 mΩ. À 500 mΩ, un seul saut dépasse 10 % (3,3 vers 12 V).
+
+### Et si les mesures sont bruitées ?
+
+La fiche du G474 donne moins d'un pas de bruit (un pas : 5,5 mV à l'entrée ou à la sortie). Le découpage en ajoutera, d'une quantité que seule la vraie carte dira. Essai avec de plus en plus de bruit sur les tensions (`BRUITV`, valeur efficace) :
+
+| Bruit | Sauts d'entrée | Charge changée d'un coup | Démarrage |
+|---|---|---|---|
+| 1 pas, 5,5 mV | 22 sur 22 | bon | bon |
+| 4 pas, 22 mV | 22 sur 22 | bon | 1,90 V au lieu de 1,8 V à vide, sinon bon |
+| 8 pas, 44 mV | 20 sur 22 | bon | jusqu'à 5 % de trop à 5 V à vide |
+
+- Cinq fois plus de bruit que prévu sur le courant (100 mA) ne change rien.
+- **Ce test a trouvé un défaut :** à 3,3 V et pleine charge, une seule mesure bruitée sous 2,4 V coupait la sortie. L'arrêt demande maintenant 10 mesures de suite.
+- **À mesurer sur la carte :** relever 1000 fois la sortie, convertisseur en marche. L'écart type doit rester sous 20 mV.
 
 ### À vide, ou charge débranchée
 

@@ -3,7 +3,7 @@ Pont simulé par pas de 50 ns avec temps morts, mesures sur 12 bits, changement 
 Retard : mesure ~1 us (3 conversions), calcul ~1 à 2 us à 170 MHz, puis attente de la période suivante. Variable : RETARD (nombre de périodes, 1 par défaut).
 Courant : le shunt ne voit la bobine que quand un transistor du bas conduit. Si aucun créneau n'atteint FEN (1,3 us : établissement de l'ampli interne), le firmware garde un courant
 calculé à partir des tensions et du rapport cyclique, recalé dès qu'une mesure est possible. MESURE=ideale donne l'ancien calcul, avec un courant toujours connu.
-shortcut: source de laboratoire idéale derrière 0,45 ohm ; bruit et décalage de l'ampli op non comptés, à mesurer sur la carte."""
+Bruit : 20 mA sur le courant (BRUIT, en A) ; aucun sur les tensions par défaut, BRUITV=4 en ajoute 22 mV. shortcut: source idéale derrière 0,45 ohm, bruit réel à mesurer sur la carte."""
 import concurrent.futures as cf, csv, math, os, random, sys
 DB = float(os.environ.get("DB", .15))   # élévateur : part minimale vers la sortie ; sous 0,2 Q303 reste ouvert, D313 conduit seule et Q304 tient jusqu'à 85 % de la période
 T, NP = 5e-6, 100; DT = T/NP; L, CV, ESR, RS, TD = 22e-6, 220e-6, float(os.environ.get("ESR", .15)), .45, .1; TDB = .16   # TD : temps mort de 500 ns en part de période ; TDB : 800 ns après Q302
@@ -12,19 +12,20 @@ ESRE, CE, CS = float(os.environ.get("ESRE", .15)), float(os.environ.get("CE", CV
 PAUSE = os.environ.get("PAUSE", "1") == "1"   # 0 : ancien calcul, qui laisse la sortie s'échapper à vide
 FEN, IDEAL, BRUIT, DECAL = float(os.environ.get("FEN", 1.3e-6))/T, os.environ.get("MESURE") == "ideale", float(os.environ.get("BRUIT", .02)), float(os.environ.get("DECAL", 0))   # BRUIT : écart type de la mesure de courant, en ampères ; DECAL : son décalage
 KPI = 2*math.pi*FI*L; KII = KPI*2*math.pi*FI/8*T; KPV = 2*math.pi*FV*(CV+15e-6); KIV = KPV*2*math.pi*FV/6*T
-adc = lambda v, k: round(v/k)*k
+adc = lambda v, k: round(v/k)*k; PAS = 2.9*7.8/4096; BRUITV = float(os.environ.get("BRUITV", 0))   # un pas de l'ADC, en volts à l'entrée ou à la sortie : 5,5 mV ; BRUITV : écart type du bruit des tensions, en pas
 def cas(a, o={}):   # o (demarrage.py) : rampe de consigne en V/ms depuis v0, limite de l'alimentation en A, résistive, vmin d'arrêt sur l'entrée puis relance après ce délai en s, retrait de la surcharge en s, duree en s
-    v1, v2, cons, io, front, io2 = (*a, a[3])[:6]; vin = v1; c1 = v1; but = cons; vo = c3 = cons = o.get("v0", but); il = io*max(1, cons/v1); iv = io*max(1, cons/v1); ii = 0.; f = [vin, vo]; mode = "mixte"; ordre = [(None, None)]*(RET); modes = []; hist = []; entree = []; im = None; pause = False; ie = il; vues = 0; alea = random.Random(1); d_ = None; ts = .012; N = int(o.get("duree", .03)/T); arret = False; reprise = 0; base, debut = cons, int(.001/T)
+    v1, v2, cons, io, front, io2 = (*a, a[3])[:6]; vin = v1; c1 = v1; but = cons; vo = c3 = cons = o.get("v0", but); il = io*max(1, cons/v1); iv = io*max(1, cons/v1); ii = 0.; f = [vin, vo]; mode = "mixte"; ordre = [(None, None)]*(RET); modes = []; hist = []; entree = []; im = None; pause = False; ie = il; vues = 0; alea = random.Random(1); d_ = None; ts = .012; N = int(o.get("duree", .03)/T); arret = False; reprise = sous = 0; base, debut = cons, int(.001/T)
     for n in range(N):
         # mesures (diviseurs 68k/10k : filtre de 2 us) puis calcul du firmware
-        mv, mo, mi = adc(f[0], 2.9*7.8/4096), adc(f[1], 2.9*7.8/4096), adc(il, 2.9/4096/.2)
+        mv, mo, mi = *(adc(x+(alea.gauss(0, BRUITV*PAS) if BRUITV else 0), PAS) for x in f), adc(il, 2.9/4096/.2)
         if not IDEAL:
             if d_:   # courant attendu à la fin de la période écoulée, d'après les tensions mesurées
                 a_, b_ = d_; ua = mv-.06*ie if a_ >= 1 else a_*(mv-.06*ie)-((TD+TDB)*.8+(1-a_-TD-TDB)*.04*ie); ub = mo+.06*ie if b_ >= 1 else b_*(mo+.06*ie)+2*TD*(mo+.4)+(1-b_-2*TD)*.04*ie
                 ie += (ua-ub-.076*ie)*T/L
             if im is not None: ie += .5*(im-ie); vues += 1
             mi = ie
-        if "vmin" in o and mv < o["vmin"]: reprise = n+int(o["relance"]/T)   # entrée trop basse : tout ouvrir, attendre, puis remonter la consigne depuis la tension présente
+        sous = sous+1 if mv < o.get("vmin", 0) else 0
+        if sous >= 10: reprise = n+int(o["relance"]/T)   # entrée trop basse 10 fois de suite, pour ignorer le bruit : tout ouvrir, attendre, puis remonter la consigne depuis la tension présente
         arret = n < reprise
         if arret: base, debut, iv = min(mo, but), n, 0.
         if o: cons = min(but, base+max(0, n-debut)*T*1e3*o.get("rampe", .5))

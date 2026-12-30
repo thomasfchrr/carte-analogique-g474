@@ -53,3 +53,5 @@ bash outils/installe.sh     # installe la carte routée et contrôle
 bash outils/images.sh       # refait les images de la documentation
 bash outils/fabrication.sh  # fichiers pour JLCPCB
 ```
+
+**Il faut :** Windows, KiCad 10.0 dans son dossier habituel, Git Bash, et Python avec `numpy` et `matplotlib`. Cela suffit pour le schéma, les contrôles et presque toutes les simulations, vérifié depuis une copie neuve du dépôt. Le routage, les températures, les fichiers JLCPCB et CubeMX utilisent en plus des outils installés sur ce PC : [KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools), KiPI, la commande `pcb` et STM32CubeMX.

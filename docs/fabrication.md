@@ -29,7 +29,7 @@ La règle de 0,3 mm est donc écrite dans le projet KiCad : le contrôle de règ
 
 ## Prix du montage
 
-Devis réels du 30/12/2026, carte 0.9, **hors livraison et taxes**. Rien n'a été commandé.
+Devis réels du 30/12/2026, carte 0.9, **hors livraison et taxes**. Rien n'a été commandé. La version 1.0 garde la même liste de pièces, la même taille et les mêmes perçages.
 
 | Ligne du devis | 5 cartes, 2 montées | 5 cartes, 5 montées |
 |---|---|---|

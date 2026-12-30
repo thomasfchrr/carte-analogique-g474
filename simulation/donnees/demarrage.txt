@@ -24,21 +24,21 @@ entrée 5 V, limitée à 0.2 A, sortie 5 V à vide, avec arrêt : entrée 5.0 à
 entrée 5 V, limitée à 0.2 A, sortie 5 V 0.1 A, sans arrêt : entrée 4.9 à 5.0 V, sortie 4.9 à 5.0 V, bobine 0.3 A au plus ok
 entrée 5 V, limitée à 0.2 A, sortie 5 V 0.1 A, avec arrêt : entrée 4.9 à 5.0 V, sortie 4.9 à 5.0 V, bobine 0.3 A au plus ok
 entrée 5 V, limitée à 0.5 A, sortie 5 V 0.1 A puis 0.8 A, sans arrêt : entrée 0.2 à 0.2 V, sortie 0.1 à 0.1 V, bobine 1.7 A au plus ok
-entrée 5 V, limitée à 0.5 A, sortie 5 V 0.1 A puis 0.8 A, avec arrêt : entrée 2.4 à 5.0 V, sortie 0.0 à 3.3 V, bobine 1.7 A au plus ok
+entrée 5 V, limitée à 0.5 A, sortie 5 V 0.1 A puis 0.8 A, avec arrêt : entrée 2.2 à 5.0 V, sortie 0.0 à 3.3 V, bobine 1.7 A au plus ok
 entrée 5 V, limitée à 0.4 A, sortie 12 V 0.05 A puis 0.3 A, sans arrêt : entrée 0.2 à 0.2 V, sortie 0.2 à 0.2 V, bobine 1.4 A au plus ok
-entrée 5 V, limitée à 0.4 A, sortie 12 V 0.05 A puis 0.3 A, avec arrêt : entrée 2.4 à 5.0 V, sortie 0.0 à 5.9 V, bobine 1.4 A au plus ok
+entrée 5 V, limitée à 0.4 A, sortie 12 V 0.05 A puis 0.3 A, avec arrêt : entrée 2.2 à 5.0 V, sortie 0.0 à 5.9 V, bobine 1.4 A au plus ok
 entrée 12 V, limitée à 0.3 A, sortie 5 V 0.2 A puis 1 A, sans arrêt : entrée 0.1 à 0.1 V, sortie 0.0 à 0.0 V, bobine 1.8 A au plus ok
-entrée 12 V, limitée à 0.3 A, sortie 5 V 0.2 A puis 1 A, avec arrêt : entrée 2.3 à 12.0 V, sortie 0.0 à 5.1 V, bobine 1.8 A au plus ok
+entrée 12 V, limitée à 0.3 A, sortie 5 V 0.2 A puis 1 A, avec arrêt : entrée 2.1 à 12.0 V, sortie 0.0 à 5.1 V, bobine 1.8 A au plus ok
 entrée 12 V, limitée à 0.6 A, sortie 18 V 0.1 A puis 0.7 A, sans arrêt : entrée 0.2 à 0.2 V, sortie 0.1 à 0.1 V, bobine 1.8 A au plus ok
-entrée 12 V, limitée à 0.6 A, sortie 18 V 0.1 A puis 0.7 A, avec arrêt : entrée 2.4 à 12.0 V, sortie 0.0 à 10.9 V, bobine 1.8 A au plus ok
+entrée 12 V, limitée à 0.6 A, sortie 18 V 0.1 A puis 0.7 A, avec arrêt : entrée 2.2 à 12.0 V, sortie 0.0 à 10.9 V, bobine 1.8 A au plus ok
 entrée 20 V, limitée à 0.2 A, sortie 5 V 0.2 A puis 1 A, sans arrêt : entrée 0.1 à 0.1 V, sortie 0.0 à 0.0 V, bobine 1.8 A au plus ok
-entrée 20 V, limitée à 0.2 A, sortie 5 V 0.2 A puis 1 A, avec arrêt : entrée 2.3 à 20.0 V, sortie 0.0 à 5.1 V, bobine 1.8 A au plus ok
+entrée 20 V, limitée à 0.2 A, sortie 5 V 0.2 A puis 1 A, avec arrêt : entrée 2.1 à 20.0 V, sortie 0.0 à 5.1 V, bobine 1.8 A au plus ok
 entrée 12 V puis 2 V, sortie 5 V 0.5 A, sans arrêt : entrée 1.1 à 1.1 V, sortie 2.8 à 2.8 V, bobine 2.0 A au plus ok
-entrée 12 V puis 2 V, sortie 5 V 0.5 A, avec arrêt : entrée 2.4 à 2.4 V, sortie 0.0 à 0.0 V, bobine 1.1 A au plus ok
-surcharge retirée : entrée 5 V limitée à 0.5 A, sortie 5 V, 0.8 A pendant 18 ms puis 0.1 A : tombe à 0.0 V, repart seule et finit à 4.96 V, au plus 5.05 V ok
+entrée 12 V puis 2 V, sortie 5 V 0.5 A, avec arrêt : entrée 2.3 à 2.3 V, sortie 0.0 à 0.0 V, bobine 1.2 A au plus ok
+surcharge retirée : entrée 5 V limitée à 0.5 A, sortie 5 V, 0.8 A pendant 18 ms puis 0.1 A : tombe à 0.0 V, repart seule et finit à 5.00 V, au plus 5.06 V ok
 surcharge retirée : entrée 5 V limitée à 0.4 A, sortie 12 V, 0.3 A pendant 18 ms puis 0.05 A : tombe à 0.0 V, repart seule et finit à 12.00 V, au plus 12.19 V ok
-surcharge retirée : entrée 12 V limitée à 0.3 A, sortie 5 V, 1 A pendant 18 ms puis 0.2 A : tombe à 0.0 V, repart seule et finit à 5.11 V, au plus 5.15 V ok
-surcharge retirée : entrée 12 V limitée à 0.6 A, sortie 18 V, 0.7 A pendant 18 ms puis 0.1 A : tombe à 0.0 V, repart seule et finit à 18.49 V, au plus 18.55 V ok
+surcharge retirée : entrée 12 V limitée à 0.3 A, sortie 5 V, 1 A pendant 18 ms puis 0.2 A : tombe à 0.0 V, repart seule et finit à 5.10 V, au plus 5.15 V ok
+surcharge retirée : entrée 12 V limitée à 0.6 A, sortie 18 V, 0.7 A pendant 18 ms puis 0.1 A : tombe à 0.0 V, repart seule et finit à 18.41 V, au plus 18.55 V ok
 surcharge retirée : entrée 20 V limitée à 0.2 A, sortie 5 V, 1 A pendant 18 ms puis 0.2 A : tombe à 4.8 V, repart seule et finit à 5.12 V, au plus 5.16 V ok
 sans régulation, entrée 5 V, bras A à 40 %, 0 A : sortie 2.8 V, bobine -0.2 à 0.2 A
 sans régulation, entrée 5 V, bras A à 40 %, 0.5 A : sortie 1.7 V, bobine -0.0 à 0.7 A

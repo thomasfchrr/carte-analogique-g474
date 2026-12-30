@@ -311,3 +311,12 @@ Question de départ : qu'est-ce qui n'a jamais été simulé ? Réponse : la sor
 **Relecture indépendante de la version 1.0 : bonne.** Broches, cuivre, gerbers et calculs refaits de son côté. Quatre détails de documentation corrigés. Il manquait une preuve, ajoutée : après une surcharge retirée, la carte repart seule.
 
 **Deux cas d'utilisation ajoutés :** USB débranché alors que 20 V restent à l'entrée (sans danger, vérifié dans la fiche du G474), et fils du haut-parleur en court-circuit (reset, sans casse).
+
+## Passe 9 (30/12/2026, 5 h 45)
+
+La carte ne change pas. Deux questions jamais posées :
+
+| Question | Réponse |
+|---|---|
+| Le dépôt suffit-il à tout refaire ? | Oui. Depuis une copie neuve de GitHub : schéma régénéré identique, 0 erreur, et cinq jeux de données de simulation retrouvés à la ligne près. Le README dit maintenant ce qu'il faut installer |
+| La régulation tient-elle avec des mesures bruitées ? | Oui jusqu'à 20 mV efficaces. **Un défaut trouvé :** une seule mesure fausse sous 2,4 V coupait la sortie quand l'entrée est à 3,3 V. L'arrêt demande 10 mesures de suite |
