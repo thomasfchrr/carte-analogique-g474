@@ -1,0 +1,38 @@
+départ 3.3 V vers   5 V, à vide, sortie déjà à 0 V : au plus 5.15 V, finit à 5.06 V, bobine 0.3 A au plus ok
+départ 3.3 V vers   5 V, 0.2 A, sortie déjà à 0 V : au plus 5.03 V, finit à 5.00 V, bobine 0.7 A au plus ok
+départ   5 V vers   5 V, à vide, sortie déjà à 0 V : au plus 5.11 V, finit à 5.06 V, bobine 0.4 A au plus ok
+départ   5 V vers   5 V, 0.2 A, sortie déjà à 0 V : au plus 5.08 V, finit à 5.04 V, bobine 0.6 A au plus ok
+départ  12 V vers   5 V, à vide, sortie déjà à 0 V : au plus 5.16 V, finit à 5.11 V, bobine 0.1 A au plus ok
+départ  12 V vers   5 V, 0.2 A, sortie déjà à 0 V : au plus 5.15 V, finit à 5.10 V, bobine 0.3 A au plus ok
+départ  20 V vers   5 V, à vide, sortie déjà à 0 V : au plus 5.16 V, finit à 5.11 V, bobine 0.3 A au plus ok
+départ  20 V vers   5 V, 0.2 A, sortie déjà à 0 V : au plus 5.16 V, finit à 5.11 V, bobine 0.3 A au plus ok
+départ  20 V vers 1.8 V, à vide, sortie déjà à 0 V : au plus 1.86 V, finit à 1.83 V, bobine 0.3 A au plus ok
+départ  20 V vers 1.8 V, 0.2 A, sortie déjà à 0 V : au plus 1.85 V, finit à 1.80 V, bobine 0.3 A au plus ok
+départ  12 V vers  12 V, à vide, sortie déjà à 0 V : au plus 12.29 V, finit à 12.29 V, bobine 0.2 A au plus ok
+départ  12 V vers  12 V, 0.2 A, sortie déjà à 0 V : au plus 12.04 V, finit à 12.00 V, bobine 0.5 A au plus ok
+départ  20 V vers  12 V, à vide, sortie déjà à 0 V : au plus 12.37 V, finit à 12.25 V, bobine 0.3 A au plus ok
+départ  20 V vers  12 V, 0.2 A, sortie déjà à 0 V : au plus 12.38 V, finit à 12.27 V, bobine 0.3 A au plus ok
+départ   5 V vers  20 V, à vide, sortie déjà à 0 V : au plus 20.60 V, finit à 20.50 V, bobine 0.8 A au plus ok
+départ   5 V vers  20 V, 0.2 A, sortie déjà à 0 V : au plus 20.06 V, finit à 20.00 V, bobine 1.8 A au plus ok
+départ  12 V vers  20 V, à vide, sortie déjà à 0 V : au plus 20.04 V, finit à 20.00 V, bobine 0.8 A au plus ok
+départ  12 V vers  20 V, 0.2 A, sortie déjà à 0 V : au plus 20.19 V, finit à 20.00 V, bobine 0.9 A au plus ok
+départ  12 V vers   5 V, à vide, sortie déjà à 3 V : au plus 5.16 V, finit à 5.10 V, bobine 0.0 A au plus ok
+départ   5 V vers  12 V, à vide, sortie déjà à 8 V : au plus 12.20 V, finit à 12.00 V, bobine 0.5 A au plus ok
+départ  12 V vers  12 V, à vide, sortie déjà à 6 V : au plus 12.29 V, finit à 12.29 V, bobine 0.2 A au plus ok
+entrée 5 V, limitée à 0.2 A, sortie 5 V à vide, sans arrêt : entrée 5.0 à 5.0 V, sortie 5.1 à 5.1 V, bobine 0.0 A au plus ok
+entrée 5 V, limitée à 0.2 A, sortie 5 V à vide, avec arrêt : entrée 5.0 à 5.0 V, sortie 5.1 à 5.1 V, bobine 0.0 A au plus ok
+entrée 5 V, limitée à 0.2 A, sortie 5 V 0.1 A, sans arrêt : entrée 4.9 à 5.0 V, sortie 4.9 à 5.1 V, bobine 0.3 A au plus ok
+entrée 5 V, limitée à 0.2 A, sortie 5 V 0.1 A, avec arrêt : entrée 4.9 à 5.0 V, sortie 4.9 à 5.1 V, bobine 0.3 A au plus ok
+entrée 5 V, limitée à 0.5 A, sortie 5 V 0.1 A puis 0.8 A, sans arrêt : entrée 0.2 à 0.2 V, sortie 0.1 à 0.1 V, bobine 1.7 A au plus ok
+entrée 5 V, limitée à 0.5 A, sortie 5 V 0.1 A puis 0.8 A, avec arrêt : entrée 3.8 à 5.0 V, sortie 0.0 à 3.0 V, bobine 1.2 A au plus ok
+entrée 5 V, limitée à 0.4 A, sortie 12 V 0.05 A puis 0.3 A, sans arrêt : entrée 0.2 à 0.2 V, sortie 0.2 à 0.2 V, bobine 1.5 A au plus ok
+entrée 5 V, limitée à 0.4 A, sortie 12 V 0.05 A puis 0.3 A, avec arrêt : entrée 3.7 à 5.0 V, sortie 0.0 à 5.5 V, bobine 1.4 A au plus ok
+entrée 12 V, limitée à 0.3 A, sortie 5 V 0.2 A puis 1 A, sans arrêt : entrée 0.1 à 0.1 V, sortie 0.0 à 0.0 V, bobine 1.8 A au plus ok
+entrée 12 V, limitée à 0.3 A, sortie 5 V 0.2 A puis 1 A, avec arrêt : entrée 9.0 à 12.0 V, sortie 0.0 à 5.0 V, bobine 1.0 A au plus ok
+entrée 12 V, limitée à 0.6 A, sortie 18 V 0.1 A puis 0.7 A, sans arrêt : entrée 0.2 à 0.2 V, sortie 0.1 à 0.1 V, bobine 1.8 A au plus ok
+entrée 12 V, limitée à 0.6 A, sortie 18 V 0.1 A puis 0.7 A, avec arrêt : entrée 9.0 à 12.0 V, sortie 0.0 à 10.4 V, bobine 1.8 A au plus ok
+entrée 20 V, limitée à 0.2 A, sortie 5 V 0.2 A puis 1 A, sans arrêt : entrée 0.1 à 0.1 V, sortie 0.0 à 0.0 V, bobine 1.7 A au plus ok
+entrée 20 V, limitée à 0.2 A, sortie 5 V 0.2 A puis 1 A, avec arrêt : entrée 15.0 à 20.0 V, sortie 0.0 à 5.0 V, bobine 1.1 A au plus ok
+entrée 12 V puis 2 V, sortie 5 V 0.5 A, sans arrêt : entrée 1.1 à 1.1 V, sortie 2.8 à 2.8 V, bobine 2.0 A au plus ok
+entrée 12 V puis 2 V, sortie 5 V 0.5 A, avec arrêt : entrée 9.0 à 9.0 V, sortie 0.0 à 0.0 V, bobine 0.4 A au plus ok
+tout est bon

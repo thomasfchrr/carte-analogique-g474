@@ -13,8 +13,8 @@ PAUSE = os.environ.get("PAUSE", "1") == "1"   # 0 : ancien calcul, qui laisse la
 FEN, IDEAL, BRUIT, DECAL = float(os.environ.get("FEN", 1.3e-6))/T, os.environ.get("MESURE") == "ideale", float(os.environ.get("BRUIT", .02)), float(os.environ.get("DECAL", 0))   # BRUIT : écart type de la mesure de courant, en ampères ; DECAL : son décalage
 KPI = 2*math.pi*FI*L; KII = KPI*2*math.pi*FI/8*T; KPV = 2*math.pi*FV*(CV+15e-6); KIV = KPV*2*math.pi*FV/6*T
 adc = lambda v, k: round(v/k)*k
-def cas(a):
-    v1, v2, cons, io, front, io2 = (*a, a[3])[:6]; vin = v1; c1 = v1; vo = c3 = cons; il = io*max(1, cons/v1); iv = io*max(1, cons/v1); ii = 0.; f = [vin, vo]; mode = "mixte"; ordre = [(None, None)]*(RET); modes = []; hist = []; im = None; pause = False; ie = il; vues = 0; alea = random.Random(1); d_ = None; ts = .012; N = int(.03/T)
+def cas(a, o={}):   # o (demarrage.py) : rampe de consigne en V/ms depuis v0, limite de l'alimentation en A, résistive, vmin d'arrêt sur l'entrée puis relance après ce délai en s, duree en s
+    v1, v2, cons, io, front, io2 = (*a, a[3])[:6]; vin = v1; c1 = v1; but = cons; vo = c3 = cons = o.get("v0", but); il = io*max(1, cons/v1); iv = io*max(1, cons/v1); ii = 0.; f = [vin, vo]; mode = "mixte"; ordre = [(None, None)]*(RET); modes = []; hist = []; entree = []; im = None; pause = False; ie = il; vues = 0; alea = random.Random(1); d_ = None; ts = .012; N = int(o.get("duree", .03)/T); arret = False; reprise = 0; base, debut = cons, int(.001/T)
     for n in range(N):
         # mesures (diviseurs 68k/10k : filtre de 2 us) puis calcul du firmware
         mv, mo, mi = adc(f[0], 2.9*7.8/4096), adc(f[1], 2.9*7.8/4096), adc(il, 2.9/4096/.2)
@@ -24,7 +24,11 @@ def cas(a):
                 ie += (ua-ub-.076*ie)*T/L
             if im is not None: ie += .5*(im-ie); vues += 1
             mi = ie
-        pause = PAUSE and mo > cons*(1.01 if pause else 1.03)   # sortie trop haute : quatre transistors ouverts, quoi que dise la boucle de courant ; sans cela elle s'échappe à vide
+        if "vmin" in o and mv < o["vmin"]: reprise = n+int(o["relance"]/T)   # entrée trop basse : tout ouvrir, attendre, puis remonter la consigne depuis la tension présente
+        arret = n < reprise
+        if arret: base, debut, iv = min(mo, but), n, 0.
+        if o: cons = min(but, base+max(0, n-debut)*T*1e3*o.get("rampe", .5))
+        pause = arret or PAUSE and mo > max(cons*(1.01 if pause else 1.03), .1)   # sortie trop haute : quatre transistors ouverts, quoi que dise la boucle de courant ; sans cela elle s'échappe à vide
         if pause:
             ie = max(0, ie-(mo+1.2)*T/L); ii = 0.
         ev = cons-mo; ref = min(IMAX, max(-.2, KPV*ev*max(1, cons/max(1, mv))+iv))
@@ -43,7 +47,7 @@ def cas(a):
         da, db = d or (0, 0); d_ = d; wa, wb = (0 if da >= 1 else 1-da-TD-TDB), (0 if db >= 1 else 1-db-2*TD); xm = None if max(wa, wb) < FEN else 1-TDB-.02 if wa >= FEN else 1-TD-.02; im = None
         for k in range(NP):
             if xm and k == int(xm*NP): im = adc(il+DECAL+alea.gauss(0, BRUIT), 2.9/4096/.2)
-            t = n*T+k*DT; x = (k+.5)/NP; vs = v1 if t < ts else v1+(v2-v1)*min(1, (t-ts)/front); charge = io if t < ts else io2
+            t = n*T+k*DT; x = (k+.5)/NP; vs = v1 if t < ts else v1+(v2-v1)*min(1, (t-ts)/front); charge = (io if t < ts else io2)*(vo/but if o.get('resistive') else min(1, max(0, vo)))
             ha = da >= 1 or x < da; ba = not off and da < 1 and da+TD < x < 1-TDB; hb = db >= 1 or x < db; bb = not off and db < 1 and db+TD < x < 1-TD
             sa = vin-.06*il if ha else -.04*il if ba else (-.8 if il > 0 else vin+.8); sb = vo+.06*il if hb else .04*il if bb else (vo+.4 if il > 0 else -.8)
             fa, fb = not (ha or ba), not (hb or bb)   # bras sans transistor passant : à courant nul ses diodes ne conduisent plus, il suit l'autre côté
@@ -53,10 +57,11 @@ def cas(a):
             iin = il if ha or (not ba and il < 0) else 0; iout = il if hb or (not bb and il > 0) else 0
             avant = il; il += (sa-sb-.076*il)*DT/L
             if (fa or fb) and avant*il < 0: il = 0.
-            isrc = max(0, (vs-vin)/RS); ic = (vin-c1)/ESRE; c1 += ic*DT/CE; vin += (isrc-iin-ic)*DT/12e-6
+            isrc = min(o.get("limite", 99), max(0, (vs-vin)/RS)); ic = (vin-c1)/ESRE; c1 += ic*DT/CE; vin += (isrc-iin-ic)*DT/12e-6
             ic = (vo-c3)/ESR; c3 += ic*DT/CS; vo += (iout-charge-ic)*DT/15e-6
             f[0] += (vin-f[0])*DT/2e-6; f[1] += (vo-f[1])*DT/2e-6
-        hist.append((n*T, f[1], il))
+        hist.append((n*T, f[1], il)); entree.append(vin)
+    if o: return a, hist, entree, modes
     av = [v for t, v, _ in hist if .009 < t < ts]; ap = [(t, v) for t, v, _ in hist if t >= ts]; fin = [v for t, v in ap if t > .027]; moy = sum(fin)/len(fin); vm = sum(av)/len(av)
     bande = max(.01*cons, (max(fin)-min(fin))/2+.002*cons); ret = max([t-ts for t, v in ap if abs(v-moy) > bande] or [0])
     return a, dict(avant=vm, haut=max(v for _, v in ap)-cons, bas=min(v for _, v in ap)-cons, retour=ret, fin=moy, osc=max(fin)-min(fin), il=max(i for t, _, i in hist if t > ts), vues=vues/N, trace=[(t, v, i) for t, v, i in hist if ts-.001 < t < ts+.008], modes=" -> ".join(m for i, m in enumerate(modes[int(.009/T):]) if i == 0 or m != modes[int(.009/T)+i-1]) if sum(x != y for x, y in zip(modes[int(.009/T):], modes[int(.009/T)+1:])) < 6 else "va-et-vient")

@@ -282,8 +282,9 @@ Question de départ : qu'est-ce qui n'a jamais été simulé ? Réponse : la sor
 | **À vide, la sortie réglée à 5 V montait à 20 V** | Détruit l'appareil branché ensuite | Règle de pause à 1,03 fois la consigne : 5,18 V au plus dans tous les cas simulés à 5 V |
 | COMP3 réglé à 22 V fixes ne protégeait pas un appareil en 5 V | Idem | Seuil qui suit la consigne, 1,15 fois. Il vient d'un convertisseur interne : aucune pièce à changer |
 | De 5 vers 20 V à 0,3 A, la sortie plafonnait à 19,25 V | Gênant | Q304 autorisé jusqu'à 85 % de la période quand D313 conduit seule |
+| Alimentation de laboratoire limitée trop bas : l'entrée reste bloquée près de 0 V | Transistors mal commandés, échauffement | Arrêt sous 75 % de l'entrée de départ, puis nouvel essai après 1 s |
 | Condensateur de sortie sec ou oublié | La sortie oscille de plus de 1 V | Limite écrite : 47 µF au moins, 0,5 Ω au plus |
 
-**Contrôlé en plus :** charge débranchée ou branchée d'un coup (22 cas sur 22 dans les limites), zéro du courant faux de 0,3 A, retard trois fois plus long que prévu, et reprise après une pause au transistor près (aucune pointe, 12 cas).
+**Contrôlé en plus :** charge débranchée ou branchée d'un coup (22 cas sur 22 dans les limites), zéro du courant faux de 0,3 A, retard trois fois plus long que prévu, reprise après une pause au transistor près (aucune pointe, 12 cas), et 21 démarrages dont trois sur une sortie déjà chargée (3,3 % de dépassement au plus).
 
 **Pourquoi c'était passé inaperçu :** toutes les simulations de régulation avaient une charge d'au moins 30 mA. Le modèle traitait aussi mal les diodes à courant nul ; c'est corrigé.

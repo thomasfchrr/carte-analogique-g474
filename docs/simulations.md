@@ -15,6 +15,7 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 | [Tolérances](#tolérances-des-transistors) | jusqu'à 5 points de moins au seuil le plus bas, aucun emballement | `balayage.py` |
 | [Régulation](#régulation) | moins de 4 % d'écart sur un saut d'entrée | `regulation_g4.py` |
 | [À vide](#à-vide-ou-charge-débranchée) | 4 % au-dessus de la consigne au plus, grâce à une règle à programmer | `regulation_g4.py`, `pause.py` |
+| [Démarrage, alimentation faible](#démarrage-et-alimentation-trop-faible) | 3,3 % de dépassement au plus ; arrêt à 75 % de l'entrée à programmer | `demarrage.py` |
 | [Condensateurs du stock](#condensateurs-du-stock--secs-trop-petits-ou-oubliés) | 0,5 Ω au plus en sortie | `condensateurs.py` |
 | [Fusible](#fusible-électronique) | coupe entre 2,1 et 2,9 A | `fusible.py` |
 | [Court-circuit en sortie](#court-circuit-en-sortie) | 10 A au pire avec l'alarme de courant, 7 A avec les deux, **53 A sans alarme** | `court_circuit.py` |
@@ -155,6 +156,21 @@ Stabilité : la boucle supporte un condensateur de 30 à 500 mΩ de résistance 
 - Avec un zéro de courant faux de 0,3 A, la sortie reste à moins de 5 % de la consigne, à vide comme en charge.
 - Rebrancher 1 A d'un coup fait plonger la sortie de 7 % au plus, pendant 1 ms.
 - Au transistor près ([données](../simulation/donnees/pause.txt), `pause.py`), la reprise après 1 ms d'arrêt ne crée aucune pointe de courant : 12 cas, dont les transistors aux seuils les plus bas.
+
+### Démarrage et alimentation trop faible
+
+[Données complètes](../simulation/donnees/demarrage.txt), 21 démarrages et 16 essais avec une alimentation faible (`demarrage.py`).
+
+- **Démarrage à 0,5 V/ms :** 3,3 % de dépassement au plus, de 3,3 à 20 V en entrée et de 1,8 à 20 V en sortie, à vide ou à 0,2 A. Même résultat si la sortie est déjà chargée. Bobine à 1,8 A au plus.
+- **Alimentation de laboratoire limitée trop bas :** quand la charge demande plus que la limite, l'entrée s'écroule.
+
+| Entrée | Limite | Charge | Sans règle | Avec l'arrêt à 75 % |
+|---|---|---|---|---|
+| 5 V | 0,5 A | 5 V, 0,8 A | bloquée à 0,2 V | entrée entre 3,8 et 5 V, nouvel essai périodique |
+| 12 V | 0,3 A | 5 V, 1 A | bloquée à 0,1 V | entre 9 et 12 V |
+| 20 V | 0,2 A | 5 V, 1 A | bloquée à 0,1 V | entre 15 et 20 V |
+
+Bloquée près de 0 V, l'entrée ne peut plus commander franchement les transistors, qui chauffent. Avec l'arrêt, la carte réessaie toute seule et repart dès que la charge redevient raisonnable.
 
 ### Condensateurs du stock : secs, trop petits ou oubliés
 
