@@ -57,6 +57,7 @@ Le nom de chaque broche des connecteurs est écrit au dos :
 | Entrée rebranchée en moins de 5 s | Le fusible se déclenche : pointe de 16 A, sans dégât | Il coupe et reste ouvert | Débrancher, attendre 10 secondes |
 | Fort courant longtemps en élévateur | Q304 à 136 °C, shunts à 103 °C | Limite d'entrée à 1,8 A | Rester sous 1,5 A à l'entrée en continu |
 | Reset pendant que le convertisseur travaille | Transistors dans un état inconnu | Les rappels les ouvrent tous, la bobine se vide sans pointe (simulé) | Rien |
+| USB débranché, entrée de puissance encore branchée | Le G474 s'éteint alors que 20 V arrivent sur la carte | Les rappels ouvrent les quatre transistors. Les broches de mesure voient 2,6 V : la puce éteinte en accepte 4, sans courant ([fiche G474](https://www.st.com/resource/en/datasheet/stm32g474ve.pdf), table 14) | Régler le [BOR à 2,8 V](firmware.md#protections-à-activer), pour un arrêt franc |
 | Fusible déclenché | La carte semble morte | Il se réarme en débranchant l'entrée 10 secondes | L'afficher à l'écran : entrée présente, courant nul |
 | Baisse rapide de la consigne | L'énergie de la sortie revient dans l'entrée et la fait monter | 10 kΩ vident la sortie | Descendre lentement, limiter le courant négatif à 0,2 A |
 | Sortie à vide, ou charge débranchée en marche | Réglée à 5 V, la sortie peut monter à la tension d'entrée et détruire l'appareil suivant | COMP3 coupe sans programme, à un seuil réglable. Écrêteur à partir de 22 V | **Programmer la [règle de pause](firmware.md#règles-du-convertisseur)**, régler COMP3 à 1,15 fois la consigne (0,5 V au-dessus au moins), et mesurer la sortie avant de brancher un appareil |
@@ -73,6 +74,7 @@ Le nom de chaque broche des connecteurs est écrit au dos :
 | Gros bouton sur l'encodeur | Il touche l'écran | 7 mm entre l'axe et le bord de l'écran, écran posé à 8,5 mm de haut | Bouton de 13 mm de diamètre au plus, ou monté plus haut que l'écran |
 | Micro monté à l'envers | Micro muet ou détruit | Noms au dos | Trou du micro visible |
 | Haut-parleur de 4 Ω | Courant double, 3,3 V perturbé | Étiquette « 8 ohms » | Utiliser 8 Ω |
+| Fils du haut-parleur qui se touchent | Environ 3 A en crête (calculé : 1,65 V sur 0,5 Ω), le 3,3 V s'effondre | Le régulateur limite son courant. Le G474 se remet à zéro, ce qui coupe l'ampli | Après un reset dû au BOR, ne pas relancer le son tout seul |
 | Souffle ou sifflement au repos | Le classe D découpe en silence | Filtre ferrite, 10 nF et 10 Ω | Arrêter les PWM quand rien n'est joué |
 | Quartz qui ne démarre pas | Pas d'USB ni de 170 MHz | Condensateurs calculés, pistes courtes sans via | Basculer sur l'oscillateur interne si l'attente échoue |
 | Mode BOOT avec les borniers branchés | Le programme de démarrage de ST met des broches à 3,3 V | Brochage choisi pour cela : Q301 et Q303 restent bloqués, donc l'entrée et la sortie sont isolées. Q302 se ferme vers la masse, sans effet. R311 (4,7 kΩ) garde Q304 ouvert malgré le rappel interne de la puce | Rien |

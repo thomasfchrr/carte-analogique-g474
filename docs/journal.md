@@ -306,3 +306,5 @@ Question de départ : qu'est-ce qui n'a jamais été simulé ? Réponse : la sor
 **Broches écartées :** PB13 et PB14 étaient les plus proches, mais ST signale qu'elles perturbent la référence interne (ES0430, 2.8.1).
 
 **L'autorouteur annonçait des réussites fausses** : vias de 0,15 mm, pistes de 0,09 mm, ou broche non reliée. Les deux bouts de piste ont été dessinés à la main et contrôlés par KiCad : 0 erreur, 491 vias de 0,3 mm, comme avant.
+
+**Deux cas d'utilisation ajoutés :** USB débranché alors que 20 V restent à l'entrée (sans danger, vérifié dans la fiche du G474), et fils du haut-parleur en court-circuit (reset, sans casse).
