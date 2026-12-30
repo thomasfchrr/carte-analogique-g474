@@ -32,7 +32,7 @@ POURQUOI = [
  ("Condensateurs", "100n", ("C345", "C346"), "Boucle rapide de chaque bras, collés aux transistors : la commutation ne passe plus par le shunt. De 5 V vers 20 V, le rendement passe de 24 à 83 %."),
  ("Condensateurs", "100n", ("C302", "C304"), "Transmet les fronts à la grille du transistor P et permet de la pousser au-dessus de la source pour bien le bloquer."),
  ("Condensateurs", "100n", ("C116", "C117"), "Anti-rebond des boutons RST et USER : un appui donne un seul front (44 à 58 sans lui)."),
- ("Condensateurs", "100n", ("C342",), "Grille du transistor d'inversion : évite qu'une impulsion à l'entrée le fasse commuter."),
+ ("Condensateurs", "100n", ("C342",), "Fusible électronique : avec R347 et R348, ouvre Q307 à vitesse constante. L'appel de courant au branchement reste à 0,41 A."),
  ("Condensateurs", "100n", None, "Découplage : un par broche d'alimentation, au plus près, comme le demandent les fiches."),
  ("Condensateurs", "10u/50V", None, "Réserve rapide du convertisseur. 50 V pour 20 V utiles, car une céramique perd plus de la moitié de sa valeur près de sa tension maximale."),
  ("Condensateurs", "220u/35V", None, "Réserve lente et amortissement de la régulation (30 à 500 mΩ de résistance interne admis). Empreinte 8 x 10 mm. **En stock**, à souder à la main."),
@@ -52,15 +52,19 @@ POURQUOI = [
  ("Condensateurs", "33p", None, "Charge du quartz de 8 MHz : 16,5 pF en série plus les pistes, pour 20 pF demandés."),
  ("Résistances", "10m 1%", None, "Mesure du courant de bobine : 20 mW à 1,4 A. **En stock** (R010, 1 W)."),
  ("Résistances", "100m 1W", None, "Deux en série : 0,2 Ω, soit environ 0,6 V à 3 A, le seuil d'un SS8550. **En stock** (R100)."),
- ("Résistances", "10k", ("R102", "R103", "R202", "R203", "R204", "R207", "R302", "R304", "R309", "R311", "R316", "R348"), "Rappels : chaque commande a un niveau connu quand le processeur démarre."),
+ ("Résistances", "10k", ("R101", "R102", "R103", "R202", "R203", "R204", "R304", "R311", "R503", "R505"), "Rappels : chaque commande a un niveau connu quand le processeur démarre."),
+ ("Résistances", "10k", ("R309", "R316"), "Fixent la grille des transistors P au repos : C302 et C304 ne transmettent que les fronts."),
+ ("Résistances", "10k", ("R108", "R207"), "Courant des transistors qui comparent les deux prises USB."),
+ ("Résistances", "10k", ("R346", "R348"), "Fusible électronique : seuil du verrou, et ouverture lente de Q307."),
  ("Résistances", "10k", ("R605", "R606"), "Protège les entrées de mesure : 20 V branchés par erreur ne donnent que 1,7 mA."),
  ("Résistances", "10k", ("R703", "R704", "R705"), "Rappel des contacts de l'encodeur (valeur de la fiche ALPS)."),
  ("Résistances", "10k", ("R360",), "Vide la sortie en quelques secondes après l'arrêt. Perd 40 mW à 20 V."),
- ("Résistances", "10k", None, "Ponts diviseurs et polarisations."),
- ("Résistances", "68k", None, "Avec 10 kΩ, divise par 7,8 : 22,6 V d'entrée ou de sortie donnent les 2,9 V de pleine échelle. Aussi le retour du fusible."),
+ ("Résistances", "10k", None, "Bas des ponts diviseurs de mesure, et haut de celui qui surveille la prise USB."),
+ ("Résistances", "68k", None, "Avec 10 kΩ, divise par 7,8 : 22,6 V d'entrée ou de sortie donnent les 2,9 V de pleine échelle. R349 abaisse le seuil du fusible quand sa sortie s'effondre."),
  ("Résistances", "15k", None, "Avec 10 kΩ, ramène le 5 V de la prise à 3 V pour prévenir le G474 que son câble est branché."),
  ("Résistances", "39k", None, "Ampli de courant : avec 1 kΩ et 20 kΩ, gain de 20 et zéro à 1,49 V. Mesure de -7 A à +7 A."),
- ("Résistances", "20k", None, "Zéro de l'ampli de courant, et polarisation du verrou du fusible."),
+ ("Résistances", "20k", ("R355",), "Contre-réaction de l'ampli de courant : 20 k / 1 k donne un gain de 20."),
+ ("Résistances", "20k", None, "Avec 47 kΩ, n'autorise l'ouverture du fusible que si la précharge dépasse 2 V."),
  ("Résistances", "1k", ("R601", "R602", "R603", "R604"), "Deux en série par sortie GEN : 20 V branchés par erreur font passer 8 mA, le MCP6002 en admet 30. Deux boîtiers partagent la chaleur."),
  ("Résistances", "1k", ("R351", "R354"), "Entrées de l'ampli de courant."),
  ("Résistances", "1k", None, "Courant des LED (1,3 mA), et base du transistor du fusible."),
@@ -76,8 +80,9 @@ POURQUOI = [
  ("Résistances", "10", None, "Grille des transistors du bas : amortit les oscillations sans ralentir la broche du G474."),
  ("Résistances", "100", None, "Série sur SWDIO, valeur du montage DAPLink."),
  ("Résistances", "4.7k", ("R701", "R702"), "Rappels de l'I2C : 0,7 mA, tient 400 kHz avec le câble court de l'écran."),
- ("Résistances", "4.7k", None, "Précharge et verrou du fusible."),
- ("Résistances", "47k", None, "Rappel de grille des transistors USB et polarisation du fusible."),
+ ("Résistances", "4.7k", None, "Fusible électronique : R356 précharge les condensateurs, R344 entretient le verrou."),
+ ("Résistances", "47k", ("R109", "R208"), "Rappel de grille des transistors USB."),
+ ("Résistances", "47k", None, "Haut du pont qui surveille la précharge du fusible."),
  ("Résistances", "100k", None, "Rappels à très faible courant : grille d'inversion, ouverture lente du fusible, ligne de données du micro."),
  ("Résistances", "1M", None, "Garde le fusible fermé quand rien n'est branché."),
  ("Connecteurs et commandes", "RST", None, "Bouton de remise à zéro du G474."), ("Connecteurs et commandes", "BOOT", None, "Démarre le G474 en mode USB DFU : programmation sans sonde."), ("Connecteurs et commandes", "USER", None, "Bouton libre."),
@@ -105,7 +110,11 @@ def refs(l):   # C101, C102, C103 -> C101 à C103
         while j+1 < len(l) and int(re.sub(r"\D", "", l[j+1])) == int(re.sub(r"\D", "", l[j]))+1 and l[j+1][0] == l[j][0]: j += 1
         o += [f"{l[i]} à {l[j]}"] if j-i > 1 else l[i:j+1]; i = j+1
     return ", ".join(o)
-val = lambda v: re.sub(r"^([\d.]+)u", lambda m: m[1].replace(".", ",")+" µ", re.sub(r"^([\d.]+)n$", r"\1 nF", re.sub(r"^([\d.]+)p$", r"\1 pF", v))).replace("µ/", "µF, ").replace(" µ", " µF") if v[0].isdigit() and ("u" in v or v[-1] in "np") and " " not in v else v.replace(".", ",").replace("MHz", " MHz")
+def val(v, f):   # 100m 1W -> 100 mΩ, 1 W
+    m, u = re.match(r"([\d.]+)([pnumkMR]?)(?:Hz)?(?:[ /](.*))?$", v), {"Condensateurs": "F", "Résistances": "Ω", "Bobine et ferrites": "H", "Quartz": "Hz"}.get(f)
+    if not (m and u): return v
+    p, u = ("", "Ω") if m[2] == "R" else (m[2].replace("u", "µ"), u)
+    return m[1].replace(".", ",")+" "+p+u+(", "+re.sub(r"(\d)([A-Za-z%])", r"\1 \2", m[3], count=1) if m[3] else "")
 prix = 0; ext = []; o = []; fams = list(dict.fromkeys(f for f, *_ in POURQUOI))
 for f in fams:
     ls = [(k, r) for k, r in G.items() if k[0] == f]
@@ -115,8 +124,7 @@ for f in fams:
         q = base.execute("select MFR_Part, Library_Type, Price from components where LCSC=?", (l,)).fetchone() if l else None; u = float(re.search(r"([\d.]+)$", str(q[2]).split(",")[0]).group(1)) if q else 0
         if q: prix += u*len(r)
         if q and q[1] == "Extended": ext.append(l)
-        unite = "Ω" if f == "Résistances" and v[-1].isdigit() else ("Ω" if f == "Résistances" and v[-1] in "kM" else "")
-        o.append(f"| {refs(r)} | {val(v)}{' ' if v[-1].isdigit() and unite else ''}{unite} | {q[0]+' ('+l+')' if q else 'à fournir'} | {('%.3f $' % u).replace('.', ',') if q else ''} | {t}{' **Frais de 3 $.**' if q and q[1] == 'Extended' else ''} |")
+        o.append(f"| {refs(r)} | {val(v, f)} | {q[0]+' ('+l+')' if q else 'à fournir'} | {('%.3f $' % u).replace('.', ',') if q else ''} | {t}{' **Frais de 3 $.**' if q and q[1] == 'Extended' else ''} |")
 n = sum(1 for p in P if p["lcsc"]); d = len({p["lcsc"] for p in P if p["lcsc"]})
 tete = f"""# Composants : quoi et pourquoi
 

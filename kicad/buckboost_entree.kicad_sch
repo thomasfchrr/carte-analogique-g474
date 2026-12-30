@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Buck-boost 1/2 : entrée et fusible")
-		(date "2026-12-29")
-		(rev "0.6")
+		(date "2026-12-30")
+		(rev "0.7")
 	)
 	(lib_symbols
 		(symbol "Connector:Screw_Terminal_01x02"
@@ -3619,21 +3619,21 @@
 		(dnp no)
 		(uuid "3ce96476-caee-549c-bcc6-92a9d81149bf")
 		(property "Reference" "R359"
-			(at 154.94 50.8 0)
+			(at 149.86 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "1M"
-			(at 154.94 53.34 0)
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -4504,7 +4504,7 @@
 		)
 		(uuid "4bd6718a-9246-5400-8d22-43d889b335d2")
 	)
-	(text "Puis C341, C342 et R347 ouvrent Q307 lentement (0,45 A au plus). R359 et la 1N4148 (fuite très faible) le gardent bien coupé."
+	(text "Puis C341, C342 et R347 ouvrent Q307 lentement (0,41 A au plus). R359 et la 1N4148 (fuite très faible) le gardent bien coupé."
 		(exclude_from_sim no)
 		(at 15.24 141.478 0)
 		(effects
@@ -4541,7 +4541,7 @@
 		)
 		(uuid "76bab2a9-7f89-5283-8087-4765ac058b33")
 	)
-	(text "Sous 4 V, il peut limiter vers 3 A au lieu de couper."
+	(text "Sous 4 V, il peut ne pas couper franchement : à 3,3 V, 0,3 A continue de passer."
 		(exclude_from_sim no)
 		(at 15.24 164.973 0)
 		(effects

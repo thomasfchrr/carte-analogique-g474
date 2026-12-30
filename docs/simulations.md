@@ -8,7 +8,7 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 
 | Sujet | Résultat | Script |
 |---|---|---|
-| [Rendement](#rendement) | 85 à 93 % à partir de 0,75 A | `campagne.py` |
+| [Rendement](#rendement) | 85 à 94 % à partir de 0,75 A | `campagne.py` |
 | [Domaine d'emploi](#domaine-demploi) | 1 A en abaisseur, moins en élévateur | `campagne.py limites` |
 | [Tolérances](#tolérances-des-transistors) | 74 % au pire, aucun emballement | `balayage.py` |
 | [Régulation](#régulation) | moins de 4 % d'écart sur un saut d'entrée | `regulation_g4.py` |
@@ -16,7 +16,8 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 | [Deux prises USB](#deux-prises-usb) | aucune remise à zéro sur 27 cas | `usb_branchement.py` |
 | [Audio](#audio) | 0,11 W, 1 % de distorsion | `ampli_classe_d.py`, `filtre_hp.py` |
 | [Rebonds](#rebonds-des-boutons) | un seul front par appui | `anti_rebond.py` |
-| [Température](#température) | 121 °C au pire pour 150 °C admis | `outils/thermique.py` |
+| [Précision](#précision-des-mesures) | ± 1,7 % sur les tensions, ± 45 mA sur le courant | `precision.py` |
+| [Température](#température) | 120 °C au pire pour 150 °C admis | `outils/thermique.py` |
 
 ## Rendement
 
@@ -24,21 +25,21 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 
 | Conversion | Mode | 0,1 A | 0,2 A | 0,35 A | 0,5 A | 0,75 A | 1 A |
 |---|---|---|---|---|---|---|---|
-| 5 vers 3,3 V | abaisseur | 76 % | 83 % | 88 % | 89 % | 90 % | 89 % |
-| 12 vers 3,3 V | abaisseur | 59 % | 74 % | 80 % | 83 % | 85 % | 86 % |
-| 12 vers 5 V | abaisseur | 66 % |  | 83 % | 87 % | 89 % | 90 % |
-| 20 vers 5 V | abaisseur | 53 % | 70 % | 80 % |  | 85 % | 87 % |
-| 20 vers 12 V | abaisseur | 65 % | 80 % | 87 % | 89 % | 91 % | 92 % |
-| 12 vers 12 V | mixte | 67 % | 79 % | 85 % | 87 % | 89 % | 89 % |
+| 5 vers 3,3 V | abaisseur | 76 % | 83 % | 87 % | 88 % | 89 % | 89 % |
+| 12 vers 3,3 V | abaisseur | 58 % | 71 % | 79 % | 83 % | 85 % | 85 % |
+| 12 vers 5 V | abaisseur | 64 % | 77 % | 84 % | 86 % | 88 % | 89 % |
+| 20 vers 5 V | abaisseur | 52 % | 70 % | 80 % | 83 % | 85 % | 87 % |
+| 20 vers 12 V | abaisseur |  | 79 % | 87 % | 89 % | 91 % | 92 % |
+| 12 vers 12 V | mixte | 69 % | 79 % | 84 % | 86 % | 88 % | 88 % |
 | 5 vers 12 V | élévateur | 80 % | 86 % | 88 % | 89 % | 88 % |  |
-| 12 vers 18 V | élévateur | 75 % | 85 % | 89 % | 91 % | 92 % | 93 % |
-| 18 vers 20 V | mixte | 67 % | 78 % | 85 % | 87 % | 89 % | 90 % |
+| 12 vers 18 V | élévateur | 73 % | 85 % | 89 % | 91 % | 93 % | 93 % |
+| 18 vers 20 V | élévateur | 74 % | 83 % | 89 % | 91 % | 93 % | 94 % |
 | 5 vers 20 V | élévateur | 79 % | 83 % | 85 % |  |  |  |
 
 Case vide : courant au-delà du permis, ou point que le calcul n'a pas réussi à régler.
 
 - **À faible charge, le rendement chute** : la bobine garde son ondulation de 1 A même quand la sortie ne demande rien. Un mode par salves dans le firmware l'améliorerait.
-- **Les pertes restent réparties** : aucun transistor ne dépasse un demi-watt aux courants prévus.
+- **Les pertes restent réparties** : le transistor le plus chargé perd 0,51 W, de 5 vers 20 V à 0,35 A.
 
 ![Pertes](figures/pertes.png)
 
@@ -61,7 +62,7 @@ La limite vient de l'entrée : 1,8 A au plus, pour rester sous le seuil le plus 
 | 9 vers 12 V | 1 A | 93 % | 0,22 W | 1,7 A |
 | 9 vers 20 V | 0,69 A | 91 % | 0,54 W | 2,2 A |
 | 12 vers 20 V | 0,92 A | 92 % | 0,51 W | 2,1 A |
-| 20 vers 20 V | 1 A | 90 % | 0,51 W | 1,9 A |
+| 20 vers 20 V | 1 A | 89 % | 0,55 W | 2,1 A |
 
 La bobine sature à 5 A : la marge est large.
 
@@ -77,10 +78,10 @@ Rendement, puis pertes du transistor le plus chargé, avec les trois tirages ext
 | 12 vers 18 V, 0,7 A | 89 %, 0,52 W | 92 %, 0,31 W | 93 %, 0,27 W |
 | 12 vers 12 V, 0,8 A | 86 %, 0,32 W | 88 %, 0,24 W | 88 %, 0,26 W |
 | 20 vers 18 V, 0,8 A | 85 %, 0,67 W | 89 %, 0,36 W | 89 %, 0,30 W |
-| 18 vers 20 V, 0,7 A | 83 %, 0,98 W | 88 %, 0,46 W | 88 %, 0,39 W |
+| 18 vers 20 V, 0,7 A | 89 %, 0,52 W | 93 %, 0,27 W | 93 %, 0,20 W |
 | 5 vers 20 V, 0,2 A | 74 %, 0,54 W | 83 %, 0,31 W | 84 %, 0,27 W |
 
-- **Cas à surveiller :** 18 vers 20 V à 0,7 A avec des transistors au seuil le plus bas. Q301 perd 1 W et approche 140 °C pour 150 °C admis. Un tel tirage est rare ; le vérifier au premier essai.
+- **Cas à surveiller :** 20 vers 18 V à 0,8 A avec des transistors au seuil le plus bas. Q301 perd 0,67 W. Un tel tirage est rare ; le vérifier au premier essai.
 - **Broche du G474 au plus faible en plus** (65 Ω, limite de la fiche) : 20 vers 5 V descend à 81 % au lieu de 84 %.
 - **Inductance des boucles rapides** de 1,5 à 6 nH : rendement inchangé, 21,7 V au plus sur les transistors.
 
@@ -156,21 +157,43 @@ La ferrite est modélisée par 0,8 µH, puis 2 µH : le choix de 10 nF avec 10 �
 
 L'encodeur n'a pas besoin du même filtre : le compteur en quadrature du G474 annule les rebonds d'une voie. La position reste exacte jusqu'à 100 crans par seconde.
 
+## Précision des mesures
+
+Tirage au sort de 20 000 cartes dans les tolérances des fiches, avec 30 °C d'échauffement. 95 % des cartes font mieux que ces chiffres :
+
+| Mesure | Valeur | Sans réglage | Après étalonnage |
+|---|---|---|---|
+| Tension d'entrée ou de sortie | 3,3 V | ± 64 mV, soit 1,9 % | ± 25 mV, soit 0,8 % |
+| Tension d'entrée ou de sortie | 5 V | ± 84 mV, soit 1,7 % | ± 31 mV, soit 0,6 % |
+| Tension d'entrée ou de sortie | 12 V | ± 177 mV, soit 1,5 % | ± 57 mV, soit 0,5 % |
+| Tension d'entrée ou de sortie | 20 V | ± 290 mV, soit 1,5 % | ± 92 mV, soit 0,5 % |
+| Courant de bobine | 0,1 A | ± 43 mA, soit 43,5 % | ± 35 mA, soit 35,1 % |
+| Courant de bobine | 0,5 A | ± 45 mA, soit 9,0 % | ± 35 mA, soit 7,1 % |
+| Courant de bobine | 1 A | ± 48 mA, soit 4,8 % | ± 35 mA, soit 3,5 % |
+| Courant de bobine | 2 A | ± 60 mA, soit 3,0 % | ± 38 mA, soit 1,9 % |
+| Entrée AIN | 0,1 V | ± 24 mV, soit 24,4 % | ± 19 mV, soit 19,3 % |
+| Entrée AIN | 1 V | ± 25 mV, soit 2,5 % | ± 19 mV, soit 1,9 % |
+| Entrée AIN | 2,8 V | ± 25 mV, soit 0,9 % | ± 20 mV, soit 0,7 % |
+
+- **Les tensions** : l'erreur vient des résistances à 1 %. Un étalonnage à deux points (4 et 18 V), gardé en flash, la divise par trois.
+- **Le courant** : l'erreur vient du zéro de l'ampli, qui dérive de 20 à 30 mA quand la carte chauffe. Le relever à chaque arrêt du convertisseur. Sous 0,2 A, la mesure n'est qu'une indication.
+- **Les entrées AIN** : l'erreur vient de la fuite des diodes de protection à travers 10 kΩ. Cette fuite est estimée à chaud, la fiche ne la donne qu'à 25 V. Moyenner plusieurs mesures ne la réduit pas.
+
 ## Température
 
 ![Carte de chaleur](figures/thermique.png)
 
 | Cas, air immobile à 25 °C | Cuivre le plus chaud | Transistor le plus chaud | Moyenne de la carte |
 |---|---|---|---|
-| 12 vers 5 V, 1 A | 63 °C (régulateur 3,3 V) | Q302, 54 °C | 35 °C |
-| 20 vers 5 V, 1 A | 63 °C (régulateur 3,3 V) | Q301, 59 °C | 35 °C |
-| 18 vers 20 V, 0,75 A | 74 °C (shunt) | Q304, 110 °C | 43 °C |
-| 5 vers 20 V, 0,35 A | 91 °C (shunts du fusible) | Q304, 121 °C | 46 °C |
+| 12 vers 5 V, 1 A | 71 °C (régulateur 3,3 V) | Q302, 54 °C | 35 °C |
+| 20 vers 5 V, 1 A | 72 °C (régulateur 3,3 V) | Q301, 64 °C | 35 °C |
+| 12 vers 18 V, 1 A | 88 °C (shunts du fusible) | Q304, 110 °C | 45 °C |
+| 5 vers 20 V, 0,35 A | 90 °C (shunts du fusible) | Q304, 120 °C | 45 °C |
 
 - Température d'une puce : celle de sa pastille, plus ses pertes fois 80 °C/W, la valeur maximale de la fiche.
-- **Dans un boîtier à 40 °C**, ajouter 15 °C : le cas de 5 vers 20 V approche alors 136 °C. Prévoir une ouverture ou réduire le courant.
+- **Dans un boîtier à 40 °C**, ajouter 15 °C : le cas de 5 vers 20 V approche alors 135 °C. Prévoir une ouverture ou réduire le courant.
 - **Limite du calcul :** la chaleur des deux processeurs (0,5 W) est étalée sur toute la carte, et celle du régulateur est concentrée sur sa patte de sortie, donc surestimée.
-- **Chute dans la masse :** 0,8 mV au plus entre deux points de la carte. Via la plus chargée : 0,6 A.
+- **Chute dans la masse :** 0,8 mV au plus entre deux points de la carte. Via la plus chargée : 0,45 A.
 
 ## Refaire ces calculs
 

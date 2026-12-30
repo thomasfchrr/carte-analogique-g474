@@ -90,7 +90,7 @@ Vo vo 0 {vout}
     ng.ngSpice_Command(b"destroy all"); return r
 def point(a, trace=None):   # cherche le rapport cyclique, renvoie les mesures
     global DB   # mode mixte : bras B réduit pour que le bras A reste sous son maximum
-    vin, vout, io = a; DB = min(float(os.environ.get("DB", .55)), round((1-(TDH+TDB["a"])*F-.08)*vin/vout-(TDH+TDBB)*F, 2)); mode = "buck" if vout < .74*vin else "boost" if vout > 1.15*vin else "mixte"
+    vin, vout, io = a; DB = min(float(os.environ.get("DB", .55)), round((1-(TDH+TDB["a"])*F-.08)*vin/vout-(TDH+TDBB)*F, 2)); mode = os.environ.get("MODE") or ("buck" if vout < .74*vin else "boost" if vout > 1.05*vin else "mixte")
     # il : part de temps utile de chaque bras ; dans le mode mixte, le bras B garde 80 %
     f = {"buck": lambda d: (d, 1), "boost": lambda d: (1, d), "mixte": lambda d: (d, DB)}[mode]
     d0 = {"buck": vout/vin, "boost": vin/vout-(TDH+TDBB)*F, "mixte": (DB+(TDH+TDBB)*F)*vout/vin+.02}[mode]; il = io if mode == "buck" else io*vout/vin if mode == "boost" else io/(DB+.2)

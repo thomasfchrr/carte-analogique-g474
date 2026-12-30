@@ -24,24 +24,37 @@ def partage(p, *confs):   # broche analogique reliée à plusieurs périphériqu
     E[f"SH.{s}.ConfNb"] = str(len(confs))
 # puce réellement achetée, broches déplacées par la version 0.5
 met("Mcu.CPN", "STM32G474VET6")
-for k in [k for k in E if k.startswith(("PA3.", "SH.SharedAnalog_PA3."))]: del E[k]
+for k in [k for k in E if k.startswith(("PA3.", "PE2.", "PE3.", "SH.SharedAnalog_PA3."))]: del E[k]
 broche("PC5", "SharedAnalog_PC5"); partage("PC5", "OPAMP1_VINM1", "OPAMP1_VINM,Standalone"); broche("PD15", "GPIO_Input"); broche("PA0", "ADC1_IN1", "IN1-Single-Ended"); broche("PC0", "ADC1_IN6", "IN6-Single-Ended")
 met("SH.S_TIM4_CH1.0", "TIM4_CH1,Encoder_Interface"); met("SH.S_TIM4_CH2.0", "TIM4_CH2,Encoder_Interface"); partage("PA2", "OPAMP1_VOUT,Standalone", "ADC1_IN3,IN3-Single-Ended"); partage("PA7", "ADC2_IN4,IN4-Single-Ended"); partage("PC1", "ADC2_IN7,IN7-Single-Ended", "COMP3_INP,INP")
-for p in ("PC6", "PC7", "PB12", "PB13", "PB14", "PB15"):   # fronts rapides pour les transistors, repos imposé pendant le démarrage
-    haut = p == "PC6"; met(p+".GPIO_PuPd", "GPIO_PULLUP" if haut else "GPIO_PULLDOWN"); met(p+".GPIO_Speed", "GPIO_SPEED_FREQ_VERY_HIGH" if p[1] == "B" else "GPIO_SPEED_FREQ_MEDIUM"); E[p+".GPIOParameters"] = "GPIO_Label,GPIO_PuPd,GPIO_Speed"
+for p in ("PA8", "PA9", "PC8", "PC9"): broche(p, "HRTIM1_CH"+{"PA8": "A1", "PA9": "A2", "PC8": "E1", "PC9": "E2"}[p], "Output_TA1TA2" if p[1] == "A" else "Output_TE1TE2")
+broche("PB12", "HRTIM1_CHC1", "Output_TC1"); broche("PB15", "HRTIM1_CHD2", "Output_TD2"); broche("PA10", "HRTIM1_CHB1", "Output_TB1"); broche("PB9", "GPIO_Output"); broche("PD10", "GPIO_Output"); broche("PD11", "GPIO_Output")
+for p in ("PB10", "PB11", "PB13", "PB14", "PD14"): G[p] = "REPOS_"+p; broche(p, "GPIO_Output")   # tenues à 0 : ES0430 2.8.1, elles perturbent la référence interne si elles commutent
+for p in ("PC6", "PC7", "PA8", "PA9", "PC8", "PC9"):   # fronts rapides pour les transistors, repos imposé pendant le démarrage
+    haut = p == "PC6"; met(p+".GPIO_PuPd", "GPIO_PULLUP" if haut else "GPIO_PULLDOWN"); met(p+".GPIO_Speed", "GPIO_SPEED_FREQ_MEDIUM" if p in ("PC6", "PC7") else "GPIO_SPEED_FREQ_VERY_HIGH"); E[p+".GPIOParameters"] = "GPIO_Label,GPIO_PuPd,GPIO_Speed"
 B = "SAI_A_Master"   # INMP441 : I2S, 24 bits utiles dans 32, 48 kHz, voie gauche
 ip("SAI1", **{f"AudioMode-{B}": "SAI_MODEMASTER_RX", f"InitProtocol-{B}": "Enable", f"VirtualProtocol-{B}": "VM_BASIC_PROTOCOL", f"BasicDataSize-{B}": "SAI_PROTOCOL_DATASIZE_32BIT", f"AudioFrequency-{B}": "SAI_AUDIO_FREQUENCY_48K"})
 ip("FDCAN1", NominalPrescaler=17, NominalTimeSeg1=15, NominalTimeSeg2=4, NominalSyncJumpWidth=4)   # 170 MHz / 17 / 20 = 500 kbit/s, échantillon à 80 %
 ip("SPI3", BaudRatePrescaler="SPI_BAUDRATEPRESCALER_16")   # 10,6 MHz sur la barrette d'extension
 ip("QUADSPI1", ClockPrescaler=2, FlashSize=22, ChipSelectHighTime="QSPI_CS_HIGH_TIME_4_CYCLE", SampleShifting="QSPI_SAMPLE_SHIFTING_HALFCYCLE", FifoThreshold=4)   # W25Q64 : 2^23 octets, 56,7 MHz
 ip("TIM4", EncoderMode="TIM_ENCODERMODE_TI12", IC1Filter=15, IC2Filter=15, Period=65535)
-ip("COMP3", InvertingInput="COMP_INPUT_MINUS_DAC3_CH1", Hysteresis="COMP_HYSTERESIS_20MV")   # surtension de sortie
-ip("HRTIM1", **{f"Periode_T{t}": 27200 for t in "CD"}, **{f"PrescalerRatio_T{t}": "HRTIM_PRESCALERRATIO_MUL32" for t in "CD"})   # 170 MHz x 32 / 27200 = 200 kHz
+for a in ("ADC1", "ADC2"): ip(a, ClockPrescaler="ADC_CLOCK_SYNC_PCLK_DIV4")   # 42,5 MHz : par défaut CubeMX met 85 MHz, au-delà de la fiche ; horloge synchrone demandée par ES0430 2.7.11
+ip("COMP3", InvertingInput="COMP_INPUT_MINUS_DAC3_CH1", Hysteresis="COMP_HYSTERESIS_20MV")   # surtension de sortie, seuil donné par le DAC3 interne
+met("VP_DAC3_VS_DACI1.Mode", "DAC_OUT1_Int"); met("VP_DAC3_VS_DACI1.Signal", "DAC3_VS_DACI1")
+for k in [k for k in E if k.startswith("HRTIM1.")]: del E[k]   # réglages des anciens timers
+ip("HRTIM1", **{f"Periode_T{t}": 27200 for t in "AE"}, **{f"PrescalerRatio_T{t}": "HRTIM_PRESCALERRATIO_MUL32" for t in "AE"})   # 170 MHz x 32 / 27200 = 200 kHz
+for t, x, montee in (("A", "Output_TA1TA2", "0x88"), ("E", "Output_TE1TE2", "0x55")):   # convertisseur : 0x88 = 800 ns après Q302, 0x55 = 500 ns ailleurs ; COMP3 (défaut 5) ouvre tout
+    ip("HRTIM1", **{f"{k}-{x}": v for k, v in {"DeadTimeInsertion": "HRTIM_TIMDEADTIMEINSERTION_ENABLED", "Deadtimeconfig": f"HRTIM_TIMERINDEX_TIMER_{t}", "PrescalerDead": "HRTIM_TIMDEADTIME_PRESCALERRATIO_DIV1", "RisingValue": montee, "FallingValue": "0x55", "NumberFaultEnable": 1, "FaultEnable_Source1": "HRTIM_TIMFAULTENABLE_FAULT5", "FaultLevel1": "HRTIM_OUTPUTFAULTLEVEL_INACTIVE", "FaultLevel2": "HRTIM_OUTPUTFAULTLEVEL_INACTIVE"}.items()})
+    ip("HRTIM1", **{f"{k}-{x}": v for k, v in {"NumberSetSource1": 1, "SetOutput1_Source1": "HRTIM_OUTPUTSET_TIMPER", "NumberResetSource1": 1, "ResetOutput1_Source1": "HRTIM_OUTPUTRESET_TIMCMP1"}.items()})
+ip("HRTIM1", **{"Polarity1-Output_TF1TF2": "HRTIM_OUTPUTPOLARITY_LOW", "IdleLevel1-Output_TF1TF2": "HRTIM_OUTPUTIDLELEVEL_INACTIVE", "IdleLevel2-Output_TF1TF2": "HRTIM_OUTPUTIDLELEVEL_INACTIVE"})   # ampli : PC6 commande un transistor P, bloqué à l'état haut
+ip("HRTIM1", Fault_Line5="HRTIM_FAULT_5", Source_FaultLine5="HRTIM_FAULTSOURCE_INTERNAL")
 for p, n in G.items():   # étiquettes à jour
     q = {"PF0": "PF0-OSC_IN", "PF1": "PF1-OSC_OUT"}.get(p, p)
     if q+".GPIO_Label" in E: E[q+".GPIO_Label"] = re.sub(r"[^A-Za-z0-9_]", "", n.replace("+", "P").replace("-", "N"))
-P = sorted({v for k, v in E.items() if re.match(r"Mcu\.Pin\d+$", k) and v != "PA3"} | {"PC5", "PD15"}); E = {k: v for k, v in E.items() if not re.match(r"Mcu\.Pin(\d+|sNb)$", k)}; E.update({f"Mcu.Pin{i}": p for i, p in enumerate(P)}); E["Mcu.PinsNb"] = str(len(P))
-I = [v for k, v in E.items() if re.match(r"Mcu\.IP\d+$", k)]+["ADC1", "ADC2", "TIM4"]; I = list(dict.fromkeys(I)); E = {k: v for k, v in E.items() if not re.match(r"Mcu\.IP(\d+|Nb)$", k)}; E.update({f"Mcu.IP{i}": p for i, p in enumerate(I)}); E["Mcu.IPNb"] = str(len(I))
+P = sorted({v for k, v in E.items() if re.match(r"Mcu\.Pin\d+$", k) and v not in ("PA3", "PE2", "PE3")} | {"PD10", "PD11", "PC5", "PD15", "PA10", "PB9", "PB10", "PB11", "PD14", "VP_DAC3_VS_DACI1"}); E = {k: v for k, v in E.items() if not re.match(r"Mcu\.Pin(\d+|sNb)$", k)}; E.update({f"Mcu.Pin{i}": p for i, p in enumerate(P)}); E["Mcu.PinsNb"] = str(len(P))
+I = [v for k, v in E.items() if re.match(r"Mcu\.IP\d+$", k)]+["ADC1", "ADC2", "TIM4", "DAC3"]; I = list(dict.fromkeys(I)); E = {k: v for k, v in E.items() if not re.match(r"Mcu\.IP(\d+|Nb)$", k)}; E.update({f"Mcu.IP{i}": p for i, p in enumerate(I)}); E["Mcu.IPNb"] = str(len(I))
+base = "".join(f.read_text(encoding="utf-8", errors="ignore") for f in pathlib.Path(os.environ["CUBEMX_MCP_CUBEMX_PATH"]).parent.glob("db/mcu/IP/*_Modes.xml"))   # CubeMX refuse un nom inconnu mais garde une valeur fausse
+faux = {k: v for k, v in DEMANDE.items() if re.fullmatch(r"(HRTIM|ADC|SAI|SPI|QSPI|TIM|COMP|GPIO|VM)_[A-Z0-9_]+", v) and v not in ("GPIO_Input", "GPIO_Output") and f'"{v}"' not in base and f">{v}<" not in base}; assert not faux, f"valeurs inconnues de CubeMX : {faux}"
 t = pathlib.Path(tempfile.mkdtemp(dir=os.environ.get("TEMP"))); (t/"plan.ioc").write_text("#MicroXplorer Configuration settings - do not modify\n"+"".join(f"{k}={v}\n" for k, v in sorted(E.items())), encoding="utf-8", newline="\n")
 run_cubemx_script([f'config load "{t/"plan.ioc"}"', f'config saveas "{t/"g474.ioc"}"', "exit"], _settings(), t)
 R = lire(t/"g474.ioc"); perdus = {k: (v, R.get(k)) for k, v in DEMANDE.items() if R.get(k) != v}

@@ -1,6 +1,6 @@
 # Carte de développement analogique et puissance
 
-Version 0.6, 30/12/2026. Prototype, jamais fabriqué ni testé.
+Version 0.7, 30/12/2026. Prototype, jamais fabriqué ni testé.
 
 ## But
 
@@ -21,6 +21,8 @@ Le schéma tient sur des feuilles A4, avec les raisons des choix écrites à cô
 | [Audio](#bloc-audio) | 5xx | Module micro INMP441, petit haut-parleur |
 | [Signaux](#bloc-signaux) | 6xx | Générateur 2 voies, 2 entrées de mesure |
 | [Interface](#bloc-interface) | 7xx | Module OLED, encodeur |
+
+![Schéma : vue d'ensemble des blocs](images/schema/01.png)
 
 Les raisons des choix sont dans [conception.md](conception.md), les résultats dans [simulations.md](simulations.md).
 
@@ -85,7 +87,7 @@ Un MOSFET AO3401A coupe l'entrée quand le courant dépasse un seuil lu sur deux
 
 ngspice, régime établi, 22 µH, 200 kHz. Script : `simulation/buckboost.py`.
 
-Rendement simulé : 85 à 93 % à partir de 0,75 A. Détails, tolérances et limites : [simulations.md](simulations.md).
+Rendement simulé : 85 à 94 % à partir de 0,75 A. Détails, tolérances et limites : [simulations.md](simulations.md).
 
 ## Bloc Audio
 

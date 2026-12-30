@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Alimentation 3,3 V")
-		(date "2026-12-29")
-		(rev "0.6")
+		(date "2026-12-30")
+		(rev "0.7")
 	)
 	(lib_symbols
 		(symbol "power:+5V"

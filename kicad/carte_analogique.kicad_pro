@@ -276,10 +276,6 @@
       "GND": 0.3,
       "VBUS_USR_S": 0.3
     },
-    "protected_nets": {
-      "USB_G4_D+": "diff-pair",
-      "USB_G4_D-": "diff-pair"
-    },
     "qfn_lattice_parts": {
       "U101": {
         "lanes": 59,
@@ -287,7 +283,7 @@
           "MIC_SCK",
           "MIC_SD"
         ],
-        "out": 50,
+        "out": 51,
         "sizes": {
           "clearance": 0.15,
           "track_width": 0.127,
@@ -295,18 +291,37 @@
           "via_drill": 0.3
         },
         "stubbed": [
+          "BB1_LIB",
           "BB1_VIN_S",
           "BB1_VOUT_S",
-          "EXT_PWM2",
           "HP_H",
-          "MIC_WS",
-          "SYNC2",
-          "UART_G4_RX"
+          "UART_G4_RX",
+          "USB_G4_D-"
         ]
       }
     },
-    "records_rev": 5,
+    "records_rev": 12,
     "route_laps": [
+      {
+        "attackers": {},
+        "gained": [
+          "/audio/HP_SW",
+          "/buckboost1/BB1_GHA",
+          "/buckboost1/BB1_GHB",
+          "/buckboost1/BB1_GLA",
+          "/buckboost1/BB1_GLB",
+          "/microcontroleur/QSPI_CLK",
+          "BB1_HIA",
+          "BB1_HIB",
+          "BB1_LIA",
+          "BB1_LIB",
+          "HP_H",
+          "HP_L",
+          "MIC_SCK"
+        ],
+        "lost": [],
+        "verdict": "accept"
+      },
       {
         "attackers": {},
         "gained": [
@@ -318,16 +333,11 @@
           "/audio/HP_GH",
           "/audio/HP_GL",
           "/audio/HP_RC",
-          "/audio/HP_SW",
           "/audio/SPK",
           "/buckboost1/BB1_BA",
           "/buckboost1/BB1_BB",
           "/buckboost1/BB1_EA",
           "/buckboost1/BB1_EB",
-          "/buckboost1/BB1_GHA",
-          "/buckboost1/BB1_GHB",
-          "/buckboost1/BB1_GLA",
-          "/buckboost1/BB1_GLB",
           "/buckboost1/BB1_OA",
           "/buckboost1/BB1_OB",
           "/buckboost1/BB1_SH",
@@ -370,7 +380,6 @@
           "/microcontroleur/LED2",
           "/microcontroleur/LED_LED1_A",
           "/microcontroleur/LED_LED2_A",
-          "/microcontroleur/QSPI_CLK",
           "/microcontroleur/QSPI_CS",
           "/microcontroleur/QSPI_IO0",
           "/microcontroleur/QSPI_IO1",
@@ -394,18 +403,7 @@
           "/usb/VBUS_USR",
           "/usb/VBUS_USR_G",
           "/usb/VBUS_USR_R",
-          "AIN1",
-          "AIN2",
-          "BB1_HIA",
-          "BB1_HIB",
-          "BB1_IL",
-          "BB1_IM",
-          "BB1_IP",
-          "BB1_LIA",
-          "BB1_LIB",
           "BB1_VIN",
-          "BB1_VIN_S",
-          "BB1_VOUT_S",
           "DAC1",
           "DAC2",
           "ENC_A",
@@ -428,12 +426,8 @@
           "EXT_SCK",
           "EXT_TX",
           "GND",
-          "HP_H",
-          "HP_L",
           "I2C_SCL",
           "I2C_SDA",
-          "MIC_SCK",
-          "MIC_SD",
           "MIC_WS",
           "NRST",
           "SWCLK",
@@ -441,13 +435,13 @@
           "SWO",
           "SYNC1",
           "SYNC2",
+          "UART_G4_RX",
           "UART_G4_TX",
           "USB_F1_D+",
           "USB_F1_D-",
           "USB_G4_D+",
           "USB_G4_D-",
-          "VBUS_USR_S",
-          "VREF"
+          "VBUS_USR_S"
         ],
         "lost": [],
         "verdict": "accept"
@@ -455,20 +449,18 @@
       {
         "attackers": {},
         "gained": [
-          "/debogueur/F1_LED1",
-          "/debogueur/F1_SWCLK",
-          "/microcontroleur/BOOT0",
-          "/microcontroleur/LED1",
-          "BB1_VIN_S",
-          "EXT_CAN_TX",
-          "EXT_MOSI",
-          "EXT_PD7",
-          "EXT_SCK",
+          "MIC_SCK"
+        ],
+        "lost": [],
+        "verdict": "accept"
+      },
+      {
+        "attackers": {},
+        "gained": [
+          "/microcontroleur/BTN_USER",
+          "MIC_SD",
           "MIC_WS",
-          "SWCLK",
-          "SWDIO",
-          "UART_G4_RX",
-          "UART_G4_TX"
+          "UART_G4_RX"
         ],
         "lost": [],
         "verdict": "accept"

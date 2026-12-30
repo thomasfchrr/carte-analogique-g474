@@ -55,17 +55,20 @@ def reserve(net, rects, c=C1):   # aucune piste d'un autre net ne coupe ce cuivr
         r = a.GetBoundingBox()
         if a.GetNetname() and any(MM(r.GetRight()) > x0 and MM(r.GetLeft()) < x1 and MM(r.GetBottom()) > y0 and MM(r.GetTop()) < y1 for x0, y0, x1, y1 in rects): ok.add(a.GetNetname())
     regles.append(f"""(rule "{nom}" (layer "{b.GetLayerName(c)}") (constraint disallow track) (condition "A.intersectsArea('{nom}')"""+"".join(f" && A.NetName != '{o}'" for o in sorted(ok))+'"))')
+z = pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetLayer(C2); z.SetZoneName("PLAN_DE_MASSE")   # aucune piste sur la couche de masse
+for x, y in ((0, 0), (100, 0), (100, 64), (0, 64)): z.AppendCorner(pcbnew.VECTOR2I(mm(x), mm(y)), -1)
+z.SetDoNotAllowTracks(True); [f(False) for f in (z.SetDoNotAllowVias, z.SetDoNotAllowPads, z.SetDoNotAllowFootprints, z.SetDoNotAllowZoneFills)]; b.Add(z)
 for n in (1,):
     d = 50*(n-1); T = lambda l: [(x0+d, y0, x1+d, y1) for x0, y0, x1, y1 in l]; N = f"BB{n}_"
     for net, c, r in (("EXT", C1, [(14.6, 1.8, 19.2, 7.4), (14.6, 1.8, 22.6, 4)]), ("EXT_P", C1, [(21.4, 4.7, 22.7, 8.9), (21.4, 7, 26.3, 8.9), (23.3, 7, 26, 12.2)]), ("FM", C1, [(22.9, 1.2, 30.1, 2.9)]), ("EXT_S", C1, [(26.7, 7, 30.2, 8.9), (26.4, 7.6, 27.7, 10.9)]),
-                      ("VIN", C1, [(27.3, 11.8, 28.8, 14.4), (14, 13.1, 28.8, 14.4), (14, 13.1, 15.4, 24.9), (.8, 15.4, 15.4, 24.9), (15, 19.7, 17.25, 24.9)]), ("VIN", C3, [(.8, 11.7, 15.9, 26.5)]),
+                      ("VIN", C1, [(27.3, 11.8, 28.8, 14.4), (14, 13.1, 28.8, 14.4), (14, 13.1, 15.4, 24.9), (.8, 15.4, 15.4, 24.9), (15, 19.7, 17.25, 24.9)]), ("VIN", C3, [(.8, 11.7, 15.9, 26.5), (.8, 11.7, 27.6, 14.6)]),
                       ("SWA", C1, [(15.4, 25.3, 22.6, 29.5), (15.2, 29, 21.9, 35)]), ("SH", C1, [(17.6, 20.2, 20, 23.2), (19.6, 21, 28.5, 24.9), (28.3, 21.2, 30.75, 22.45)]), ("SWB", C1, [(27.4, 25.3, 34.6, 29.5), (27.4, 26.7, 39.6, 29.9), (27.4, 29, 33.8, 35)]),
                       ("VOUT", C1, [(31.4, 3, 35.4, 15.9), (31.4, 11.8, 37.5, 15.9), (30.9, 14.6, 33.9, 20.8), (31.2, 20.6, 33.9, 24.9), (30.9, 14.7, 50.4, 16), (37.9, 14.7, 50.4, 25.3), (36.2, 23, 50.4, 25.3)]), ("VOUT", C3, [(27.8, 12, 50.4, 26.5)])):
         zone(N+net, c, T(r), 5)
         if c == C1: reserve(N+net, T(r))
-    for net, r, p in (("VIN", [(10, 16.4, 13, 24.4)], 1.1), ("VOUT", [(38.4, 16.6, 41.4, 24.6), (31.3, 15.2, 31.6, 20.5)], 1.1)):
+    for net, r, p in (("VIN", [(10, 16.4, 13, 24.4), (16.6, 13.7, 26.6, 13.8)], 1.1), ("VOUT", [(38.4, 16.6, 41.4, 24.6), (31.3, 15.2, 31.6, 20.5)], 1.1)):
         k = vias(N+net, T(r), p); bilan[N+net] = bilan.get(N+net, 0)+k
-    bilan["GND"] = bilan.get("GND", 0)+vias("GND", T([(18.7, 15.6, 19.3, 19.2), (36.6, 17, 37.4, 22), (23.4, 14.8, 26.6, 15.6)]), 1.1)
+    bilan["GND"] = bilan.get("GND", 0)+vias("GND", T([(18.7, 15.6, 19.3, 19.2), (36.6, 17, 37.4, 22), (23.4, 14.8, 26.6, 15.6), (17.7, 10, 18.4, 12), (41.2, 12.2, 42.2, 13.9)]), .95)   # les deux derniers : écrêteurs D311 et D312
 p = b.FindFootprintByReference("U1").FindPadByNumber("7").GetPosition()   # chaleur du régulateur vers les plans de masse
 for dx, dy in ((-.7, -.4), (0, -.4), (.7, -.4), (-.7, .4), (0, .4), (.7, .4)):
     v = pcbnew.PCB_VIA(b); v.SetPosition(pcbnew.VECTOR2I(p.x+mm(dx), p.y+mm(dy))); v.SetWidth(mm(.5)); v.SetDrill(mm(.3)); v.SetNet(nets["GND"]); b.Add(v)
@@ -109,6 +112,8 @@ for f in b.GetFootprints():
             if g.GetLayer() == pcbnew.F_CrtYd: f.Delete(g)
         x, y = MM(f.GetPosition().x), MM(f.GetPosition().y); s = pcbnew.PCB_SHAPE(f, pcbnew.SHAPE_T_POLY); s.SetLayer(pcbnew.F_CrtYd); s.SetWidth(mm(.05)); s.SetFilled(False)
         s.SetPolyPoints([pcbnew.VECTOR2I(mm(x+a), mm(y+c)) for a, c in ((-4.3, -4.4), (-1, -4.4), (-1, -6.1), (1, -6.1), (1, -4.4), (4.3, -4.4), (4.3, 4.4), (1, 4.4), (1, 6.1), (-1, 6.1), (-1, 4.4), (-4.3, 4.4))]); f.Add(s)
+ou = lambda x, l: "("+" || ".join(f"{x}.NetName == '*{n}'" for n in l)+")"
+regles.append(f"""(rule "mesures loin des commandes" (constraint clearance (min 0.5mm)) (condition "A.Type == 'track' && B.Type == 'track' && {ou('A', ('BB1_I?', 'BB1_VIN_S', 'BB1_VOUT_S', 'AIN1', 'AIN2', 'VREF'))} && {ou('B', ('BB1_G??', 'BB1_HI?', 'BB1_LI?', 'BB1_SW?', 'HP_H', 'HP_L', 'HP_SW', 'MIC_SCK', 'QSPI_CLK'))}"))""")
 open(F+".kicad_dru", "w", encoding="utf-8").write("(version 1)\n"+"\n".join(regles)+"\n")
 centre = pcbnew.VECTOR2I(mm(98.5), mm(73))   # carte de 100 x 64 au milieu de la page A4 (297 x 210) ; tout le reste du script compte depuis le coin de la carte
 for o in list(b.GetFootprints())+list(b.GetDrawings())+list(b.GetTracks())+list(b.Zones()): o.Move(centre)

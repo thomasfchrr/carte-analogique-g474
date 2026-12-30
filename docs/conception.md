@@ -42,6 +42,10 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 
 ## Alimentation et USB
 
+![Schéma : alimentation 3,3 V](images/schema/02.png)
+
+![Schéma : prises USB-C et sélection du 5 V](images/schema/03.png)
+
 - **LD39050PU33** : 5 V vers 3,3 V. Il dissipe 1,7 V x courant, soit 0,5 W à 300 mA, évacués par six vias sous la puce.
 - **5,1 kΩ sur CC1 et CC2** : obligatoires pour recevoir le 5 V d'un chargeur USB-C.
 - **MOSFET au lieu d'une diode** sur chaque prise : 0,04 V perdus à 0,5 A, au lieu de 0,3 à 0,5 V. Deux SS8550 comparent la prise au 5 V et coupent si le courant devait revenir.
@@ -50,20 +54,31 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 
 ## Microcontrôleur
 
+![Schéma : microcontrôleur](images/schema/04.png)
+
 - **Découplage** selon le guide ST AN5093 : 100 nF par broche d'alimentation, 100 nF et 1 µF sur VDDA et sur VREF+.
 - **Ferrite de 600 Ω** entre le 3,3 V et le 3,3 V analogique, amortie par 10 µF.
 - **Référence interne de 2,9 V** : pas de puce de référence à ajouter.
 - **Quartz 16 MHz**, 2 x 10 pF : 5 pF en série plus environ 4 pF de pistes, pour 9 pF demandés.
 - **Flash en Quad-SPI** : 4 lignes de données au lieu d'une.
+- **Broches du convertisseur : PA8, PA9, PC8, PC9.** Trois raisons :
+  - Avant la version 0.7, PB13 et PB14 commandaient les transistors. ST signale que ces broches perturbent la référence interne quand elles commutent (ES0430, 2.8.1), donc toutes les mesures.
+  - En mode BOOT, le programme de ST pilote certaines broches. Avec ce choix, les transistors du haut restent bloqués (AN2606).
+  - Elles sont du côté de la puce qui regarde le convertisseur.
+- **PB10, PB11, PB13, PB14 et PD14 ne servent à rien, exprès** : même erreur de la puce.
 - **Présence du câble USB** lue sur PD15 : la carte peut être alimentée par l'autre prise, le G474 ne doit donc pas supposer que son câble est branché.
 
 ## Débogueur
+
+![Schéma : débogueur](images/schema/05.png)
 
 - **STM32F103CBT6 et DAPLink** : programmation, débogage et port série par le même câble, comme sur une Nucleo.
 - **1,5 kΩ sur D+ commandé par PA15** : le PC peut voir la sonde se débrancher sans toucher au câble.
 - **Deux connecteurs de secours** : J202 pour la première programmation du F103, J203 pour une sonde externe.
 
 ## Buck-boost
+
+![Schéma : pont de puissance](images/schema/07.png)
 
 - **4 transistors** : la sortie peut être plus basse ou plus haute que l'entrée, sans inversion de signe.
 - **Transistors du haut de type P** : pas besoin d'une tension plus haute que l'entrée, donc ni driver ni alimentation de grille.
@@ -79,6 +94,8 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 
 ### Protections de l'entrée
 
+![Schéma : entrée et fusible](images/schema/06.png)
+
 - **Inversion de polarité** : Q306, sans la chute d'une diode.
 - **Surtension** : écrêteur SMAJ20A, muet jusqu'à 20 V.
 - **Fusible électronique** : coupe seul, sans logiciel, et reste coupé jusqu'au débranchement.
@@ -87,16 +104,22 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 
 ## Audio
 
-- **Module INMP441** : le son arrive déjà numérisé, donc le bruit du découpage ne l'abîme pas.
+![Schéma : audio](images/schema/08.png)
+
+- **Module INMP441** : le son arrive déjà numérisé, donc le bruit du découpage ne l'abîme pas. Il se monte **trou du micro vers le haut**. Ordre des broches et écart de 7,62 mm entre les rangées vérifiés sur les [photos de Components101](https://components101.com/modules/inmp441-mems-omnidirectional-microphone).
 - **Ampli classe D avec deux transistors** : aucun ampli audio dans les pièces sans frais. Suffisant pour un bip ou une voix, pas pour de la musique : les graves sont coupés sous 300 Hz.
 - **Filtre ferrite, 10 nF et 10 Ω** : la résistance évite que le filtre résonne.
 
 ## Signaux
 
+![Schéma : générateur et mesures](images/schema/09.png)
+
 - **MCP6002 en suiveur** : le DAC du G474 fournit peu de courant.
 - **2 x 1 kΩ en sortie, 10 kΩ et diodes en entrée** : 20 V branchés par erreur ne détruisent rien.
 
 ## Interface
+
+![Schéma : interface et extension](images/schema/10.png)
 
 | LED | Rôle |
 |---|---|
@@ -108,6 +131,8 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 - **Boutons :** RST et BOOT à côté du G474, USER à côté de l'encodeur.
 - **Écran au-dessus du débogueur** : ses pièces basses occupent la place perdue.
 
+![Carte sans l'écran ni le micro](images/vue3d_sans_ecran.png)
+
 ## Placement
 
 - Buck-boost en ligne : entrée à gauche, bobine au centre, sortie à droite.
@@ -118,7 +143,15 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 
 ## Routage
 
-Couches : signaux et puissance, masse, 3,3 V et puissance, signaux. La couche de masse ne porte que quelques bouts de pistes lentes.
+| Dessus : signaux et puissance | Masse |
+|---|---|
+| ![Dessus](images/couches/1.png) | ![Masse](images/couches/2.png) |
+| **3,3 V et puissance** | **Dessous : signaux** |
+| ![3,3 V](images/couches/3.png) | ![Dessous](images/couches/4.png) |
+
+Couches : signaux et puissance, masse, 3,3 V et puissance, signaux. La couche de masse ne porte aucune piste.
+
+Une règle KiCad tient les mesures à 0,5 mm au moins des commandes de transistors, des horloges et de l'ampli audio.
 
 Ordre donné à l'autorouteur : USB, quartz, mesure de courant et grilles, références, mesures de tension, puis le reste. Les liaisons critiques et courtes (grilles, découplage, reset, 3,3 V analogique) sont posées à la main par `outils/cuivre.py`.
 
@@ -128,12 +161,13 @@ Ordre donné à l'autorouteur : USB, quartz, mesure de courant et grilles, réf�
 |---|---|
 | Boucles rapides des deux bras | 12 et 11 mm |
 | Boucles complètes A et B | 26 et 17 mm |
-| Plan de masse | 5607 mm², un seul morceau |
-| Pistes sensibles avec un plan en face | 95 % |
-| Entrées de l'ampli de courant | 17 et 14 mm, à plus de 1 mm des commandes de grille |
-| Quartz du G474 | 7 et 4 mm, sans via |
-| USB du G474 | 48 mm, paire équilibrée à 0,7 mm |
-| Vias | 415, tous percés à 0,3 mm |
+| Plan de masse | 5616 mm², un seul morceau, aucune piste dessus |
+| Pistes sensibles avec un plan en face | 97 % |
+| Commandes des transistors, du G474 aux étages de grille | 11 à 24 mm |
+| Entrées de l'ampli de courant | 24 et 12 mm |
+| Quartz du G474 | 10 et 4 mm |
+| USB du G474 | 36 et 25 mm, écart sans effet à 12 Mbit/s |
+| Vias | 440, tous percés à 0,3 mm |
 
 ## Risques et points non vérifiés
 
@@ -141,7 +175,7 @@ Ordre donné à l'autorouteur : USB, quartz, mesure de courant et grilles, réf�
 - Firmware pas encore écrit : la régulation n'existe qu'en simulation.
 - Inductances des pistes estimées par formules, pas par un solveur de champ. À vérifier à l'oscilloscope sur SWA et SWB.
 - Le montage à MOSFET des deux prises USB est simulé, mais aucune référence en ligne n'a été trouvée pour cette version avec deux SS8550.
-- À mesurer avant de commander : condensateurs de 220 µF, dimensions et ordre des broches de l'écran et du micro.
+- À vérifier sur tes pièces avant de commander : taille des condensateurs de 220 µF, taille de l'écran et **ordre de ses broches** (certains modules inversent GND et VCC).
 
 ## Sources
 

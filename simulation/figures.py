@@ -14,12 +14,12 @@ def rendement():
     fig, axs = plt.subplots(2, 3, figsize=(10, 6), sharex=True, sharey=True); fig.subplots_adjust(hspace=.45, top=.84)
     for ax, (v, o) in zip(axs.flat, P):
         p = [(float(r["courant_a"]), float(r["rendement_pct"])) for r in R if (float(r["entree_v"]), float(r["sortie_v"])) == (v, o)]
-        for v2, o2 in P: q = [(float(r["courant_a"]), float(r["rendement_pct"])) for r in R if (float(r["entree_v"]), float(r["sortie_v"])) == (v2, o2)]; ax.plot(*zip(*q), color="#d9d9d9", lw=1.2, zorder=1)
+        for v2, o2 in {(float(r["entree_v"]), float(r["sortie_v"])) for r in R}: q = [(float(r["courant_a"]), float(r["rendement_pct"])) for r in R if (float(r["entree_v"]), float(r["sortie_v"])) == (v2, o2)]; ax.plot(*zip(*q), color="#d9d9d9", lw=1.2, zorder=1)
         ax.plot(*zip(*p), color=C[0], marker="o", ms=5, zorder=3); m = max(p, key=lambda x: x[1]); ax.annotate(f"{m[1]:.0f} %", m, (0, 7), textcoords="offset points", ha="center", fontweight="bold"); ax.set_ylim(40, 100)
         ax.text(0, 1.03, f"{fr(v)} V vers {fr(o)} V", transform=ax.transAxes, fontweight="bold", fontsize=10.5)
     for ax in axs[1]: ax.set_xlabel("courant de sortie (A)")
     for ax in axs[:, 0]: ax.set_ylabel("rendement (%)")
-    fig.text(.125, .955, "À partir de 0,75 A, le rendement reste entre 85 et 93 %", fontsize=13, fontweight="bold"); fig.text(.125, .918, "Rendement simulé, transistors et inductances de la carte ; en gris, les autres conversions. Pertes fer de la bobine non comptées.", color=GRIS, fontsize=9.5)
+    fig.text(.125, .955, "À partir de 0,75 A, le rendement reste entre 85 et 94 %", fontsize=13, fontweight="bold"); fig.text(.125, .918, "Rendement simulé, transistors et inductances de la carte ; en gris, les autres conversions. Pertes fer de la bobine non comptées.", color=GRIS, fontsize=9.5)
     garde(fig, "rendement")
 def pertes():
     R = lire("rendement.csv"); L = [(20, 5, 1.), (12, 5, 1.), (12, 12, .75), (12, 18, .75), (18, 20, .75), (5, 20, .2)]; fig, ax = plt.subplots(figsize=(9, 4)); y = np.arange(len(L)); g = np.zeros(len(L))
@@ -92,6 +92,15 @@ def audio():
         v = [l[1][j] for l in L]; ax.barh(range(3), v, color=[l[2] for l in L], height=.55); ax.invert_yaxis(); ax.set_xlim(0, max(v)*1.22); ax.grid(False); ax.set_xticks([]); ax.spines["bottom"].set_visible(False); ax.text(0, 1.04, t, transform=ax.transAxes, fontweight="bold")
         ax.set_yticks(range(3), [l[0] for l in L] if j == 0 else [""]*3); ax.tick_params(axis="y", length=0, colors=ENCRE); [ax.text(w+max(v)*.02, k, f"{w} mV", va="center") for k, w in enumerate(v)]
     fig.text(.02, .93, "Un condensateur seul aurait triplé les parasites vers 1 à 5 MHz", fontsize=13, fontweight="bold"); fig.text(.02, .85, "Tension parasite envoyée dans les fils du haut-parleur, par bande de fréquence (simulation/filtre_hp.py)", color=GRIS, fontsize=9.5); garde(fig, "filtre_audio")
-T = dict(rendement=rendement, pertes=pertes, ondes=ondes, couches=couches, rebonds=rebonds, fusible=fusible, usb=usb, regulation=regulation, domaine=domaine, audio=audio, thermique=thermique)
+def tableaux():   # réécrit dans docs/simulations.md les tableaux tirés des données
+    import re
+    p = ICI+"/../docs/simulations.md"; s = open(p, encoding="utf-8").read(); f = lambda x: fr(float(x)); R = {}; I = (.1, .2, .35, .5, .75, 1); nom = {"buck": "abaisseur", "boost": "élévateur", "mixte": "mixte"}
+    for r in lire("rendement.csv"): R.setdefault((r["entree_v"], r["sortie_v"], r["mode"]), {})[float(r["courant_a"])] = round(float(r["rendement_pct"]))
+    t1 = [f"| {f(a)} vers {f(b)} V | {nom[m]} | "+" | ".join(f"{d[i]} %" if i in d else "" for i in I)+" |\n" for (a, b, m), d in R.items()]
+    t2 = [f"| {f(r['entree_v'])} vers {f(r['sortie_v'])} V | {f(r['courant_a'])} A | {float(r['rendement_pct']):.0f} % | {float(r['pire_transistor_w']):.2f} W | {float(r['crete_bobine_a']):.1f} A |\n".replace(".", ",") for r in lire("limites.csv")]
+    for entete, t in (("| Conversion | Mode | 0,1 A |", t1), ("| Conversion au bord du domaine |", t2)):
+        s, n = re.subn(re.escape(entete)+r"([^\n]*\n\|[-|]+\n)(?:\|[^\n]*\n)+", lambda m: entete+m[1]+"".join(t), s); assert n == 1, entete
+    open(p, "w", encoding="utf-8", newline="\n").write(s); print("tableaux de simulations.md")
+T = dict(tableaux=tableaux, rendement=rendement, pertes=pertes, ondes=ondes, couches=couches, rebonds=rebonds, fusible=fusible, usb=usb, regulation=regulation, domaine=domaine, audio=audio, thermique=thermique)
 if __name__ == "__main__":
     for n in sys.argv[1:] or T: T[n]()

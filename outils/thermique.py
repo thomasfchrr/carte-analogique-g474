@@ -15,7 +15,7 @@ R = [{k: float(v or 0) for k, v in l.items() if k != "mode"} for l in csv.DictRe
 def cas(v, o, i):
     r = next(r for r in R if (r["entree_v"], r["sortie_v"], r["courant_a"]) == (v, o, i)); w = lambda k: r[k]*1e3
     return dict(cas=f"{v:g} V vers {o:g} V, {i:g} A", vin=v, vout=o, iout=i, iin=o*i/v/r["rendement_pct"]*100, il=i*max(1, o/v)*(1.35 if .74 < o/v < 1.15 else 1), ha=w("haut_a_w"), ba=w("bas_a_w"), hb=w("haut_b_w"), bb=w("bas_b_w"), g474=.12, f103=.04, ext=0)
-CAS = [cas(12, 5, 1), cas(20, 5, 1), cas(18, 20, .75), cas(5, 20, .35)]
+CAS = [cas(12, 5, 1), cas(20, 5, 1), cas(12, 18, 1), cas(5, 20, .35)]
 def reglage(c):
     f = {k: float(v) for k, v in c.items() if k != "cas"}; N = lambda s: {"SWA": "/buckboost1/BB1_SWA", "SWB": "/buckboost1/BB1_SWB", "VOUT": "/buckboost1/BB1_VOUT", "SH": "/buckboost1/BB1_SH", "VIN": "BB1_VIN"}.get(s, s if s in ("GND", "+5V", "+3V3") else "/usb/"+s if s[:4] == "VBUS" else "/buckboost_entree/"+s)
     pt = lambda r, n: dict(ref=r, net=N(n), pins=[]); lien = lambda r, a, b, o: dict(name=r, side_a=pt(r, a), side_b=pt(r, b), resistance=o)

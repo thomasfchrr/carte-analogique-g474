@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Buck-boost 2/2 : puissance")
-		(date "2026-12-29")
-		(rev "0.6")
+		(date "2026-12-30")
+		(rev "0.7")
 	)
 	(lib_symbols
 		(symbol "Transistor_FET:AO3401A"

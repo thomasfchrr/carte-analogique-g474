@@ -4,12 +4,17 @@ Rien n'a encore été fabriqué. Cette page rassemble ce qui peut mal tourner, c
 
 ## À ne jamais faire
 
-- **Plus de 20 V** sur le bornier d'entrée. Les transistors sont donnés pour 30 V, mais les écrêteurs laissent monter jusqu'à environ 32 V sur une surtension.
+- **Plus de 20 V** sur le bornier d'entrée. Les MOSFET sont donnés pour 30 V et les SS8050 et SS8550 pour 25 V, alors que les écrêteurs laissent monter jusqu'à environ 32 V sur une forte surtension.
 - **Plus de 5,5 V** sur la broche 5V de la barrette d'extension : le régulateur 3,3 V n'en supporte pas plus.
-- **Brancher les borniers en mode BOOT.** Le programme de démarrage du G474 peut mettre à 3,3 V la broche PB14, qui commande un transistor de puissance.
 - **Une batterie à l'envers sur la sortie** : l'écrêteur D312 la court-circuite. L'entrée, elle, est protégée contre l'inversion.
 - **Inverser l'entrée à chaud.** La protection marche si la carte était déchargée. Si les condensateurs sont encore à 20 V, le transistor Q306 voit 40 V.
 - **Deux sondes à la fois** : rien sur J203 pendant que la sonde de la carte débogue.
+
+## Où est quoi
+
+Le nom de chaque broche des connecteurs est écrit au dos :
+
+![Dos de la carte](images/vue3d_dos.png)
 
 ## Première mise sous tension
 
@@ -30,6 +35,7 @@ Rien n'a encore été fabriqué. Cette page rassemble ce qui peut mal tourner, c
 | Les deux USB branchés | Un port alimente l'autre | Deux transistors bloquent le retour : 16 mA au plus, pendant un instant | Rien |
 | Brancher ou débrancher un USB pendant que l'autre alimente | Remise à zéro du G474 | 27 cas simulés, câbles et rebonds compris : le 3,3 V reste au-dessus de 3,29 V | Rien |
 | Démarrage du processeur | Un transistor de puissance s'ouvre seul | Rappel sur chaque commande | Garder les sorties coupées tant que l'entrée n'est pas stable |
+| Programme bloqué | Le timer continue seul avec le dernier réglage | Surtension coupée par COMP3 sans programme, fusible derrière | Activer le chien de garde |
 | Processeur arrêté par le débogueur en plein découpage | Courant sans limite, ou tension qui monte sans charge | Le fusible coupe au-dessus de 2 à 3 A | Geler le HRTIM à l'arrêt du cœur |
 | Court-circuit en sortie | Transistors détruits | Limite de courant du firmware à 2 A, fusible électronique derrière | Alimentation limitée à 1 A pour les essais |
 | Court-circuit pile pendant l'ouverture du fusible | Transistor Q307 à 333 °C dans le pire cas simulé | Rien | Ne brancher la charge qu'après l'ouverture |
@@ -39,11 +45,14 @@ Rien n'a encore été fabriqué. Cette page rassemble ce qui peut mal tourner, c
 | Sortie encore chargée après l'arrêt | Surprise en branchant une charge | 10 kΩ : il faut environ 5 s pour passer sous 2 V | Attendre, ou regarder l'écran |
 | 20 V sur une entrée de mesure | Broche du G474 détruite | 10 kΩ et deux diodes : 1,7 mA | Rien |
 | 20 V sur une sortie GEN | Ampli détruit | Deux fois 1 kΩ : 8 mA, le MCP6002 en admet 30 | Rien, mais ne pas insister |
+| 5 V sur la barrette d'extension | Broche du G474 détruite | La plupart tolèrent 5 V, sauf en mode analogique | **3,3 V au plus sur PW1, PWM2, PB4 et PB6** |
 | Écran inversé (GND et VCC) | Écran détruit | Noms écrits au dos | **Lire l'ordre gravé sur ton module : certains sont inversés** |
+| Gros bouton sur l'encodeur | Il touche l'écran | 7 mm entre l'axe et le bord de l'écran, écran posé à 8,5 mm de haut | Bouton de 13 mm de diamètre au plus, ou monté plus haut que l'écran |
 | Micro monté à l'envers | Micro muet ou détruit | Noms au dos | Trou du micro visible |
 | Haut-parleur de 4 Ω | Courant double, 3,3 V perturbé | Étiquette « 8 ohms » | Utiliser 8 Ω |
 | Souffle ou sifflement au repos | Le classe D découpe en silence | Filtre ferrite, 10 nF et 10 Ω | Arrêter les PWM quand rien n'est joué |
 | Quartz qui ne démarre pas | Pas d'USB ni de 170 MHz | Condensateurs calculés, pistes courtes sans via | Basculer sur l'oscillateur interne si l'attente échoue |
+| Mode BOOT avec les borniers branchés | Le programme de démarrage de ST met des broches à 3,3 V | Brochage choisi pour cela : Q301 et Q303 restent bloqués, donc l'entrée et la sortie sont isolées. Seul Q302 se ferme, vers la masse, sans effet | Rien |
 | Programme qui bloque la liaison SWD | Sonde muette | Bouton BOOT et reset relié à la sonde | Maintenir BOOT, appuyer sur RST |
 | Prise USB d'un chargeur sans données | Carte alimentée mais invisible du PC | Résistances CC : le 5 V arrive | Rien |
 

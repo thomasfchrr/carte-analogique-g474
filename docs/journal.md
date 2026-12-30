@@ -82,3 +82,51 @@ Chaque passe reprend tout : composants, placement, routage, puis contrôles et s
 - 57 mm de pistes lentes (SWD, BOOT0, UART) passent sur la couche de masse.
 - Textes de la carte à relire un par un.
 - Relecture complète par un contrôleur indépendant.
+
+## Passe 3, version 0.7 (30/12/2026, 1 h 45)
+
+**Méthode :** relecture complète par un contrôleur indépendant, puis lecture de la liste d'erreurs que ST publie sur la puce (ES0430), du programme de démarrage (AN2606) et du manuel de référence (RM0440).
+
+### Ce qui a changé
+
+| Changement | Raison | Effet |
+|---|---|---|
+| **Commandes des transistors déplacées** de PB12 à PB15 vers PA8, PA9, PC8 et PC9 | PB13 et PB14 perturbent la référence interne quand elles commutent : toutes les mesures auraient bougé au rythme du découpage | Erreur de conception corrigée avant fabrication |
+| LED1 et LED2 sur PD10 et PD11, SYNC sur PA10 et PB9 | Places libérées par l'échange | Pistes plus directes |
+| **Horloge des ADC : 85 vers 42,5 MHz** | CubeMX choisit 85 MHz par défaut, la fiche en admet 60 | Mesures dans les garanties de la fiche |
+| COMP3 comparé au DAC3, relié au défaut 5 | La surtension doit couper sans programme | Réglé dans CubeMX, seuil à 22 V |
+| « Dead battery » de l'USB-C interne désactivé | PA9 aurait activé 5,1 kΩ sur PB6 | Broche d'extension libre |
+| Goulot de 0,32 mm sur la zone d'entrée supprimé | Tout le courant d'entrée y passait | Zone large et 33 vias |
+| Vias de masse au pied des écrêteurs | Une surtension traversait un long chemin de masse | Retour direct |
+| Couche de masse interdite aux pistes | 57 mm de pistes la coupaient | Voir les contrôles |
+| Textes : 0,8 mm au moins, noms des LED et des prises | Trois noms de LED avaient disparu | Lisibles une fois imprimés |
+| Raisons des composants relues une par une | Plusieurs décrivaient un autre rôle | `composants.md` corrigé |
+
+### Ce qui a été recalculé
+
+- **18 vers 20 V** : la simulation restait en mode mixte alors que le firmware prévoit le mode élévateur au-dessus de 1,05. Avec le bon mode, le rendement passe de 89 à 94 %, et le pire transistor de 0,98 à 0,52 W.
+- **Précision des mesures**, chiffrée pour la première fois : ± 1,7 % sans étalonnage, ± 0,6 % avec.
+- **Températures** avec la carte définitive et le bon mode.
+
+### Trouvé en relisant le premier routage
+
+Une piste de mesure (AIN1) longeait une commande de grille à 0,22 mm et l'horloge du micro à 0,16 mm. Une règle KiCad impose maintenant 0,5 mm entre les mesures et tout ce qui commute : elle a détecté 20 passages trop proches, et le routage a été refait.
+
+### Contrôles
+
+| Contrôle | Passe 2 | Passe 3 |
+|---|---|---|
+| ERC, DRC, liaisons ouvertes, écarts avec le schéma | 0, 0, 0, 0 | 0, 0, 0, 0 |
+| Vias, tous à 0,3 mm | 415 | 440 |
+| Pistes sur la couche de masse | 57 mm | 0 mm |
+| Plan de masse d'un seul tenant | 5607 mm² | 5616 mm² |
+| Pistes sensibles avec un plan en face | 95 % | 97 % |
+| Commandes PWM du G474, longueur | non relevée | 11 à 24 mm |
+| Inductance des boucles A et B | 5,8 et 4,7 nH | 5,8 et 4,7 nH |
+| Transistor le plus chaud, 5 vers 20 V à 0,35 A | 121 °C | 120 °C pour 150 °C admis |
+
+### Défauts trouvés, à corriger ensuite
+
+- Quartz du G474 : une des deux pistes passe par deux vias. En passe 2, elle restait sur le dessus.
+- USB du G474 : les deux fils ne se suivent plus et l'un traverse la couche du 3,3 V. Sans effet à 12 Mbit/s, mais améliorable.
+- Piste VBUS_USR rétrécie à 0,15 mm sur 2,5 mm.

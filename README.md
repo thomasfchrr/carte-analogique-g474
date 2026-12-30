@@ -8,7 +8,7 @@ Une carte pour jouer avec l'analogique et la puissance : un convertisseur buck-b
 
 | | |
 |---|---|
-| Convertisseur | 3,3 à 20 V vers 1,8 à 20 V, 1 A au plus, 85 à 93 % de rendement simulé |
+| Convertisseur | 3,3 à 20 V vers 1,8 à 20 V, 1 A au plus, 85 à 94 % de rendement simulé |
 | Cerveau | STM32G474VET6 à 170 MHz |
 | Débogage | sonde DAPLink et port série par USB-C, comme sur une Nucleo |
 | Carte | 100 x 64 mm, 4 couches, 7,48 € les cinq nues hors livraison |
@@ -49,4 +49,5 @@ bash outils/erc.sh          # schéma, puis contrôle électrique
 bash outils/carte.sh sans   # placement et cuivre, sans routage
 bash outils/route_krt.sh    # routage, environ 10 minutes
 bash outils/installe.sh     # installe la carte routée et contrôle
+bash outils/images.sh       # refait les images de la documentation
 ```

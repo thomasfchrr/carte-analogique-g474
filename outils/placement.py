@@ -195,8 +195,9 @@ for t, x, y in TITRES: texte(t, x+len(t)*.5, y)
 NOMS = {"J102": ("3V3 5V GND GND PW1 PWM2 SCK MISO MOS CRX CTX TX RX PD2 PD3 PD4 PD7 PB4 PB5 PB6", "bh", ("EXTENSION", 50, 49)), "J202": ("3V3 CLK GND DIO", "g", ("SONDE", 90, 38.6)), "J203": ("3V3 CLK GND DIO RST SWO", "g", ("G474", 97, 38.6)),
         "J301": ("GND +", "b", ("ENTREE 3,3-20 V", 13.5, 11.6)), "J302": ("+ GND", "b", ("SORTIE 1,8-20 V 1 A", 36.5, 11.6)), "J501": ("HP GND", "g", ("HP 8 OHMS", 94.6, 14.8)),
         "J601": ("GEN1 GND GEN2 AIN1 GND AIN2", "b", ("SIGNAUX", 67, 8.6)), "J701": ("GND 3V3 SCL SDA", "h", ("OLED SSD1306", 88.2, 36.6)), "MK501": ("GND VDD SD L/R WS SCK", "bh", ("MICRO INMP441", 84.4, 18.2))}
-def ecris(t, x, y, a, dos, h=.8):
-    q = pcbnew.PCB_TEXT(b); q.SetText(t); q.SetPosition(V(x, y)); q.SetTextSize(V(h, h)); q.SetTextThickness(mm(.13)); q.SetLayer(pcbnew.B_SilkS if dos else pcbnew.F_SilkS); q.SetMirrored(dos); q.SetTextAngleDegrees(a); q.SetKeepUpright(False); b.Add(q)
+def ecris(t, x, y, a, dos, h=0):   # JLCPCB conseille 1 mm de haut et un trait de 0,15 mm ; 0,8 mm devant, faute de place
+    h = h or (1.0 if dos else .8)
+    q = pcbnew.PCB_TEXT(b); q.SetText(t); q.SetPosition(V(x, y)); q.SetTextSize(V(h, h)); q.SetTextThickness(mm(.15)); q.SetLayer(pcbnew.B_SilkS if dos else pcbnew.F_SilkS); q.SetMirrored(dos); q.SetTextAngleDegrees(a); q.SetKeepUpright(False); b.Add(q)
     w = pcbnew.ToMM(q.GetBoundingBox().GetWidth()); return q
 caches = []
 def boite(q): u = q.GetBoundingBox(); return [pcbnew.ToMM(v) for v in (u.GetLeft(), u.GetTop(), u.GetRight(), u.GetBottom())]
@@ -210,7 +211,7 @@ for r, (noms, sens, titre) in NOMS.items():
     for (n, x_, y_), t in zip(ps, noms):
         c = sens if len(sens) == 1 else (sens[0] if n % 2 else sens[1]) if r == "J102" else ("h" if n <= 3 else "b"); pas_ = 1.3 if r[:3] != "J30" else 2.4
         for dos in (True, False):
-            droit = r in ("J301", "J302") or c == "g"; q = ecris(t, x_, y_, 0 if droit else 90, dos); bb_ = q.GetBoundingBox(); w, h_ = pcbnew.ToMM(bb_.GetWidth())/2, pcbnew.ToMM(bb_.GetHeight())/2
+            droit = r in ("J301", "J302") or c == "g"; q = ecris(t, x_, y_, 0 if droit else 90, dos, .8 if r in ("J102", "J202", "J203") else 0); bb_ = q.GetBoundingBox(); w, h_ = pcbnew.ToMM(bb_.GetWidth())/2, pcbnew.ToMM(bb_.GetHeight())/2
             q.SetPosition(V(x_-pas_-w if c == "g" else x_, y_+{"g": 0, "b": pas_+h_, "h": -pas_-h_}[c]))
             if not dos:
                 if r in ("J301", "J302"): q.SetPosition(V(x_, 11.4))   # sous le corps du bornier
@@ -218,12 +219,12 @@ for r, (noms, sens, titre) in NOMS.items():
     if r == "MK501" or not all(libre(q, r) for q in devant): [b.Delete(q) for q in devant]
     else:
         print("noms devant :", r); textes += devant
-        if r in ("J301", "J302"): textes.append(ecris("IN" if r == "J301" else "OUT", (ps[0][1]+ps[1][1])/2, 11.4, 0, False))
+        if r in ("J301", "J302"): textes.append(ecris("IN" if r == "J301" else "OUT", (ps[0][1]+ps[1][1])/2-(r == "J302")*.45, 11.4, 0, False))
     ecris(titre[0], titre[1], titre[2], 0, True, 1.0)
-ecris("CARTE ANALOGIQUE  V0.6", 74, 47, 0, True, 1.5)
+ecris("CARTE ANALOGIQUE  V0.7", 74, 47, 0, True, 1.5); ecris("USB G474", 13.8, 53.2, 0, True, 1.0); ecris("USB SONDE", 71, 53.2, 0, True, 1.0)
 for q in ((63.5, 35, 90.9, 35), (90.9, 35, 90.9, 62.3), (90.9, 62.3, 63.5, 62.3), (63.5, 62.3, 63.5, 35)): trait(pcbnew.Dwgs_User, *q, .1)   # place de l'écran OLED, au-dessus du débogueur
 for r, f in sorted(fps.items(), key=lambda q: (q[0] not in BOUTONS and q[0] not in LED, not q[0].startswith("TP"))):   # les boutons choisissent leur place en premier
-    t = f.Value() if r.startswith("TP") or r in BOUTONS else f.Reference(); t.SetTextSize(V(.7, .7)); t.SetTextThickness(mm(.1)); t.SetVisible(True); t.SetLayer(pcbnew.F_SilkS)
+    t = f.Value() if r.startswith("TP") or r in BOUTONS else f.Reference(); t.SetTextSize(V(.7, .7)); t.SetTextThickness(mm(.12)); t.SetVisible(True); t.SetLayer(pcbnew.F_SilkS)
     if r in LED: t.SetLayer(pcbnew.F_Fab); t = ecris(LED[r], 0, 0, 0, False)
     if r in LED or r in BOUTONS: t.SetTextSize(V(.9, .9)); t.SetTextThickness(mm(.15))
     if r.startswith("TP") or r[0] == "H" or r in BOUTONS: f.Reference().SetVisible(False)

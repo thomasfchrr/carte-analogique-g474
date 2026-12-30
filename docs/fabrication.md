@@ -50,5 +50,7 @@ Faire monter ces pièces par JLCPCB demanderait de les acheter chez eux ou de le
 
 1. Ouvrir la carte dans KiCad, lancer le contrôle de règles : 0 erreur attendue.
 2. Comparer l'orientation des pièces polarisées dans l'aperçu de JLCPCB : diodes, transistors, U601, U103, U202, quartz.
-3. Mesurer tes modules : écran 27,3 x 27,3 mm, micro rond à 2 x 3 broches, condensateurs de 220 µF de 8 x 10 mm.
-4. Vérifier le marquage du régulateur récupéré : 3905 33.
+3. Lire l'ordre des broches gravé sur ton écran : la carte attend **GND, VCC, SCL, SDA**. Certains modules inversent les deux premières.
+4. Mesurer tes pièces : écran 27,3 x 27,3 mm, micro rond à 2 rangées de 3 broches écartées de 7,62 mm, condensateurs de 220 µF de 8 x 10 mm.
+5. Vérifier le marquage du régulateur récupéré : 3905 33.
+6. Choisir un bouton d'encodeur de 13 mm de diamètre au plus, sinon il touche l'écran.

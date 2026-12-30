@@ -1,8 +1,8 @@
 broche,fonction,signal_mcu,bloc
-PB12,BB1 bras entrée haut,HRTIM1_CHC1,Convertisseur 1
-PB13,BB1 bras entrée bas,HRTIM1_CHC2,Convertisseur 1
-PB14,BB1 bras sortie haut,HRTIM1_CHD1,Convertisseur 1
-PB15,BB1 bras sortie bas,HRTIM1_CHD2,Convertisseur 1
+PA8,BB1 bras entrée haut,HRTIM1_CHA1,Convertisseur 1
+PA9,BB1 bras entrée bas,HRTIM1_CHA2,Convertisseur 1
+PC8,BB1 bras sortie haut,HRTIM1_CHE1,Convertisseur 1
+PC9,BB1 bras sortie bas,HRTIM1_CHE2,Convertisseur 1
 PA1,BB1 courant bobine + (ampli interne),OPAMP1_VINP,Convertisseur 1
 PC5,BB1 courant bobine - (ampli interne),OPAMP1_VINM1,Convertisseur 1
 PA2,BB1 courant bobine amplifié,OPAMP1_VOUT;ADC1_IN3,Convertisseur 1
@@ -27,8 +27,8 @@ PA11,USB D-,USB_DM,USB
 PA12,USB D+,USB_DP,USB
 PF0,Quartz,,Horloge
 PF1,Quartz,,Horloge
-PA8,PWM haute résolution libre,HRTIM1_CHA1,Extension
-PA9,PWM haute résolution libre,HRTIM1_CHA2,Extension
+PB12,PWM haute résolution libre,HRTIM1_CHC1,Extension
+PB15,PWM haute résolution libre,HRTIM1_CHD2,Extension
 PC10,SPI SCK,SPI3_SCK,Extension
 PC11,SPI MISO,SPI3_MISO,Extension
 PC12,SPI MOSI,SPI3_MOSI,Extension
@@ -45,8 +45,8 @@ PE15,Flash QSPI IO3,QUADSPI1_BK1_IO3,Mémoire
 PE9,Encodeur bouton,,Interface
 PC13,Bouton USER,,Interface
 PD15,Câble USB du G474 branché,,USB
-PE2,LED 1,,Interface
-PE3,LED 2,,Interface
+PD10,LED 1,,Interface
+PD11,LED 2,,Interface
 PG10,Reset,,Débogage
 PB8,BOOT0,,Débogage
 PD2,GPIO libre,,Extension
@@ -56,8 +56,13 @@ PD7,GPIO libre,,Extension
 PB4,GPIO libre,,Extension
 PB5,GPIO libre,,Extension
 PB6,GPIO libre,,Extension
-PC8,Synchro oscilloscope 1,HRTIM1_CHE1,Mesure
-PC9,Synchro oscilloscope 2,HRTIM1_CHE2,Mesure
+PA10,Synchro oscilloscope 1,HRTIM1_CHB1,Mesure
+PB9,Synchro oscilloscope 2,,Mesure
 PE4,Micro I2S WS,SAI1_FS_A,Audio
 PE5,Micro I2S SCK,SAI1_SCK_A,Audio
 PE6,Micro I2S SD,SAI1_SD_A,Audio
+PB10,Au repos (perturbe VREF+ si elle commute),,Aucun
+PB11,Au repos (perturbe VREF+ si elle commute),,Aucun
+PB13,Au repos (perturbe VREF+ si elle commute),,Aucun
+PB14,Au repos (perturbe VREF+ si elle commute),,Aucun
+PD14,Au repos (perturbe VREF+ si elle commute),,Aucun
