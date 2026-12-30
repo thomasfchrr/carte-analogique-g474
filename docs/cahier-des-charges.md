@@ -30,7 +30,7 @@ Carte : 100 x 64 mm, coins arrondis de 4 mm, cuivre à au moins 0,8 mm du bord, 
 
 ## Bloc Alimentation
 
-- Les deux USB-C alimentent le 5 V chacun à travers un AO3401A, commandé par deux SS8550 : on peut brancher les deux. Perte simulée de 0,05 V, sans retour de courant vers l'autre prise (`simulation/deux_usb.py`).
+- Les deux USB-C alimentent le 5 V chacun à travers un AO3401A, commandé par deux SS8550 : on peut brancher les deux. Perte simulée de 0,05 V ; retour vers l'autre prise limité à 16 mA un instant (`simulation/deux_usb.py`).
 - 3,3 V : LD39050PU33 de ST, récupéré sur des cartes Nucleo et soudé à la main (référence neuve : LCSC C132827). 500 mA, chute de 0,4 V au maximum. Entrée limitée à 5,5 V : ne jamais alimenter le +5 V au-dessus. Marquage « 3905 33 » à confirmer en mesurant une puce avant de la souder.
 - 3,3 V analogique filtré selon le guide ST AN5093 (la valeur de la ferrite est notre choix) : ferrite 600 Ω, puis 100 nF et 1 µF collés à VDDA, et autant à VREF+ (1,5 µF au maximum pour le VREFBUF). 3,3 V analogique et référence de 2,9 V pour les mesures, produite par le G474 lui-même (VREFBUF). Le firmware doit l'activer avant toute mesure et avant de démarrer le convertisseur.
 
@@ -55,7 +55,7 @@ Carte : 100 x 64 mm, coins arrondis de 4 mm, cuivre à au moins 0,8 mm du bord, 
 |---|---|
 | Entrée | 3,3 à 20 V, uniquement par le bornier J301 (jamais plus de 20 V) |
 | Sortie réglable | 1,8 à 20 V, sur le bornier J302 |
-| Courant de sortie | 1 A max en abaisseur, moins en élévateur (0,38 A de 5 V vers 20 V) |
+| Courant de sortie | 1 A max en abaisseur, moins en élévateur (0,34 A de 5 V vers 20 V) |
 | Fréquence | 200 kHz |
 | Commande | directement par le G474, sans driver ni alimentation de grille |
 

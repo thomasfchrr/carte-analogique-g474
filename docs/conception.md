@@ -57,7 +57,7 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 
 ![Schéma : microcontrôleur](images/schema/04.png)
 
-- **Découplage** : 100 nF par broche d'alimentation, puis 100 nF et 1 µF sur VDDA et sur VREF+, selon le guide ST AN5093. Réserve de 4,7 µF selon le schéma de la fiche (figure 16), là où le guide dit « environ 10 µF ». Le même plan 3,3 V porte aussi C503 et C205 (4,7 µF chacun). En tout, environ 20 µF utiles : le régulateur en admet 22 en sortie, ne pas en ajouter.
+- **Découplage** : 100 nF par broche d'alimentation, puis 100 nF et 1 µF sur VDDA et sur VREF+, selon le guide ST AN5093. Réserve de 4,7 µF selon le schéma de la fiche (figure 16), là où le guide dit « environ 10 µF ». Le même plan 3,3 V porte aussi C503 et C205 (4,7 µF chacun). En tout 24,4 µF marqués, dont 5,9 derrière la ferrite, soit environ 20 µF utiles sous 3,3 V (estimé) : le régulateur en admet 22 en sortie, ne pas en ajouter.
 - **Ferrite de 600 Ω** entre le 3,3 V et le 3,3 V analogique, amortie par 4,7 µF. ST demande une ferrite sans donner de valeur : 600 Ω est notre choix.
 - **Référence interne de 2,9 V** : pas de puce de référence à ajouter.
 - **Quartz 16 MHz**, 2 x 10 pF : 5 pF en série plus environ 4 pF de pistes, pour 9 pF demandés.
@@ -101,7 +101,7 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 - **Surtension** : écrêteur SMAJ20A, muet jusqu'à 20 V.
 - **Fusible électronique** : coupe seul, sans logiciel, et reste coupé jusqu'au débranchement.
 - **Précharge** : le fusible ne s'ouvre que si l'entrée monte déjà par une résistance de 4,7 kΩ. Sur un court-circuit, il reste fermé.
-- **Court-circuit en sortie** : l'alarme de courant de l'ADC ouvre Q301, en série avec l'entrée. Le fusible seul arriverait trop tard ([simulation](simulations.md#court-circuit-en-sortie)).
+- **Court-circuit en sortie** : deux alarmes de l'ADC, courant et tension de sortie, ouvrent Q301, en série avec l'entrée. Le fusible seul arriverait trop tard ([simulation](simulations.md#court-circuit-en-sortie)).
 - **Prix de ces protections** : environ 0,3 Ω en série, soit 0,8 W à 1,6 A d'entrée. Compté dans tous les rendements.
 - **Surtension de sortie** : un comparateur interne coupe le timer sans passer par le programme.
 

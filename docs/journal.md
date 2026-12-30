@@ -248,3 +248,19 @@ La carte ne change pas : cette passe règle ce que la précédente laissait ouve
 | Polarité des défauts 1 et 5 écrite dans le projet | Elle n'était que sous-entendue |
 
 CubeMX a relu et gardé les 24 réglages ajoutés. Le code C, lui, n'a pas été généré : la bibliothèque G4 de ST n'est pas sur ce PC.
+
+### Suite de la passe 6 : deux relectures indépendantes
+
+**Carte :** jugée bonne à fabriquer, aucun défaut bloquant. DRC, ERC, parité et 710 broches comparées au schéma : aucun écart.
+
+**Simulations et documents :** un défaut grave, trouvé en même temps par ma propre vérification.
+
+| Reproche | Vérifié ? | Suite |
+|---|---|---|
+| La simulation du court-circuit supposait un courant parfaitement mesuré. En vrai, le shunt ne voit la bobine qu'un court instant par période | **Oui** | Simulation refaite avec le shunt commun, l'ampli, l'échantillonnage et la conversion, sur 9 points et 3 modes au lieu de 4 points |
+| Mesurer au milieu du créneau, comme écrit dans la doc, aurait retardé l'alarme | **Oui** | Mesure placée dans le dernier temps mort, où la diode de Q302 conduit encore : 10 A au pire au lieu de 46 |
+| | | Deuxième alarme ajoutée, sur la tension de sortie : 7 A au pire. Aucune pièce en plus |
+| Essai à 40 % sans rampe : risque de faire sauter le fusible | Plausible | Rampe de 50 ms demandée dans le mode d'emploi |
+| 86 et 333 °C cités sans donnée enregistrée | **Oui** | Balayage refait et enregistré. Il montre aussi que le rebranchement chauffe jusqu'à 95 °C de plus, et non 40 |
+| 0,38 A de 5 vers 20 V dans le cahier des charges | **Oui** | 0,34 A |
+| 24,4 µF marqués sur le 3,3 V, pour 22 admis | Oui, en valeur marquée | Gardé : environ 20 µF utiles sous 3,3 V, et réduire C205 irait contre la recommandation de ST pour le F103 |

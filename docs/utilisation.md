@@ -22,7 +22,7 @@ Le nom de chaque broche des connecteurs est écrit au dos :
 2. **Sans rien brancher, à l'ohmmètre :** 3V3 contre GND, 5V contre GND, entrée contre GND, sortie contre GND. Aucun ne doit être en court-circuit.
 3. **USB de la sonde seul**, limité à 0,5 A si possible. Mesurer 4,8 à 5,1 V sur le point « +5V » puis 3,3 V sur « +3V3 ». La LED 3V3 s'allume.
 4. **Programmer la sonde, puis le G474** : voir [ci-dessous](#programmer-les-deux-processeurs).
-5. **Charger un programme d'essai.** Avec un G474 vierge, les quatre transistors restent ouverts et rien ne commute. Le plus simple : pas de régulation, bras A à 40 % et Q303 toujours passant, soit environ 2 V en sortie pour 5 V en entrée. Respecter les [temps morts](firmware.md#règles-du-convertisseur).
+5. **Charger un programme d'essai.** Avec un G474 vierge, les quatre transistors restent ouverts et rien ne commute. Le plus simple : pas de régulation, bras A **monté de 0 à 40 % en 50 ms ou plus** et Q303 toujours passant, soit environ 2 V en sortie pour 5 V en entrée. Respecter les [temps morts](firmware.md#règles-du-convertisseur).
 6. **Convertisseur, sortie vide :** alimentation de laboratoire à 5 V, limitée à **0,2 A**. Attendre l'ouverture du fusible (jusqu'à 1,4 s à 3,3 V). Regarder les points « SWA » et « SWB » à l'oscilloscope.
 7. **Monter par étapes :** 5, 12 puis 20 V, courant limité à 1 A, en vérifiant à chaque fois que les pointes sur SWA et SWB restent sous 25 V.
 8. **Charger :** 0,1 A, puis 0,5 A, puis 1 A. Toucher les transistors, ou mieux, regarder à la caméra thermique.
@@ -52,7 +52,7 @@ Le nom de chaque broche des connecteurs est écrit au dos :
 | Démarrage du processeur | Un transistor de puissance s'ouvre seul | Rappel sur chaque commande | Garder les sorties coupées tant que l'entrée n'est pas stable |
 | Programme bloqué | Le timer continue seul avec le dernier réglage | Surtension (COMP3) et surintensité (alarme de l'ADC) coupées sans programme | Activer le chien de garde |
 | Processeur arrêté par le débogueur en plein découpage | Courant sans limite, ou tension qui monte sans charge | Le fusible coupe au-dessus de 2 à 3 A | Geler le HRTIM à l'arrêt du cœur |
-| Court-circuit en sortie | 46 A dans Q301 et Q303, donnés pour 27 A | Alarme de courant de l'ADC : coupé à 8 A en 12 µs, en abaisseur comme en élévateur. Le fusible seul arrive trop tard | **Écrire l'alarme avant de brancher une charge.** Alimentation limitée à 1 A pour les essais |
+| Court-circuit en sortie | Jusqu'à 53 A dans Q301 et Q303, donnés pour 27 A | Alarmes de l'ADC, réglées dans le projet CubeMX : 10 A au pire, coupé en 5 à 15 µs dans les trois modes. Le fusible seul arrive trop tard | **Vérifier que l'alarme coupe avant de brancher une charge** : baisser son seuil à 0,3 A et regarder les sorties s'arrêter. Alimentation limitée à 1 A pour les essais |
 | Court-circuit pile pendant l'ouverture du fusible | Transistor Q307 à 333 °C dans le pire cas simulé | Rien | Ne brancher la charge qu'après l'ouverture |
 | Entrée rebranchée en moins de 5 s | Le fusible se déclenche : pointe de 16 A, sans dégât | Il coupe et reste ouvert | Débrancher, attendre 10 secondes |
 | Fort courant longtemps en élévateur | Q304 à 136 °C, shunts à 103 °C | Limite d'entrée à 1,8 A | Rester sous 1,5 A à l'entrée en continu |

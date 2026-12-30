@@ -81,10 +81,11 @@ def regulation():
     fig.text(.125, .95, "La sortie reste à moins de 4 % de la consigne quand l'entrée saute", fontsize=13, fontweight="bold"); fig.text(.125, .905, "Entrée changée en 10 µs ; calcul du G474 simulé période par période, avec son retard et une mesure de courant intermittente. Bande grise : ±5 %", color=GRIS, fontsize=9.5); garde(fig, "regulation")
 def court():
     d = [r for r in lire("court_circuit.csv")]; fig, ax = plt.subplots(figsize=(8.4, 4)); fig.subplots_adjust(top=.82)
-    for n, c, t in (("alarme absente", C[1], "sans alarme : 46 A, bobine saturée"), ("alarme réglée", C[0], "avec l'alarme de l'ADC : 8 A, coupé en 12 µs")):
-        p = [(float(r["t_us"]), float(r["bobine_a"])) for r in d if n in r["cas"]]; ax.plot(*zip(*p), color=c, lw=2); m = max(p, key=lambda x: x[1]); ax.annotate(t, m, (14, 9), textcoords="offset points", va="center")
-    ax.set_xlim(-15, 150); ax.set_ylim(0, 52); ax.set_xlabel("temps après le court-circuit (µs)"); ax.set_ylabel("courant dans la bobine (A)")
-    titre(ax, "Sans l'alarme de courant, un court-circuit en sortie monte à 46 A", "20 V vers 12 V, 1 A, sortie court-circuitée à t = 0 ; Q301 est donné pour 27 A en impulsion"); garde(fig, "court_circuit")
+    for n, c, t in (("aucune", C[1], "aucune alarme : {:.0f} A"), ("courant seul", C[0], "alarme de courant : {:.0f} A"), ("courant et tension", C[2], "courant et tension : {:.0f} A")):
+        p = [(float(r["t_us"]), float(r["bobine_a"])) for r in d if n in r["cas"]]; ax.plot(*zip(*p), color=c, lw=2, label=t.format(max(i for _, i in p)))
+    ax.legend(loc="lower right", bbox_to_anchor=(1, .1), frameon=False)
+    ax.set_xlim(-10, 100); ax.set_ylim(0, 52); ax.set_xlabel("temps après le court-circuit (µs)"); ax.set_ylabel("courant dans la bobine (A)")
+    titre(ax, "Les alarmes coupent un court-circuit avant que la bobine s'emballe", "Pire des neuf points : 18 V vers 20 V, 0,7 A, sortie court-circuitée à t = 0 ; Q301 est donné pour 27 A en impulsion"); garde(fig, "court_circuit")
 def domaine():
     from matplotlib.colors import LinearSegmentedColormap
     v, o = np.meshgrid(np.linspace(3.3, 20, 300), np.linspace(1.8, 20, 300)); i = np.minimum(1, np.interp(v, [3.3, 5, 9, 12, 20], [.68, .77, .86, .88, .88])*v*1.8/o); R = lire("limites.csv"); fig, ax = plt.subplots(figsize=(7.6, 5.6)); fig.subplots_adjust(top=.84)

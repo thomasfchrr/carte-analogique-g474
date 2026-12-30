@@ -15,7 +15,7 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 | [Tolérances](#tolérances-des-transistors) | jusqu'à 5 points de moins au seuil le plus bas, aucun emballement | `balayage.py` |
 | [Régulation](#régulation) | moins de 4 % d'écart sur un saut d'entrée | `regulation_g4.py` |
 | [Fusible](#fusible-électronique) | coupe entre 2,1 et 2,9 A | `fusible.py` |
-| [Court-circuit en sortie](#court-circuit-en-sortie) | 8 A pendant 12 µs avec l'alarme, **46 A sans elle** | `court_circuit.py` |
+| [Court-circuit en sortie](#court-circuit-en-sortie) | 10 A au pire avec l'alarme de courant, 7 A avec les deux, **53 A sans alarme** | `court_circuit.py` |
 | [Deux prises USB](#deux-prises-usb) | aucune remise à zéro sur 27 cas | `usb_branchement.py` |
 | [Audio](#audio) | 0,11 W, 1 % de distorsion | `ampli_classe_d.py`, `filtre_hp.py` |
 | [Rebonds](#rebonds-des-boutons) | un seul front par appui | `anti_rebond.py` |
@@ -140,11 +140,11 @@ Stabilité : la boucle supporte un condensateur de 30 à 500 mΩ de résistance 
 | Appel de courant au branchement, 20 V | 0,41 A |
 | Appels de 1,5 A pendant 5 ms | pas de coupure |
 | Court-circuit en marche, juste derrière le fusible, 20 V | pointe de 18 A, transistor échauffé de 60 °C |
-| Entrée débranchée puis rebranchée en moins de 2 s, 20 V | pointe de 16 A, 40 °C d'échauffement : le fusible se déclenche, rien ne casse |
+| Entrée débranchée puis rebranchée en moins de 2 s, 20 V | pointe de 16 A, 40 °C d'échauffement (95 °C avec un transistor au seuil le plus bas) : le fusible se déclenche, sous les 150 °C admis |
 | La même chose après 5 s | redémarrage normal |
 | Branchement sur un court-circuit | reste fermé, 4 °C d'échauffement |
 | Court-circuit à 3,3 V | ne coupe pas franchement : 0,3 A continue de passer |
-| Court-circuit de l'entrée interne pendant l'ouverture | 86 °C au plus, **sauf un cas à 333 °C** : 5 V, seuil le plus bas, 0,6 s après le branchement |
+| Court-circuit de l'entrée interne pendant l'ouverture ([données](../simulation/donnees/fusible_tolerances.txt)) | 86 °C au plus, **sauf un cas à 333 °C** : 5 V, seuil le plus bas, 0,6 s après le branchement |
 
 Le dernier cas demande un court-circuit sur la carte elle-même, entre le fusible et le convertisseur. Un court-circuit sur la sortie ne l'atteint pas : le convertisseur est encore arrêté à ce moment.
 
@@ -152,17 +152,24 @@ Le dernier cas demande un court-circuit sur la carte elle-même, entre le fusibl
 
 ![Court-circuit](figures/court_circuit.png)
 
-Convertisseur en marche derrière le vrai fusible, bobine qui sature à 5,5 A :
+Convertisseur en marche derrière le vrai fusible, bobine qui sature à 5,5 A, sortie court-circuitée juste après une mesure (le pire instant). Pointe de courant dans Q301 :
 
-| Conversion | Alarme de courant réglée à 3 A | Sans alarme, fusible seul | Reset du G474 en charge |
-|---|---|---|---|
-| 12 vers 5 V, 1 A | 4,3 A dans la bobine | 24 A | rien de notable |
-| 20 vers 12 V, 1 A | 8,4 A | **46 A** | rien de notable |
-| 12 vers 18 V, 0,7 A | 5,5 A | **32 A** | rien de notable |
-| 5 vers 9 V, 0,5 A | 3,8 A | 12 A | rien de notable |
+| Conversion | Mode | Alarmes de courant et de tension | Alarme de courant seule | Aucune alarme |
+|---|---|---|---|---|
+| 12 vers 5 V, 1 A | abaisseur | 3,0 A | 5,3 A | **28 A** |
+| 20 vers 12 V, 1 A | abaisseur | 6,0 A | 8,4 A | **50 A** |
+| 20 vers 14,5 V, 1 A | abaisseur | 6,2 A | 9,7 A | **51 A** |
+| 5 vers 5 V, 0,7 A | mixte | 2,3 A | 4,6 A | 13 A |
+| 20 vers 16 V, 0,9 A | mixte | 6,4 A | 6,4 A | **51 A** |
+| 20 vers 20 V, 0,7 A | mixte | 7,4 A | 7,4 A | **53 A** |
+| 5 vers 9 V, 0,5 A | élévateur | 1,6 A | 3,2 A | 12 A |
+| 12 vers 18 V, 0,7 A | élévateur | 3,1 A | 5,1 A | **32 A** |
+| 18 vers 20 V, 0,7 A | élévateur | 3,7 A | 10,2 A | **45 A** |
 
-- **Q301 est en série avec l'entrée** : l'ouvrir coupe le court-circuit, même en élévateur. Il suffit de réagir en une ou deux périodes, ce que fait l'alarme de l'ADC, sans attendre le programme.
-- **Le fusible seul arrive trop tard** : les condensateurs d'entrée se vident d'abord à travers Q301 et Q303, donnés pour 27 A en impulsion. L'échauffement calculé reste sous 60 °C, mais la fiche est dépassée.
+- **Une alarme suffit, les deux divisent encore la pointe.** Q301 et Q303 sont donnés pour 27 A en impulsion. Coupure en 5 à 15 µs, sans le programme.
+- **Q301 est en série avec l'entrée** : l'ouvrir coupe le court-circuit, même en élévateur.
+- **L'instant de mesure compte.** Le shunt ne voit la bobine que quand un seul transistor du bas conduit, parfois moins de 0,5 µs. L'alarme mesure donc dans le dernier temps mort, où la diode de Q302 conduit encore : [réglage](firmware.md#mesurer-le-courant-au-bon-moment). La simulation compte le retard de l'ampli, l'échantillonnage et la conversion.
+- **Le fusible seul arrive trop tard** : les condensateurs d'entrée se vident d'abord à travers Q301 et Q303. L'échauffement calculé reste sous 70 °C, mais la fiche est dépassée.
 - **Un reset en plein travail est sans danger** : les rappels ouvrent les quatre transistors et la bobine rend son énergie aux condensateurs, sans pointe de tension.
 
 ## Deux prises USB

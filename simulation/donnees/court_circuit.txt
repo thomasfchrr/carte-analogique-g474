@@ -1,12 +1,36 @@
-12 vers 5 V : court-circuit, alarme réglée      chauffe=9.22 ipic=0.923 ppic=0.928 vgsmax=5.55 vdsmax=12 extmax=12 avant=5.44 q301avant=1.13 iq301=5.96 bobine=4.33 q301=1.24 q302=1.38 vomax=5.44 swamax=11.8 swbmax=5.47 ifin=0.000463 vinfin=12
-12 vers 5 V : court-circuit, alarme absente        chauffe=9.22 ipic=6.21 ppic=15.4 vgsmax=5.53 vdsmax=12 extmax=12.8 avant=5.44 q301avant=1.13 iq301=28.7 bobine=24 q301=16.3 q302=10.4 vomax=5.44 swamax=11.8 swbmax=5.47 ifin=0.00308 vinfin=0.892
-12 vers 5 V : arrêt du G474 en charge                chauffe=9.22 ipic=0.684 ppic=0.928 vgsmax=5.55 vdsmax=12 extmax=12 avant=5.44 q301avant=1.13 iq301=0.00877 bobine=0.668 q301=1.13 q302=0.607 vomax=5.44 swamax=7.67 swbmax=5.79 ifin=0.000463 vinfin=12
-20 vers 12 V : court-circuit, alarme réglée     chauffe=31.3 ipic=1.41 ppic=3.55 vgsmax=5.6 vdsmax=20 extmax=20.1 avant=13.1 q301avant=2.53 iq301=8.8 bobine=8.34 q301=2.84 q302=2.36 vomax=13.1 swamax=19.7 swbmax=13.1 ifin=0.000813 vinfin=20
-20 vers 12 V : court-circuit, alarme absente       chauffe=31.3 ipic=9.87 ppic=46.2 vgsmax=5.55 vdsmax=20 extmax=20.7 avant=13.1 q301avant=2.53 iq301=50.9 bobine=45.9 q301=57.1 q302=16.9 vomax=13.1 swamax=19.7 swbmax=13.1 ifin=0.00483 vinfin=0.782
-20 vers 12 V : arrêt du G474 en charge               chauffe=31.3 ipic=1.33 ppic=3.55 vgsmax=5.6 vdsmax=20 extmax=20 avant=13.1 q301avant=2.53 iq301=0.0153 bobine=0.529 q301=2.53 q302=1.21 vomax=13.1 swamax=15.8 swbmax=13.5 ifin=0.000813 vinfin=20
-12 vers 18 V : court-circuit, alarme réglée     chauffe=9.22 ipic=1.86 ppic=0.928 vgsmax=5.55 vdsmax=12 extmax=12.1 avant=15.9 q301avant=0.177 iq301=5.47 bobine=5.47 q301=0.274 q302=0.83 vomax=15.9 swamax=11.5 swbmax=16.3 ifin=0.000463 vinfin=12
-12 vers 18 V : court-circuit, alarme absente       chauffe=12.9 ipic=11.3 ppic=36.9 vgsmax=5.54 vdsmax=12 extmax=12.2 avant=15.9 q301avant=0.177 iq301=31.5 bobine=31.5 q301=34.6 q302=0.186 vomax=15.9 swamax=11.5 swbmax=16.3 ifin=0.00312 vinfin=0.732
-12 vers 18 V : arrêt du G474 en charge               chauffe=9.22 ipic=1.09 ppic=0.928 vgsmax=5.55 vdsmax=12 extmax=12 avant=15.9 q301avant=0.177 iq301=1.32 bobine=1.32 q301=0.186 q302=0.00803 vomax=15.9 swamax=11.5 swbmax=16.3 ifin=0.000463 vinfin=12
-5 vers 9 V : court-circuit, alarme réglée       chauffe=0.726 ipic=1.57 ppic=0.119 vgsmax=4.52 vdsmax=5 extmax=5.04 avant=7.28 q301avant=0.0992 iq301=3.84 bobine=3.84 q301=0.169 q302=0.612 vomax=7.3 swamax=4.63 swbmax=7.67 ifin=0.000162 vinfin=5
-5 vers 9 V : court-circuit, alarme absente         chauffe=5.88 ipic=7.03 ppic=9.01 vgsmax=4.52 vdsmax=5 extmax=5.02 avant=7.28 q301avant=0.0992 iq301=12.3 bobine=12.3 q301=11.3 q302=0.213 vomax=7.3 swamax=4.63 swbmax=7.67 ifin=0.0016 vinfin=0.716
-5 vers 9 V : arrêt du G474 en charge                 chauffe=0.726 ipic=0.821 ppic=0.0544 vgsmax=4.52 vdsmax=5 extmax=5.02 avant=7.28 q301avant=0.0992 iq301=0.928 bobine=0.928 q301=0.102 q302=0.00803 vomax=7.3 swamax=5.36 swbmax=7.67 ifin=0.000162 vinfin=5
+12 vers 5 V, 1 A ; courant et tension      sortie 5.4 V, bobine 1.7 A, Q301 3.0 A, échauffement Q301 1 et Q302 1 °C, pointes A 11.8 et B 5.5 V, coupé en 5.4 us
+12 vers 5 V, 1 A ; courant seul            sortie 5.4 V, bobine 3.5 A, Q301 5.3 A, échauffement Q301 1 et Q302 1 °C, pointes A 11.8 et B 5.5 V, coupé en 15.4 us
+12 vers 5 V, 1 A ; aucune alarme           sortie 5.4 V, bobine 24.0 A, Q301 28.4 A, échauffement Q301 16 et Q302 10 °C, pointes A 11.8 et B 5.5 V, pas de coupure
+12 vers 5 V, 1 A ; reset du G474           sortie 5.4 V, bobine 0.7 A, Q301 0.0 A, échauffement Q301 1 et Q302 1 °C, pointes A 7.7 et B 5.8 V, pas de coupure
+20 vers 12 V, 1 A ; courant et tension     sortie 13.2 V, bobine 3.0 A, Q301 6.0 A, échauffement Q301 3 et Q302 1 °C, pointes A 19.7 et B 13.2 V, coupé en 5.4 us
+20 vers 12 V, 1 A ; courant seul           sortie 13.2 V, bobine 5.3 A, Q301 8.4 A, échauffement Q301 3 et Q302 2 °C, pointes A 19.7 et B 13.2 V, coupé en 10.4 us
+20 vers 12 V, 1 A ; aucune alarme          sortie 13.2 V, bobine 45.9 A, Q301 49.6 A, échauffement Q301 57 et Q302 17 °C, pointes A 19.7 et B 13.2 V, pas de coupure
+20 vers 12 V, 1 A ; reset du G474          sortie 13.2 V, bobine 0.5 A, Q301 0.0 A, échauffement Q301 2 et Q302 1 °C, pointes A 15.5 et B 13.5 V, pas de coupure
+20 vers 14,5 V, 1 A ; courant et tension   sortie 15.1 V, bobine 3.3 A, Q301 6.2 A, échauffement Q301 3 et Q302 1 °C, pointes A 19.7 et B 15.1 V, coupé en 5.4 us
+20 vers 14,5 V, 1 A ; courant seul         sortie 15.1 V, bobine 7.2 A, Q301 9.7 A, échauffement Q301 3 et Q302 2 °C, pointes A 19.7 et B 15.1 V, coupé en 10.4 us
+20 vers 14,5 V, 1 A ; aucune alarme        sortie 15.1 V, bobine 47.4 A, Q301 51.2 A, échauffement Q301 62 et Q302 13 °C, pointes A 19.7 et B 15.1 V, pas de coupure
+20 vers 14,5 V, 1 A ; reset du G474        sortie 15.1 V, bobine 0.6 A, Q301 0.0 A, échauffement Q301 2 et Q302 1 °C, pointes A 16.9 et B 15.4 V, pas de coupure
+5 vers 9 V, 0,5 A ; courant et tension     sortie 8.0 V, bobine 1.7 A, Q301 1.6 A, échauffement Q301 0 et Q302 0 °C, pointes A 4.6 et B 8.4 V, coupé en 4.9 us
+5 vers 9 V, 0,5 A ; courant seul           sortie 8.0 V, bobine 3.2 A, Q301 3.2 A, échauffement Q301 0 et Q302 0 °C, pointes A 4.6 et B 8.4 V, coupé en 14.9 us
+5 vers 9 V, 0,5 A ; aucune alarme          sortie 8.0 V, bobine 12.4 A, Q301 12.4 A, échauffement Q301 12 et Q302 0 °C, pointes A 4.6 et B 8.4 V, pas de coupure
+5 vers 9 V, 0,5 A ; reset du G474          sortie 8.0 V, bobine 1.1 A, Q301 1.1 A, échauffement Q301 0 et Q302 0 °C, pointes A 5.4 et B 8.4 V, pas de coupure
+12 vers 18 V, 0,7 A ; courant et tension   sortie 17.3 V, bobine 3.1 A, Q301 3.1 A, échauffement Q301 0 et Q302 0 °C, pointes A 11.4 et B 17.7 V, coupé en 4.9 us
+12 vers 18 V, 0,7 A ; courant seul         sortie 17.3 V, bobine 5.1 A, Q301 5.1 A, échauffement Q301 0 et Q302 1 °C, pointes A 11.4 et B 17.7 V, coupé en 9.9 us
+12 vers 18 V, 0,7 A ; aucune alarme        sortie 17.3 V, bobine 31.6 A, Q301 31.6 A, échauffement Q301 35 et Q302 0 °C, pointes A 11.4 et B 17.7 V, pas de coupure
+12 vers 18 V, 0,7 A ; reset du G474        sortie 17.3 V, bobine 1.6 A, Q301 1.6 A, échauffement Q301 0 et Q302 0 °C, pointes A 12.1 et B 17.7 V, pas de coupure
+18 vers 20 V, 0,7 A ; courant et tension   sortie 19.3 V, bobine 3.7 A, Q301 3.7 A, échauffement Q301 0 et Q302 0 °C, pointes A 17.6 et B 19.7 V, coupé en 4.9 us
+18 vers 20 V, 0,7 A ; courant seul         sortie 19.3 V, bobine 10.2 A, Q301 10.2 A, échauffement Q301 0 et Q302 1 °C, pointes A 17.6 et B 19.7 V, coupé en 9.9 us
+18 vers 20 V, 0,7 A ; aucune alarme        sortie 19.3 V, bobine 45.1 A, Q301 45.1 A, échauffement Q301 60 et Q302 0 °C, pointes A 17.6 et B 19.7 V, pas de coupure
+18 vers 20 V, 0,7 A ; reset du G474        sortie 19.3 V, bobine 1.1 A, Q301 1.1 A, échauffement Q301 0 et Q302 0 °C, pointes A 17.6 et B 19.8 V, pas de coupure
+20 vers 16 V, 0,9 A ; courant et tension   sortie 17.4 V, bobine 3.4 A, Q301 6.4 A, échauffement Q301 3 et Q302 2 °C, pointes A 19.6 et B 17.8 V, coupé en 5.4 us
+20 vers 16 V, 0,9 A ; courant seul         sortie 17.4 V, bobine 3.4 A, Q301 6.4 A, échauffement Q301 3 et Q302 2 °C, pointes A 19.6 et B 17.8 V, coupé en 5.4 us
+20 vers 16 V, 0,9 A ; aucune alarme        sortie 17.4 V, bobine 46.5 A, Q301 50.5 A, échauffement Q301 59 et Q302 18 °C, pointes A 19.6 et B 17.8 V, pas de coupure
+20 vers 16 V, 0,9 A ; reset du G474        sortie 17.4 V, bobine 1.3 A, Q301 0.0 A, échauffement Q301 3 et Q302 2 °C, pointes A 15.6 et B 17.8 V, pas de coupure
+20 vers 20 V, 0,7 A ; courant et tension   sortie 21.4 V, bobine 3.8 A, Q301 7.4 A, échauffement Q301 3 et Q302 2 °C, pointes A 19.6 et B 21.8 V, coupé en 5.4 us
+20 vers 20 V, 0,7 A ; courant seul         sortie 21.4 V, bobine 3.8 A, Q301 7.4 A, échauffement Q301 3 et Q302 2 °C, pointes A 19.6 et B 21.8 V, coupé en 5.4 us
+20 vers 20 V, 0,7 A ; aucune alarme        sortie 21.4 V, bobine 48.7 A, Q301 53.3 A, échauffement Q301 67 et Q302 12 °C, pointes A 19.6 et B 21.8 V, pas de coupure
+20 vers 20 V, 0,7 A ; reset du G474        sortie 21.4 V, bobine 1.3 A, Q301 0.0 A, échauffement Q301 3 et Q302 2 °C, pointes A 16.8 et B 21.8 V, pas de coupure
+5 vers 5 V, 0,7 A ; courant et tension     sortie 4.7 V, bobine 1.5 A, Q301 2.3 A, échauffement Q301 0 et Q302 1 °C, pointes A 4.7 et B 5.1 V, coupé en 5.4 us
+5 vers 5 V, 0,7 A ; courant seul           sortie 4.7 V, bobine 2.6 A, Q301 4.6 A, échauffement Q301 0 et Q302 1 °C, pointes A 4.7 et B 5.1 V, coupé en 15.4 us
+5 vers 5 V, 0,7 A ; aucune alarme          sortie 4.7 V, bobine 11.2 A, Q301 12.7 A, échauffement Q301 8 et Q302 3 °C, pointes A 4.7 et B 5.1 V, pas de coupure
+5 vers 5 V, 0,7 A ; reset du G474          sortie 4.7 V, bobine 1.0 A, Q301 0.0 A, échauffement Q301 0 et Q302 1 °C, pointes A 4.5 et B 5.1 V, pas de coupure
