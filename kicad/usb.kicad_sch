@@ -7,7 +7,7 @@
 	(title_block
 		(title "Prises USB-C et sélection du 5 V")
 		(date "2026-12-30")
-		(rev "0.8")
+		(rev "0.9")
 	)
 	(lib_symbols
 		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"

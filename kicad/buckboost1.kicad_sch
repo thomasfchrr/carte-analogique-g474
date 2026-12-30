@@ -7,7 +7,7 @@
 	(title_block
 		(title "Buck-boost 2/2 : puissance")
 		(date "2026-12-30")
-		(rev "0.8")
+		(rev "0.9")
 	)
 	(lib_symbols
 		(symbol "Transistor_FET:AO3401A"
@@ -5209,7 +5209,7 @@
 				)
 			)
 		)
-		(property "Footprint" "carte:C475915"
+		(property "Footprint" "carte:C475917"
 			(at 143.51 68.58 90)
 			(hide yes)
 			(effects

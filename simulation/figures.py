@@ -19,16 +19,16 @@ def rendement():
         ax.text(0, 1.03, f"{fr(v)} V vers {fr(o)} V", transform=ax.transAxes, fontweight="bold", fontsize=10.5)
     for ax in axs[1]: ax.set_xlabel("courant de sortie (A)")
     for ax in axs[:, 0]: ax.set_ylabel("rendement (%)")
-    fig.text(.125, .955, "À partir de 0,75 A, le rendement reste entre 85 et 94 %", fontsize=13, fontweight="bold"); fig.text(.125, .918, "Rendement simulé, transistors et inductances de la carte ; en gris, les autres conversions. Pertes fer de la bobine non comptées.", color=GRIS, fontsize=9.5)
+    fig.text(.125, .955, "De 84 à 92 % à partir de 9 V et de 0,75 A, de 76 à 88 % avec 5 V en entrée", fontsize=13, fontweight="bold"); fig.text(.125, .918, "Rendement simulé d'une borne à l'autre, fusible électronique compris ; en gris, les autres conversions. Pertes fer de la bobine non comptées.", color=GRIS, fontsize=9.5)
     garde(fig, "rendement")
 def pertes():
     R = lire("rendement.csv"); L = [(20, 5, 1.), (12, 5, 1.), (12, 12, .75), (12, 18, .75), (18, 20, .75), (5, 20, .2)]; fig, ax = plt.subplots(figsize=(9, 4)); y = np.arange(len(L)); g = np.zeros(len(L))
     pris = [next((r for r in R if (float(r["entree_v"]), float(r["sortie_v"]), float(r["courant_a"])) == l), None) for l in L]
-    for k, n, c in (("haut_a_w", "haut A (Q301)", C[0]), ("bas_a_w", "bas A (Q302)", C[1]), ("haut_b_w", "haut B (Q303, D313)", C[2]), ("bas_b_w", "bas B (Q304)", C[3])):
+    for k, n, c in (("haut_a_w", "haut A (Q301)", C[0]), ("bas_a_w", "bas A (Q302)", C[1]), ("haut_b_w", "haut B (Q303, D313)", C[2]), ("bas_b_w", "bas B (Q304)", C[3]), ("entree_w", "entrée (Q306, Q307, 2 shunts)", "#b5b5b5")):
         w = np.array([max(0, float(r[k]))*1e3 if r else 0 for r in pris]); ax.barh(y, w, left=g, color=c, label=n, height=.55, edgecolor="white", linewidth=2); g += w
     for i, t in enumerate(g): ax.text(t+8, i, f"{t:.0f} mW", va="center")
-    ax.set_yticks(y, [f"{fr(v)} V vers {fr(o)} V, {fr(i)} A" for v, o, i in L]); ax.tick_params(axis="y", colors=ENCRE, length=0); ax.invert_yaxis(); ax.grid(axis="y", visible=False); ax.set_xlabel("puissance perdue dans les transistors (mW)"); ax.set_xlim(0, g.max()*1.15)
-    titre(ax, "Aucun transistor ne dépasse un demi-watt aux courants prévus", "Pertes simulées par transistor ; un SOT-23 posé sur du cuivre évacue environ 1 W à 25 °C"); ax.legend(ncols=4, loc="upper center", bbox_to_anchor=(.45, -.16)); garde(fig, "pertes")
+    ax.set_yticks(y, [f"{fr(v)} V vers {fr(o)} V, {fr(i)} A" for v, o, i in L]); ax.tick_params(axis="y", colors=ENCRE, length=0); ax.invert_yaxis(); ax.grid(axis="y", visible=False); ax.set_xlabel("puissance perdue (mW)"); ax.set_xlim(0, g.max()*1.15)
+    titre(ax, "En élévateur, le circuit d'entrée perd presque autant que les transistors du convertisseur", "Pertes simulées ; celles de l'entrée se partagent entre quatre composants. Un SOT-23 posé sur du cuivre évacue environ 1 W à 25 °C"); ax.legend(ncols=3, loc="upper center", bbox_to_anchor=(.45, -.16)); garde(fig, "pertes")
 def ondes():
     fig, axs = plt.subplots(3, 3, figsize=(11, 6.4), sharex=True, sharey="row"); fig.subplots_adjust(hspace=.18, wspace=.1, top=.83)
     for j, (f, t) in enumerate((("12_5", "Abaisseur, 12 V vers 5 V, 1 A"), ("12_12", "Mixte, 12 V vers 12 V, 0,8 A"), ("12_18", "Élévateur, 12 V vers 18 V, 0,7 A"))):
@@ -79,12 +79,18 @@ def regulation():
     for ax in axs[1]: ax.set_xlabel("temps après le saut (ms)")
     for ax in axs[:, 0]: ax.set_ylabel("écart de la sortie (%)")
     fig.text(.125, .95, "La sortie reste à moins de 4 % de la consigne quand l'entrée saute", fontsize=13, fontweight="bold"); fig.text(.125, .905, "Entrée changée en 10 µs ; calcul du G474 simulé période par période, avec son retard et une mesure de courant intermittente. Bande grise : ±5 %", color=GRIS, fontsize=9.5); garde(fig, "regulation")
+def court():
+    d = [r for r in lire("court_circuit.csv")]; fig, ax = plt.subplots(figsize=(8.4, 4)); fig.subplots_adjust(top=.82)
+    for n, c, t in (("alarme absente", C[1], "sans alarme : 46 A, bobine saturée"), ("alarme réglée", C[0], "avec l'alarme de l'ADC : 8 A, coupé en 12 µs")):
+        p = [(float(r["t_us"]), float(r["bobine_a"])) for r in d if n in r["cas"]]; ax.plot(*zip(*p), color=c, lw=2); m = max(p, key=lambda x: x[1]); ax.annotate(t, m, (14, 9), textcoords="offset points", va="center")
+    ax.set_xlim(-15, 150); ax.set_ylim(0, 52); ax.set_xlabel("temps après le court-circuit (µs)"); ax.set_ylabel("courant dans la bobine (A)")
+    titre(ax, "Sans l'alarme de courant, un court-circuit en sortie monte à 46 A", "20 V vers 12 V, 1 A, sortie court-circuitée à t = 0 ; Q301 est donné pour 27 A en impulsion"); garde(fig, "court_circuit")
 def domaine():
     from matplotlib.colors import LinearSegmentedColormap
-    v, o = np.meshgrid(np.linspace(3.3, 20, 300), np.linspace(1.8, 20, 300)); i = np.minimum(1, .85*v*1.8/o); R = lire("limites.csv"); fig, ax = plt.subplots(figsize=(7.6, 5.6)); fig.subplots_adjust(top=.84)
+    v, o = np.meshgrid(np.linspace(3.3, 20, 300), np.linspace(1.8, 20, 300)); i = np.minimum(1, np.interp(v, [3.3, 5, 9, 12, 20], [.68, .77, .86, .88, .88])*v*1.8/o); R = lire("limites.csv"); fig, ax = plt.subplots(figsize=(7.6, 5.6)); fig.subplots_adjust(top=.84)
     m = ax.pcolormesh(v, o, i, cmap=LinearSegmentedColormap.from_list("b", ["#e8f1fc", "#9cc4f0", "#257de0"]), vmin=.2, vmax=1, shading="auto", rasterized=True); c = ax.contour(v, o, i, levels=[.3, .4, .5, .6, .8, .999], colors="white", linewidths=1.2); ax.clabel(c, fmt=lambda x: "1 A" if x > .99 else f"{x:.1f} A".replace(".", ","), fontsize=9, colors=ENCRE)
     ax.scatter([float(r["entree_v"]) for r in R], [float(r["sortie_v"]) for r in R], s=46, color="white", edgecolor=ENCRE, zorder=4, clip_on=False, label="points simulés au transistor près"); ax.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="none")
-    ax.set_xlabel("tension d'entrée (V)"); ax.set_ylabel("tension de sortie (V)"); ax.set_xlim(3.3, 20); ax.set_ylim(1.8, 20); ax.grid(False); ax.set_xticks([3.3, 5, 9, 12, 15, 20]); ax.set_yticks([1.8, 5, 9, 12, 15, 20]); [s_.set_visible(False) for s_ in ax.spines.values()]
+    ax.set_xlabel("tension d'entrée (V)"); ax.set_ylabel("tension de sortie (V)"); ax.set_xlim(3.3, 20); ax.set_ylim(1.8, 20); ax.grid(False); ax.set_xticks([3.3, 5, 9, 12, 15, 20], ["3,3", "5", "9", "12", "15", "20"]); ax.set_yticks([1.8, 5, 9, 12, 15, 20], ["1,8", "5", "9", "12", "15", "20"]); [s_.set_visible(False) for s_ in ax.spines.values()]
     fig.text(.125, .94, "1 A partout en abaisseur, moins quand on élève la tension", fontsize=13, fontweight="bold"); fig.text(.125, .895, "Courant de sortie permis : 1,8 A à l'entrée, soit 0,3 A sous le seuil le plus bas du fusible", color=GRIS, fontsize=9.5); garde(fig, "domaine")
 def audio():
     L = [("sans filtre", (304, 81, 7), "#b5b5b5"), ("10 nF seul", (970, 6, 5), C[1]), ("10 nF et 10 Ω (retenu)", (283, 31, 4), C[0])]; fig, axs = plt.subplots(1, 3, figsize=(10, 3.1)); fig.subplots_adjust(top=.66, wspace=.25)
@@ -95,12 +101,14 @@ def audio():
 def tableaux():   # réécrit dans docs/simulations.md les tableaux tirés des données
     import re
     p = ICI+"/../docs/simulations.md"; s = open(p, encoding="utf-8").read(); f = lambda x: fr(float(x)); R = {}; I = (.1, .2, .35, .5, .75, 1); nom = {"buck": "abaisseur", "boost": "élévateur", "mixte": "mixte"}
-    for r in lire("rendement.csv"): R.setdefault((r["entree_v"], r["sortie_v"], r["mode"]), {})[float(r["courant_a"])] = round(float(r["rendement_pct"]))
+    for r in lire("rendement.csv"): R.setdefault((r["entree_v"], r["sortie_v"], r["mode"].split()[0]), {})[float(r["courant_a"])] = round(float(r["rendement_pct"]))
     t1 = [f"| {f(a)} vers {f(b)} V | {nom[m]} | "+" | ".join(f"{d[i]} %" if i in d else "" for i in I)+" |\n" for (a, b, m), d in R.items()]
     t2 = [f"| {f(r['entree_v'])} vers {f(r['sortie_v'])} V | {f(r['courant_a'])} A | {float(r['rendement_pct']):.0f} % | {float(r['pire_transistor_w']):.2f} W | {float(r['crete_bobine_a']):.1f} A |\n".replace(".", ",") for r in lire("limites.csv")]
-    for entete, t in (("| Conversion | Mode | 0,1 A |", t1), ("| Conversion au bord du domaine |", t2)):
+    q = [[x.split("%/") for x in re.findall(r"[\d]+%/\d+(?=mW)", b)] for b in open(D+"dispersion.txt", encoding="utf-8").read().split("|")]
+    t3 = [f"| {n} | "+" | ".join(f"{b[k][0]} %, {int(b[k][1])/1e3:.2f} W".replace(".", ",") for b in q)+" |\n" for k, n in enumerate(("12 vers 5 V, 1 A", "20 vers 5 V, 1 A", "20 vers 12 V, 1 A", "12 vers 18 V, 0,7 A", "12 vers 12 V, 0,8 A", "20 vers 1,8 V, 1 A", "20 vers 18 V, 0,8 A", "18 vers 20 V, 0,7 A", "5 vers 20 V, 0,2 A"))]; assert all(len(b) == 9 for b in q)
+    for entete, t in (("| Conversion | Mode | 0,1 A |", t1), ("| Conversion au bord du domaine |", t2), ("| Conversion | Seuils au plus bas |", t3)):
         s, n = re.subn(re.escape(entete)+r"([^\n]*\n\|[-|]+\n)(?:\|[^\n]*\n)+", lambda m: entete+m[1]+"".join(t), s); assert n == 1, entete
     open(p, "w", encoding="utf-8", newline="\n").write(s); print("tableaux de simulations.md")
-T = dict(tableaux=tableaux, rendement=rendement, pertes=pertes, ondes=ondes, couches=couches, rebonds=rebonds, fusible=fusible, usb=usb, regulation=regulation, domaine=domaine, audio=audio, thermique=thermique)
+T = dict(tableaux=tableaux, rendement=rendement, pertes=pertes, ondes=ondes, couches=couches, rebonds=rebonds, fusible=fusible, usb=usb, regulation=regulation, court=court, domaine=domaine, audio=audio, thermique=thermique)
 if __name__ == "__main__":
     for n in sys.argv[1:] or T: T[n]()

@@ -6,18 +6,21 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 
 **Ce qui n'est pas compté :** pertes dans le fer de la bobine, bruit des amplis internes, rayonnement. Les rendements réels seront un peu plus bas.
 
+**Depuis la version 0.9**, les rendements vont d'un bornier à l'autre : ils comptent aussi le fusible électronique et la protection contre l'inversion, environ 0,3 Ω en tout. Les versions précédentes ne comptaient que le convertisseur et annonçaient 85 à 94 %.
+
 | Sujet | Résultat | Script |
 |---|---|---|
-| [Rendement](#rendement) | 85 à 94 % à partir de 0,75 A | `campagne.py` |
+| [Rendement](#rendement) | 84 à 92 % à partir de 9 V et 0,75 A ; 76 à 88 % avec 5 V en entrée | `campagne.py` |
 | [Domaine d'emploi](#domaine-demploi) | 1 A en abaisseur, moins en élévateur | `campagne.py limites` |
-| [Tolérances](#tolérances-des-transistors) | 74 % au pire, aucun emballement | `balayage.py` |
+| [Tolérances](#tolérances-des-transistors) | jusqu'à 5 points de moins au seuil le plus bas, aucun emballement | `balayage.py` |
 | [Régulation](#régulation) | moins de 4 % d'écart sur un saut d'entrée | `regulation_g4.py` |
 | [Fusible](#fusible-électronique) | coupe entre 2,1 et 2,9 A | `fusible.py` |
+| [Court-circuit en sortie](#court-circuit-en-sortie) | 8 A pendant 12 µs avec l'alarme, **46 A sans elle** | `court_circuit.py` |
 | [Deux prises USB](#deux-prises-usb) | aucune remise à zéro sur 27 cas | `usb_branchement.py` |
 | [Audio](#audio) | 0,11 W, 1 % de distorsion | `ampli_classe_d.py`, `filtre_hp.py` |
 | [Rebonds](#rebonds-des-boutons) | un seul front par appui | `anti_rebond.py` |
 | [Précision](#précision-des-mesures) | ± 1,7 % sur les tensions, ± 45 mA sur le courant | `precision.py` |
-| [Température](#température) | 121 °C au pire pour 150 °C admis | `outils/thermique.py` |
+| [Température](#température) | 136 °C au pire pour 150 °C admis | `outils/thermique.py` |
 
 ## Rendement
 
@@ -25,21 +28,22 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 
 | Conversion | Mode | 0,1 A | 0,2 A | 0,35 A | 0,5 A | 0,75 A | 1 A |
 |---|---|---|---|---|---|---|---|
-| 5 vers 3,3 V | abaisseur | 76 % | 83 % | 87 % | 88 % | 89 % | 89 % |
-| 12 vers 3,3 V | abaisseur | 58 % | 71 % | 79 % | 83 % | 85 % | 85 % |
-| 12 vers 5 V | abaisseur | 64 % | 77 % | 84 % | 86 % | 88 % | 89 % |
-| 20 vers 5 V | abaisseur | 52 % | 70 % | 80 % | 83 % | 85 % | 87 % |
-| 20 vers 12 V | abaisseur |  | 79 % | 87 % | 89 % | 91 % | 92 % |
-| 12 vers 12 V | mixte | 69 % | 79 % | 84 % | 86 % | 88 % | 88 % |
-| 5 vers 12 V | élévateur | 80 % | 86 % | 88 % | 89 % | 88 % |  |
-| 12 vers 18 V | élévateur | 73 % | 85 % | 89 % | 91 % | 93 % | 93 % |
-| 18 vers 20 V | élévateur | 74 % | 83 % | 89 % | 91 % | 93 % | 94 % |
-| 5 vers 20 V | élévateur | 79 % | 83 % | 85 % |  |  |  |
+| 5 vers 3,3 V | abaisseur | 78 % | 85 % | 88 % | 88 % | 87 % | 85 % |
+| 12 vers 3,3 V | abaisseur | 57 % | 71 % | 80 % | 82 % | 84 % | 85 % |
+| 12 vers 5 V | abaisseur | 60 % | 77 % | 83 % | 87 % | 88 % | 88 % |
+| 20 vers 5 V | abaisseur | 52 % | 70 % | 80 % | 81 % | 84 % | 85 % |
+| 20 vers 12 V | abaisseur | 64 % | 78 % | 87 % | 89 % | 91 % | 92 % |
+| 12 vers 12 V | mixte | 69 % | 80 % | 84 % | 86 % | 86 % | 86 % |
+| 5 vers 12 V | élévateur | 79 % | 83 % | 83 % | 80 % |  |  |
+| 12 vers 18 V | élévateur | 72 % | 85 % | 88 % | 89 % | 90 % | 89 % |
+| 18 vers 20 V | élévateur | 72 % | 84 % | 88 % | 90 % | 92 % | 92 % |
+| 5 vers 20 V | élévateur | 85 % | 83 % | 76 % |  |  |  |
 
 Case vide : courant au-delà du permis, ou point que le calcul n'a pas réussi à régler.
 
 - **À faible charge, le rendement chute** : la bobine garde son ondulation de 1 A même quand la sortie ne demande rien. Un mode par salves dans le firmware l'améliorerait.
-- **Les pertes restent réparties** : le transistor le plus chargé perd 0,51 W, de 5 vers 20 V à 0,35 A.
+- **Les pertes restent réparties** : le transistor le plus chargé perd 0,60 W, de 5 vers 20 V à 0,35 A.
+- **Le circuit d'entrée compte autant** dès que l'entrée dépasse 1 A : 0,8 W à 1,6 A. C'est le prix d'un fusible qui se réarme seul et d'une protection contre l'inversion. Remplacer les deux shunts par une valeur plus faible demanderait un comparateur, donc une pièce de plus.
 
 ![Pertes](figures/pertes.png)
 
@@ -49,22 +53,22 @@ Case vide : courant au-delà du permis, ou point que le calcul n'a pas réussi �
 
 ![Domaine](figures/domaine.png)
 
-La limite vient de l'entrée : 1,8 A au plus, pour rester sous le seuil le plus bas du fusible.
+La limite vient de l'entrée : 1,8 A au plus, pour rester sous le seuil le plus bas du fusible. **En continu, viser 1,5 A** : voir [Température](#température).
 
 | Conversion au bord du domaine | Courant de sortie | Rendement | Transistor le plus chargé | Crête dans la bobine |
 |---|---|---|---|---|
-| 3,3 vers 5 V | 1 A | 87 % | 0,19 W | 1,9 A |
-| 3,3 vers 9 V | 0,56 A | 85 % | 0,23 W | 2,0 A |
-| 3,3 vers 12 V | 0,42 A | 83 % | 0,31 W | 2,0 A |
-| 5 vers 9 V | 0,85 A | 90 % | 0,21 W | 2,0 A |
-| 5 vers 12 V | 0,64 A | 88 % | 0,29 W | 2,0 A |
-| 5 vers 20 V | 0,38 A | 85 % | 0,56 W | 2,1 A |
-| 9 vers 12 V | 1 A | 93 % | 0,22 W | 1,7 A |
-| 9 vers 20 V | 0,69 A | 91 % | 0,54 W | 2,2 A |
-| 12 vers 20 V | 0,92 A | 92 % | 0,51 W | 2,1 A |
-| 20 vers 20 V | 1 A | 89 % | 0,55 W | 2,1 A |
+| 3,3 vers 5 V | 0,83 A | 70 % | 0,20 W | 1,9 A |
+| 3,3 vers 9 V | 0,42 A | 70 % | 0,23 W | 1,9 A |
+| 3,3 vers 12 V | 0,32 A | 70 % | 0,31 W | 1,9 A |
+| 5 vers 9 V | 0,78 A | 79 % | 0,23 W | 2,0 A |
+| 5 vers 12 V | 0,59 A | 78 % | 0,33 W | 2,1 A |
+| 5 vers 20 V | 0,34 A | 77 % | 0,58 W | 2,1 A |
+| 9 vers 12 V | 1 A | 88 % | 0,24 W | 1,8 A |
+| 9 vers 20 V | 0,68 A | 85 % | 0,58 W | 2,3 A |
+| 12 vers 20 V | 0,94 A | 88 % | 0,57 W | 2,3 A |
+| 20 vers 20 V | 1,02 A | 88 % | 0,57 W | 2,1 A |
 
-La bobine sature à 5 A : la marge est large.
+La bobine sature vers 5 A : la marge est large.
 
 ## Tolérances des transistors
 
@@ -72,18 +76,19 @@ Rendement, puis pertes du transistor le plus chargé, avec les trois tirages ext
 
 | Conversion | Seuils au plus bas | Typiques | Seuils au plus haut |
 |---|---|---|---|
-| 12 vers 5 V, 1 A | 89 %, 0,14 W | 89 %, 0,13 W | 89 %, 0,16 W |
-| 20 vers 5 V, 1 A | 84 %, 0,33 W | 87 %, 0,19 W | 87 %, 0,19 W |
-| 20 vers 12 V, 1 A | 90 %, 0,51 W | 92 %, 0,20 W | 92 %, 0,18 W |
-| 12 vers 18 V, 0,7 A | 89 %, 0,52 W | 92 %, 0,31 W | 93 %, 0,27 W |
-| 12 vers 12 V, 0,8 A | 86 %, 0,32 W | 88 %, 0,24 W | 88 %, 0,26 W |
-| 20 vers 18 V, 0,8 A | 85 %, 0,67 W | 89 %, 0,36 W | 89 %, 0,30 W |
-| 18 vers 20 V, 0,7 A | 89 %, 0,52 W | 93 %, 0,27 W | 93 %, 0,20 W |
-| 5 vers 20 V, 0,2 A | 74 %, 0,54 W | 83 %, 0,31 W | 84 %, 0,27 W |
+| 12 vers 5 V, 1 A | 88 %, 0,16 W | 88 %, 0,15 W | 88 %, 0,16 W |
+| 20 vers 5 V, 1 A | 83 %, 0,27 W | 85 %, 0,21 W | 85 %, 0,21 W |
+| 20 vers 12 V, 1 A | 90 %, 0,42 W | 92 %, 0,23 W | 92 %, 0,23 W |
+| 12 vers 18 V, 0,7 A | 87 %, 0,55 W | 90 %, 0,35 W | 90 %, 0,28 W |
+| 12 vers 12 V, 0,8 A | 85 %, 0,33 W | 86 %, 0,24 W | 86 %, 0,27 W |
+| 20 vers 1,8 V, 1 A | 67 %, 0,23 W | 70 %, 0,18 W | 68 %, 0,17 W |
+| 20 vers 18 V, 0,8 A | 83 %, 0,74 W | 88 %, 0,37 W | 88 %, 0,34 W |
+| 18 vers 20 V, 0,7 A | 87 %, 0,62 W | 92 %, 0,28 W | 92 %, 0,21 W |
+| 5 vers 20 V, 0,2 A | 80 %, 0,44 W | 83 %, 0,31 W | 84 %, 0,27 W |
 
-- **Cas à surveiller :** 20 vers 18 V à 0,8 A avec des transistors au seuil le plus bas. Q301 perd 0,67 W. Un tel tirage est rare ; le vérifier au premier essai.
-- **Broche du G474 au plus faible en plus** (65 Ω, limite de la fiche) : 20 vers 5 V descend à 81 % au lieu de 84 %.
-- **Inductance des boucles rapides** de 1,5 à 6 nH : rendement inchangé, 21,7 V au plus sur les transistors.
+- **Cas à surveiller :** 20 vers 18 V à 0,8 A avec des transistors au seuil le plus bas. Q301 perd 0,74 W. Un tel tirage est rare ; le vérifier au premier essai.
+- **Broche du G474 au plus faible en plus** (65 Ω, limite de la fiche) : 20 vers 5 V perd encore 3 points.
+- **Inductance des boucles rapides** de 1,5 à 6 nH : rendement inchangé. Pointes de 21 à 22 V sur les transistors, donnés pour 30 V.
 
 ## Résistance de grille des transistors du bas
 
@@ -96,7 +101,7 @@ Q302 et Q304 sont commandés en direct par une broche du G474. La fiche ST limit
 | 60 Ω | 33 mA | 86 %, 0,19 W | 86 %, 0,43 W | 92 %, 0,47 W | 79 %, 0,59 W |
 | 125 Ω | 20 mA | **61 %, 2,1 W** | 84 %, 0,72 W | 90 %, 0,75 W | 71 %, 1,1 W |
 
-Transistors typiques, broche comptée pour 40 Ω. Pourcentage : rendement. Watts : transistor le plus chaud.
+Transistors typiques, broche comptée pour 40 Ω, calcul fait en version 0.8 sans le circuit d'entrée. Pourcentage : rendement. Watts : transistor le plus chaud.
 
 **Conclusion : 10 Ω.** Avec 125 Ω, les deux transistors du bras A conduisent ensemble de 20 vers 5 V. La crête dure environ 0,1 µs et la moyenne reste vers 3 mA.
 
@@ -109,14 +114,16 @@ Le calcul du G474 est simulé période par période : mesures sur 12 bits, une p
 | Saut d'entrée | Sortie | Écart maximal | Retour à 1 % | Ondulation ensuite | Courant lu |
 |---|---|---|---|---|---|
 | 3,3 vers 5 V | 5 V, 0,3 A | 1,9 % | 1,2 ms | 51 mV | 40 % du temps |
-| 5 vers 3,3 V | 5 V, 0,3 A | 1,4 % | 1,5 ms | 6 mV | 58 % |
-| 3,3 vers 5 V | 5 V, 0,03 A | 2,7 % | 3,4 ms | 87 mV | 60 % |
-| 3,3 vers 12 V | 5 V, 0,3 A | 3,5 % | 1,6 ms | 7 mV | 99 % |
-| 5 vers 12 V | 5 V, 1 A | 3,2 % | 0,9 ms | 14 mV | 59 % |
-| 12 vers 5 V | 5 V, 0,8 A | 2,9 % | 3,4 ms | 50 mV | 44 % |
-| 12 vers 20 V | 5 V, 1 A | 1,3 % | aussitôt | 23 mV | 100 % |
-| 12 vers 20 V | 12 V, 0,8 A | 1,4 % | 15 ms | 129 mV | 1 % |
-| 20 vers 12 V | 12 V, 0,8 A | 1,3 % | 13 ms | 0 mV | 1 % |
+| 5 vers 3,3 V | 5 V, 0,3 A | 1,4 % | 1,4 ms | 6 mV | 58 % |
+| 3,3 vers 5 V | 5 V, 0,03 A | 2,7 % | 3,3 ms | 91 mV | 60 % |
+| 3,3 vers 12 V | 5 V, 0,3 A | 3,3 % | 2,4 ms | 8 mV | 99 % |
+| 5 vers 12 V | 5 V, 1 A | 3,1 % | 0,6 ms | 18 mV | 59 % |
+| 12 vers 5 V | 5 V, 0,8 A | 2,8 % | 3,3 ms | 50 mV | 42 % |
+| 12 vers 20 V | 5 V, 1 A | 1,1 % | aussitôt | 22 mV | 100 % |
+| 12 vers 20 V | 12 V, 0,8 A | 1,0 % | 18 ms | 196 mV | 1 % |
+| 20 vers 12 V | 12 V, 0,8 A | 1,4 % | 13 ms | 0 mV | 1 % |
+| 12 vers 5 V | 20 V, 0,2 A | 0,7 % | aussitôt | 10 mV | 100 % |
+| 5 vers 12 V | 20 V, 0,2 A | 1,3 % | 0,9 ms | 6 mV | 100 % |
 
 **Essayé puis écarté :** forcer une lecture du courant toutes les 5 ou 20 périodes. Le retour est plus rapide dans les cas à 1 %, mais le convertisseur change de mode sans arrêt et l'ondulation monte jusqu'à 220 mV.
 
@@ -132,12 +139,31 @@ Stabilité : la boucle supporte un condensateur de 30 à 500 mΩ de résistance 
 | Perte à 1 A | 0,25 V |
 | Appel de courant au branchement, 20 V | 0,41 A |
 | Appels de 1,5 A pendant 5 ms | pas de coupure |
-| Court-circuit en marche, 20 V | pointe de 18 A, transistor échauffé de 60 °C |
+| Court-circuit en marche, juste derrière le fusible, 20 V | pointe de 18 A, transistor échauffé de 60 °C |
+| Entrée débranchée puis rebranchée en moins de 2 s, 20 V | pointe de 16 A, 40 °C d'échauffement : le fusible se déclenche, rien ne casse |
+| La même chose après 5 s | redémarrage normal |
 | Branchement sur un court-circuit | reste fermé, 4 °C d'échauffement |
 | Court-circuit à 3,3 V | ne coupe pas franchement : 0,3 A continue de passer |
 | Court-circuit de l'entrée interne pendant l'ouverture | 86 °C au plus, **sauf un cas à 333 °C** : 5 V, seuil le plus bas, 0,6 s après le branchement |
 
 Le dernier cas demande un court-circuit sur la carte elle-même, entre le fusible et le convertisseur. Un court-circuit sur la sortie ne l'atteint pas : le convertisseur est encore arrêté à ce moment.
+
+## Court-circuit en sortie
+
+![Court-circuit](figures/court_circuit.png)
+
+Convertisseur en marche derrière le vrai fusible, bobine qui sature à 5,5 A :
+
+| Conversion | Alarme de courant réglée à 3 A | Sans alarme, fusible seul | Reset du G474 en charge |
+|---|---|---|---|
+| 12 vers 5 V, 1 A | 4,3 A dans la bobine | 24 A | rien de notable |
+| 20 vers 12 V, 1 A | 8,4 A | **46 A** | rien de notable |
+| 12 vers 18 V, 0,7 A | 5,5 A | **32 A** | rien de notable |
+| 5 vers 9 V, 0,5 A | 3,8 A | 12 A | rien de notable |
+
+- **Q301 est en série avec l'entrée** : l'ouvrir coupe le court-circuit, même en élévateur. Il suffit de réagir en une ou deux périodes, ce que fait l'alarme de l'ADC, sans attendre le programme.
+- **Le fusible seul arrive trop tard** : les condensateurs d'entrée se vident d'abord à travers Q301 et Q303, donnés pour 27 A en impulsion. L'échauffement calculé reste sous 60 °C, mais la fiche est dépassée.
+- **Un reset en plein travail est sans danger** : les rappels ouvrent les quatre transistors et la bobine rend son énergie aux condensateurs, sans pointe de tension.
 
 ## Deux prises USB
 
@@ -148,10 +174,10 @@ Le dernier cas demande un court-circuit sur la carte elle-même, entre le fusibl
 | Grandeur | Pire cas |
 |---|---|
 | 3,3 V minimum | 3,29 V |
-| 5 V minimum, maximum | 4,01 V, 6,07 V |
+| 5 V minimum, maximum | 4,00 V, 6,10 V |
 | Courant renvoyé dans une prise | 16 mA, pendant un instant |
 
-La pointe de 6,07 V vient de l'inductance du câble au branchement. Le LD39050 supporte 7 V.
+La pointe de 6,10 V vient de l'inductance du câble au branchement. Le LD39050 supporte 7 V.
 
 ## Audio
 
@@ -200,15 +226,17 @@ Tirage au sort de 20 000 cartes dans les tolérances des fiches, avec 30 °C d'�
 
 | Cas, air immobile à 25 °C | Cuivre le plus chaud | Transistor le plus chaud | Moyenne de la carte |
 |---|---|---|---|
-| 12 vers 5 V, 1 A | 63 °C (régulateur 3,3 V) | Q302, 55 °C | 35 °C |
-| 20 vers 5 V, 1 A | 64 °C (régulateur 3,3 V) | Q301, 65 °C | 35 °C |
-| 12 vers 18 V, 1 A | 88 °C (shunts du fusible) | Q304, 111 °C | 45 °C |
-| 5 vers 20 V, 0,35 A | 90 °C (shunts du fusible) | Q304, 121 °C | 45 °C |
+| 12 vers 5 V, 1 A | 64 °C (régulateur 3,3 V) | Q302, 59 °C | 35 °C |
+| 20 vers 5 V, 1 A | 64 °C (régulateur 3,3 V) | Q301, 68 °C | 35 °C |
+| 12 vers 18 V, 1 A | 92 °C (shunts du fusible) | Q304, 116 °C | 46 °C |
+| 5 vers 20 V, 0,35 A | 103 °C (shunts du fusible) | Q304, 136 °C | 48 °C |
 
 - Température d'une puce : celle de sa pastille, plus ses pertes fois 80 °C/W, la valeur maximale de la fiche.
-- **Dans un boîtier à 40 °C**, ajouter 15 °C : le cas de 5 vers 20 V approche alors 136 °C. Prévoir une ouverture ou réduire le courant.
+- **Dans un boîtier à 40 °C**, ajouter 15 °C : le cas de 5 vers 20 V atteint alors la limite de 150 °C.
+- **Courant d'entrée conseillé : 1,5 A en continu**, 1,8 A pendant quelques secondes. À 0,3 A de 5 vers 20 V (1,4 A à l'entrée), Q304 redescend vers 100 °C (estimé à partir des pertes simulées).
+- **Les shunts du fusible** perdent 0,34 W chacun à 1,85 A, pour 1 W admis.
 - **Limite du calcul :** la chaleur des deux processeurs (0,5 W) est étalée sur toute la carte, et celle du régulateur est concentrée sur sa patte de sortie, donc surestimée.
-- **Chute dans la masse :** 0,8 mV au plus entre deux points de la carte. Via la plus chargée : 0,45 A.
+- **Chute dans la masse :** 0,8 mV au plus entre deux points de la carte. Via la plus chargée : 0,50 A.
 
 ## Refaire ces calculs
 
@@ -220,4 +248,4 @@ python -X utf8 simulation/regulation_g4.py
 python -X utf8 simulation/figures.py
 ```
 
-Les données tracées sont dans `simulation/donnees`. `simulation/pistes.py` mesure les inductances de la carte routée, à passer dans `LPA`, `LPB`, `LSH` et `LG`.
+Les données tracées sont dans `simulation/donnees`. `simulation/pistes.py` mesure les inductances de la carte routée, qui sont les valeurs par défaut de `buckboost.py`.

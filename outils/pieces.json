@@ -342,9 +342,9 @@
 {
 "ref": "C108",
 "lid": "Device:C",
-"val": "10u",
+"val": "4.7u/25V",
 "fp": "Capacitor_SMD:C_0805_2012Metric",
-"lcsc": "C15850",
+"lcsc": "C1779",
 "nets": {
 "1": "+3V3A",
 "2": "GND"
@@ -2243,7 +2243,7 @@
 "ref": "L301",
 "lid": "Device:L",
 "val": "22u 5A",
-"fp": "carte:C475915",
+"fp": "carte:C475917",
 "lcsc": "C475917",
 "nets": {
 "1": "BB1_SWA",
@@ -2699,9 +2699,9 @@
 {
 "ref": "C503",
 "lid": "Device:C",
-"val": "10u",
+"val": "4.7u/25V",
 "fp": "Capacitor_SMD:C_0805_2012Metric",
-"lcsc": "C15850",
+"lcsc": "C1779",
 "nets": {
 "1": "+3V3",
 "2": "GND"

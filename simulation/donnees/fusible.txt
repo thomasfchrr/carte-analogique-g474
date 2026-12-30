@@ -1,32 +1,39 @@
 branchement 20 V, 25 °C                    chauffe=31.3 ipic=0.409 ppic=3.55 vgsmax=5.55 vdsmax=20 extmax=20 e=0.0459 vfin=20
 branchement 20 V, 60 °C                    chauffe=31.8 ipic=0.407 ppic=3.57 vgsmax=5.55 vdsmax=20 extmax=20 e=0.0459 vfin=20
 branchement 12 V, 25 °C                    chauffe=9.22 ipic=0.219 ppic=0.928 vgsmax=5.53 vdsmax=12 extmax=12 e=0.0166 vfin=12
-branchement 5 V, 25 °C                     chauffe=0.727 ipic=0.0547 ppic=0.0544 vgsmax=4.53 vdsmax=5 extmax=5 e=0.00296 vfin=5
+branchement 5 V, 25 °C                     chauffe=0.727 ipic=0.0548 ppic=0.0544 vgsmax=4.53 vdsmax=5 extmax=5 e=0.00296 vfin=5
 branchement 3.3 V, 0 °C                    chauffe=0.11 ipic=0.0189 ppic=0.00675 vgsmax=2.96 vdsmax=3.3 extmax=3.3 e=0.00133 vfin=3.3
 rampe de courant 20 V, 25 °C               chauffe=31.3 ipic=2.6 ppic=3.55 vgsmax=5.55 vdsmax=20 extmax=20.3 seuil=2.6 ifin=0.00494 perte=0.244
 rampe de courant 20 V, 60 °C               chauffe=31.8 ipic=2.18 ppic=3.57 vgsmax=5.55 vdsmax=20 extmax=20.3 seuil=2.18 ifin=0.00488 perte=0.245
-rampe de courant 5 V, 25 °C                chauffe=5.24 ipic=2.82 ppic=1.55 vgsmax=4.51 vdsmax=5 extmax=5.03 seuil=2.82 ifin=0.0017 perte=0.247
-rampe de courant 3.3 V, 60 °C              chauffe=5.59 ipic=2.52 ppic=1.29 vgsmax=2.97 vdsmax=3.3 extmax=3.3 seuil=2.52 ifin=0.00125 perte=0.259
-court-circuit 20 V, 25 °C                  chauffe=59.9 ipic=17.8 ppic=335 vgsmax=5.55 vdsmax=22.9 extmax=23.6 tcoupe=0.9 e=0.00806 ifin=0.00495 isc=17.8
-court-circuit 20 V, 60 °C                  chauffe=52.1 ipic=17.3 ppic=323 vgsmax=5.55 vdsmax=22.2 extmax=22.8 tcoupe=0.9 e=0.00712 ifin=0.00488 isc=17.3
+rampe de courant 5 V, 25 °C                chauffe=5.16 ipic=2.82 ppic=1.08 vgsmax=4.51 vdsmax=5 extmax=5.04 seuil=2.82 ifin=0.0017 perte=0.247
+rampe de courant 3.3 V, 60 °C              chauffe=5.6 ipic=2.53 ppic=1.34 vgsmax=2.97 vdsmax=3.3 extmax=3.3 seuil=2.53 ifin=0.00125 perte=0.259
+court-circuit 20 V, 25 °C                  chauffe=58.3 ipic=17.6 ppic=313 vgsmax=5.55 vdsmax=21.4 extmax=22.1 tcoupe=0.9 e=0.00792 ifin=0.00495 isc=17.6
+court-circuit 20 V, 60 °C                  chauffe=51 ipic=17.5 ppic=331 vgsmax=5.55 vdsmax=23.1 extmax=23.8 tcoupe=0.9 e=0.00707 ifin=0.00488 isc=17.5
 court-circuit 5 V, 25 °C                   chauffe=12.4 ipic=11.2 ppic=19.9 vgsmax=4.51 vdsmax=5 extmax=5 tcoupe=2.7 e=0.00168 ifin=0.00171 isc=11.2
-court-circuit 3.3 V, 0 °C                  chauffe=14.6 ipic=6.65 ppic=8.06 vgsmax=2.93 vdsmax=3.3 extmax=3.3 tcoupe=2.7 e=0.0222 ifin=0.314 isc=6.65
+court-circuit 3.3 V, 0 °C                  chauffe=14.6 ipic=6.65 ppic=8.05 vgsmax=2.93 vdsmax=3.3 extmax=3.3 tcoupe=2.7 e=0.0222 ifin=0.314 isc=6.65
 appels de 1,5 A pendant 5 ms, 20 V, 60 °C  chauffe=31.8 ipic=1.5 ppic=3.57 vgsmax=5.65 vdsmax=20 extmax=20 ifin=0.752
 branchement en court-circuit, 20 V         chauffe=4.21 ipic=0.00455 ppic=0.0911 vgsmax=0.416 vdsmax=20 extmax=20 e=0.0454 ifin=0.00455
 court-circuit pendant l'ouverture, 20 V, 0.06 s chauffe=4.12 ipic=0.00455 ppic=0.0911 vgsmax=0.416 vdsmax=20 extmax=20 ifin=0.00455
 court-circuit pendant l'ouverture, 20 V, 0.1 s chauffe=4.19 ipic=0.00456 ppic=0.0911 vgsmax=0.434 vdsmax=20 extmax=20 ifin=0.00456
 court-circuit pendant l'ouverture, 20 V, 0.15 s chauffe=31.3 ipic=2.48 ppic=34.3 vgsmax=1.65 vdsmax=20 extmax=23.9 ifin=0.00494
 court-circuit pendant l'ouverture, 20 V, 0.2 s chauffe=31.3 ipic=9.13 ppic=143 vgsmax=3.44 vdsmax=20 extmax=23.7 ifin=0.00494
-court-circuit pendant l'ouverture, 20 V, 0.3 s chauffe=47.7 ipic=17.5 ppic=203 vgsmax=5.55 vdsmax=20 extmax=20.5 ifin=0.00494
+court-circuit pendant l'ouverture, 20 V, 0.3 s chauffe=48.1 ipic=17.7 ppic=238 vgsmax=5.55 vdsmax=20 extmax=22.5 ifin=0.00494
 court-circuit pendant l'ouverture, 12 V, 0.06 s chauffe=1.48 ipic=0.00273 ppic=0.0327 vgsmax=0.25 vdsmax=12 extmax=12 ifin=0.00273
 court-circuit pendant l'ouverture, 12 V, 0.1 s chauffe=1.5 ipic=0.00273 ppic=0.0327 vgsmax=0.25 vdsmax=12 extmax=12 ifin=0.00273
-court-circuit pendant l'ouverture, 12 V, 0.15 s chauffe=1.53 ipic=0.00273 ppic=0.0328 vgsmax=0.252 vdsmax=12 extmax=12 ifin=0.00273
+court-circuit pendant l'ouverture, 12 V, 0.15 s chauffe=1.53 ipic=0.00273 ppic=0.0327 vgsmax=0.252 vdsmax=12 extmax=12 ifin=0.00273
 court-circuit pendant l'ouverture, 12 V, 0.2 s chauffe=1.89 ipic=0.00379 ppic=0.0455 vgsmax=0.662 vdsmax=12 extmax=12 ifin=0.0033
 court-circuit pendant l'ouverture, 12 V, 0.3 s chauffe=11 ipic=5.4 ppic=54.9 vgsmax=2.55 vdsmax=12 extmax=14.9 ifin=0.00322
 court-circuit pendant l'ouverture, 5 V, 0.4 s chauffe=0.272 ipic=0.00114 ppic=0.00568 vgsmax=0.109 vdsmax=5 extmax=5.02 ifin=0.00114
 court-circuit pendant l'ouverture, 5 V, 0.5 s chauffe=0.272 ipic=0.00114 ppic=0.00568 vgsmax=0.247 vdsmax=5 extmax=5.03 ifin=0.00114
 court-circuit pendant l'ouverture, 5 V, 0.6 s chauffe=41.9 ipic=0.28 ppic=1.37 vgsmax=1.02 vdsmax=5 extmax=7.04 ifin=0.166
-court-circuit pendant l'ouverture, 5 V, 0.8 s chauffe=5.4 ipic=4.2 ppic=13.5 vgsmax=2.28 vdsmax=5 extmax=5.41 ifin=0.00169
+court-circuit pendant l'ouverture, 5 V, 0.8 s chauffe=5.46 ipic=4.2 ppic=13.5 vgsmax=2.28 vdsmax=5 extmax=5.41 ifin=0.00169
+rebranchement après 0.02 s, 20 V           chauffe=40 ipic=16.2 ppic=262 vgsmax=5.62 vdsmax=20 extmax=23.6 vavant=2.56 ireb=16.2 treb=40 ifin=0.00452 vfin=2.57
+rebranchement après 0.2 s, 20 V            chauffe=31.3 ipic=6.26 ppic=111 vgsmax=5.62 vdsmax=21.5 extmax=24 vavant=2.21 ireb=6.26 treb=14.5 ifin=0.00452 vfin=2.57
+rebranchement après 2 s, 20 V              chauffe=31.3 ipic=2.72 ppic=44.2 vgsmax=5.62 vdsmax=22.3 extmax=24 vavant=1.69 ireb=2.72 treb=11.6 ifin=0.00452 vfin=2.57
+rebranchement après 5 s, 20 V              chauffe=59.4 ipic=0.904 ppic=17 vgsmax=5.62 vdsmax=22.8 extmax=23.9 vavant=1.18 ireb=0.904 treb=59.4 ifin=0.301 vfin=19.9
+rebranchement après 0.02 s, 12 V           chauffe=16.4 ipic=14.4 ppic=53.4 vgsmax=5.6 vdsmax=12 extmax=12.1 vavant=2.49 ireb=14.4 treb=16.4 ifin=0.00277 vfin=2.51
+rebranchement après 5 s, 12 V              chauffe=23.9 ipic=0.541 ppic=8.44 vgsmax=5.6 vdsmax=22.4 extmax=23.6 vavant=1.18 ireb=0.541 treb=23.9 ifin=0.3 vfin=11.9
+rebranchement après 0.2 s, 5 V             chauffe=1.59 ipic=4.68 ppic=2.62 vgsmax=4.51 vdsmax=5 extmax=5 vavant=2.2 ireb=4.68 treb=1.59 ifin=0.00124 vfin=2.37
 branchement 20 V sur court-circuit, 60 °C  chauffe=4.2 ipic=0.00455 ppic=0.091 vgsmax=0.417 vdsmax=20 extmax=20 e=0.0454 ifin=0.00455
-branchement 12 V sur court-circuit, 25 °C  chauffe=1.51 ipic=0.00273 ppic=0.0328 vgsmax=0.25 vdsmax=12 extmax=12 e=0.0163 ifin=0.00273
+branchement 12 V sur court-circuit, 25 °C  chauffe=1.51 ipic=0.00273 ppic=0.0327 vgsmax=0.25 vdsmax=12 extmax=12 e=0.0163 ifin=0.00273
 branchement 5 V sur court-circuit, 25 °C   chauffe=0.262 ipic=0.00114 ppic=0.00568 vgsmax=0.104 vdsmax=5 extmax=5 e=0.00283 ifin=0.00114

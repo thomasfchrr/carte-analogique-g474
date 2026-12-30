@@ -5,7 +5,7 @@ Courant : le shunt ne voit la bobine que quand un transistor du bas conduit. Si 
 calculé à partir des tensions et du rapport cyclique, recalé dès qu'une mesure est possible. MESURE=ideale donne l'ancien calcul, avec un courant toujours connu.
 shortcut: source de laboratoire idéale derrière 0,45 ohm ; bruit et décalage de l'ampli op non comptés, à mesurer sur la carte."""
 import concurrent.futures as cf, csv, math, os, random, sys
-T, NP = 5e-6, 100; DT = T/NP; L, CV, ESR, RS, TD = 22e-6, 220e-6, float(os.environ.get("ESR", .15)), .45, .1   # TD : un temps mort de 500 ns, en part de période
+T, NP = 5e-6, 100; DT = T/NP; L, CV, ESR, RS, TD = 22e-6, 220e-6, float(os.environ.get("ESR", .15)), .45, .1; TDB = .16   # TD : temps mort de 500 ns en part de période ; TDB : 800 ns après Q302
 RET, IMAX, FI, FV = int(os.environ.get("RETARD", 1)), 2.0, 8000, float(os.environ.get("FV", 1500))
 FEN, IDEAL, BRUIT = float(os.environ.get("FEN", 1.3e-6))/T, os.environ.get("MESURE") == "ideale", float(os.environ.get("BRUIT", .02))   # BRUIT : écart type de la mesure de courant, en ampères
 KPI = 2*math.pi*FI*L; KII = KPI*2*math.pi*FI/8*T; KPV = 2*math.pi*FV*(CV+15e-6); KIV = KPV*2*math.pi*FV/6*T
@@ -17,7 +17,7 @@ def cas(a):
         mv, mo, mi = adc(f[0], 2.9*7.8/4096), adc(f[1], 2.9*7.8/4096), adc(il, 2.9/4096/.2)
         if not IDEAL:
             if d_:   # courant attendu à la fin de la période écoulée, d'après les tensions mesurées
-                a_, b_ = d_; ua = mv-.06*ie if a_ >= 1 else a_*(mv-.06*ie)-(2*TD*.8+(1-a_-2*TD)*.04*ie); ub = mo+.06*ie if b_ >= 1 else b_*(mo+.06*ie)+2*TD*(mo+.4)+(1-b_-2*TD)*.04*ie
+                a_, b_ = d_; ua = mv-.06*ie if a_ >= 1 else a_*(mv-.06*ie)-((TD+TDB)*.8+(1-a_-TD-TDB)*.04*ie); ub = mo+.06*ie if b_ >= 1 else b_*(mo+.06*ie)+2*TD*(mo+.4)+(1-b_-2*TD)*.04*ie
                 ie += (ua-ub-.076*ie)*T/L
             if im is not None: ie += .5*(im-ie); vues += 1
             mi = ie
@@ -34,11 +34,11 @@ def cas(a):
         else: e = min(.75, .74/m); d = (min(.77, e*m), e-2*TD)   # les temps morts prolongent la conduite du bras B
         ordre.append(d); da, db = ordre.pop(0); modes.append(mode)
         if da is None: da, db = d
-        d_ = (da, db); xm = 1-TD-.02 if max(0 if x >= 1 else 1-x-2*TD for x in d_) >= FEN else None; im = None
+        d_ = (da, db); wa, wb = (0 if da >= 1 else 1-da-TD-TDB), (0 if db >= 1 else 1-db-2*TD); xm = None if max(wa, wb) < FEN else 1-TDB-.02 if wa >= FEN else 1-TD-.02; im = None
         for k in range(NP):
             if xm and k == int(xm*NP): im = adc(il+alea.gauss(0, BRUIT), 2.9/4096/.2)
             t = n*T+k*DT; x = (k+.5)/NP; vs = v1 if t < ts else v1+(v2-v1)*min(1, (t-ts)/front)
-            ha = da >= 1 or x < da; ba = da < 1 and da+TD < x < 1-TD; hb = db >= 1 or x < db; bb = db < 1 and db+TD < x < 1-TD
+            ha = da >= 1 or x < da; ba = da < 1 and da+TD < x < 1-TDB; hb = db >= 1 or x < db; bb = db < 1 and db+TD < x < 1-TD
             sa = vin-.06*il if ha else -.04*il if ba else (-.8 if il > 0 else vin+.8); sb = vo+.06*il if hb else .04*il if bb else (vo+.4 if il > 0 else -.8)
             iin = il if ha or (not ba and il < 0) else 0; iout = il if hb or (not bb and il > 0) else 0
             il += (sa-sb-.076*il)*DT/L
@@ -49,7 +49,7 @@ def cas(a):
     av = [v for t, v, _ in hist if .009 < t < ts]; ap = [(t, v) for t, v, _ in hist if t >= ts]; fin = [v for t, v in ap if t > .027]; moy = sum(fin)/len(fin); vm = sum(av)/len(av)
     bande = max(.01*cons, (max(fin)-min(fin))/2+.002*cons); ret = max([t-ts for t, v in ap if abs(v-moy) > bande] or [0])
     return a, dict(avant=vm, haut=max(v for _, v in ap)-cons, bas=min(v for _, v in ap)-cons, retour=ret, fin=moy, osc=max(fin)-min(fin), il=max(i for t, _, i in hist if t > ts), vues=vues/N, trace=[(t, v, i) for t, v, i in hist if ts-.001 < t < ts+.008], modes=" -> ".join(m for i, m in enumerate(modes[int(.009/T):]) if i == 0 or m != modes[int(.009/T)+i-1]) if sum(x != y for x, y in zip(modes[int(.009/T):], modes[int(.009/T)+1:])) < 6 else "va-et-vient")
-CAS = [(3.3, 5, 5, .3, 1e-5), (3.3, 5, 5, .3, 1e-3), (5, 3.3, 5, .3, 1e-5), (3.3, 5, 5, .03, 1e-5), (3.3, 12, 5, .3, 1e-5), (5, 12, 5, 1, 1e-5), (12, 5, 5, .8, 1e-5), (12, 20, 5, 1, 1e-5), (12, 20, 12, .8, 1e-5), (20, 12, 12, .8, 1e-5)]
+CAS = [(3.3, 5, 5, .3, 1e-5), (3.3, 5, 5, .3, 1e-3), (5, 3.3, 5, .3, 1e-5), (3.3, 5, 5, .03, 1e-5), (3.3, 12, 5, .3, 1e-5), (5, 12, 5, 1, 1e-5), (12, 5, 5, .8, 1e-5), (12, 20, 5, 1, 1e-5), (12, 20, 12, .8, 1e-5), (20, 12, 12, .8, 1e-5), (12, 5, 20, .2, 1e-5), (5, 12, 20, .2, 1e-5)]
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8"); ok = True
     D = os.path.dirname(os.path.abspath(__file__))+"/donnees/"; os.makedirs(D, exist_ok=True); g = csv.writer(open(D+"regulation.csv", "w", newline="", encoding="utf-8")); g.writerow(["cas", "t_ms", "sortie_v", "bobine_a"])

@@ -3,7 +3,7 @@ Charge 0,35 A sur le 3,3 V. Régulateur LD39050 : chute maximale de la fiche, 0,
 import sys, os, concurrent.futures as cf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import buckboost as b
 ng, log, C = b.ng, b.log, b.C
-C5, C3 = os.environ.get("C5", "8u"), os.environ.get("C3", "18u"); I = float(os.environ.get("I", .35)); MIN = 3.0   # 3,0 V : bas de la plage du F103 en USB ; le G474 se remet à zéro bien plus bas
+C5, C3 = os.environ.get("C5", "8u"), os.environ.get("C3", "20u"); I = float(os.environ.get("I", .35)); MIN = 3.0   # 3,0 V : bas de la plage du F103 en USB ; le G474 se remet à zéro bien plus bas
 def prise(k, v, ev, ecart):   # ev : [(temps, branché 1 / débranché 0)] ; 3 rebonds de 0,3 ms à chaque branchement
     pts = [(0, ev[0][1])]
     for t, e in ev[1:]:

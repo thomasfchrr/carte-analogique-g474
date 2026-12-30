@@ -2,9 +2,9 @@
 
 Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse une pièce dont le choix n'est pas justifié.
 
-- **231 composants**, dont 193 montés par JLCPCB (51 références différentes). Les autres viennent du stock ou se soudent à la main.
+- **231 composants**, dont 193 montés par JLCPCB (52 références différentes). Les autres viennent du stock ou se soudent à la main.
 - **1 seule référence avec frais** : la bobine C475917. Toutes les autres sont au catalogue sans frais (« Basic » ou « Preferred »).
-- Pièces à faire monter : environ **3,45 $ par carte**, hors frais et montage. Prix du catalogue local, copié le 29/12/2026.
+- Pièces à faire monter : environ **3,44 $ par carte**, hors frais et montage. Prix du catalogue local, copié le 29/12/2026.
 - Résistances de 0603 à 1 %. Condensateurs de 0603, sauf indication.
 
 ## Puces
@@ -60,10 +60,11 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 
 | Références | Valeur | Pièce (LCSC) | Prix | Pourquoi |
 |---|---|---|---|---|
-| C1, C108, C503 | 10 µF | CL21A106KAYNNNE (C15850) | 0,022 $ | Réserve : 5 V des prises (11 µF au total, l'USB en admet 10 au branchement), ampli audio, et 3,3 V analogique, où il amortit la ferrite. |
+| C1 | 10 µF | CL21A106KAYNNNE (C15850) | 0,022 $ | Réserve : 5 V des prises (11 µF au total, l'USB en admet 10 au branchement). |
 | C2, C5, C101 à C106, C109, C111, C113, C201 à C204, C208, C350, C360, C501, C601, C701, C704 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Découplage : un par broche d'alimentation, au plus près, comme le demandent les fiches. |
 | C3, C4, C110, C112, C209, C502 | 1 µF | CL10A105KB8NNNC (C15849) | 0,009 $ | Entrée et sortie du régulateur (1 µF demandé), VDDA et VREF+ (1,5 µF au plus pour la référence interne), VDDA du F103. |
 | C107, C205, C341 | 4,7 µF | CL10A475KO8NNNC (C19666) | 0,014 $ | Réserve de chaque processeur (valeur de la fiche ST), et retard d'ouverture du fusible. |
+| C108, C503 | 4,7 µF, 25 V | CL21A475KAQNNNE (C1779) | 0,019 $ | Ampli audio, et 3,3 V analogique où il amortit la ferrite. 4,7 µF et pas 10 : le régulateur demande 22 µF au plus sur tout le 3,3 V. |
 | C114, C115 | 10 pF | CL10C100JB8NNNC (C1634) | 0,006 $ | Charge du quartz de 16 MHz : 5 pF en série plus 4 pF de pistes, pour 9 pF demandés. |
 | C116, C117 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Anti-rebond des boutons RST et USER : un appui donne un seul front (44 à 58 sans lui). |
 | C206, C207 | 33 pF | CL10C330JB8NNNC (C1663) | 0,009 $ | Charge du quartz de 8 MHz : 16,5 pF en série plus les pistes, pour 20 pF demandés. |

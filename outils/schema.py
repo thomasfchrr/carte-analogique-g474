@@ -71,7 +71,7 @@ def broches(s):
 
 # --- description du circuit
 R_ = dict(zip("0 15 4.7 10 22 47 100 330 470 1k 1.5k 2.2k 4.7k 5.1k 10k 15k 20k 33k 39k 47k 68k 100k 150k 1M".split(), "C21189 C22810 C23164 C22859 C23345 C23182 C22775 C23138 C23179 C21190 C22843 C4190 C23162 C23186 C25804 C22809 C4184 C4216 C23153 C25819 C23231 C25803 C22807 C22935".split()))
-C_ = {"100n": ("C14663", "0603"), "18p": ("C1647", "0603"), "33p": ("C1663", "0603"), "10p": ("C1634", "0603"), "1u": ("C15849", "0603"), "4.7u": ("C19666", "0603"), "10n": ("C57112", "0603"), "1n": ("C1588", "0603"), "2.2n": ("C1604", "0603"), "4.7n": ("C53987", "0603"), "220p": ("C1603", "0603"), "100p": ("C14858", "0603"), "20p": ("C1648", "0603"), "10u": ("C15850", "0805"), "10u/50V": ("C13585", "1206"), "22u/25V": ("C12891", "1206")}
+C_ = {"100n": ("C14663", "0603"), "18p": ("C1647", "0603"), "33p": ("C1663", "0603"), "10p": ("C1634", "0603"), "1u": ("C15849", "0603"), "4.7u": ("C19666", "0603"), "10n": ("C57112", "0603"), "1n": ("C1588", "0603"), "2.2n": ("C1604", "0603"), "4.7n": ("C53987", "0603"), "220p": ("C1603", "0603"), "100p": ("C14858", "0603"), "20p": ("C1648", "0603"), "10u": ("C15850", "0805"), "4.7u/25V": ("C1779", "0805"), "10u/50V": ("C13585", "1206"), "22u/25V": ("C12891", "1206")}
 MET = {"0603": "1608", "0805": "2012", "1206": "3216"}
 pieces = []; cpt = collections.Counter(); bloc = None; TITRES = {}
 def piece(ref, lid, val, fp, lcsc, nets, dnp=False):
@@ -120,7 +120,7 @@ def blocs():
     groupe("STM32G474"); m = dict(G474); m.update({"VDD": "+3V3", "VSS": "GND", "VSSA": "GND", "VDDA": "+3V3A", "VREF+": "VREF", "VBAT": "+3V3"})
     piece("U?", "MCU_ST_STM32G4:STM32G474VETx", "STM32G474VET6", "Package_QFP:LQFP-100_14x14mm_P0.5mm", "", m)
     groupe("Decouplage"); C("100n", "+3V3", n=6); C("4.7u", "+3V3")   # DS12288, figure 16
-    groupe("3,3 V analogique ; VREF 2,9 V vient du G474"); piece("FB?", "Device:FerriteBead", "600R", "Inductor_SMD:L_0603_1608Metric", "C1002", {1: "+3V3", 2: "+3V3A"}); C("10u", "+3V3A")
+    groupe("3,3 V analogique ; VREF 2,9 V vient du G474"); piece("FB?", "Device:FerriteBead", "600R", "Inductor_SMD:L_0603_1608Metric", "C1002", {1: "+3V3", 2: "+3V3A"}); C("4.7u/25V", "+3V3A")
     C("100n", "+3V3A"); C("1u", "+3V3A"); C("100n", "VREF"); C("1u", "VREF")   # condensateurs du guide ST AN5093 ; VREFBUF : 1,5 uF au plus (DS12288, table 78)
     groupe("Flash QSPI 8 Mo"); piece("U?", "Memory_Flash:W25Q32JVSS", "W25Q64JVSSIQ", "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm", "", {1: "QSPI_CS", 2: "QSPI_IO1", 3: "QSPI_IO2", 4: "GND", 5: "QSPI_IO0", 6: "QSPI_CLK", 7: "QSPI_IO3", 8: "+3V3"}); C("100n", "+3V3"); R("10k", "QSPI_CS", "+3V3")   # stock utilisateur
     groupe("Horloge"); piece("Y?", "Device:Crystal_GND24", "16MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "C13738", {1: "G4_OSC_IN", 3: "G4_OSC_OUT", 2: "GND", 4: "GND"}); C("10p", "G4_OSC_IN"); C("10p", "G4_OSC_OUT")   # CL 9 pF
@@ -178,7 +178,7 @@ def blocs():
             if x == "A": piece(f"C{r+7}", "Device:C", "10n", "Capacitor_SMD:C_0603_1608Metric", C_["10n"][0], {1: haut, 2: gh})
             piece(f"C{r+(45 if x == 'A' else 46)}", "Device:C", "100n", "Capacitor_SMD:C_0603_1608Metric", C_["100n"][0], {1: haut, 2: b+"SH"})   # boucle rapide du bras, sans passer par le shunt
             if x == "B": piece(f"D{r+13}", "Device:D_Schottky", "SS34", "Diode_SMD:D_SMA", "C8678", {1: haut, 2: sw})
-        groupe("Bobine ; courant mesure cote masse par l ampli interne du G474 (0,2 V/A, 1,49 V a 0 A)"); piece("L?", "Device:L", "22u 5A", "carte:C475915", "C475917", {1: b+"SWA", 2: b+"SWB"}); piece(f"R{r+50}", "Device:R", "10m 1%", "Resistor_SMD:R_2512_6332Metric", "", {1: b+"SH", 2: "GND"})   # stock utilisateur (R010) ; neuf : C5375464
+        groupe("Bobine ; courant mesure cote masse par l ampli interne du G474 (0,2 V/A, 1,49 V a 0 A)"); piece("L?", "Device:L", "22u 5A", "carte:C475917", "C475917", {1: b+"SWA", 2: b+"SWB"}); piece(f"R{r+50}", "Device:R", "10m 1%", "Resistor_SMD:R_2512_6332Metric", "", {1: b+"SH", 2: "GND"})   # stock utilisateur (R010) ; neuf : C5375464
         [piece(f"NT{r+k}", "Device:NetTie_2", "Kelvin", "NetTie:NetTie-2_SMD_Pad0.5mm", "", {1: x_, 2: y_}) for k, x_, y_ in ((1, b+"SH", b+"SH_P"), (2, "GND", b+"SH_N"))]   # prises directement sur les pastilles du shunt : la chute dans le cuivre ne compte pas
         res(51, "1k", b+"SH_P", b+"IP"); res(52, "39k", "VREF", b+"IP"); res(53, "39k", b+"IP", "GND"); res(54, "1k", b+"SH_N", b+"IM"); res(55, "20k", b+"IM", b+"IL"); piece(f"C{r+40}", "Device:C", "100p", "Capacitor_SMD:C_0603_1608Metric", C_["100p"][0], {1: b+"IP", 2: b+"IM"})
         groupe("Borne de sortie : condensateurs, mesure de tension, surtension"); cap(60, "100n", b+"VOUT"); [cap(k, "10u/50V", b+"VOUT") for k in (61, 62, 63)]; chimique(64, b+"VOUT"); pont(b+"VOUT", b+"VOUT_S"); tvs(12, b+"VOUT"); res(60, "10k", b+"VOUT", "GND")   # vide la sortie en quelques secondes après l'arrêt
@@ -193,7 +193,7 @@ def blocs():
     # demi-pont commandé par HRTIM1 CHF1/CHF2, découpage 100 kHz : environ 0,1 W (simulation/ampli_classe_d.py)
     groupe("Ampli classe D fait par le G474, haut-parleur 8 ohms"); R("47", "HP_H", "HP_GH"); R("10k", "HP_GH", "+3V3"); R("47", "HP_L", "HP_GL"); R("10k", "HP_GL", "GND")
     piece("Q?", "Transistor_FET:AO3401A", "AO3401A", "Package_TO_SOT_SMD:SOT-23", "C15127", {1: "HP_GH", 2: "+3V3", 3: "HP_SW"}); piece("Q?", "Transistor_FET:AO3400A", "AO3400A", "Package_TO_SOT_SMD:SOT-23", "C20917", {1: "HP_GL", 2: "GND", 3: "HP_SW"})
-    C("10u", "+3V3"); C("22u/25V", "HP_F", "SPK", n=3)
+    C("4.7u/25V", "+3V3"); C("22u/25V", "HP_F", "SPK", n=3)   # 4,7 et pas 10 uF : le LD39050 veut 22 uF au plus sur tout le 3,3 V
     piece("FB?", "Device:FerriteBead", "600R 500mA", "Inductor_SMD:L_0805_2012Metric", "C1017", {1: "HP_SW", 2: "HP_F"}); C("10n", "HP_F", "HP_RC"); R("10", "HP_RC", "GND")   # filtre HF ; les 10 ohms évitent la résonance (simulation/filtre_hp.py)
     HDR("J501", 2, "Haut-parleur 8 ohms", ["SPK", "GND"])
 
@@ -325,7 +325,7 @@ class Feuille:
             k = sum((2 if p not in f else 1) for f in s.fils if sur(p, f))+len({b[4] for b in s.br if (b[0], b[1]) == p})
             if k >= 3: s.corps.append(f'(junction (at {g_(p[0])} {g_(p[1])}) (diameter 0) (color 0 0 0 0) (uuid "{s.uid("j")}"))')
         s._texte(feuilles.TITRES[s.nom], 12, 12.6, 2.5, True)
-        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-30") (rev "0.8")) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
+        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-30") (rev "0.9")) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
         open(f"{K}/{s.nom}.kicad_sch", "w", encoding="utf-8", newline="\n").write(ecrit(lire(t))+"\n")
 
 # module rond de 14 mm vu de dessus, inscriptions (et trou du micro) vers le haut : 2 barrettes femelles 1x3
@@ -362,7 +362,7 @@ if __name__ == "__main__":
         def finit(s): [where[b[3]].add(s.nom) for b in s.br if b[3] and b[4][0] != "#"]
     GLOBAUX = collections.defaultdict(int); [(lambda q: (getattr(feuilles, n)(q), q.finit()))(Sonde(n)) for n in feuilles.TITRES]
     GLOBAUX = {n for n, l in where.items() if len(l) > 1} | {"+3V3A"}
-    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-30") (rev "0.8")) (lib_symbols)'
+    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-30") (rev "0.9")) (lib_symbols)'
     poses = set()
     for i, n in enumerate(feuilles.TITRES):
         q = Feuille(n); getattr(feuilles, n)(q); q.finit(); poses |= q.poses; x, y = 20.32+(i % 3)*88.9, 45.72+(i//3)*40.64

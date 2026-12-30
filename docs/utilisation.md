@@ -50,14 +50,17 @@ Le nom de chaque broche des connecteurs est écrit au dos :
 | Les deux USB branchés | Un port alimente l'autre | Deux transistors bloquent le retour : 16 mA au plus, pendant un instant | Rien |
 | Brancher ou débrancher un USB pendant que l'autre alimente | Remise à zéro du G474 | 27 cas simulés, câbles et rebonds compris : le 3,3 V reste au-dessus de 3,29 V | Rien |
 | Démarrage du processeur | Un transistor de puissance s'ouvre seul | Rappel sur chaque commande | Garder les sorties coupées tant que l'entrée n'est pas stable |
-| Programme bloqué | Le timer continue seul avec le dernier réglage | Surtension coupée par COMP3 sans programme, fusible derrière | Activer le chien de garde |
+| Programme bloqué | Le timer continue seul avec le dernier réglage | Surtension (COMP3) et surintensité (alarme de l'ADC) coupées sans programme | Activer le chien de garde |
 | Processeur arrêté par le débogueur en plein découpage | Courant sans limite, ou tension qui monte sans charge | Le fusible coupe au-dessus de 2 à 3 A | Geler le HRTIM à l'arrêt du cœur |
-| Court-circuit en sortie | Transistors détruits | Limite de courant du firmware à 2 A, fusible électronique derrière | Alimentation limitée à 1 A pour les essais |
+| Court-circuit en sortie | 46 A dans Q301 et Q303, donnés pour 27 A | Alarme de courant de l'ADC : coupé à 8 A en 12 µs, en abaisseur comme en élévateur. Le fusible seul arrive trop tard | **Écrire l'alarme avant de brancher une charge.** Alimentation limitée à 1 A pour les essais |
 | Court-circuit pile pendant l'ouverture du fusible | Transistor Q307 à 333 °C dans le pire cas simulé | Rien | Ne brancher la charge qu'après l'ouverture |
+| Entrée rebranchée en moins de 5 s | Le fusible se déclenche : pointe de 16 A, sans dégât | Il coupe et reste ouvert | Débrancher, attendre 10 secondes |
+| Fort courant longtemps en élévateur | Q304 à 136 °C, shunts à 103 °C | Limite d'entrée à 1,8 A | Rester sous 1,5 A à l'entrée en continu |
+| Reset pendant que le convertisseur travaille | Transistors dans un état inconnu | Les rappels les ouvrent tous, la bobine se vide sans pointe (simulé) | Rien |
 | Fusible déclenché | La carte semble morte | Il se réarme en débranchant l'entrée 10 secondes | L'afficher à l'écran : entrée présente, courant nul |
 | Baisse rapide de la consigne | L'énergie de la sortie revient dans l'entrée et la fait monter | 10 kΩ vident la sortie | Descendre lentement, interdire le courant négatif |
 | Sortie débranchée en mode élévateur | La tension grimpe | Écrêteur à 22 V, comparateur interne COMP3 qui coupe le timer à 22 V sans le programme | Activer COMP3 avant le découpage |
-| Sortie encore chargée après l'arrêt | Surprise en branchant une charge | 10 kΩ : il faut environ 5 s pour passer sous 2 V | Attendre, ou regarder l'écran |
+| Sortie encore chargée après l'arrêt | Surprise en branchant une charge, ou courant inverse au redémarrage | 10 kΩ : il faut environ 5 s pour passer sous 2 V | Suivre l'[ordre de démarrage](firmware.md#ordre-de-démarrage) |
 | 20 V sur une entrée de mesure | Broche du G474 détruite | 10 kΩ et deux diodes : 1,7 mA | Rien |
 | 20 V sur une sortie GEN | Ampli détruit | Deux fois 1 kΩ : 10 mA au plus, le MCP6002 en admet 30 | Débrancher vite : chaque résistance est à sa limite de 0,1 W |
 | Signal sur AIN, carte éteinte | Le signal alimente la carte par les diodes de protection | 10 kΩ en série : 0,5 mA pour 5 V | Allumer la carte avant le signal |

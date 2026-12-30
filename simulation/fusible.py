@@ -9,8 +9,11 @@ def cas(a):
     net = f"""* fusible
 Vs src 0 pwl(0 0 1m 0 1.01m {v})
 Ls src l1 2u
-Rs1 l1 ext 0.1
-Mr extp gr ext mp
+{"" if "Vcs" in charge else "Vcs cs 0 5"}
+Ssrc l1 ext cs 0 swsrc
+.model swsrc sw(vt=2.5 vh=0.5 ron=0.1 roff=100meg)
+Dls ext l1 dt
+Mr ext gr extp mp
 Rgr gr 0 100k
 Dzr gr extp dz
 Dt 0 extp dt
@@ -77,6 +80,8 @@ def liste():
     L.append(("branchement en court-circuit, 20 V", 20, 25, "Rcc vin 0 0.05", .5, dict(e="integ pm", ifin=f"avg i {f(.45,.5)}")))
     for v in (20, 12, 5):   # court-circuit au pire moment : transistor en train de s'ouvrir
         for d in ((.06, .1, .15, .2, .3) if v > 6 else (.4, .5, .6, .8)): L.append((f"court-circuit pendant l'ouverture, {v} V, {d} s", v, 25, f"Vc cc 0 pwl(0 0 {d} 0 {d+1e-6} 5)\nS1 vin 0 cc 0 sw\n.model sw sw(vt=2.5 vh=0.5 ron=50m roff=10meg)", d+.4, dict(ifin=f"avg i {f(d+.35,d+.4)}")))
+    for v, q in ((20, .02), (20, .2), (20, 2), (20, 5), (12, .02), (12, 5), (5, .2)):   # entrée débranchée puis rebranchée q secondes plus tard, 0,3 A en sortie
+        d = P(v); L.append((f"rebranchement après {q:g} s, {v} V", v, 25, f"Vcs cs 0 pwl(0 5 {d} 5 {d+1e-6} 0 {d+q} 0 {d+q+1e-6} 5)\nBl vin 0 I=(time>{d-.1} ? 0.15 : 0)*(1+tanh((v(vin)-3)*5))", d+q+1, dict(vavant=f"find v(vin) at={d+q-1e-4}", ireb=f"max i {f(d+q-1e-4,d+q+1)}", treb=f"max v(t1) {f(d+q-1e-4,d+q+1)}", ifin=f"avg i {f(d+q+.9,d+q+1)}", vfin=f"find v(vin) at={d+q+.99}")))
     return L
 if __name__ == "__main__":
     with cf.ProcessPoolExecutor(6) as e:

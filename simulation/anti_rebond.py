@@ -36,7 +36,7 @@ def position(c, vitesse, graine):   # 20 crans par seconde ou plus : quatre fron
     return n/4, ratees
 if __name__ == "__main__":
     os.makedirs(ICI+"/donnees", exist_ok=True); L = []
-    for nom, rh, c, reb, dur in (("USER, 40 k interne et 100 nF", 40e3, 100e-9, 5e-3, 60e-3), ("USER, sans condensateur", 40e3, 0, 5e-3, 60e-3), ("Poussoir encodeur, 10 k et 100 nF", 10e3, 100e-9, 5e-3, 60e-3), ("Poussoir encodeur, 10 k et 10 nF", 10e3, 10e-9, 5e-3, 60e-3)):
+    for nom, rh, c, reb, dur in (("USER, 10 k et 100 nF", 10e3, 100e-9, 5e-3, 60e-3), ("USER, sans condensateur", 10e3, 0, 5e-3, 60e-3), ("Poussoir encodeur, 10 k et 100 nF", 10e3, 100e-9, 5e-3, 60e-3), ("Poussoir encodeur, 10 k et 10 nF", 10e3, 10e-9, 5e-3, 60e-3)):
         N = [fronts(rh, .1, c, contact(0, dur, reb, g), dur+reb+20e-3)[0] for g in range(20)]; L.append((nom, min(N), max(N))); print(f"{nom:36} fronts vus par appui : {min(N)} à {max(N)} (2 attendus)")
     for v in (10, 50, 100):
         P = [position(10e-9, v, g) for g in range(5)]; print(f"encodeur, {v} crans/s : position après 10 crans {min(p for p, _ in P):g} à {max(p for p, _ in P):g}, transitions doubles {max(r for _, r in P)}")

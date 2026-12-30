@@ -221,19 +221,19 @@ for r, (noms, sens, titre) in NOMS.items():
         print("noms devant :", r); textes += devant
         if r in ("J301", "J302"): textes.append(ecris("IN" if r == "J301" else "OUT", (ps[0][1]+ps[1][1])/2-(r == "J302")*.45, 11.4, 0, False))
     ecris(titre[0], titre[1], titre[2], 0, True, 1.0)
-ecris("CARTE ANALOGIQUE  V0.8", 74, 47, 0, True, 1.5); ecris("USB G474", 13.8, 53.2, 0, True, 1.0); ecris("USB SONDE", 71, 53.2, 0, True, 1.0)
+ecris("CARTE ANALOGIQUE  V0.9", 74, 47, 0, True, 1.5); ecris("USB G474", 13.8, 53.2, 0, True, 1.0); ecris("USB SONDE", 71, 53.2, 0, True, 1.0)
 for q in ((63.5, 35, 90.9, 35), (90.9, 35, 90.9, 62.3), (90.9, 62.3, 63.5, 62.3), (63.5, 62.3, 63.5, 35)): trait(pcbnew.Dwgs_User, *q, .1)   # place de l'écran OLED, au-dessus du débogueur
 for r, f in sorted(fps.items(), key=lambda q: (q[0] not in BOUTONS and q[0] not in LED, not q[0].startswith("TP"))):   # les boutons choisissent leur place en premier
-    t = f.Value() if r.startswith("TP") or r in BOUTONS else f.Reference(); t.SetTextSize(V(.7, .7)); t.SetTextThickness(mm(.12)); t.SetVisible(True); t.SetLayer(pcbnew.F_SilkS)
+    t = f.Value() if r.startswith("TP") or r in BOUTONS else f.Reference(); t.SetTextSize(V(.8, .8)); t.SetTextThickness(mm(.15)); t.SetVisible(True); t.SetLayer(pcbnew.F_SilkS)
     if r in LED: t.SetLayer(pcbnew.F_Fab); t = ecris(LED[r], 0, 0, 0, False)
     if r in LED or r in BOUTONS: t.SetTextSize(V(.9, .9)); t.SetTextThickness(mm(.15))
     if r.startswith("TP") or r[0] == "H" or r in BOUTONS: f.Reference().SetVisible(False)
     x0, y0, x1, y1 = posees[r]; t.SetTextAngleDegrees(0)
     if r[0] in "RC" and r[1:].isdigit() and x1-x0 < 5 and y1-y0 < 5: t.SetLayer(pcbnew.F_Fab); t.SetPosition(V((x0+x1)/2, (y0+y1)/2))
     else:   # première place libre autour de la pièce ; sinon la référence passe sur le plan de montage (F.Fab)
-        l = len(t.GetText())*.32+.25; xm, ym = (x0+x1)/2, (y0+y1)/2; cadres = list(CADRES.values()) if r.startswith("TP") else [CADRES[blk[r]]]
-        for x, y, *a in ((xm, y1+.95),) if r in LED else ((xm, y0-.95),) if r in BOUTONS else ((xm, y0-.75) if not r.startswith("TP") else (xm, y1+.65), (xm, y1+.75), (x1+l, ym), (x0-l, ym), (x0+l, y0-.75), (x1-l, y0-.75), (x0+l, y1+.75), (x1-l, y1+.75), (x1+l, y0+.5), (x1+l, y1-.5), (x0-l, y0+.5), (x0-l, y1-.5), (x0-.75, ym, 90), (x1+.75, ym, 90)):
-            t.SetTextAngleDegrees(*a or (0,)); t.SetPosition(V(x, y)); u = boite(t)
+        xm, ym = (x0+x1)/2, (y0+y1)/2; cadres = list(CADRES.values()) if r.startswith("TP") else [CADRES[blk[r]]]
+        for h, l, x, y, *a in [(h, l, *q) for h in ((.9,) if r in LED or r in BOUTONS else (.8, .7)) for l in [len(t.GetText())*(.46*h)+.25] for q in (((xm, y1+.95),) if r in LED else ((xm, y0-.95),) if r in BOUTONS else ((xm, y0-.75) if not r.startswith("TP") else (xm, y1+.65), (xm, y1+.75), (x1+l, ym), (x0-l, ym), (x0+l, y0-.75), (x1-l, y0-.75), (x0+l, y1+.75), (x1-l, y1+.75), (x1+l, y0+.5), (x1+l, y1-.5), (x0-l, y0+.5), (x0-l, y1-.5), (x0-.75, ym, 90), (x1+.75, ym, 90)))]:   # 0,7 mm seulement là où 0,8 ne tient pas
+            t.SetTextSize(V(h, h)); t.SetTextThickness(mm(.15 if h > .7 else .12)); t.SetTextAngleDegrees(*a or (0,)); t.SetPosition(V(x, y)); u = boite(t)
             if libre(t, None) and all(u[0] > w[2] or u[2] < w[0] or u[1] > w[3] or u[3] < w[1] for w in map(boite, textes)) and any(u[0] > c[0]+.1 and u[1] > c[1]+.1 and u[2] < c[2]-.1 and u[3] < c[3]-.1 for c in cadres): textes.append(t); break
         else: t.SetTextAngleDegrees(0); t.SetLayer(pcbnew.F_Fab); t.SetPosition(V(xm, ym)); caches.append(r)
 print("références sans place sur la sérigraphie :", caches)
@@ -249,6 +249,7 @@ def rogne(f, g):
 for r in ("C353", "C364"): [rogne(fps[r], g) for g in list(fps[r].GraphicalItems()) if g.GetLayer() == pcbnew.F_SilkS and isinstance(g, pcbnew.PCB_SHAPE) and g.GetShape() == pcbnew.SHAPE_T_SEGMENT]
 for g in fps["MK501"].GraphicalItems():
     if g.GetLayer() == pcbnew.F_SilkS and isinstance(g, pcbnew.PCB_SHAPE): g.SetLayer(pcbnew.F_Fab)   # des pièces sont soudées sous le module
+    if isinstance(g, pcbnew.PCB_TEXT) and g.GetLayer() == pcbnew.F_SilkS: g.SetTextSize(V(.7, .7)); g.SetTextThickness(mm(.12))
 b.Save(K+NOM+".kicad_pcb")
 pire = sorted(((max(math.dist(p[1:], min((q for q in pads[n] if q[0] != p[0]), key=lambda q: math.dist(q[1:], p[1:]))[1:]) for p in l), n) for n, l in pads.items() if n not in RAILS and len({q[0] for q in l}) > 1), reverse=True)
 print(len(posees), "posés | sans place :", ratees, "\nchevauchements :", chevauche, "\nliaisons longues :", [(round(d), n) for d, n in pire[:14]], "\nremplissage %.0f %%" % (occ.mean()*100))

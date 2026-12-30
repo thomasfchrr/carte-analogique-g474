@@ -7,7 +7,7 @@
 	(title_block
 		(title "Microcontrôleur STM32G474")
 		(date "2026-12-30")
-		(rev "0.8")
+		(rev "0.9")
 	)
 	(lib_symbols
 		(symbol "MCU_ST_STM32G4:STM32G474VETx"
@@ -5464,7 +5464,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "4.7u/25V"
 			(at 152.4 33.02 0)
 			(effects
 				(font
@@ -5491,7 +5491,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C1779"
 			(at 149.86 31.75 0)
 			(hide yes)
 			(effects

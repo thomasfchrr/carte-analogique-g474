@@ -1,5 +1,5 @@
 montage,fronts_min,fronts_max
-"USER, 40 k interne et 100 nF",2,2
+"USER, 10 k et 100 nF",2,2
 "USER, sans condensateur",44,58
 "Poussoir encodeur, 10 k et 100 nF",2,2
 "Poussoir encodeur, 10 k et 10 nF",30,44

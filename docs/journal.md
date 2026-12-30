@@ -180,3 +180,60 @@ Deux relectures indépendantes : la carte 0.7, puis la documentation comparée a
 ### Reste à améliorer
 
 - BB1_HIB fait un détour de 58 mm. Sans effet sur le fonctionnement : c'est une commande logique, et elle reste à plus de 0,5 mm des mesures.
+
+## Passe 5, version 0.9 (30/12/2026, 4 h 15)
+
+Deux relectures indépendantes de la version 0.8. La fabrication est jugée bonne. Les simulations, non : elles oubliaient le circuit d'entrée.
+
+### Ce que la relecture a trouvé
+
+| Reproche | Vrai ? | Suite |
+|---|---|---|
+| Le rendement ne comptait ni le fusible ni la protection contre l'inversion (0,3 Ω) | **Oui** | Circuit d'entrée ajouté à la simulation, tout recalculé |
+| Le courant d'entrée réel dépassait donc la limite annoncée | **Oui** | Domaine d'emploi recalculé à 1,8 A réels |
+| Trop de condensateurs sur le 3,3 V : 35 µF pour 22 admis | **Oui** | C108 et C503 passent de 10 à 4,7 µF : environ 20 µF utiles |
+| Court-circuit en sortie jamais simulé | **Oui** | Nouveau : `simulation/court_circuit.py` |
+| En élévateur, rien ne peut couper un court-circuit | Non | Q301 est en série et commandable. L'alarme de l'ADC suffit, mais elle devient obligatoire |
+| Rebranchement rapide de l'entrée jamais simulé | **Oui** | Sept cas ajoutés à `fusible.py` |
+| Temps mort de 500 ns partout dans la régulation | **Oui** | 800 ns après Q302, et deux cas vers 20 V ajoutés |
+
+### Rendements corrigés
+
+| Conversion | Annoncé en 0.8 | Version 0.9, de borne à borne |
+|---|---|---|
+| 12 vers 5 V, 1 A | 89 % | 88 % |
+| 20 vers 12 V, 1 A | 92 % | 92 % |
+| 12 vers 18 V, 0,75 A | 93 % | 90 % |
+| 5 vers 12 V, 0,5 A | 89 % | 80 % |
+| 5 vers 20 V, 0,35 A | 85 % | 76 % |
+
+La carte n'est pas moins bonne qu'avant : c'est le calcul qui était trop optimiste quand l'entrée tire plus de 1 A.
+
+### Carte
+
+| Changement | Pourquoi |
+|---|---|
+| Commandes BB1_HIB et BB1_LIB posées à la main | La première faisait un détour de 58 mm : 11 mm maintenant |
+| Empreinte de la bobine au format exact de la pièce choisie | L'ancienne venait d'un modèle voisin |
+| Via de C104 entre le condensateur et la broche | Le courant passe par le condensateur avant la puce |
+| Noms des pièces à 0,8 mm quand la place existe | 0,7 mm est la limite de lisibilité chez JLCPCB |
+| 62 bouts de piste sans issue retirés | Restes de l'autorouteur : de petites antennes inutiles |
+
+### Essayé puis écarté
+
+- **Deux routages complets refaits à neuf** : l'un allongeait une commande à 85 mm, l'autre l'ampli audio à 135 mm. Le bon choix était de garder le routage 0.8 et de ne refaire que les liaisons gênantes.
+- **Passer l'horloge du micro sur la couche interne** pour gagner 45 mm : interdit par la règle du 3,3 V calme. Elle fait 145 mm, sans conséquence à 3 MHz.
+
+### Contrôles
+
+| Contrôle | Passe 4 | Passe 5 |
+|---|---|---|
+| ERC, DRC, liaisons ouvertes, écarts avec le schéma | 0, 0, 0, 0 | 0, 0, 0, 0 |
+| Commande la plus longue vers le convertisseur | 58 mm | 31 mm |
+| Mesures avec un plan de masse en face | 96 % | 99 % |
+| Vias, tous à 0,3 mm | 496 | 491 |
+| Transistor le plus chaud, 5 vers 20 V à 0,35 A | 121 °C (entrée sous-estimée) | 136 °C pour 150 °C admis |
+
+### Reste à améliorer
+
+- L'alarme de courant de l'ADC n'est pas encore dans le projet CubeMX, alors qu'elle devient la protection principale.

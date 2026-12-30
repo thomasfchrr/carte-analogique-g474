@@ -64,9 +64,10 @@ Reste à faire dans le code : rapport cyclique (comparateur 1 de chaque timer), 
 | 0,74 à 1,05 | mixte | découpe | découpe, Q303 au plus 55 % du temps |
 | au-dessus de 1,05 | élévateur | Q301 passant | découpe |
 
-- **Fort rapport élévateur** (Q303 passant moins de 10 % du temps, par exemple 5 V vers 20 V) : ne pas allumer Q303. La diode D313 conduit seule, et le rendement passe de 83 à 89 %.
+- **Fort rapport élévateur** (Q303 passant moins de 10 % du temps, par exemple 5 V vers 20 V) : ne pas allumer Q303. La diode D313 conduit seule, et le rendement gagne environ 5 points.
 - Les temps morts prolongent de 20 % la conduite du bras B : les retirer du rapport cyclique calculé.
 - **Deux boucles** à chaque période : courant (8 kHz) et tension (1,5 kHz), avec anticipation de la tension d'entrée.
+- **Entrée :** 1,8 A au plus, 1,5 A en continu. Elle se calcule : courant de bobine × part du temps où Q301 conduit.
 - **Limites :** bobine à 2 A en moyenne (2,5 A en crête avec l'ondulation), alarme de l'ADC à 3 A, sortie à 20 V, consigne qui monte de 0,5 V/ms au plus.
 
 ## Mesurer le courant au bon moment
@@ -97,4 +98,6 @@ Quand aucun créneau ne dure 1,3 µs, le courant se calcule à partir des tensio
 3. Relever le zéro du courant.
 4. Attendre que la tension d'entrée soit stable pendant 100 ms.
 5. Armer COMP3 et le défaut du timer.
-6. Démarrer à consigne nulle, puis monter.
+6. Lire la tension de sortie. Si elle est vide, démarrer à consigne nulle. **Si elle est encore chargée**, partir du rapport cyclique qui correspond à cette tension.
+7. Garder Q303 éteint pendant les premières périodes : D313 conduit à sa place et la sortie ne peut pas se vider à l'envers dans l'entrée.
+8. Monter la consigne de 0,5 V/ms au plus.

@@ -1,6 +1,6 @@
 # Carte de développement analogique et puissance
 
-Version 0.8, 30/12/2026. Prototype, jamais fabriqué ni testé.
+Version 0.9, 30/12/2026. Prototype, jamais fabriqué ni testé.
 
 ## But
 
@@ -80,14 +80,14 @@ Un MOSFET AO3401A coupe l'entrée quand le courant dépasse un seuil lu sur deux
 
 - Résistances de rappel sur toutes les commandes : transistors à l'arrêt au démarrage.
 - **Temps morts imposés au timer :** 500 ns après chaque arrêt, 800 ns après celui de Q302. Règles de passage entre abaisseur, mixte et élévateur : voir [firmware.md](firmware.md).
-- **Le firmware doit** limiter le courant de bobine à 2 A en moyenne (chien de garde de l'ADC) et couper la sortie au-dessus de 20 V. En élévateur, une sortie débranchée monte toute seule si la régulation s'arrête.
+- **Le firmware doit** limiter le courant de bobine à 2 A en moyenne, et l'entrée à 1,8 A (1,5 A en continu). **L'alarme de l'ADC est obligatoire avant toute charge** : sans elle, un court-circuit en sortie dépasse le courant admis par les transistors. Il doit aussi surveiller la bobine (chien de garde de l'ADC) et couper la sortie au-dessus de 20 V. En élévateur, une sortie débranchée monte toute seule si la régulation s'arrête.
 - Transistors donnés pour 30 V : la marge est faible à 20 V. Les écrêteurs SMAJ20A laissent monter jusqu'à 32 V environ sur une forte surtension : ils aident, sans garantir la survie des transistors. Vérifier les pointes de tension à l'oscilloscope sur SWA et SWB en montant l'entrée progressivement.
 
 ### Simulation
 
 ngspice, régime établi, 22 µH, 200 kHz. Script : `simulation/buckboost.py`.
 
-Rendement simulé : 85 à 94 % à partir de 0,75 A. Détails, tolérances et limites : [simulations.md](simulations.md).
+Rendement simulé, d'un bornier à l'autre : 84 à 92 % à partir de 9 V d'entrée et 0,75 A, 76 à 88 % avec 5 V, 70 % à 3,3 V ou de 20 vers 1,8 V à pleine charge. Détails, tolérances et limites : [simulations.md](simulations.md).
 
 ## Bloc Audio
 
