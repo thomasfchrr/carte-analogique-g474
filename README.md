@@ -38,6 +38,7 @@ Le schéma existe aussi en [PDF](docs/schema.pdf).
 |---|---|
 | `kicad` | Projet KiCad 10 : schéma, carte, empreintes, modèles 3D |
 | `firmware/g474` | Projet CubeMX du G474 |
+| `fabrication` | Fichiers à envoyer à JLCPCB |
 | `outils` | Scripts qui génèrent le schéma, la carte et la nomenclature |
 | `simulation` | Simulations, données et courbes |
 | `docs` | Documentation |
@@ -50,4 +51,5 @@ bash outils/carte.sh sans   # placement et cuivre, sans routage
 bash outils/route_krt.sh    # routage, environ 10 minutes
 bash outils/installe.sh     # installe la carte routée et contrôle
 bash outils/images.sh       # refait les images de la documentation
+bash outils/fabrication.sh  # fichiers pour JLCPCB
 ```

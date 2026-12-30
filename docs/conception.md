@@ -48,7 +48,8 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 
 - **LD39050PU33** : 5 V vers 3,3 V. Il dissipe 1,7 V x courant, soit 0,5 W à 300 mA, évacués par six vias sous la puce.
 - **5,1 kΩ sur CC1 et CC2** : obligatoires pour recevoir le 5 V d'un chargeur USB-C.
-- **MOSFET au lieu d'une diode** sur chaque prise : 0,04 V perdus à 0,5 A, au lieu de 0,3 à 0,5 V. Deux SS8550 comparent la prise au 5 V et coupent si le courant devait revenir.
+- **MOSFET au lieu d'une diode** sur chaque prise : 0,05 V perdus à 0,5 A, au lieu de 0,3 à 0,5 V. Deux SS8550 comparent la prise au 5 V et coupent si le courant devait revenir.
+- **Pistes de 0,6 mm et vias doublés** pour le 5 V, des prises au régulateur et au connecteur d'extension.
 - **11 µF sur le 5 V** : la norme USB admet 10 µF environ au branchement.
 - **Pas de fusible réarmable** sur le 5 V : le port du PC limite déjà, et la pièce ajouterait une chute de tension.
 
@@ -56,8 +57,8 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 
 ![Schéma : microcontrôleur](images/schema/04.png)
 
-- **Découplage** selon le guide ST AN5093 : 100 nF par broche d'alimentation, 100 nF et 1 µF sur VDDA et sur VREF+.
-- **Ferrite de 600 Ω** entre le 3,3 V et le 3,3 V analogique, amortie par 10 µF.
+- **Découplage** : 100 nF par broche d'alimentation, puis 100 nF et 1 µF sur VDDA et sur VREF+, selon le guide ST AN5093. Réserve de 4,7 µF selon le schéma de la fiche (figure 16), là où le guide dit « environ 10 µF ». Le même plan 3,3 V porte aussi C503 (10 µF) et C205 (4,7 µF). En ajouter dépasserait les 22 µF que le régulateur admet en sortie.
+- **Ferrite de 600 Ω** entre le 3,3 V et le 3,3 V analogique, amortie par 10 µF. ST demande une ferrite sans donner de valeur : 600 Ω est notre choix.
 - **Référence interne de 2,9 V** : pas de puce de référence à ajouter.
 - **Quartz 16 MHz**, 2 x 10 pF : 5 pF en série plus environ 4 pF de pistes, pour 9 pF demandés.
 - **Flash en Quad-SPI** : 4 lignes de données au lieu d'une.
@@ -82,7 +83,7 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 
 - **4 transistors** : la sortie peut être plus basse ou plus haute que l'entrée, sans inversion de signe.
 - **Transistors du haut de type P** : pas besoin d'une tension plus haute que l'entrée, donc ni driver ni alimentation de grille.
-- **Transistors du bas** commandés directement en 3,3 V par le G474.
+- **Transistors du bas** commandés directement en 3,3 V par le G474, avec 10 Ω. **Écart assumé :** la crête de courant atteint 66 mA pendant 0,1 µs, alors que ST limite une broche à 20 mA sans préciser la durée. La moyenne est de 3 mA. Respecter 20 mA en crête demanderait 125 Ω, qui font conduire les deux transistors ensemble, ou un étage de plus. Voir [la comparaison](simulations.md#résistance-de-grille-des-transistors-du-bas).
 - **Étage de grille** (MMBT3904, SS8050, SS8550) : décale la commande et la limite à 6 V.
 - **100 nF et BAT54WS sur chaque grille du haut** : bloquent franchement le transistor. Sans eux, les deux transistors d'un bras conduisent ensemble (44 % de rendement de 20 vers 5 V).
 - **10 nF sur les grilles du haut, 2,2 nF sur Q302** : empêchent le découpage de rallumer un transistor bloqué.
@@ -151,9 +152,13 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 
 Couches : signaux et puissance, masse, 3,3 V et puissance, signaux. La couche de masse ne porte aucune piste.
 
-Une règle KiCad tient les mesures à 0,5 mm au moins des commandes de transistors, des horloges et de l'ampli audio.
+Trois règles sont écrites dans KiCad, qui les contrôle :
 
-Ordre donné à l'autorouteur : USB, quartz, mesure de courant et grilles, références, mesures de tension, puis le reste. Les liaisons critiques et courtes (grilles, découplage, reset, 3,3 V analogique) sont posées à la main par `outils/cuivre.py`.
+- **0,5 mm** entre les mesures et tout ce qui commute (transistors, horloges, ampli audio).
+- **Ni mesure ni signal rapide sur la couche du 3,3 V.** Elle touche presque celle du dessous, sans plan entre les deux : deux pistes superposées s'y perturberaient. Les lignes lentes y passent encore (507 mm). Les interdire toutes laissait neuf liaisons ouvertes.
+- **0,3 mm de perçage** au moins, pour le prix.
+
+Ordre donné à l'autorouteur : USB, quartz, mesure de courant et grilles, références, mesures de tension, puis le reste. Les liaisons critiques et courtes (grilles, découplage, reset, 3,3 V analogique, quartz, USB, 5 V, entrée de l'ampli de courant) sont posées à la main par `outils/cuivre.py`.
 
 ![Carte vue du dessus](images/vue3d.png)
 
@@ -161,13 +166,13 @@ Ordre donné à l'autorouteur : USB, quartz, mesure de courant et grilles, réf�
 |---|---|
 | Boucles rapides des deux bras | 12 et 11 mm |
 | Boucles complètes A et B | 26 et 17 mm |
-| Plan de masse | 5616 mm², un seul morceau, aucune piste dessus |
-| Pistes sensibles avec un plan en face | 97 % |
-| Commandes des transistors, du G474 aux étages de grille | 11 à 24 mm |
-| Entrées de l'ampli de courant | 24 et 12 mm |
-| Quartz du G474 | 10 et 4 mm |
-| USB du G474 | 36 et 25 mm, écart sans effet à 12 Mbit/s |
-| Vias | 440, tous percés à 0,3 mm |
+| Plan de masse | 5588 mm², un seul morceau, aucune piste dessus |
+| Pistes sensibles avec un plan en face | 96 % |
+| Commandes des transistors, du G474 aux étages de grille | 21 à 31 mm, 58 mm pour BB1_HIB |
+| Entrées de l'ampli de courant | 17 et 12 mm |
+| Quartz du G474 | 6 et 4 mm, sans via |
+| USB du G474 | 23 et 26 mm |
+| Vias | 496, tous percés à 0,3 mm |
 
 ## Risques et points non vérifiés
 

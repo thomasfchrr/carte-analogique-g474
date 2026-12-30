@@ -7,7 +7,7 @@
 	(title_block
 		(title "Carte analogique et puissance")
 		(date "2026-12-30")
-		(rev "0.7")
+		(rev "0.8")
 	)
 	(lib_symbols)
 	(sheet

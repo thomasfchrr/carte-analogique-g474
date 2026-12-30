@@ -2057,9 +2057,9 @@
 {
 "ref": "R311",
 "lid": "Device:R",
-"val": "10k",
+"val": "4.7k",
 "fp": "Resistor_SMD:R_0603_1608Metric",
-"lcsc": "C25804",
+"lcsc": "C23162",
 "nets": {
 "1": "BB1_GLB",
 "2": "GND"

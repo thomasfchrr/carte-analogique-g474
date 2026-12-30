@@ -16,9 +16,9 @@ Le firmware n'est pas écrit. Cette page fixe les réglages dont les simulations
 | OPAMP1 | PA1, PC5, PA2 | Courant de bobine, gain fixé par les résistances de la carte |
 | ADC1 | IN1, IN3, IN6 | AIN1, courant, tension d'entrée |
 | ADC2 | IN4, IN7 | AIN2, tension de sortie |
-| ADC1 et ADC2 | Horloge synchrone à 42,5 MHz (170 / 4) | 60 MHz au plus dans la fiche. **Par défaut, CubeMX met 85 MHz** |
+| ADC1 et ADC2 | Horloge asynchrone à 42,5 MHz (PLL « P », 340 / 8), non divisée | 52 MHz au plus dans la fiche avec plusieurs ADC. **Par défaut, CubeMX met 85 MHz** |
 | COMP3 et DAC3 | PC1 contre DAC3, hystérésis 20 mV | Surtension : coupe le timer sans passer par le programme. 22 V = 3983 sur le DAC3 |
-| SAI1 A | Maître, réception, 32 bits, 48 kHz | INMP441 |
+| SAI1 A | Maître, réception, 32 bits, 48 kHz demandés, 48,3 kHz réels (170 MHz / 64 / 55) | INMP441 |
 | QUADSPI1 | 56,7 MHz, 8 Mo | W25Q64JV, 133 MHz au plus |
 | TIM4 | Codeur, filtre maximal | Encodeur en quadrature |
 | FDCAN1 | 500 kbit/s, échantillon à 80 % | Extension |
@@ -29,18 +29,18 @@ Pourquoi **PC5** et pas PA3 pour l'ampli : PA3 est aussi l'entrée série du pro
 
 `outils/cubemx.py` vérifie aussi chaque valeur dans la base de CubeMX : le logiciel refuse un nom de réglage inconnu, mais garde sans rien dire une valeur fausse.
 
-Reste à faire dans le code : rapport cyclique (comparateur 1 de chaque timer), périodes et temps morts du timer F, séquences des ADC, gel du timer au débogage, chien de garde.
+Reste à faire dans le code : rapport cyclique (comparateur 1 de chaque timer), périodes et temps morts du timer F, séquences des ADC, gel du timer au débogage, chien de garde, seuil du DAC3, polarité du défaut 5 et alarme de courant.
 
 ## Erreurs connues du G474 (document ST ES0430, révision 10)
 
 | Erreur de la puce | Effet possible ici | Parade |
 |---|---|---|
 | **2.8.1** : PB10, PB11, PB13, PB14 et PD14 qui commutent perturbent la référence interne | Toutes les mesures bougent au rythme du découpage | **Brochage changé en version 0.7** : ces cinq broches ne servent plus à rien et restent à 0 |
-| 2.7.11 : un ADC peut fausser la mesure d'un autre | Courant et tensions lus en même temps par ADC1 et ADC2 | Horloge synchrone à 42,5 MHz, réglée dans le projet CubeMX : ce cas est annoncé sans effet |
+| 2.7.11 : un ADC peut fausser la mesure d'un autre | Courant et tensions lus en même temps par ADC1 et ADC2 | Horloge asynchrone non divisée, réglée dans le projet CubeMX : ce cas est annoncé sans effet. L'horloge synchrone divisée par 4 demanderait en plus un déclencheur calé sur 4 cycles, or 200 kHz en font 850 |
 | 2.7.9 : première mesure fausse après plus de 1 ms sans conversion | Lecture lente des entrées AIN | Convertir deux fois, jeter la première |
 | 2.9.1 : comparateurs décalés de -20 à +3 mV | Le seuil de surtension se déclenche jusqu'à 0,16 V à côté | Seuil à 22 V pour 20 V utiles : la marge suffit |
 | 2.10.1 : ampli perturbé par la broche PA3 | Mesure du courant | PA3 est libre, et l'ampli est en gain externe : non concerné |
-| 2.6.3 : le Quad-SPI peut se bloquer | Flash muette | Suivre la séquence de démarrage donnée par ST avant la première commande |
+| 2.6.3 : le Quad-SPI peut se bloquer | Flash muette | Suivre la séquence donnée par ST après chaque reset, et à chaque sortie du mode « mémoire mappée » |
 | 2.7.4 : l'alarme de l'ADC s'efface sur les autres voies | Limite de courant par l'ADC (voir plus bas) | Le défaut du timer reste mémorisé : un seul passage suffit |
 
 ## Protections à activer
@@ -48,7 +48,7 @@ Reste à faire dans le code : rapport cyclique (comparateur 1 de chaque timer), 
 | Protection | Chemin | Vérifié dans |
 |---|---|---|
 | Surtension en sortie | PC1, COMP3, défaut 5 du HRTIM : les quatre transistors s'ouvrent sans programme | RM0440, table 228 |
-| Surintensité | alarme de l'ADC1 sur IN3, événement externe 1, défaut 1. Agit au plus tard à la mesure suivante | RM0440, table 228, et CubeMX |
+| Surintensité | alarme de l'ADC1 sur IN3, événement externe 1, défaut 1. Agit au plus tard à la mesure suivante | Chemin lu dans RM0440, table 228. **À écrire :** absent du projet CubeMX |
 | Programme bloqué | chien de garde indépendant (IWDG), 10 ms : il remet la puce à zéro, donc toutes les commandes au repos | à écrire |
 | Arrêt au débogueur | bit `DBG_HRTIM_STOP` : un point d'arrêt ouvre les transistors, comme un défaut | RM0440, 28.3.14 |
 | Chute du 3,3 V | seuil de remise à zéro (BOR) réglé à 2,8 V dans les options de la puce | à écrire |
@@ -67,7 +67,7 @@ Reste à faire dans le code : rapport cyclique (comparateur 1 de chaque timer), 
 - **Fort rapport élévateur** (Q303 passant moins de 10 % du temps, par exemple 5 V vers 20 V) : ne pas allumer Q303. La diode D313 conduit seule, et le rendement passe de 83 à 89 %.
 - Les temps morts prolongent de 20 % la conduite du bras B : les retirer du rapport cyclique calculé.
 - **Deux boucles** à chaque période : courant (8 kHz) et tension (1,5 kHz), avec anticipation de la tension d'entrée.
-- **Limites :** bobine à 2 A, sortie à 20 V, consigne qui monte de 0,5 V/ms au plus.
+- **Limites :** bobine à 2 A en moyenne (2,5 A en crête avec l'ondulation), alarme de l'ADC à 3 A, sortie à 20 V, consigne qui monte de 0,5 V/ms au plus.
 
 ## Mesurer le courant au bon moment
 
@@ -83,7 +83,7 @@ Quand aucun créneau ne dure 1,3 µs, le courant se calcule à partir des tensio
 
 ## Étalonner les mesures
 
-Sans étalonnage, une tension est juste à 1,7 % près. Avec un multimètre et deux points, on descend à 0,6 % :
+À partir de 5 V, une tension est juste à 1,7 % près sans étalonnage. Avec un multimètre et deux points, on descend à 0,6 % :
 
 1. Convertisseur arrêté, appliquer 4 V puis 18 V sur l'entrée (en dessous, le fusible reste fermé). Noter les deux lectures de l'ADC.
 2. Faire de même pour la sortie, en l'alimentant de l'extérieur, convertisseur toujours arrêté.

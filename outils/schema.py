@@ -121,7 +121,7 @@ def blocs():
     piece("U?", "MCU_ST_STM32G4:STM32G474VETx", "STM32G474VET6", "Package_QFP:LQFP-100_14x14mm_P0.5mm", "", m)
     groupe("Decouplage"); C("100n", "+3V3", n=6); C("4.7u", "+3V3")   # DS12288, figure 16
     groupe("3,3 V analogique ; VREF 2,9 V vient du G474"); piece("FB?", "Device:FerriteBead", "600R", "Inductor_SMD:L_0603_1608Metric", "C1002", {1: "+3V3", 2: "+3V3A"}); C("10u", "+3V3A")
-    C("100n", "+3V3A"); C("1u", "+3V3A"); C("100n", "VREF"); C("1u", "VREF")   # valeurs du guide ST AN5093 ; VREFBUF : 1,5 uF au plus (DS12288, table 78)
+    C("100n", "+3V3A"); C("1u", "+3V3A"); C("100n", "VREF"); C("1u", "VREF")   # condensateurs du guide ST AN5093 ; VREFBUF : 1,5 uF au plus (DS12288, table 78)
     groupe("Flash QSPI 8 Mo"); piece("U?", "Memory_Flash:W25Q32JVSS", "W25Q64JVSSIQ", "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm", "", {1: "QSPI_CS", 2: "QSPI_IO1", 3: "QSPI_IO2", 4: "GND", 5: "QSPI_IO0", 6: "QSPI_CLK", 7: "QSPI_IO3", 8: "+3V3"}); C("100n", "+3V3"); R("10k", "QSPI_CS", "+3V3")   # stock utilisateur
     groupe("Horloge"); piece("Y?", "Device:Crystal_GND24", "16MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "C13738", {1: "G4_OSC_IN", 3: "G4_OSC_OUT", 2: "GND", 4: "GND"}); C("10p", "G4_OSC_IN"); C("10p", "G4_OSC_OUT")   # CL 9 pF
     groupe("Reset, boot, bouton, LED"); C("100n", "NRST"); BTN("SW101", "RST", "NRST", "GND"); R("10k", "BOOT0", "GND"); BTN("SW102", "BOOT", "BOOT0", "+3V3"); R("10k", "BTN_USER", "+3V3"); BTN("SW103", "USER", "BTN_USER", "GND"); C("100n", "BTN_USER")   # rebonds : 10 k x 100 nF = 1 ms
@@ -170,7 +170,7 @@ def blocs():
         for k, (x, haut) in enumerate((("A", b+"VIN"), ("B", b+"VOUT"))):
             sw, gh, gl, hi, li, m = b+"SW"+x, b+"GH"+x, b+"GL"+x, b+"HI"+x, b+"LI"+x, r+11+3*k
             groupe(f"Bras {x} : le G474 commande les transistors, grille du haut alimentee par {'l entree' if x == 'A' else 'la sortie'} (6 V max)")
-            fet("AO3401A", gh, haut, sw); fet("AO3400A", gl, b+"SH", sw); R("10", li, gl); R("10k", gl, "GND")
+            fet("AO3401A", gh, haut, sw); fet("AO3400A", gl, b+"SH", sw); R("10", li, gl); R("10k" if x == "A" else "4.7k", gl, "GND")   # 4,7 k : en mode BOOT, le G474 tire PC9 vers le haut (AN2606, I2C3)
             bjt(f"Q{m}", "MMBT3904", (b+"B"+x, b+"E"+x, b+"X"+x)); R("2.2k", hi, b+"B"+x); R("1.5k", b+"B"+x, "GND"); R("47", b+"E"+x, "GND"); R("470", haut, b+"X"+x)
             bjt(f"Q{m+1}", "SS8050", (b+"X"+x, b+"O"+x, haut)); bjt(f"Q{m+2}", "SS8550", (b+"X"+x, b+"O"+x, "GND")); R("10k", b+"X"+x, gh)
             C("100n", b+"O"+x, gh); piece("D?", "Device:D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323", "C7502694", {1: haut, 2: gh})   # ramène la grille à la source : sans eux, le haut reste à moitié passant (simulation/buckboost.py)
@@ -199,7 +199,7 @@ def blocs():
 
     debut("signaux", "Generateur 2 voies et entrees de mesure protegees", 600)
     groupe("Generateur 2 voies"); piece("U?", "Amplifier_Operational:TLV9062xD", "MCP6002", "carte:C398355", "C7377", {3: "DAC1", 2: "GEN1_B", 1: "GEN1_B", 5: "DAC2", 6: "GEN2_B", 7: "GEN2_B", 8: "+3V3A", 4: "GND"}); C("100n", "+3V3A")
-    for n in "12": R("1k", f"GEN{n}_B", f"GEN{n}_R"); R("1k", f"GEN{n}_R", f"GEN{n}")   # 20 V branchés par erreur : 8 mA, le MCP6002 en supporte 30
+    for n in "12": R("1k", f"GEN{n}_B", f"GEN{n}_R"); R("1k", f"GEN{n}_R", f"GEN{n}")   # 20 V branchés par erreur : 10 mA au plus, le MCP6002 en supporte 30
     groupe("Entrees de mesure (0 a 2,9 V)")
     for n in "12":
         R("10k", f"AIN{n}_EXT", f"AIN{n}"); C("220p", f"AIN{n}")
@@ -325,7 +325,7 @@ class Feuille:
             k = sum((2 if p not in f else 1) for f in s.fils if sur(p, f))+len({b[4] for b in s.br if (b[0], b[1]) == p})
             if k >= 3: s.corps.append(f'(junction (at {g_(p[0])} {g_(p[1])}) (diameter 0) (color 0 0 0 0) (uuid "{s.uid("j")}"))')
         s._texte(feuilles.TITRES[s.nom], 12, 12.6, 2.5, True)
-        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-30") (rev "0.7")) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
+        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-30") (rev "0.8")) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
         open(f"{K}/{s.nom}.kicad_sch", "w", encoding="utf-8", newline="\n").write(ecrit(lire(t))+"\n")
 
 # module rond de 14 mm vu de dessus, inscriptions (et trou du micro) vers le haut : 2 barrettes femelles 1x3
@@ -362,7 +362,7 @@ if __name__ == "__main__":
         def finit(s): [where[b[3]].add(s.nom) for b in s.br if b[3] and b[4][0] != "#"]
     GLOBAUX = collections.defaultdict(int); [(lambda q: (getattr(feuilles, n)(q), q.finit()))(Sonde(n)) for n in feuilles.TITRES]
     GLOBAUX = {n for n, l in where.items() if len(l) > 1} | {"+3V3A"}
-    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-30") (rev "0.7")) (lib_symbols)'
+    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-30") (rev "0.8")) (lib_symbols)'
     poses = set()
     for i, n in enumerate(feuilles.TITRES):
         q = Feuille(n); getattr(feuilles, n)(q); q.finit(); poses |= q.poses; x, y = 20.32+(i % 3)*88.9, 45.72+(i//3)*40.64

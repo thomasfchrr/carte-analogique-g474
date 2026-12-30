@@ -21,10 +21,25 @@ Le nom de chaque broche des connecteurs est écrit au dos :
 1. **À l'œil :** sens des puces, des diodes, des électrochimiques. Rien sous les processeurs.
 2. **Sans rien brancher, à l'ohmmètre :** 3V3 contre GND, 5V contre GND, entrée contre GND, sortie contre GND. Aucun ne doit être en court-circuit.
 3. **USB de la sonde seul**, limité à 0,5 A si possible. Mesurer 4,8 à 5,1 V sur le point « +5V » puis 3,3 V sur « +3V3 ». La LED 3V3 s'allume.
-4. **Programmer la sonde** par J202, puis le G474 par la sonde.
-5. **Convertisseur, sortie vide :** alimentation de laboratoire à 5 V, limitée à **0,2 A**. Attendre l'ouverture du fusible (jusqu'à 1,4 s à 3,3 V). Regarder les points « SWA » et « SWB » à l'oscilloscope.
-6. **Monter par étapes :** 5, 12 puis 20 V, courant limité à 1 A, en vérifiant à chaque fois que les pointes sur SWA et SWB restent sous 25 V.
-7. **Charger :** 0,1 A, puis 0,5 A, puis 1 A. Toucher les transistors, ou mieux, regarder à la caméra thermique.
+4. **Programmer la sonde, puis le G474** : voir [ci-dessous](#programmer-les-deux-processeurs).
+5. **Charger un programme d'essai.** Avec un G474 vierge, les quatre transistors restent ouverts et rien ne commute. Le plus simple : pas de régulation, bras A à 40 % et Q303 toujours passant, soit environ 2 V en sortie pour 5 V en entrée. Respecter les [temps morts](firmware.md#règles-du-convertisseur).
+6. **Convertisseur, sortie vide :** alimentation de laboratoire à 5 V, limitée à **0,2 A**. Attendre l'ouverture du fusible (jusqu'à 1,4 s à 3,3 V). Regarder les points « SWA » et « SWB » à l'oscilloscope.
+7. **Monter par étapes :** 5, 12 puis 20 V, courant limité à 1 A, en vérifiant à chaque fois que les pointes sur SWA et SWB restent sous 25 V.
+8. **Charger :** 0,1 A, puis 0,5 A, puis 1 A. Toucher les transistors, ou mieux, regarder à la caméra thermique.
+
+## Programmer les deux processeurs
+
+**La sonde (F103), une seule fois.** Il faut un autre programmateur : la partie ST-LINK d'une carte Nucleo-64 convient, ses deux cavaliers « CN2 » retirés.
+
+1. Retirer l'écran, qui passe au ras de J202. Alimenter la carte par la prise de la sonde.
+2. Relier J202 broche à broche : 3V3, SWCLK, GND, SWDIO. C'est l'ordre du connecteur SWD d'une Nucleo.
+3. Prendre la [version 0257 de DAPLink](https://github.com/ARMmbed/DAPLink/releases/tag/v0257) et y chercher `stm32f103xb_bl` (démarrage, adresse 0x08000000) et `stm32f103xb_if` (sonde, adresse 0x0800C000).
+4. Les écrire avec STM32CubeProgrammer, en SWD. Si la puce récupérée est verrouillée, le logiciel propose d'enlever la protection : cela l'efface.
+5. Rebrancher : un disque « DAPLINK » apparaît. S'il s'appelle « MAINTENANCE », il manque le second fichier : le copier sur ce disque.
+
+**Le G474, par la sonde :** `openocd -f interface/cmsis-dap.cfg -f target/stm32g4x.cfg`. Copier un fichier sur le disque ne marche pas : DAPLink ne connaît pas le G474.
+
+**Le G474, sans la sonde :** brancher la prise « USB G474 », tenir BOOT, appuyer sur RST, relâcher BOOT. STM32CubeProgrammer le voit alors en USB.
 
 ## Problèmes prévus et réponses
 
@@ -44,7 +59,10 @@ Le nom de chaque broche des connecteurs est écrit au dos :
 | Sortie débranchée en mode élévateur | La tension grimpe | Écrêteur à 22 V, comparateur interne COMP3 qui coupe le timer à 22 V sans le programme | Activer COMP3 avant le découpage |
 | Sortie encore chargée après l'arrêt | Surprise en branchant une charge | 10 kΩ : il faut environ 5 s pour passer sous 2 V | Attendre, ou regarder l'écran |
 | 20 V sur une entrée de mesure | Broche du G474 détruite | 10 kΩ et deux diodes : 1,7 mA | Rien |
-| 20 V sur une sortie GEN | Ampli détruit | Deux fois 1 kΩ : 8 mA, le MCP6002 en admet 30 | Rien, mais ne pas insister |
+| 20 V sur une sortie GEN | Ampli détruit | Deux fois 1 kΩ : 10 mA au plus, le MCP6002 en admet 30 | Débrancher vite : chaque résistance est à sa limite de 0,1 W |
+| Signal sur AIN, carte éteinte | Le signal alimente la carte par les diodes de protection | 10 kΩ en série : 0,5 mA pour 5 V | Allumer la carte avant le signal |
+| Pince de masse de l'oscilloscope sur SWA, SWB ou SH | Court-circuit : la masse de l'oscilloscope et celle du PC sont reliées par la terre | Points GND à côté de chaque nœud | **La pince uniquement sur GND** |
+| Batterie, moteur ou autre alimentation sur la sortie | Le convertisseur peut renvoyer l'énergie vers l'entrée et faire monter sa tension | Écrêteur à l'entrée, mais il ne tient pas en continu | Charge passive seulement (résistance, LED, carte) |
 | 5 V sur la barrette d'extension | Broche du G474 détruite | La plupart tolèrent 5 V, sauf en mode analogique | **3,3 V au plus sur PW1, PWM2, PB4 et PB6** |
 | Écran inversé (GND et VCC) | Écran détruit | Noms écrits au dos | **Lire l'ordre gravé sur ton module : certains sont inversés** |
 | Gros bouton sur l'encodeur | Il touche l'écran | 7 mm entre l'axe et le bord de l'écran, écran posé à 8,5 mm de haut | Bouton de 13 mm de diamètre au plus, ou monté plus haut que l'écran |
@@ -52,7 +70,7 @@ Le nom de chaque broche des connecteurs est écrit au dos :
 | Haut-parleur de 4 Ω | Courant double, 3,3 V perturbé | Étiquette « 8 ohms » | Utiliser 8 Ω |
 | Souffle ou sifflement au repos | Le classe D découpe en silence | Filtre ferrite, 10 nF et 10 Ω | Arrêter les PWM quand rien n'est joué |
 | Quartz qui ne démarre pas | Pas d'USB ni de 170 MHz | Condensateurs calculés, pistes courtes sans via | Basculer sur l'oscillateur interne si l'attente échoue |
-| Mode BOOT avec les borniers branchés | Le programme de démarrage de ST met des broches à 3,3 V | Brochage choisi pour cela : Q301 et Q303 restent bloqués, donc l'entrée et la sortie sont isolées. Seul Q302 se ferme, vers la masse, sans effet | Rien |
+| Mode BOOT avec les borniers branchés | Le programme de démarrage de ST met des broches à 3,3 V | Brochage choisi pour cela : Q301 et Q303 restent bloqués, donc l'entrée et la sortie sont isolées. Q302 se ferme vers la masse, sans effet. R311 (4,7 kΩ) garde Q304 ouvert malgré le rappel interne de la puce | Rien |
 | Programme qui bloque la liaison SWD | Sonde muette | Bouton BOOT et reset relié à la sonde | Maintenir BOOT, appuyer sur RST |
 | Prise USB d'un chargeur sans données | Carte alimentée mais invisible du PC | Résistances CC : le 5 V arrive | Rien |
 

@@ -17,7 +17,7 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 | [Audio](#audio) | 0,11 W, 1 % de distorsion | `ampli_classe_d.py`, `filtre_hp.py` |
 | [Rebonds](#rebonds-des-boutons) | un seul front par appui | `anti_rebond.py` |
 | [Précision](#précision-des-mesures) | ± 1,7 % sur les tensions, ± 45 mA sur le courant | `precision.py` |
-| [Température](#température) | 120 °C au pire pour 150 °C admis | `outils/thermique.py` |
+| [Température](#température) | 121 °C au pire pour 150 °C admis | `outils/thermique.py` |
 
 ## Rendement
 
@@ -84,6 +84,21 @@ Rendement, puis pertes du transistor le plus chargé, avec les trois tirages ext
 - **Cas à surveiller :** 20 vers 18 V à 0,8 A avec des transistors au seuil le plus bas. Q301 perd 0,67 W. Un tel tirage est rare ; le vérifier au premier essai.
 - **Broche du G474 au plus faible en plus** (65 Ω, limite de la fiche) : 20 vers 5 V descend à 81 % au lieu de 84 %.
 - **Inductance des boucles rapides** de 1,5 à 6 nH : rendement inchangé, 21,7 V au plus sur les transistors.
+
+## Résistance de grille des transistors du bas
+
+Q302 et Q304 sont commandés en direct par une broche du G474. La fiche ST limite une broche à 20 mA, sans donner de valeur pour une impulsion. Une résistance plus forte réduit la crête, mais ralentit le transistor :
+
+| Résistance ajoutée | Crête calculée | 20 vers 5 V, 1 A | 12 vers 12 V, 0,8 A | 18 vers 20 V, 0,7 A | 5 vers 20 V, 0,2 A |
+|---|---|---|---|---|---|
+| **10 Ω (choisie)** | 66 mA | 87 %, 0,19 W | 88 %, 0,24 W | 93 %, 0,27 W | 83 %, 0,31 W |
+| 35 Ω | 44 mA | 87 %, 0,19 W | 87 %, 0,32 W | 92 %, 0,38 W | 81 %, 0,45 W |
+| 60 Ω | 33 mA | 86 %, 0,19 W | 86 %, 0,43 W | 92 %, 0,47 W | 79 %, 0,59 W |
+| 125 Ω | 20 mA | **61 %, 2,1 W** | 84 %, 0,72 W | 90 %, 0,75 W | 71 %, 1,1 W |
+
+Transistors typiques, broche comptée pour 40 Ω. Pourcentage : rendement. Watts : transistor le plus chaud.
+
+**Conclusion : 10 Ω.** Avec 125 Ω, les deux transistors du bras A conduisent ensemble de 20 vers 5 V. La crête dure environ 0,1 µs et la moyenne reste vers 3 mA.
 
 ## Régulation
 
@@ -185,13 +200,13 @@ Tirage au sort de 20 000 cartes dans les tolérances des fiches, avec 30 °C d'�
 
 | Cas, air immobile à 25 °C | Cuivre le plus chaud | Transistor le plus chaud | Moyenne de la carte |
 |---|---|---|---|
-| 12 vers 5 V, 1 A | 71 °C (régulateur 3,3 V) | Q302, 54 °C | 35 °C |
-| 20 vers 5 V, 1 A | 72 °C (régulateur 3,3 V) | Q301, 64 °C | 35 °C |
-| 12 vers 18 V, 1 A | 88 °C (shunts du fusible) | Q304, 110 °C | 45 °C |
-| 5 vers 20 V, 0,35 A | 90 °C (shunts du fusible) | Q304, 120 °C | 45 °C |
+| 12 vers 5 V, 1 A | 63 °C (régulateur 3,3 V) | Q302, 55 °C | 35 °C |
+| 20 vers 5 V, 1 A | 64 °C (régulateur 3,3 V) | Q301, 65 °C | 35 °C |
+| 12 vers 18 V, 1 A | 88 °C (shunts du fusible) | Q304, 111 °C | 45 °C |
+| 5 vers 20 V, 0,35 A | 90 °C (shunts du fusible) | Q304, 121 °C | 45 °C |
 
 - Température d'une puce : celle de sa pastille, plus ses pertes fois 80 °C/W, la valeur maximale de la fiche.
-- **Dans un boîtier à 40 °C**, ajouter 15 °C : le cas de 5 vers 20 V approche alors 135 °C. Prévoir une ouverture ou réduire le courant.
+- **Dans un boîtier à 40 °C**, ajouter 15 °C : le cas de 5 vers 20 V approche alors 136 °C. Prévoir une ouverture ou réduire le courant.
 - **Limite du calcul :** la chaleur des deux processeurs (0,5 W) est étalée sur toute la carte, et celle du régulateur est concentrée sur sa patte de sortie, donc surestimée.
 - **Chute dans la masse :** 0,8 mV au plus entre deux points de la carte. Via la plus chargée : 0,45 A.
 

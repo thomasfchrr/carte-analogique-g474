@@ -7,7 +7,7 @@
 	(title_block
 		(title "Buck-boost 2/2 : puissance")
 		(date "2026-12-30")
-		(rev "0.7")
+		(rev "0.8")
 	)
 	(lib_symbols
 		(symbol "Transistor_FET:AO3401A"
@@ -4896,7 +4896,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 187.96 86.36 0)
 			(effects
 				(font
@@ -4923,7 +4923,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C23162"
 			(at 185.42 85.09 0)
 			(hide yes)
 			(effects

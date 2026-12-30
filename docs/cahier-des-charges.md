@@ -1,6 +1,6 @@
 # Carte de développement analogique et puissance
 
-Version 0.7, 30/12/2026. Prototype, jamais fabriqué ni testé.
+Version 0.8, 30/12/2026. Prototype, jamais fabriqué ni testé.
 
 ## But
 
@@ -32,7 +32,7 @@ Carte : 100 x 64 mm, coins arrondis de 4 mm, cuivre à au moins 0,8 mm du bord, 
 
 - Les deux USB-C alimentent le 5 V chacun à travers un AO3401A, commandé par deux SS8550 : on peut brancher les deux. Perte simulée de 0,05 V, sans retour de courant vers l'autre prise (`simulation/deux_usb.py`).
 - 3,3 V : LD39050PU33 de ST, récupéré sur des cartes Nucleo et soudé à la main (référence neuve : LCSC C132827). 500 mA, chute de 0,4 V au maximum. Entrée limitée à 5,5 V : ne jamais alimenter le +5 V au-dessus. Marquage « 3905 33 » à confirmer en mesurant une puce avant de la souder.
-- 3,3 V analogique filtré selon le guide ST AN5093 : ferrite 600 Ω, puis 100 nF et 1 µF collés à VDDA, et autant à VREF+ (1,5 µF au maximum pour le VREFBUF). 3,3 V analogique et référence de 2,9 V pour les mesures, produite par le G474 lui-même (VREFBUF). Le firmware doit l'activer avant toute mesure et avant de démarrer le convertisseur.
+- 3,3 V analogique filtré selon le guide ST AN5093 (la valeur de la ferrite est notre choix) : ferrite 600 Ω, puis 100 nF et 1 µF collés à VDDA, et autant à VREF+ (1,5 µF au maximum pour le VREFBUF). 3,3 V analogique et référence de 2,9 V pour les mesures, produite par le G474 lui-même (VREFBUF). Le firmware doit l'activer avant toute mesure et avant de démarrer le convertisseur.
 
 ## Bloc Microcontrôleur
 
@@ -73,14 +73,14 @@ Un MOSFET AO3401A coupe l'entrée quand le courant dépasse un seuil lu sur deux
 - Seuil simulé : 2,1 à 2,9 A selon la température (25 à 60 °C) et la tension. Coupure en quelques dizaines de microsecondes sur un court-circuit.
 - Démarrage progressif : 0,45 A au plus pour charger les condensateurs. Ne charger la sortie qu'une fois l'entrée établie.
 - Perte : 0,25 V à 1 A.
-- **Limites :** sous 4 V, il peut limiter vers 3 A au lieu de couper. Branché sur un court-circuit déjà présent, il reste fermé : une précharge (R356) doit d'abord faire monter VIN à 2 V. Un court-circuit pendant les 0,1 s d'ouverture reste risqué. Il ne protège plus si Q307 meurt en court-circuit. **Garder une alimentation de laboratoire limitée à 1 A pour les premiers essais.**
+- **Limites :** sous 4 V, il peut limiter vers 3 A au lieu de couper. Branché sur un court-circuit déjà présent, il reste fermé : une précharge (R356) doit d'abord faire monter VIN à 2 V. Un court-circuit pendant l'ouverture (0,1 s à 20 V, 1,4 s à 3,3 V) reste risqué. Il ne protège plus si Q307 meurt en court-circuit. **Garder une alimentation de laboratoire limitée à 1 A pour les premiers essais.**
 - Simulé avec des modèles calés sur les fiches et un échauffement estimé (`simulation/fusible.py`) ; à valider sur la carte.
 
 ### Sécurité
 
 - Résistances de rappel sur toutes les commandes : transistors à l'arrêt au démarrage.
 - **Temps morts imposés au timer :** 500 ns après chaque arrêt, 800 ns après celui de Q302. Règles de passage entre abaisseur, mixte et élévateur : voir [firmware.md](firmware.md).
-- **Le firmware doit** limiter le courant de bobine à 2 A (chien de garde de l'ADC) et couper la sortie au-dessus de 20 V. En élévateur, une sortie débranchée monte toute seule si la régulation s'arrête.
+- **Le firmware doit** limiter le courant de bobine à 2 A en moyenne (chien de garde de l'ADC) et couper la sortie au-dessus de 20 V. En élévateur, une sortie débranchée monte toute seule si la régulation s'arrête.
 - Transistors donnés pour 30 V : la marge est faible à 20 V. Les écrêteurs SMAJ20A laissent monter jusqu'à 32 V environ sur une forte surtension : ils aident, sans garantir la survie des transistors. Vérifier les pointes de tension à l'oscilloscope sur SWA et SWB en montant l'entrée progressivement.
 
 ### Simulation

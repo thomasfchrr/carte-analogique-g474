@@ -278,12 +278,12 @@
     },
     "qfn_lattice_parts": {
       "U101": {
-        "lanes": 59,
+        "lanes": 55,
         "open": [
           "MIC_SCK",
           "MIC_SD"
         ],
-        "out": 51,
+        "out": 46,
         "sizes": {
           "clearance": 0.15,
           "track_width": 0.127,
@@ -291,16 +291,17 @@
           "via_drill": 0.3
         },
         "stubbed": [
-          "BB1_LIB",
+          "BB1_HIB",
           "BB1_VIN_S",
           "BB1_VOUT_S",
+          "EXT_CAN_TX",
+          "EXT_MOSI",
           "HP_H",
-          "UART_G4_RX",
-          "USB_G4_D-"
+          "UART_G4_RX"
         ]
       }
     },
-    "records_rev": 12,
+    "records_rev": 13,
     "route_laps": [
       {
         "attackers": {},
@@ -317,7 +318,8 @@
           "BB1_LIB",
           "HP_H",
           "HP_L",
-          "MIC_SCK"
+          "MIC_SCK",
+          "SWDIO"
         ],
         "lost": [],
         "verdict": "accept"
@@ -374,10 +376,7 @@
           "/debogueur/SWDIO_OUT",
           "/microcontroleur/BOOT0",
           "/microcontroleur/BTN_USER",
-          "/microcontroleur/G4_OSC_IN",
-          "/microcontroleur/G4_OSC_OUT",
           "/microcontroleur/LED1",
-          "/microcontroleur/LED2",
           "/microcontroleur/LED_LED1_A",
           "/microcontroleur/LED_LED2_A",
           "/microcontroleur/QSPI_CS",
@@ -404,10 +403,7 @@
           "/usb/VBUS_USR_G",
           "/usb/VBUS_USR_R",
           "BB1_VIN",
-          "DAC1",
-          "DAC2",
           "ENC_A",
-          "ENC_B",
           "ENC_SW",
           "EXT_CAN_RX",
           "EXT_CAN_TX",
@@ -420,27 +416,22 @@
           "EXT_PD3",
           "EXT_PD4",
           "EXT_PD7",
-          "EXT_PWM1",
-          "EXT_PWM2",
           "EXT_RX",
           "EXT_SCK",
           "EXT_TX",
           "GND",
           "I2C_SCL",
           "I2C_SDA",
+          "MIC_SD",
           "MIC_WS",
           "NRST",
           "SWCLK",
-          "SWDIO",
           "SWO",
           "SYNC1",
           "SYNC2",
-          "UART_G4_RX",
           "UART_G4_TX",
           "USB_F1_D+",
           "USB_F1_D-",
-          "USB_G4_D+",
-          "USB_G4_D-",
           "VBUS_USR_S"
         ],
         "lost": [],
@@ -449,7 +440,7 @@
       {
         "attackers": {},
         "gained": [
-          "MIC_SCK"
+          "BB1_VIN_S"
         ],
         "lost": [],
         "verdict": "accept"
@@ -457,10 +448,18 @@
       {
         "attackers": {},
         "gained": [
-          "/microcontroleur/BTN_USER",
-          "MIC_SD",
-          "MIC_WS",
-          "UART_G4_RX"
+          "/debogueur/F1_LED1",
+          "/debogueur/F1_SWCLK",
+          "/microcontroleur/BOOT0",
+          "EXT_PB6",
+          "EXT_PD4",
+          "EXT_RX",
+          "EXT_SCK",
+          "SWDIO",
+          "SWO",
+          "SYNC2",
+          "UART_G4_RX",
+          "UART_G4_TX"
         ],
         "lost": [],
         "verdict": "accept"

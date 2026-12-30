@@ -130,3 +130,53 @@ Une piste de mesure (AIN1) longeait une commande de grille à 0,22 mm et l'horlo
 - Quartz du G474 : une des deux pistes passe par deux vias. En passe 2, elle restait sur le dessus.
 - USB du G474 : les deux fils ne se suivent plus et l'un traverse la couche du 3,3 V. Sans effet à 12 Mbit/s, mais améliorable.
 - Piste VBUS_USR rétrécie à 0,15 mm sur 2,5 mm.
+
+## Passe 4, version 0.8 (30/12/2026, 3 h)
+
+Deux relectures indépendantes : la carte 0.7, puis la documentation comparée au schéma et aux documents ST. Aucun défaut bloquant.
+
+### Carte
+
+| Changement | Pourquoi |
+|---|---|
+| 5 V posé à la main en 0,6 mm, vias doublés | L'autorouteur l'avait rétréci à 0,15 mm par endroits |
+| Mesures et signaux rapides interdits sur la couche du 3,3 V | L'entrée de l'ampli de courant croisait l'horloge du micro et une PWM, sans plan entre les deux |
+| Quartz et USB du G474 posés à la main | Deux vias sur le quartz, et une paire USB qui ne se suivait plus |
+| Un via de masse au pied de U102, U201 et U601 | Masse à 3 à 8 mm |
+| R311 : 10 kΩ vers 4,7 kΩ | En mode BOOT, le G474 tirait la grille de Q304 jusqu'à 0,9 V, au-dessus du seuil le plus bas |
+
+### Réglages
+
+- **Horloge des ADC : asynchrone à 42,5 MHz.** La version 0.7 utilisait l'horloge synchrone divisée par 4. Le même document ST y ajoute une condition que 200 kHz ne respecte pas : le déclencheur doit tomber sur un multiple de 4 cycles.
+
+### Étudié et gardé
+
+- **10 Ω sur les grilles du bas.** La crête de 66 mA dépasse les 20 mA de la fiche, donnés sans durée. Quatre résistances comparées : descendre à 20 mA fait tomber le 20 vers 5 V de 87 à 61 % ([tableau](simulations.md#résistance-de-grille-des-transistors-du-bas)).
+- **Interdire tous les signaux sur la couche du 3,3 V** : essayé, neuf liaisons ouvertes.
+
+### Documentation
+
+- Ajoutés : programmation des deux processeurs, fichiers à envoyer à JLCPCB, trois risques d'utilisation (signal sur une carte éteinte, pince de masse, batterie en sortie).
+- Corrigés : 600 Ω attribué à tort à ST, 10 mA et non 8 sur une sortie GEN, alarme de courant notée « à écrire ».
+
+### Outils ajoutés
+
+- `goulots.py` : pistes d'alimentation trop fines. `bouts_morts.py` : bouts de piste sans issue. `fabrication.sh` : fichiers pour JLCPCB, refusés si la carte a une erreur.
+
+### Contrôles
+
+| Contrôle | Passe 3 | Passe 4 |
+|---|---|---|
+| ERC, DRC, liaisons ouvertes, écarts avec le schéma | 0, 0, 0, 0 | 0, 0, 0, 0 |
+| Passages trop fins du 5 V | 25 | 2, à 0,37 mm |
+| Croisements entre une mesure et un signal rapide | 3 | 0 |
+| Quartz du G474 | 10 mm, 2 vias | 6 mm, 0 via |
+| USB du G474 | 36 et 25 mm | 23 et 26 mm |
+| Vias, tous à 0,3 mm | 440 | 496 |
+| Commande la plus longue vers le convertisseur | 24 mm | 58 mm (BB1_HIB) |
+| Régulateur 3,3 V, température calculée | 72 °C | 64 °C |
+| Transistor le plus chaud, 5 vers 20 V à 0,35 A | 120 °C | 121 °C pour 150 °C admis |
+
+### Reste à améliorer
+
+- BB1_HIB fait un détour de 58 mm. Sans effet sur le fonctionnement : c'est une commande logique, et elle reste à plus de 0,5 mm des mesures.

@@ -7,7 +7,7 @@
 	(title_block
 		(title "Générateur et mesures")
 		(date "2026-12-30")
-		(rev "0.7")
+		(rev "0.8")
 	)
 	(lib_symbols
 		(symbol "Amplifier_Operational:TLV9062xD"
@@ -2770,7 +2770,7 @@
 		)
 		(uuid "99a16f9f-a98d-5104-a552-c910fc3aa6a6")
 	)
-	(text "ne font passer que 8 mA (le MCP6002 en admet 30)."
+	(text "ne font passer que 10 mA (le MCP6002 en admet 30)."
 		(exclude_from_sim no)
 		(at 185.42 93.472 0)
 		(effects

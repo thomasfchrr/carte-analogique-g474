@@ -45,7 +45,7 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 
 | Références | Valeur | Pièce (LCSC) | Prix | Pourquoi |
 |---|---|---|---|---|
-| FB101 | 600 Ω | GZ1608D601TF (C1002) | 0,011 $ | Sépare le 3,3 V analogique du 3,3 V numérique, valeur conseillée par le guide ST AN5093. |
+| FB101 | 600 Ω | GZ1608D601TF (C1002) | 0,011 $ | Sépare le 3,3 V analogique du 3,3 V numérique, comme le demande le guide ST AN5093. La valeur est notre choix : 600 Ω à 100 MHz, chute négligeable à quelques mA. |
 | L301 | 22 µH, 5 A | FXL1040-220-M (C475917) | 0,263 $ | Seule pièce avec frais. 22 µH à 200 kHz donnent 1 A d'ondulation au pire cas, et 5 A de saturation couvrent les 2 A de limite. Aucune bobine sans frais au-dessus de 10 µH ne tient 2 A. **Probablement en stock.** **Frais de 3 $.** |
 | FB501 | 600 Ω, 500 mA | GZ2012D601TF (C1017) | 0,015 $ | Filtre de sortie du haut-parleur : arrête les fronts du classe D avant les fils. 500 mA pour 210 mA de crête. |
 
@@ -86,7 +86,7 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | Références | Valeur | Pièce (LCSC) | Prix | Pourquoi |
 |---|---|---|---|---|
 | R1, R104, R105, R212, R213, R343 | 1 kΩ | 0603WAF1001T5E (C21190) | 0,002 $ | Courant des LED (1,3 mA), et base du transistor du fusible. |
-| R101 à R103, R202 à R204, R304, R311, R503, R505 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Rappels : chaque commande a un niveau connu quand le processeur démarre. |
+| R101 à R103, R202 à R204, R304, R503, R505 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Rappels : chaque commande a un niveau connu quand le processeur démarre. |
 | R106, R107, R205, R206 | 5,1 kΩ | 0603WAF5101T5E (C23186) | 0,002 $ | Une par ligne CC : la norme USB-C les impose pour recevoir le 5 V. |
 | R108, R207 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Courant des transistors qui comparent les deux prises USB. |
 | R109, R208 | 47 kΩ | 0603WAF4702T5E (C25819) | 0,003 $ | Rappel de grille des transistors USB. |
@@ -109,6 +109,7 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | R307, R314 | 47 Ω | 0603WAF470JT5E (C23182) | 0,002 $ | Étage de grille : courant du décaleur, limite la commande à 6 V. |
 | R308, R315 | 470 Ω | 0603WAF4700T5E (C23179) | 0,002 $ | Étage de grille : rapide sans trop consommer (1 kΩ coupait deux fois moins vite). |
 | R309, R316 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Fixent la grille des transistors P au repos : C302 et C304 ne transmettent que les fronts. |
+| R311 | 4,7 kΩ | 0603WAF4701T5E (C23162) | 0,002 $ | Rappel de grille de Q304, plus fort que celui de Q302 : en mode BOOT, le G474 tire sa broche vers le haut (I2C3). |
 | R350 | 10 mΩ, 1 % | à fournir |  | Mesure du courant de bobine : 20 mW à 1,4 A. **En stock** (R010, 1 W). |
 | R351, R354 | 1 kΩ | 0603WAF1001T5E (C21190) | 0,002 $ | Entrées de l'ampli de courant. |
 | R352, R353 | 39 kΩ | 0603WAF3902T5E (C23153) | 0,002 $ | Ampli de courant : avec 1 kΩ et 20 kΩ, gain de 20 et zéro à 1,49 V. Mesure de -7 A à +7 A. |
@@ -116,7 +117,7 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | R360 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Vide la sortie en quelques secondes après l'arrêt. Perd 40 mW à 20 V. |
 | R502, R504 | 47 Ω | 0603WAF470JT5E (C23182) | 0,002 $ | Grilles de l'ampli classe D : adoucit les fronts. |
 | R506 | 10 Ω | 0603WAF100JT5E (C22859) | 0,001 $ | Amortit le filtre du haut-parleur : sans elle, il triple les parasites de 1 à 5 MHz. |
-| R601 à R604 | 1 kΩ | 0603WAF1001T5E (C21190) | 0,002 $ | Deux en série par sortie GEN : 20 V branchés par erreur font passer 8 mA, le MCP6002 en admet 30. Deux boîtiers partagent la chaleur. |
+| R601 à R604 | 1 kΩ | 0603WAF1001T5E (C21190) | 0,002 $ | Deux en série par sortie GEN : 20 V branchés par erreur font passer 10 mA au plus, le MCP6002 en admet 30. Deux boîtiers partagent la chaleur. |
 | R605, R606 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Protège les entrées de mesure : 20 V branchés par erreur ne donnent que 1,7 mA. |
 | R701, R702 | 4,7 kΩ | 0603WAF4701T5E (C23162) | 0,002 $ | Rappels de l'I2C : 0,7 mA, tient 400 kHz avec le câble court de l'écran. |
 | R703 à R705 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Rappel des contacts de l'encodeur (valeur de la fiche ALPS). |

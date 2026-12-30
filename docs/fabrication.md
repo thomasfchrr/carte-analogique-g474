@@ -46,6 +46,23 @@ La règle de 0,3 mm est donc écrite dans le projet KiCad : le contrôle de règ
 
 Faire monter ces pièces par JLCPCB demanderait de les acheter chez eux ou de les leur envoyer.
 
+## Fichiers à envoyer
+
+Ils sont prêts dans le dossier [`fabrication`](../fabrication) :
+
+| Fichier | Contenu |
+|---|---|
+| `carte_analogique-gerbers.zip` | cuivre, vernis, texte et perçage : à déposer en premier |
+| `carte_analogique-bom.csv` | liste des pièces à monter, avec leur numéro LCSC |
+| `carte_analogique-cpl.csv` | position et orientation de chaque pièce |
+
+1. Déposer l'archive, régler la carte comme au début de cette page, quantité 5.
+2. Activer le montage : face du dessus, **2 cartes montées sur 5** possible.
+3. Déposer la liste et les positions. Les pièces du stock sont signalées manquantes : c'est normal, les laisser de côté.
+4. Contrôler l'aperçu avec la liste ci-dessous.
+
+Après une modification de la carte : `bash outils/fabrication.sh`. Le script refuse une carte avec une erreur. Il utilise la commande `pcb`, installée sur ce PC mais absente du dépôt.
+
 ## Avant de commander
 
 1. Ouvrir la carte dans KiCad, lancer le contrôle de règles : 0 erreur attendue.

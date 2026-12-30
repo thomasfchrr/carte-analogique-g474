@@ -7,7 +7,7 @@
 	(title_block
 		(title "Microcontrôleur STM32G474")
 		(date "2026-12-30")
-		(rev "0.7")
+		(rev "0.8")
 	)
 	(lib_symbols
 		(symbol "MCU_ST_STM32G4:STM32G474VETx"
@@ -7967,7 +7967,7 @@
 		)
 		(uuid "8f0284d1-445a-5bde-9a04-761ab099df1e")
 	)
-	(text "numérique. Valeurs du guide"
+	(text "numérique, comme le demande"
 		(exclude_from_sim no)
 		(at 12.7 95.631 0)
 		(effects
@@ -7979,7 +7979,7 @@
 		)
 		(uuid "25e87901-46da-5ff1-8320-8710bd1c3851")
 	)
-	(text "ST AN5093. VREF (2,9 V) est"
+	(text "ST (AN5093). VREF (2,9 V) est"
 		(exclude_from_sim no)
 		(at 12.7 98.044 0)
 		(effects
