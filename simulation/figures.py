@@ -119,6 +119,15 @@ def emballement():
         ax.text(0, 1.03, f"{fr(float(v))} V vers {fr(float(o))} V, {fr(float(i))} A", transform=ax.transAxes, fontweight="bold", fontsize=10.5); ax.set_ylim(0, 2); ax.set_xlabel("température de la puce (°C)")
     axs[0].set_ylabel("pertes du transistor (W)"); fig.legend(handles=[plt.Line2D([], [], color=C[1], marker="o", ms=5, label="chaleur produite, version 1.0"), plt.Line2D([], [], color=C[0], marker="o", ms=5, label="chaleur produite, version 1.1"), plt.Line2D([], [], color="#8a8a8a", ls=(0, (4, 3)), label="chaleur évacuée, air à 25 °C")], loc="upper left", bbox_to_anchor=(.118, .87), ncol=3, frameon=False, fontsize=9.5)
     fig.text(.125, .945, "La version 1.1 trouve un équilibre, la 1.0 s'emballait", fontsize=13, fontweight="bold"); fig.text(.125, .885, "Transistors au seuil le plus bas de la fiche. La température se stabilise là où les courbes croisent la ligne grise", color=GRIS, fontsize=9.5); garde(fig, "emballement")
+def stabilite():
+    R = [r for r in lire("stabilite.csv") if r["variante"] == "prévu"]; fig, axs = plt.subplots(2, 2, figsize=(10, 6), sharex="col"); fig.subplots_adjust(hspace=.18, wspace=.2, top=.8)
+    for j, (b, t) in enumerate((("tension", "Boucle de tension"), ("courant", "Boucle de courant"))):
+        for (v, o, i), c in zip((("12.0", "5.0", "1.0"), ("12.0", "18.0", "0.8"), ("3.3", "12.0", "0.2")), C):
+            p = [(float(r["frequence_hz"])/1e3, float(r["gain_db"]), float(r["phase_deg"])) for r in R if (r["entree_v"], r["sortie_v"], r["courant_a"], r["boucle"]) == (v, o, i, b)]; x, g, a = zip(*p)
+            axs[0, j].plot(x, g, color=c, marker="o", ms=4, label=f"{fr(float(v))} vers {fr(float(o))} V, {fr(float(i))} A"); axs[1, j].plot(x, np.degrees(np.unwrap(np.radians(a))), color=c, marker="o", ms=4)
+        axs[0, j].axhline(0, color="#8a8a8a", lw=1.2); axs[1, j].axhline(-180, color="#8a8a8a", lw=1.2); axs[0, j].text(0, 1.03, t, transform=axs[0, j].transAxes, fontweight="bold", fontsize=10.5); axs[1, j].set_xscale("log"); axs[1, j].set_xlabel("fréquence (kHz)"); axs[1, j].xaxis.set_major_formatter(lambda x, _: fr(x)); axs[1, j].yaxis.set_major_locator(plt.MultipleLocator(90))
+    axs[0, 0].set_ylabel("gain (dB)"); axs[1, 0].set_ylabel("phase (°)"); fig.legend(*axs[0, 0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.118, .9), ncol=3, frameon=False, fontsize=9.5)
+    fig.text(.125, .95, "La régulation garde au moins 55° et 11 dB de marge", fontsize=13, fontweight="bold"); fig.text(.125, .905, "Gain de boucle simulé. Stable si la phase reste au-dessus de -180° quand le gain passe par 0 dB", color=GRIS, fontsize=9.5); garde(fig, "stabilite")
 def tableaux():   # réécrit dans docs/simulations.md les tableaux tirés des données
     import re
     p = ICI+"/../docs/simulations.md"; s = open(p, encoding="utf-8").read(); f = lambda x: fr(float(x)); R = {}; I = (.1, .2, .35, .5, .75, 1); nom = {"buck": "abaisseur", "boost": "élévateur", "mixte": "mixte"}
@@ -130,6 +139,6 @@ def tableaux():   # réécrit dans docs/simulations.md les tableaux tirés des d
     for entete, t in (("| Conversion | Mode | 0,1 A |", t1), ("| Conversion au bord du domaine |", t2), ("| Conversion | Seuils au plus bas |", t3)):
         s, n = re.subn(re.escape(entete)+r"([^\n]*\n\|[-|]+\n)(?:\|[^\n]*\n)+", lambda m: entete+m[1]+"".join(t), s); assert n == 1, entete
     open(p, "w", encoding="utf-8", newline="\n").write(s); print("tableaux de simulations.md")
-T = dict(tableaux=tableaux, emballement=emballement, rendement=rendement, pertes=pertes, ondes=ondes, couches=couches, rebonds=rebonds, fusible=fusible, usb=usb, regulation=regulation, court=court, condensateurs=condensateurs, a_vide=a_vide, domaine=domaine, audio=audio, thermique=thermique)
+T = dict(tableaux=tableaux, stabilite=stabilite, emballement=emballement, rendement=rendement, pertes=pertes, ondes=ondes, couches=couches, rebonds=rebonds, fusible=fusible, usb=usb, regulation=regulation, court=court, condensateurs=condensateurs, a_vide=a_vide, domaine=domaine, audio=audio, thermique=thermique)
 if __name__ == "__main__":
     for n in sys.argv[1:] or T: T[n]()

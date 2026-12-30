@@ -348,3 +348,14 @@ La carte ne change pas : version 1.0 confirmée.
 **Vérifié aussi :** un exemplaire typique se stabilise dans les six conversions les plus dures, même à 40 °C. De 5 vers 20 V avec 1,5 A à l'entrée, Q304 est vers 120 °C : le texte disait 100, corrigé.
 
 **Ce qui reste limité :** le pire tirage dans un air à 40 °C, avec une sortie proche de 18 V. Consigne ajoutée au mode d'emploi.
+
+## Trois analyses de plus (30/12/2026)
+
+La carte ne change pas. Question de départ : quelles analyses manquaient ?
+
+| Analyse | Résultat | Suite |
+|---|---|---|
+| Marge de stabilité, jamais chiffrée | 55° et 11 dB au moins | C364 à 0,5 Ω au plus ; calcul fini dans la période |
+| Pics de tension : calculés avec le routage 0.8, par pas de 2 ns | 21,6 V sur le routage 1.1, par pas de 0,3 ns | Rien |
+| Températures de la version 1.1 | 136 °C au pire, comme avant | Rien |
+| Bobine de 15 à 26 µH au lieu de 22 | Rendement inchangé | Exiger 3 A de saturation au moins |

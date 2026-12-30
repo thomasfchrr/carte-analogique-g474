@@ -16,6 +16,8 @@ DIODES = """.model bat d(is=0.1u rs=2.2 n=1 cjo=12p m=0.3 eg=0.69 xti=2 bv=30)
 .model d4148 d(is=2.52n rs=0.568 n=1.752 cjo=4p m=0.4 tt=20n)
 .model ss34 d(is=3e-6 n=1.05 rs=40m cjo=300p)
 """
+RDS = float(os.environ.get("RDS", 1))   # 1.3 : résistance d'une puce vers 100 °C, d'après les courbes des fiches
+MOS = MOS.replace("rd=14.5m", f"rd={14.5*RDS}m").replace("rd=33m", f"rd={33*RDS}m")
 def modeles(vtop=float(os.environ.get("VTP", -0.9)), is8550=1e-14 if os.environ.get("BJT") == "22" else 8.2e-14, vton=float(os.environ.get("VTN", 1.05))): return (MOS+BJT+DIODES).format(vtop=vtop, is8550=is8550, vton=vton)   # VTP -0,5 à -1,3 ; VTN 0,65 à 1,45 : limites des fiches
 if __name__ == "__main__":
     import buckboost as b

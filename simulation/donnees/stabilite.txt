@@ -1,0 +1,68 @@
+prévu                20 ->    5 V, 1 A, tension : coupure 0.9 kHz, phase 91°, distance 0.83
+prévu                20 ->    5 V, 1 A, courant : coupure 5.8 kHz, phase 133°, gain 15.1 dB, distance 0.74
+prévu                12 ->    5 V, 1 A, tension : coupure 1.7 kHz, phase 84°, distance 0.84
+prévu                12 ->    5 V, 1 A, courant : coupure 10.6 kHz, phase 78°, gain 11.9 dB, distance 0.71
+prévu                12 ->    5 V, 0.1 A, tension : coupure 3.4 kHz, phase 59°, distance 0.69
+prévu                12 ->    5 V, 0.1 A, courant : gain jamais à 1, gain 21.2 dB, distance 0.91
+prévu                 5 ->  3.3 V, 1 A, tension : gain jamais à 1, gain 15.4 dB, distance 0.83
+prévu                 5 ->  3.3 V, 1 A, courant : coupure 7.7 kHz, phase 80°, gain 14.5 dB, distance 0.76
+prévu                12 ->   12 V, 0.8 A, tension : gain jamais à 1, gain 14.6 dB, distance 0.74
+prévu                12 ->   12 V, 0.8 A, courant : coupure 9.3 kHz, phase 75°, gain 12.2 dB, distance 0.69
+prévu                12 ->   18 V, 0.8 A, tension : coupure 1.1 kHz, phase 92°, gain 23.9 dB, distance 0.93
+prévu                12 ->   18 V, 0.8 A, courant : coupure 10.9 kHz, phase 55°, gain 11.3 dB, distance 0.66
+prévu                18 ->   20 V, 0.7 A, tension : gain jamais à 1, gain 16.9 dB, distance 0.82
+prévu                18 ->   20 V, 0.7 A, courant : coupure 7.6 kHz, phase 78°, gain 13.2 dB, distance 0.74
+prévu                 5 ->   12 V, 0.4 A, tension : coupure 1.3 kHz, phase 72°, gain 24.5 dB, distance 0.86
+prévu                 5 ->   12 V, 0.4 A, courant : coupure 3.3 kHz, phase 143°, gain 23.6 dB, distance 0.93
+prévu                 5 ->   20 V, 0.3 A, tension : gain jamais à 1, gain 42.4 dB, distance 0.98
+prévu                 5 ->   20 V, 0.3 A, courant : gain jamais à 1, gain 31.6 dB, distance 0.97
+prévu               3.3 ->   12 V, 0.2 A, tension : coupure 1.0 kHz, phase 62°, gain 27.4 dB, distance 0.82
+prévu               3.3 ->   12 V, 0.2 A, courant : coupure 5.9 kHz, phase 60°, gain 17.2 dB, distance 0.76
+bobine 23 µH         20 ->    5 V, 1 A, tension : coupure 0.9 kHz, phase 92°, distance 0.83
+bobine 23 µH         20 ->    5 V, 1 A, courant : coupure 5.9 kHz, phase 133°, gain 15.6 dB, distance 0.79
+bobine 23 µH         12 ->    5 V, 0.1 A, tension : coupure 3.3 kHz, phase 59°, distance 0.69
+bobine 23 µH         12 ->    5 V, 0.1 A, courant : gain jamais à 1, gain 21.4 dB, distance 0.91
+bobine 23 µH         12 ->   18 V, 0.8 A, tension : coupure 1.1 kHz, phase 93°, gain 23.0 dB, distance 0.92
+bobine 23 µH         12 ->   18 V, 0.8 A, courant : coupure 10.6 kHz, phase 57°, gain 11.6 dB, distance 0.67
+bobine 23 µH          5 ->   20 V, 0.3 A, tension : gain jamais à 1, gain 42.7 dB, distance 0.97
+bobine 23 µH          5 ->   20 V, 0.3 A, courant : gain jamais à 1, gain 31.1 dB, distance 0.97
+bobine -30 %         20 ->    5 V, 1 A, tension : coupure 1.0 kHz, phase 89°, distance 0.78
+bobine -30 %         20 ->    5 V, 1 A, courant : coupure 6.4 kHz, phase 132°, gain 12.1 dB, distance 0.49
+bobine -30 %         12 ->    5 V, 0.1 A, tension : coupure 4.8 kHz, phase 64°, distance 0.70
+bobine -30 %         12 ->    5 V, 0.1 A, courant : gain jamais à 1, gain 22.6 dB, distance 0.92
+bobine -30 %         12 ->   18 V, 0.8 A, tension : coupure 0.4 kHz, phase 92°, gain 35.7 dB, distance 0.98
+bobine -30 %         12 ->   18 V, 0.8 A, courant : coupure 14.2 kHz, phase 45°, gain 9.1 dB, distance 0.58
+bobine -30 %          5 ->   20 V, 0.3 A, tension : gain jamais à 1, gain 34.6 dB, distance 0.96
+bobine -30 %          5 ->   20 V, 0.3 A, courant : gain jamais à 1, gain 29.6 dB, distance 0.96
+bobine +20 %         20 ->    5 V, 1 A, tension : coupure 0.9 kHz, phase 91°, distance 0.85
+bobine +20 %         20 ->    5 V, 1 A, courant : coupure 5.6 kHz, phase 132°, gain 15.7 dB, distance 0.83
+bobine +20 %         12 ->    5 V, 0.1 A, tension : coupure 2.7 kHz, phase 57°, distance 0.69
+bobine +20 %         12 ->    5 V, 0.1 A, courant : gain jamais à 1, gain 19.7 dB, distance 0.89
+bobine +20 %         12 ->   18 V, 0.8 A, tension : coupure 1.3 kHz, phase 90°, gain 23.7 dB, distance 0.91
+bobine +20 %         12 ->   18 V, 0.8 A, courant : coupure 10.2 kHz, phase 58°, gain 12.4 dB, distance 0.70
+bobine +20 %          5 ->   20 V, 0.3 A, tension : coupure 0.3 kHz, phase 94°, gain 43.0 dB, distance 0.91
+bobine +20 %          5 ->   20 V, 0.3 A, courant : gain jamais à 1, gain 30.3 dB, distance 0.97
+C364 0,5 ohm         20 ->    5 V, 1 A, tension : coupure 1.0 kHz, phase 104°, distance 0.57
+C364 0,5 ohm         20 ->    5 V, 1 A, courant : coupure 16.7 kHz, phase 65°, gain 15.4 dB, distance 0.52
+C364 0,5 ohm         12 ->    5 V, 0.1 A, tension : coupure 15.2 kHz, phase 34°, distance 0.44
+C364 0,5 ohm         12 ->    5 V, 0.1 A, courant : gain jamais à 1, gain 21.2 dB, distance 0.91
+C364 0,5 ohm         12 ->   18 V, 0.8 A, tension : coupure 1.5 kHz, phase 111°, gain 16.3 dB, distance 0.84
+C364 0,5 ohm         12 ->   18 V, 0.8 A, courant : coupure 13.6 kHz, phase 62°, gain 10.7 dB, distance 0.64
+C364 0,5 ohm          5 ->   20 V, 0.3 A, tension : gain jamais à 1, gain 32.7 dB, distance 0.97
+C364 0,5 ohm          5 ->   20 V, 0.3 A, courant : gain jamais à 1, gain 32.8 dB, distance 0.98
+C364 30 mohm         20 ->    5 V, 1 A, tension : coupure 1.0 kHz, phase 88°, gain 23.3 dB, distance 0.90
+C364 30 mohm         20 ->    5 V, 1 A, courant : coupure 6.6 kHz, phase 93°, gain 15.7 dB, distance 0.83
+C364 30 mohm         12 ->    5 V, 0.1 A, tension : coupure 2.1 kHz, phase 42°, distance 0.66
+C364 30 mohm         12 ->    5 V, 0.1 A, courant : gain jamais à 1, gain 18.6 dB, distance 0.88
+C364 30 mohm         12 ->   18 V, 0.8 A, tension : coupure 1.1 kHz, phase 86°, gain 26.2 dB, distance 0.88
+C364 30 mohm         12 ->   18 V, 0.8 A, courant : coupure 10.3 kHz, phase 49°, gain 12.0 dB, distance 0.68
+C364 30 mohm          5 ->   20 V, 0.3 A, tension : gain jamais à 1, gain 37.8 dB, distance 0.96
+C364 30 mohm          5 ->   20 V, 0.3 A, courant : gain jamais à 1, gain 32.1 dB, distance 0.97
+retard 2 périodes    20 ->    5 V, 1 A, tension : coupure 1.1 kHz, phase 77°, gain 11.8 dB, distance 0.73
+retard 2 périodes    20 ->    5 V, 1 A, courant : coupure 11.9 kHz, phase 39°, gain 6.9 dB, distance 0.42
+retard 2 périodes    12 ->    5 V, 0.1 A, tension : coupure 3.0 kHz, phase 54°, gain 9.6 dB, distance 0.66
+retard 2 périodes    12 ->    5 V, 0.1 A, courant : gain jamais à 1, gain 18.3 dB, distance 0.88
+retard 2 périodes    12 ->   18 V, 0.8 A, tension : coupure 1.1 kHz, phase 91°, gain 21.1 dB, distance 0.91
+retard 2 périodes    12 ->   18 V, 0.8 A, courant : coupure 9.6 kHz, phase 44°, gain 7.9 dB, distance 0.54
+retard 2 périodes     5 ->   20 V, 0.3 A, tension : gain jamais à 1, gain 39.3 dB, distance 0.97
+retard 2 périodes     5 ->   20 V, 0.3 A, courant : gain jamais à 1, gain 29.5 dB, distance 0.97

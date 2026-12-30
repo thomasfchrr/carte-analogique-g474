@@ -11,19 +11,24 @@ RET, IMAX, FI, FV = int(os.environ.get("RETARD", 1)), 2.0, 8000, float(os.enviro
 ESRE, CE, CS = float(os.environ.get("ESRE", .15)), float(os.environ.get("CE", CV)), float(os.environ.get("CS", CV))   # condensateurs réellement soudés : résistance interne et valeur côté entrée (E), valeur côté sortie (S) ; le firmware, lui, compte sur CV
 PAUSE = os.environ.get("PAUSE", "1") == "1"   # 0 : ancien calcul, qui laisse la sortie s'échapper à vide
 FEN, IDEAL, BRUIT, DECAL = float(os.environ.get("FEN", 1.3e-6))/T, os.environ.get("MESURE") == "ideale", float(os.environ.get("BRUIT", .02)), float(os.environ.get("DECAL", 0))   # BRUIT : écart type de la mesure de courant, en ampères ; DECAL : son décalage
+LR = float(os.environ.get("LB", 22))*1e-6   # bobine réellement soudée ; le firmware, lui, compte sur L
 KPI = 2*math.pi*FI*L; KII = KPI*2*math.pi*FI/8*T; KPV = 2*math.pi*FV*(CV+15e-6); KIV = KPV*2*math.pi*FV/6*T
-adc = lambda v, k: round(v/k)*k; PAS = 2.9*7.8/4096; BRUITV = float(os.environ.get("BRUITV", 0))   # un pas de l'ADC, en volts à l'entrée ou à la sortie : 5,5 mV ; BRUITV : écart type du bruit des tensions, en pas
+adc = lambda v, k: round(v/k)*k; PAS = float(os.environ.get("PASV", 2.9*7.8/4096)); BRUITV = float(os.environ.get("BRUITV", 0))   # un pas de l'ADC, en volts à l'entrée ou à la sortie : 5,5 mV ; BRUITV : écart type du bruit des tensions, en pas
 def cas(a, o={}):   # o (demarrage.py) : rampe de consigne en V/ms depuis v0, limite de l'alimentation en A, résistive, vmin d'arrêt sur l'entrée puis relance après ce délai en s, retrait de la surcharge en s, duree en s
     v1, v2, cons, io, front, io2 = (*a, a[3])[:6]; vin = v1; c1 = v1; but = cons; vo = c3 = cons = o.get("v0", but); il = io*max(1, cons/v1); iv = io*max(1, cons/v1); ii = 0.; f = [vin, vo]; mode = "mixte"; ordre = [(None, None)]*(RET); modes = []; hist = []; entree = []; im = None; pause = False; ie = il; vues = 0; alea = random.Random(1); d_ = None; ts = .012; N = int(o.get("duree", .03)/T); arret = False; reprise = sous = 0; base, debut = cons, int(.001/T)
     for n in range(N):
         # mesures (diviseurs 68k/10k : filtre de 2 us) puis calcul du firmware
         mv, mo, mi = *(adc(x+(alea.gauss(0, BRUITV*PAS) if BRUITV else 0), PAS) for x in f), adc(il, 2.9/4096/.2)
+        if "injecte" in o and o["injecte"][0] == "tension":   # stabilite.py : petite sinusoïde ajoutée à la mesure
+            y = f[1]; mo = adc(y+o["injecte"][2]*math.sin(2*math.pi*o["injecte"][1]*n*T), PAS); o["journal"].append((n*T, y, mo))
         if not IDEAL:
             if d_:   # courant attendu à la fin de la période écoulée, d'après les tensions mesurées
                 a_, b_ = d_; ua = mv-.06*ie if a_ >= 1 else a_*(mv-.06*ie)-((TD+TDB)*.8+(1-a_-TD-TDB)*.04*ie); ub = mo+.06*ie if b_ >= 1 else b_*(mo+.06*ie)+2*TD*(mo+.4)+(1-b_-2*TD)*.04*ie
                 ie += (ua-ub-.076*ie)*T/L
             if im is not None: ie += .5*(im-ie); vues += 1
             mi = ie
+        if "injecte" in o and o["injecte"][0] == "courant":
+            y = mi; mi += o["injecte"][2]*math.sin(2*math.pi*o["injecte"][1]*n*T); o["journal"].append((n*T, y, mi))
         sous = sous+1 if mv < o.get("vmin", 0) else 0
         if sous >= 10: reprise = n+int(o["relance"]/T)   # entrée trop basse 10 fois de suite, pour ignorer le bruit : tout ouvrir, attendre, puis remonter la consigne depuis la tension présente
         arret = n < reprise
@@ -37,7 +42,8 @@ def cas(a, o={}):   # o (demarrage.py) : rampe de consigne en V/ms depuis v0, li
         ei = ref-mi; u = KPI*ei+ii
         if abs(u) < 6: ii += KII*ei
         m = max(.02, (mo+u)/max(1, mv))
-        if mode == "abaisseur" and m > .76 or mode == "élévateur" and m < 1.03: mode = "mixte"
+        if "gele" in o and n*T > o["gele"]: pass   # stabilite.py : mode figé pendant la mesure
+        elif mode == "abaisseur" and m > .76 or mode == "élévateur" and m < 1.03: mode = "mixte"
         elif mode == "mixte" and m < .72: mode = "abaisseur"
         elif mode == "mixte" and m > 1.07: mode = "élévateur"
         if mode == "abaisseur": d = (min(m, .77), 1)
@@ -56,7 +62,7 @@ def cas(a, o={}):   # o (demarrage.py) : rampe de consigne en V/ms depuis v0, li
             elif il == 0 and fa: sa = min(max(sb, -.8), vin+.8)
             elif il == 0 and fb: sb = min(max(sa, -.8), vo+.4)
             iin = il if ha or (not ba and il < 0) else 0; iout = il if hb or (not bb and il > 0) else 0
-            avant = il; il += (sa-sb-.076*il)*DT/L
+            avant = il; il += (sa-sb-.076*il)*DT/LR
             if (fa or fb) and avant*il < 0: il = 0.
             isrc = min(o.get("limite", 99), max(0, (vs-vin)/RS)); ic = (vin-c1)/ESRE; c1 += ic*DT/CE; vin += (isrc-iin-ic)*DT/12e-6
             ic = (vo-c3)/ESR; c3 += ic*DT/CS; vo += (iout-charge-ic)*DT/15e-6

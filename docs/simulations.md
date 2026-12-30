@@ -15,6 +15,9 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 | [Tolérances](#tolérances-des-transistors) | jusqu'à 3 points de moins au seuil le plus bas | `balayage.py` |
 | [Transistor chaud](#un-transistor-chaud-semballe-t-il-) | pire tirage : 110 °C au plus dans un air à 25 °C ; à 40 °C, moins de courant près de 18 V | `emballement.py` |
 | [Régulation](#régulation) | moins de 4 % d'écart sur un saut d'entrée | `regulation_g4.py` |
+| [Marge de stabilité](#marge-de-stabilité) | au moins 55° et 11 dB | `stabilite.py` |
+| [Valeur de la bobine](#et-si-la-bobine-ne-fait-pas-22-µh-) | rendement inchangé de 15 à 26 µH | `buckboost.py`, `LB` |
+| [Pics de tension](#pics-de-tension-sur-les-transistors) | 21,6 V au pire pour 30 V admis | `pics.py` |
 | [À vide](#à-vide-ou-charge-débranchée) | 4 % au-dessus de la consigne au plus, grâce à une règle à programmer | `regulation_g4.py`, `pause.py` |
 | [Bruit de mesure](#et-si-les-mesures-sont-bruitées-) | tient jusqu'à 20 mV efficaces sur les tensions | `regulation_g4.py`, `BRUITV` |
 | [Démarrage, alimentation faible](#démarrage-et-alimentation-trop-faible) | 3,3 % de dépassement au plus ; arrêt sous 2,4 V à l'entrée, à programmer | `demarrage.py` |
@@ -122,6 +125,17 @@ Température où la puce la plus chaude se stabilise, avec des transistors au se
 
 Un court-circuit en sortie ne menace pas la grille de Q303 : 5,9 V au plus pour 12 admis (72 cas, `grille_sortie.py`).
 
+## Pics de tension sur les transistors
+
+À chaque commutation, l'inductance du cuivre ajoute un pic à la tension. Les transistors tiennent 30 V.
+
+| Cuivre | Pire cas | Pic |
+|---|---|---|
+| Routage 1.1 (boucles de 4 à 6 nH) | Q301, de 20 vers 5 V | 21,6 V |
+| Deux fois plus d'inductance, presque sans amortissement | Q301, de 20 vers 5 V | 22,3 V |
+
+Il reste 8 V de marge à 20 V. Les condensateurs C345 et C346, collés à chaque bras, y sont pour beaucoup. Calcul par pas de 0,3 ns. **Cela ne couvre pas une surtension venue de l'alimentation.** L'inductance vient de formules : à vérifier à l'oscilloscope sur SWA et SWB, avec une masse très courte.
+
 ## Résistance de grille des transistors du bas
 
 Q302 et Q304 sont commandés en direct par une broche du G474. La fiche ST limite une broche à 20 mA, sans donner de valeur pour une impulsion. Une résistance plus forte réduit la crête, mais ralentit le transistor :
@@ -162,6 +176,38 @@ Le calcul du G474 est simulé période par période : mesures sur 12 bits, une p
 **Vitesse de la boucle de tension : 2,2 kHz.** La première version, à 1,5 kHz, laissait la sortie creuser deux fois plus quand on branche une charge (0,57 V au lieu de 0,31 V à 5 V). À 3 kHz le creux diminue encore, mais un condensateur de sortie petit et usé fait osciller la carte. 2,2 kHz est le compromis.
 
 Marge vérifiée sur les 22 cas : retard doublé ou triplé, condensateur de sortie de 47 à 470 µF, résistance interne de 30 mΩ. À 500 mΩ, un seul saut dépasse 10 % (3,3 vers 12 V).
+
+### Marge de stabilité
+
+![Marge de stabilité](figures/stabilite.png)
+
+Une boucle de régulation peut réussir ses essais et rester près de l'oscillation. La marge dit ce qu'il reste. On ajoute une petite sinusoïde à une mesure, et on regarde comment elle revient après un tour de boucle, comme le ferait un analyseur.
+
+| Montage | Marge de phase | Marge de gain |
+|---|---|---|
+| Objectif habituel | 45° | 6 dB |
+| Pièces prévues, dix conversions | 55° au moins | 11 dB au moins |
+| Bobine de 23 µH | 57° | 12 dB |
+| Bobine de 30 % plus faible | 45° | 9 dB |
+| Bobine de 20 % plus forte | 57° | 12 dB |
+| C364 à 0,5 Ω | **34°** | 11 dB |
+| C364 à 30 mΩ | 42° | 12 dB |
+| Calcul en retard d'une période de plus | **39°** | 7 dB |
+
+Les variantes sont testées sur quatre conversions. Deux consignes en sortent : ne pas dépasser 0,5 Ω pour C364, et finir le calcul dans la période. Aucune variante n'oscille.
+
+**Limites :** convertisseur simplifié, mode figé pendant la mesure, arrondi de l'ADC retiré. À refaire sur la carte.
+
+### Et si la bobine ne fait pas 22 µH ?
+
+| Bobine | 20 vers 5 V, 1 A | Crête | 12 vers 18 V, 0,75 A | Crête |
+|---|---|---|---|---|
+| 15,4 µH (-30 %) | 85,8 % | 1,63 A | 89,4 % | 1,91 A |
+| 22 µH | 85,9 % | 1,50 A | 89,6 % | 1,71 A |
+| 23 µH | 85,9 % | 1,47 A | 89,6 % | 1,69 A |
+| 26,4 µH (+20 %) | 85,8 % | 1,39 A | 89,6 % | 1,63 A |
+
+Un petit écart ne change presque rien. Une bobine plus forte lisse mieux le courant, une plus faible le fait onduler davantage. **La résistance et le courant de saturation comptent plus que la valeur exacte :** une bobine de remplacement doit tenir au moins 3 A, le seuil de l'alarme, avec environ 66 mΩ au plus. Les pertes dans son noyau ne sont pas comptées.
 
 ### Et si les mesures sont bruitées ?
 
@@ -372,14 +418,16 @@ Tirage au sort de 20 000 cartes dans les tolérances des fiches, avec 30 °C d'�
 
 | Cas, air immobile à 25 °C | Cuivre le plus chaud | Transistor le plus chaud | Moyenne de la carte |
 |---|---|---|---|
-| 12 vers 5 V, 1 A | 64 °C (régulateur 3,3 V) | Q302, 59 °C | 35 °C |
-| 20 vers 5 V, 1 A | 64 °C (régulateur 3,3 V) | Q301, 68 °C | 35 °C |
-| 12 vers 18 V, 1 A | 92 °C (shunts du fusible) | Q304, 116 °C | 46 °C |
+| 12 vers 5 V, 1 A | 64 °C (régulateur 3,3 V) | Q301 et Q302, 58 °C | 35 °C |
+| 20 vers 5 V, 1 A | 64 °C (régulateur 3,3 V) | Q301, 70 °C | 35 °C |
+| 12 vers 18 V, 1 A | 92 °C (shunts du fusible) | Q304, 115 °C | 46 °C |
 | 5 vers 20 V, 0,35 A | 103 °C (shunts du fusible) | Q304, 136 °C | 48 °C |
 
 - Température d'une puce : celle de sa pastille, plus ses pertes fois 80 °C/W, la valeur maximale de la fiche.
 - **Dans un boîtier à 40 °C**, ajouter 15 °C : le cas de 5 vers 20 V atteint alors la limite de 150 °C.
 - **Courant d'entrée conseillé : 1,5 A en continu**, 1,8 A pendant quelques secondes. De 5 vers 20 V, 1,5 A à l'entrée donnent 0,29 A en sortie et Q304 vers 120 °C ; à 0,26 A, vers 105 °C (estimé à partir des pertes simulées).
+- **Calcul refait en version 1.1** : 2 °C d'écart au plus avec la 1.0.
+- **Résistance des transistors à chaud** (+30 à 50 %) : Q304 perd environ 8 % de plus de 12 vers 18 V, soit quelques degrés. Ses pertes viennent surtout de la commutation.
 - **Les shunts du fusible** perdent 0,34 W chacun à 1,85 A, pour 1 W admis.
 - **Limite du calcul :** la chaleur des deux processeurs (0,5 W) est étalée sur toute la carte, et celle du régulateur est concentrée sur sa patte de sortie, donc surestimée.
 - **Chute dans la masse :** 0,8 mV au plus entre deux points de la carte. Via la plus chargée : 0,50 A.

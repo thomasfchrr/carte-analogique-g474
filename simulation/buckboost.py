@@ -9,7 +9,7 @@ BIN = "C:/Program Files/KiCad/10.0/bin"; os.add_dll_directory(BIN); os.environ["
 ng = C.CDLL(BIN + "/ngspice.dll"); log = []
 P = C.CFUNCTYPE(C.c_int, C.c_char_p, C.c_int, C.c_void_p); X = C.CFUNCTYPE(C.c_int, C.c_int, C.c_bool, C.c_bool, C.c_int, C.c_void_p)
 p = P(lambda s, i, u: log.append(s.decode(errors="replace")) or 0); x = X(lambda *a: 0); ng.ngSpice_Init(p, p, x, None, None, None, None)
-F, L, RL = 200e3, 22e-6, 66e-3
+F, L, RL = 200e3, float(os.environ.get("LB", 22))*1e-6, 66e-3   # LB : bobine réelle, en µH
 RGB, CGB, DB = float(os.environ.get("RGB", 50)), float(os.environ.get("CGB", 10e-9)), float(os.environ.get("DB", .55))
 TDH, TDB = float(os.environ.get("TDH", 500e-9)), dict(a=float(os.environ.get("TDB", 800e-9)), b=float(os.environ.get("TDBB", 500e-9))); TDBB = TDB["b"]   # temps morts : après l'arrêt du haut, après l'arrêt du bas (bras A, bras B)
 CLA, CLB, RP = os.environ.get("CLA", "2.2n"), os.environ.get("CLB", "1p"), os.environ.get("RP", "0.1")
@@ -19,6 +19,7 @@ LIAISON = "C{k}6 o{k} m{k} 100n" if os.environ.get("LIAISON") == "100n" else "R{
 LPA, LPB, LSH, LG = (float(os.environ.get(k, d))*1e-9 or 1e-13 for k, d in (("LPA", 5.8), ("LPB", 4.7), ("LSH", 1.6), ("LG", 5.6)))   # inductances des pistes en nH, carte 0.8 routée (pistes.py) : boucles de puissance A et B, shunt, grilles
 RPA, RPB, RSH = (os.environ.get(k, d) for k, d in (("RPA", "1u"), ("RPB", "1u"), ("RSH", "10m"))); RDA = os.environ.get("RDA", "10"); PISTES = LPA > 1e-12   # résistances des mêmes boucles en ohms ; RDA : amortissement du cuivre à haute fréquence (estimé)
 CHA, CHB, LHF, RHF = os.environ.get("CHA", "100n"), os.environ.get("CHB", "100n"), os.environ.get("LHF", "4n"), os.environ.get("RHF", "20m")   # condensateurs collés entre les sources haut et bas de chaque bras : la commutation rapide évite le shunt
+METH, PASMAX = "gear", None   # pics.py : calcul plus fin
 DIODE = "DIODE" in os.environ   # haut B laissé éteint : le courant passe par la Schottky D313 ; fait aussi automatiquement sous 10 %, comme le firmware (point)
 RX, RE = os.environ.get("RX", "470"), os.environ.get("RE", "47"); RCA, RCB = os.environ.get("RCA", "0.1"), os.environ.get("RCB", "0.1")   # RCA, RCB : ralentissent seulement l'allumage du transistor du haut
 ETAGE = """R{k}1 hi{k} b{k} 2.2k
@@ -90,8 +91,8 @@ Chb sb hb1 {CHB}
 Lhb hb1 hb2 {LHF}
 Rhb hb2 sh {RHF}
 Vo vo 0 {vout}
-{ETAGE.format(k='a', s='vin', RS=RS, RP=RP, RX=RX, RE=RE, DG=DG, RBE=RBE, LG=LG, RC=RCA)}{ETAGE.format(k='b', s='vo', RS=RS, RP=RP, RX=RX, RE=RE, DG=DG, RBE=RBE, LG=LG, RC=RCB)}{cmd('a', da)}{cmd('b', db)}{modeles()}.options reltol=3e-3 abstol=1e-8 vntol=1e-4 method=gear itl4=50
-.tran {"1n" if PISTES else "5n"} {n*T} {(n-m)*T} {"2n" if PISTES else "8n"} uic
+{ETAGE.format(k='a', s='vin', RS=RS, RP=RP, RX=RX, RE=RE, DG=DG, RBE=RBE, LG=LG, RC=RCA)}{ETAGE.format(k='b', s='vo', RS=RS, RP=RP, RX=RX, RE=RE, DG=DG, RBE=RBE, LG=LG, RC=RCB)}{cmd('a', da)}{cmd('b', db)}{modeles()}.options reltol=3e-3 abstol=1e-8 vntol=1e-4 method={METH} itl4=50
+.tran {"1n" if PISTES else "5n"} {n*T} {(n-m)*T} {PASMAX or ("2n" if PISTES else "8n")} uic
 .end""".splitlines()
     ng.ngSpice_Circ((C.c_char_p*(len(net)+1))(*[l.encode() for l in net], None)); log.clear(); ng.ngSpice_Command(b"run"); suivi = log[-4:]
     for c in ("pin=-v(ext)*i(vext)", "pen=-(v(ext)-v(vin))*i(vext)", "pt=v(vo)*i(vo)", "pph=(v(vin)-v(swa))*i(vsa)", "pna=v(swa)*i(vna)", "pnb=v(swb)*i(vnb)", "ppb=(v(swb)-v(vo))*i(vsb)", "vgs=v(ga)-v(sa)", "vha=v(sa)-v(swa)", "vla=v(swa)-v(sh)", "vhb=v(sb)-v(swb)", "vlb=v(swb)-v(sh)", "vgl=v(gla)-v(sh)"): ng.ngSpice_Command(f"let {c}".encode())
