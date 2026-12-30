@@ -7,7 +7,7 @@ def alimentation(f):
     f.W((22, 46), (80, 46)); f.P("+5V", 22, 46); [f.V(c, x, 46) for c, x in (("C1", 28), ("C2", 40), ("C3", 60))]
     f.S("U1", 90, 50, tr=(-7, -7), tv=(-2, -7)); f.W((80, 48), (76, 48), (76, 46)); f.W((100, 46), (150, 46)); f.P("+3V3", 150, 46)
     f.W((100, 52), (104, 52), (104, 54), (100, 54)); f.W((104, 54), (104, 56)); f.P("GND", 104, 56)
-    f.V("C4", 114, 46); f.V("C5", 126, 46); f.V("R1", 140, 46); f.W((140, 52), (140, 54)); f.V("D1", 140, 54)
+    f.V("C4", 114, 46); f.V("C5", 126, 46); f.V("R1", 140, 46); f.W((140, 52), (140, 58)); f.V("D1", 140, 58); f.L("LED_+3V3_A", 140, 56)
     f.note(176, 28, ["Pourquoi un LD39050 ?", "Régulateur de ton stock : 500 mA, faible chute,", "stable avec des condensateurs céramique.", "Il ne chauffe que de 1,7 V x courant :", "0,5 W à 300 mA.", "", "C1 et C2 : réserve du +5 V, limitée", "à 11 uF : l'USB en admet 10 au", "branchement.", "C3 et C4 : contre U1, sinon il peut", "osciller. La fiche admet 1 à 22 uF", "en sortie, toute la carte comprise."])
     f.cadre(12, 88, 90, 114, "Points de test"); [f.S(f"TP{i}", 10+14*i, 100) for i in range(1, 5)]
     f.cadre(98, 88, 172, 114, "Contrôle KiCad"); f.drapeau("GND", 112, 100); f.drapeau("+5V", 128, 100)
@@ -36,7 +36,7 @@ def microcontroleur(f):
     x, y = 80, 84
     f.S("U101", x, y, tr=(9, -60), tv=(9, 58))
     f.W((14, 18), (68, 18), (84, 18)); f.P("+3V3", 68, 18); [f.W((x+d, 26), (x+d, 18)) for d in (-6, -4, -2, 0, 2, 4)]; [f.V(f"C{100+i}", 6+8*i, 18) for i in range(1, 8)]
-    f.W((86, 26), (86, 22), (146, 22)); [f.V(c, u, 22) for c, u in (("C108", 118), ("C109", 127), ("C110", 136))]; f.drapeau("+3V3A", 104, 22, fil=False); f.L("+3V3A", 94, 22, "h"); f.H("FB101", 146, 22, "+3V3A"); f.W((152, 22), (160, 22)); f.P("+3V3", 160, 22)
+    f.W((86, 26), (86, 22), (146, 22)); [f.V(c, u, 22) for c, u in (("C108", 112), ("C109", 126), ("C110", 136))]; f.drapeau("+3V3A", 104, 22, fil=False); f.L("+3V3A", 94, 22, "h"); f.H("FB101", 146, 22, "+3V3A"); f.W((152, 22), (160, 22)); f.P("+3V3", 160, 22)
     f.W((62, 34), (14, 34)); f.V("C111", 14, 34); f.V("C112", 22, 34); f.L("VREF", 34, 34, "h")
     f.W((62, 42), (44, 42), (44, 44)); f.S("Y101", 44, 47, 270, tr=(3, -2.4), tv=(3, -0.6)); f.W((62, 44), (56, 44), (56, 50), (44, 50)); f.W((36, 42), (44, 42)); f.W((36, 50), (44, 50)); f.H("C114", 30, 42, "GND"); f.H("C115", 30, 50, "GND", bas=True)
     f.W((30, 42), (28, 42), (28, 50), (30, 50)); f.W((40, 47), (28, 47)); f.W((28, 50), (28, 52)); f.P("GND", 28, 52); f.L("G4_OSC_IN", 46, 42); f.L("G4_OSC_OUT", 48, 50)
@@ -70,7 +70,7 @@ def debogueur(f):
 
 def buckboost_entree(f):
     f.S("J301", 16, 40, 180, tr=(-4, -5), tv=(-4, 4)); f.W((20, 38), (30, 38)); f.W((20, 40), (22, 40), (22, 42)); f.P("GND", 22, 42); f.L("BB1_EXT", 21, 38)
-    f.S("Q306", 34, 40, 90, tr=(-3, -7)); f.W((38, 38), (64, 38)); f.V("R340", 34, 46); f.W((34, 44), (34, 46)); f.V("D305", 44, 38, "BB1_EXT_P"); f.W((44, 44), (34, 44)); f.L("BB1_PG", 36, 44); f.W((52, 38), (52, 44)); f.V("D311", 52, 44, "BB1_EXT_P", t="g"); f.L("BB1_EXT_P", 44, 38)
+    f.S("Q306", 34, 40, 90, tr=(-3, -7)); f.W((38, 38), (64, 38)); f.V("R340", 34, 46); f.W((34, 44), (34, 46)); f.V("D305", 41, 38, "BB1_EXT_P"); f.W((41, 44), (34, 44)); f.L("BB1_PG", 35, 44); f.W((52, 38), (52, 44)); f.V("D311", 52, 44, "BB1_EXT_P", t="g"); f.L("BB1_EXT_P", 41, 38)
     f.H("R341", 64, 38, "BB1_EXT_P"); f.W((70, 38), (76, 38)); f.H("R342", 76, 38, "BB1_FM", bas=True); f.L("BB1_FM", 70.5, 38); f.W((82, 38), (122, 38)); f.L("BB1_EXT_S", 92, 38)
     f.S("Q307", 126, 40, 90, "y", tr=(-3, -7)); f.W((130, 38), (190, 38)); f.L("BB1_VIN", 190, 38, "d")
     f.S("Q308", 66, 60, 180); f.W((64, 56), (64, 38)); f.H("C343", 68, 52, "BB1_EXT_P"); f.W((64, 52), (68, 52)); f.W((74, 52), (76, 52), (76, 60)); f.W((70, 60), (134, 60)); f.L("BB1_FB", 88, 60)
@@ -85,7 +85,7 @@ def buckboost_entree(f):
     f.note(12, 66, ["Q306 : si l'alimentation est", "branchée à l'envers, il reste", "coupé. D305 limite sa grille", "à 12 V.", "D311 écrête les surtensions", "à partir de 22 V."])
     f.note(160, 70, ["68 k et 10 k : 20 V deviennent 2,6 V,", "sous la limite de 2,9 V du convertisseur.", "C301 filtre le bruit de découpage."])
     f.note(12, 100, ["Fonctionnement du fusible", "1. R341 et R342 (0,2 ohm en tout) transforment le courant en tension. Q308 conduit à partir de 2 à 3 A.", "2. Q308 fait conduire Q309, qui entretient Q308 : les deux se verrouillent, même si le courant retombe.", "3. D307 remonte alors la grille de Q307, qui se coupe. Pour réarmer : débrancher l'entrée une dizaine de secondes.", "", "Précharge : R356 remplit d'abord les condensateurs. Q310 n'autorise Q307 que si VIN dépasse 2 V : sur un court-circuit, Q307 reste fermé.", "Puis C341, C342 et R347 ouvrent Q307 lentement (0,41 A au plus). R359 et la 1N4148 (fuite très faible) le gardent bien coupé.", "D306 limite la grille de Q307 à 5,6 V. C343 et C344 évitent les coupures dues aux parasites."])
-    f.note(12, 128, ["Limites connues (simulation/fusible.py)", "Sous 4 V, il peut ne pas couper franchement : à 3,3 V, 0,3 A continue de passer.", "Un court-circuit pendant les 0,1 s d'ouverture reste risqué à 5 V.", "Premiers essais : alimentation de laboratoire limitée à 1 A."])
+    f.note(12, 128, ["Limites connues (simulation/fusible.py)", "Sous 4 V, il peut ne pas couper franchement : à 3,3 V, 0,3 A continue de passer.", "Un court-circuit sur la carte pendant l'ouverture (0,1 s à 20 V, 0,6 s à 5 V) reste risqué.", "Premiers essais : alimentation de laboratoire limitée à 1 A."])
 
 def buckboost1(f):
     f.W((38, 34), (98, 34)); f.W((120, 34), (188, 34)); f.L("BB1_VIN", 38, 34, "g"); f.L("BB1_VOUT", 188, 34, "d")
@@ -114,8 +114,8 @@ def buckboost1(f):
     f.L("BB1_SH", 20, 120, "g"); f.S("NT301", 22, 120, tr=(-2, 2), tv=(-2, 4)); f.W((24, 120), (34, 120)); f.L("BB1_SH_P", 25, 120); f.H("R351", 34, 120, "BB1_SH_P"); f.W((40, 120), (62, 120)); f.L("BB1_IP", 62, 120, "d"); f.V("R352", 44, 114, "VREF"); f.L("VREF", 44, 114, "h"); f.V("R353", 44, 120); f.V("C340", 54, 123, "BB1_IP"); f.W((54, 120), (54, 123)); f.W((54, 129), (54, 133))
     f.P("GND", 20, 133, 270); f.S("NT302", 22, 133, tr=(-2, 2), tv=(-2, 4)); f.W((24, 133), (34, 133)); f.L("BB1_SH_N", 25, 133); f.H("R354", 34, 133, "BB1_SH_N"); f.W((40, 133), (62, 133)); f.L("BB1_IM", 62, 133, "d"); f.W((44, 133), (44, 142), (48, 142)); f.H("R355", 48, 142, "BB1_IM"); f.W((54, 142), (62, 142)); f.L("BB1_IL", 62, 142, "d"); f.S("TP303", 58, 142); f.S("TP304", 84, 92)
     f.cadre(10, 17, 222, 83, "Pont de puissance : le bras A abaisse, le bras B élève"); f.cadre(10, 87, 76, 102, "Condensateurs d'entrée"); f.cadre(98, 87, 222, 112, "Sortie : condensateurs, surtension, mesure de tension"); f.cadre(10, 106.5, 76, 150, "Mesure du courant de la bobine, à 4 fils")
-    f.note(12, 19.5, ["Commande des transistors", "Q301 et Q303 sont de type P : pas besoin d'une tension plus haute que l'entrée. Q311 et Q314, avec R307 et R314, limitent leur commande à 6 V.", "Q312/Q313 et Q315/Q316 chargent les grilles vite. C302/C304 et D301/D302 bloquent franchement le transistor : sans eux, 44 % de rendement au lieu de 91 %.", "C303, C305 et C307 évitent que le découpage rallume un transistor. D313 conduit pendant les temps morts du bras B. C345 et C346 : boucle rapide de chaque bras, sans passer par le shunt."])
-    f.note(80, 116, ["Abaisseur : le bras A découpe, Q303 reste passant.", "Élévateur : le bras B découpe, Q301 reste passant.", "200 kHz, 22 uH : ondulation d'environ 1 A au pire cas.", "", "Mesure du courant : R350 (10 milliohms) côté masse,", "amplifiée 20 fois par l'ampli interne du G474 :", "0,2 V par ampère, 1,49 V à courant nul.", "Valable seulement quand Q302 ou Q304 conduit.", "Relever le zéro au démarrage : l'ampli peut", "décaler la mesure de 0,3 A.", "", "Limites : 1 A en sortie, 20 V au plus.", "Les transistors tiennent 30 V."])
+    f.note(12, 19.5, ["Commande des transistors", "Q301 et Q303 sont de type P : pas besoin d'une tension plus haute que l'entrée. Q311 et Q314, avec R307 et R314, limitent leur commande à 6 V.", "Q312/Q313 et Q315/Q316 chargent les grilles vite. C302/C304 et D301/D302 bloquent franchement le transistor : sans eux, 44 % de rendement au lieu de 85 % de 20 vers 5 V.", "C303, C305 et C307 évitent que le découpage rallume un transistor. D313 conduit pendant les temps morts du bras B. C345 et C346 : boucle rapide de chaque bras, sans passer par le shunt."])
+    f.note(80, 116, ["Abaisseur : le bras A découpe, Q303 reste passant.", "Élévateur : le bras B découpe, Q301 reste passant.", "200 kHz, 22 uH : ondulation d'environ 1 A au pire cas.", "", "Mesure du courant : R350 (10 milliohms) côté masse,", "amplifiée 20 fois par l'ampli interne du G474 :", "0,2 V par ampère, 1,49 V à courant nul.", "Valable seulement quand Q302 ou Q304 conduit.", "Relever le zéro au démarrage : l'ampli peut", "décaler la mesure de 0,3 A.", "", "Limites : 1 A en sortie, 20 V au plus.", "Les transistors tiennent 30 V. Alarme à 3 A dans la bobine :", "elle ouvre les quatre transistors sans le programme."])
 
 def audio(f):
     f.cadre(12, 22, 120, 68, "Micro numérique (module INMP441)")

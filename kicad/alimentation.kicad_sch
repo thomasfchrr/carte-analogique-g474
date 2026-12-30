@@ -2045,7 +2045,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 177.8 72.39 90)
+		(at 177.8 77.47 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2053,7 +2053,7 @@
 		(dnp no)
 		(uuid "6222aff3-d6e9-5d0f-b08e-fbb221c94337")
 		(property "Reference" "D1"
-			(at 180.34 71.12 90)
+			(at 180.34 76.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2062,7 +2062,7 @@
 			)
 		)
 		(property "Value" "rouge"
-			(at 180.34 73.66 90)
+			(at 180.34 78.74 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2071,7 +2071,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
-			(at 177.8 72.39 90)
+			(at 177.8 77.47 90)
 			(hide yes)
 			(effects
 				(font
@@ -2080,7 +2080,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 177.8 72.39 90)
+			(at 177.8 77.47 90)
 			(hide yes)
 			(effects
 				(font
@@ -2089,7 +2089,7 @@
 			)
 		)
 		(property "LCSC" "C2286"
-			(at 177.8 72.39 90)
+			(at 177.8 77.47 90)
 			(hide yes)
 			(effects
 				(font
@@ -2112,6 +2112,16 @@
 			)
 		)
 	)
+	(label "LED_+3V3_A"
+		(at 177.8 71.12 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "c24f3c24-2a84-53a3-8530-a766aacbe816")
+	)
 	(text "Pourquoi un LD39050 ?"
 		(exclude_from_sim no)
 		(at 223.52 35.56 0)
@@ -2123,7 +2133,7 @@
 			)
 			(justify left)
 		)
-		(uuid "17882262-1c12-5a57-a045-783ed7f65bf6")
+		(uuid "35147b35-1ff0-5804-9ed2-3257abd94825")
 	)
 	(text "Régulateur de ton stock : 500 mA, faible chute,"
 		(exclude_from_sim no)
@@ -2135,7 +2145,7 @@
 			)
 			(justify left)
 		)
-		(uuid "35147b35-1ff0-5804-9ed2-3257abd94825")
+		(uuid "e52eed2b-ddff-5536-9d5a-21ffad439e66")
 	)
 	(text "stable avec des condensateurs céramique."
 		(exclude_from_sim no)
@@ -2147,7 +2157,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e52eed2b-ddff-5536-9d5a-21ffad439e66")
+		(uuid "2044edc9-d469-5161-96d1-b3de4fa73c17")
 	)
 	(text "Il ne chauffe que de 1,7 V x courant :"
 		(exclude_from_sim no)
@@ -2159,7 +2169,7 @@
 			)
 			(justify left)
 		)
-		(uuid "2044edc9-d469-5161-96d1-b3de4fa73c17")
+		(uuid "fb0e81ca-fee6-556f-ae14-bb0b06f872d0")
 	)
 	(text "0,5 W à 300 mA."
 		(exclude_from_sim no)
@@ -2171,7 +2181,7 @@
 			)
 			(justify left)
 		)
-		(uuid "fb0e81ca-fee6-556f-ae14-bb0b06f872d0")
+		(uuid "8caa06b2-9514-5d54-9330-d9655c7d3b48")
 	)
 	(text "C1 et C2 : réserve du +5 V, limitée"
 		(exclude_from_sim no)
@@ -2184,7 +2194,7 @@
 			)
 			(justify left)
 		)
-		(uuid "8caa06b2-9514-5d54-9330-d9655c7d3b48")
+		(uuid "70d612fb-35d4-5788-9a29-2dadfb16594b")
 	)
 	(text "à 11 uF : l'USB en admet 10 au"
 		(exclude_from_sim no)
@@ -2196,7 +2206,7 @@
 			)
 			(justify left)
 		)
-		(uuid "70d612fb-35d4-5788-9a29-2dadfb16594b")
+		(uuid "d0411a5a-e173-5fec-9c36-f65f35d9f6d0")
 	)
 	(text "branchement."
 		(exclude_from_sim no)
@@ -2208,7 +2218,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d0411a5a-e173-5fec-9c36-f65f35d9f6d0")
+		(uuid "ce8279eb-bcce-516c-82b6-f60ebad91409")
 	)
 	(text "C3 et C4 : contre U1, sinon il peut"
 		(exclude_from_sim no)
@@ -2220,7 +2230,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ce8279eb-bcce-516c-82b6-f60ebad91409")
+		(uuid "ecbb6e51-ce2f-5ed8-9b7b-ea5e4d16d92b")
 	)
 	(text "osciller. La fiche admet 1 à 22 uF"
 		(exclude_from_sim no)
@@ -2232,7 +2242,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ecbb6e51-ce2f-5ed8-9b7b-ea5e4d16d92b")
+		(uuid "e9099ce1-5bed-52e1-9691-6474d9ad2558")
 	)
 	(text "en sortie, toute la carte comprise."
 		(exclude_from_sim no)
@@ -2244,7 +2254,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e9099ce1-5bed-52e1-9691-6474d9ad2558")
+		(uuid "73d33635-4ace-5acc-aa82-df5999762d30")
 	)
 	(rectangle
 		(start 15.24 111.76)
@@ -2256,7 +2266,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "1dec0cd9-1c32-5806-b1aa-4964ece638ce")
+		(uuid "02950bfd-4adc-5b73-a092-d41bebe78bed")
 	)
 	(text "Points de test"
 		(exclude_from_sim no)
@@ -2269,7 +2279,7 @@
 			)
 			(justify left)
 		)
-		(uuid "dc838c59-0cea-5d7a-9966-24b4656aaf8f")
+		(uuid "b542531d-c089-57a9-8782-63a07770a448")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
@@ -2509,7 +2519,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "4626f271-add2-5907-9c18-d8d80461ea52")
+		(uuid "228000e4-6351-5093-a215-c258c9e2f7a1")
 	)
 	(text "Contrôle KiCad"
 		(exclude_from_sim no)
@@ -2522,7 +2532,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5f47bbbc-2718-588c-bd3b-a64b26528a2c")
+		(uuid "135469bd-c14e-5c02-a3ae-2cfa06a71085")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -2649,7 +2659,7 @@
 			)
 			(justify left)
 		)
-		(uuid "135469bd-c14e-5c02-a3ae-2cfa06a71085")
+		(uuid "4b0d3658-f8b3-5df4-ade1-030f06432c53")
 	)
 	(text "à KiCad que ces nets sont"
 		(exclude_from_sim no)
@@ -2661,7 +2671,7 @@
 			)
 			(justify left)
 		)
-		(uuid "4b0d3658-f8b3-5df4-ade1-030f06432c53")
+		(uuid "ec53a358-268d-535e-a554-fe02e884b6c3")
 	)
 	(text "alimentés. Aucune pièce."
 		(exclude_from_sim no)
@@ -2673,7 +2683,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ec53a358-268d-535e-a554-fe02e884b6c3")
+		(uuid "c8f4699f-2bf5-5a1f-9d67-2248ffd22b8a")
 	)
 	(text "Chemin de l'énergie"
 		(exclude_from_sim no)
@@ -2686,7 +2696,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c8f4699f-2bf5-5a1f-9d67-2248ffd22b8a")
+		(uuid "5fc007dd-0435-58ea-b0cb-8427dfe6f518")
 	)
 	(text "USB utilisateur ou USB débogueur  ->  +5V (feuille usb)  ->  U1  ->  +3V3  ->  ferrite FB101  ->  +3V3A (feuille microcontroleur)."
 		(exclude_from_sim no)
@@ -2698,7 +2708,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5fc007dd-0435-58ea-b0cb-8427dfe6f518")
+		(uuid "ebb1dc38-2611-582d-afb3-ac338ea20f03")
 	)
 	(text "Le buck-boost a sa propre entrée et sa propre sortie : il n'est relié à la carte que par la masse et les signaux du G474."
 		(exclude_from_sim no)
@@ -2710,7 +2720,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ebb1dc38-2611-582d-afb3-ac338ea20f03")
+		(uuid "11580cdb-9d89-5ca4-b208-7fdbceadb8ba")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2720,8 +2730,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "17a6f0bf-7844-5095-a840-96580ad82214")
-		(property "Reference" "#PWRALIMN004"
+		(uuid "37e29609-709d-5be7-8e0d-ef1dbeb1e3ff")
+		(property "Reference" "#PWRALIMN005"
 			(at 35.56 66.04 0)
 			(hide yes)
 			(effects
@@ -2758,12 +2768,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c70b80e1-4d8b-568a-ad81-4ac9262f8dae")
+			(uuid "8010497b-16a3-569a-850a-e252cd800d0a")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/aa8389a6-9f47-5ae2-a46e-fd8f9d73c072"
-					(reference "#PWRALIMN004")
+					(reference "#PWRALIMN005")
 					(unit 1)
 				)
 			)
@@ -2777,8 +2787,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "37e29609-709d-5be7-8e0d-ef1dbeb1e3ff")
-		(property "Reference" "#PWRALIMN005"
+		(uuid "37e9a650-67e6-58b3-867a-8b4cc4dcb263")
+		(property "Reference" "#PWRALIMN006"
 			(at 50.8 66.04 0)
 			(hide yes)
 			(effects
@@ -2815,12 +2825,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8010497b-16a3-569a-850a-e252cd800d0a")
+			(uuid "5c8e514e-8a76-51ba-8ee3-1d043d670d70")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/aa8389a6-9f47-5ae2-a46e-fd8f9d73c072"
-					(reference "#PWRALIMN005")
+					(reference "#PWRALIMN006")
 					(unit 1)
 				)
 			)
@@ -2834,8 +2844,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "37e9a650-67e6-58b3-867a-8b4cc4dcb263")
-		(property "Reference" "#PWRALIMN006"
+		(uuid "48e9f348-1b3d-515a-856c-1bba16b5888c")
+		(property "Reference" "#PWRALIMN007"
 			(at 76.2 66.04 0)
 			(hide yes)
 			(effects
@@ -2872,12 +2882,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5c8e514e-8a76-51ba-8ee3-1d043d670d70")
+			(uuid "803a06a8-5f37-5a8f-859d-55743499d110")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/aa8389a6-9f47-5ae2-a46e-fd8f9d73c072"
-					(reference "#PWRALIMN006")
+					(reference "#PWRALIMN007")
 					(unit 1)
 				)
 			)
@@ -2885,11 +2895,11 @@
 	)
 	(no_connect
 		(at 127 60.96)
-		(uuid "c4e5a7ae-9ff5-5677-af70-2fd355f23fcf")
+		(uuid "69e4dadd-3882-510b-8ec0-5dbba63c3711")
 	)
 	(no_connect
 		(at 127 63.5)
-		(uuid "69e4dadd-3882-510b-8ec0-5dbba63c3711")
+		(uuid "852fa8b4-eeae-5d44-9e05-4c1730e58a9e")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2899,8 +2909,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "48e9f348-1b3d-515a-856c-1bba16b5888c")
-		(property "Reference" "#PWRALIMN007"
+		(uuid "e84ddc21-2bf8-5bb7-9d1e-1f672a0685c9")
+		(property "Reference" "#PWRALIMN008"
 			(at 144.78 66.04 0)
 			(hide yes)
 			(effects
@@ -2937,12 +2947,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "803a06a8-5f37-5a8f-859d-55743499d110")
+			(uuid "b90519c5-69b5-51a9-94fb-6f45a6783da7")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/aa8389a6-9f47-5ae2-a46e-fd8f9d73c072"
-					(reference "#PWRALIMN007")
+					(reference "#PWRALIMN008")
 					(unit 1)
 				)
 			)
@@ -2956,8 +2966,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e84ddc21-2bf8-5bb7-9d1e-1f672a0685c9")
-		(property "Reference" "#PWRALIMN008"
+		(uuid "4a5db391-9477-5ba6-b709-93b3fd052406")
+		(property "Reference" "#PWRALIMN009"
 			(at 160.02 66.04 0)
 			(hide yes)
 			(effects
@@ -2994,30 +3004,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "b90519c5-69b5-51a9-94fb-6f45a6783da7")
+			(uuid "83b4a5fd-9bdd-5996-a21e-9ad6bd338ef7")
 		)
 		(instances
 			(project "carte_analogique"
 				(path "/6f3f797d-c651-5ed9-a768-26d9f34b7eff/aa8389a6-9f47-5ae2-a46e-fd8f9d73c072"
-					(reference "#PWRALIMN008")
+					(reference "#PWRALIMN009")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(label "LED_+3V3_A"
-		(at 177.8 66.04 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "eba869b1-f1e7-5762-913e-210962ee5da5")
-	)
 	(symbol
 		(lib_id "power:GND")
-		(at 177.8 76.2 0)
+		(at 177.8 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3025,7 +3025,7 @@
 		(dnp no)
 		(uuid "c04c9820-0983-5ad8-b50b-9213013d70a0")
 		(property "Reference" "#PWRALIMN010"
-			(at 177.8 76.2 0)
+			(at 177.8 81.28 0)
 			(hide yes)
 			(effects
 				(font
@@ -3035,7 +3035,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 177.8 80.772 0)
+			(at 177.8 85.852 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3043,7 +3043,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 177.8 76.2 0)
+			(at 177.8 81.28 0)
 			(hide yes)
 			(effects
 				(font
@@ -3052,7 +3052,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 177.8 76.2 0)
+			(at 177.8 81.28 0)
 			(hide yes)
 			(effects
 				(font
@@ -3321,7 +3321,7 @@
 	(wire
 		(pts
 			(xy 177.8 66.04)
-			(xy 177.8 68.58)
+			(xy 177.8 73.66)
 		)
 		(stroke
 			(width 0)

@@ -2079,7 +2079,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_Zener")
-		(at 55.88 52.07 270)
+		(at 52.07 52.07 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2087,7 +2087,7 @@
 		(dnp no)
 		(uuid "48e84403-557b-5714-a81e-c0c171f44638")
 		(property "Reference" "D305"
-			(at 58.42 50.8 90)
+			(at 54.61 50.8 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2096,7 +2096,7 @@
 			)
 		)
 		(property "Value" "BZT52C12"
-			(at 58.42 53.34 90)
+			(at 54.61 53.34 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2105,7 +2105,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 55.88 52.07 90)
+			(at 52.07 52.07 90)
 			(hide yes)
 			(effects
 				(font
@@ -2114,7 +2114,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55.88 52.07 90)
+			(at 52.07 52.07 90)
 			(hide yes)
 			(effects
 				(font
@@ -2123,7 +2123,7 @@
 			)
 		)
 		(property "LCSC" "C19077410"
-			(at 55.88 52.07 90)
+			(at 52.07 52.07 90)
 			(hide yes)
 			(effects
 				(font
@@ -2147,7 +2147,7 @@
 		)
 	)
 	(label "BB1_PG"
-		(at 45.72 55.88 0)
+		(at 44.45 55.88 0)
 		(effects
 			(font
 				(size 1.0 1.0)
@@ -2226,7 +2226,7 @@
 		)
 	)
 	(label "BB1_EXT_P"
-		(at 55.88 48.26 0)
+		(at 52.07 48.26 0)
 		(effects
 			(font
 				(size 1.0 1.0)
@@ -4553,7 +4553,7 @@
 		)
 		(uuid "9b86e6a9-c6f7-5d11-915b-8ada500fe786")
 	)
-	(text "Un court-circuit pendant les 0,1 s d'ouverture reste risqué à 5 V."
+	(text "Un court-circuit sur la carte pendant l'ouverture (0,1 s à 20 V, 0,6 s à 5 V) reste risqué."
 		(exclude_from_sim no)
 		(at 15.24 167.386 0)
 		(effects
@@ -5065,7 +5065,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 55.88)
+			(xy 52.07 55.88)
 			(xy 43.18 55.88)
 		)
 		(stroke
@@ -5467,115 +5467,115 @@
 		(uuid "05fe7bb1-aec5-5283-97db-1e851370cf6f")
 	)
 	(junction
-		(at 55.88 48.26)
+		(at 160.02 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a308b020-fec5-5eb2-a016-ff52698cbaa6")
 	)
 	(junction
-		(at 160.02 81.28)
+		(at 81.28 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d21526b8-80fa-5d07-8cf8-e9cc47e1f2e9")
 	)
 	(junction
-		(at 81.28 101.6)
+		(at 132.08 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1303ae32-2cd0-5a55-8c57-7adcb525aeea")
 	)
 	(junction
-		(at 132.08 81.28)
+		(at 175.26 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7a397d19-0d02-5e6d-be20-6de6cd89d196")
 	)
 	(junction
-		(at 175.26 48.26)
+		(at 81.28 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "867e0c33-aa9f-5a55-8e8a-7246f9e55878")
 	)
 	(junction
-		(at 81.28 81.28)
+		(at 101.6 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "502cc0d2-b8b6-5d51-a762-d7a7d8c6b87a")
 	)
 	(junction
-		(at 101.6 76.2)
+		(at 160.02 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9c173356-fff0-5909-a8d6-9c6488dfe831")
 	)
 	(junction
-		(at 160.02 68.58)
+		(at 124.46 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "06926b9a-78a7-5f59-a23a-2ad1d26fdeed")
 	)
 	(junction
-		(at 124.46 48.26)
+		(at 152.4 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "73f17de6-07b8-5ae2-8753-a09a76518bf5")
 	)
 	(junction
-		(at 152.4 55.88)
+		(at 213.36 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a0b23dcd-6fa1-525c-af0b-0a4566923fed")
 	)
 	(junction
-		(at 213.36 48.26)
+		(at 109.22 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "39426571-3c47-591d-b699-224cb589bb4a")
 	)
 	(junction
-		(at 109.22 76.2)
+		(at 226.06 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "15f57a2c-6f12-5a7f-b248-2ca83e6ec59a")
 	)
 	(junction
-		(at 226.06 60.96)
+		(at 182.88 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a72db0cf-0dec-52d8-bc8a-c8ef2de53ff0")
 	)
 	(junction
-		(at 182.88 101.6)
+		(at 190.5 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2814757b-b7f0-5e81-aad5-3540abd260f7")
 	)
 	(junction
-		(at 190.5 48.26)
+		(at 96.52 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "51a65a09-4a58-5bfe-b1b7-54f6bb4037d9")
 	)
 	(junction
-		(at 96.52 76.2)
+		(at 81.28 66.04)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "baa3425a-15e0-56cf-9796-4454a20649ee")
 	)
 	(junction
-		(at 81.28 66.04)
+		(at 213.36 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bdb3ee1f-5d22-513e-be2c-025e2e35a452")
 	)
 	(junction
-		(at 213.36 60.96)
+		(at 66.04 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "12114974-47ac-57f6-8b64-d6bb146cb395")
 	)
 	(junction
-		(at 66.04 48.26)
+		(at 52.07 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1d69f4f6-012b-50b7-ae31-ee98944849d5")

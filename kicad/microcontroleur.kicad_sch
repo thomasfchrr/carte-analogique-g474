@@ -5448,7 +5448,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 149.86 31.75 0)
+		(at 142.24 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5456,7 +5456,7 @@
 		(dnp no)
 		(uuid "e32530ec-4724-53b7-9b91-d27eb6dac5df")
 		(property "Reference" "C108"
-			(at 152.4 30.48 0)
+			(at 144.78 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5465,7 +5465,7 @@
 			)
 		)
 		(property "Value" "4.7u/25V"
-			(at 152.4 33.02 0)
+			(at 144.78 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5474,7 +5474,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 149.86 31.75 0)
+			(at 142.24 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5483,7 +5483,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 149.86 31.75 0)
+			(at 142.24 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5492,7 +5492,7 @@
 			)
 		)
 		(property "LCSC" "C1779"
-			(at 149.86 31.75 0)
+			(at 142.24 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5517,7 +5517,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 161.29 31.75 0)
+		(at 160.02 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5525,7 +5525,7 @@
 		(dnp no)
 		(uuid "fd4cbc49-1d5f-5915-98a2-1b7ec4a7adc3")
 		(property "Reference" "C109"
-			(at 163.83 30.48 0)
+			(at 162.56 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5534,7 +5534,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 163.83 33.02 0)
+			(at 162.56 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5543,7 +5543,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 161.29 31.75 0)
+			(at 160.02 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5552,7 +5552,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 161.29 31.75 0)
+			(at 160.02 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5561,7 +5561,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 161.29 31.75 0)
+			(at 160.02 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -9359,7 +9359,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 149.86 35.56 0)
+		(at 142.24 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9367,7 +9367,7 @@
 		(dnp no)
 		(uuid "25a3f895-7cc0-523e-a533-f8307069c7a5")
 		(property "Reference" "#PWRMICRR089"
-			(at 149.86 35.56 0)
+			(at 142.24 35.56 0)
 			(hide yes)
 			(effects
 				(font
@@ -9377,7 +9377,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 149.86 40.132 0)
+			(at 142.24 40.132 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9385,7 +9385,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 149.86 35.56 0)
+			(at 142.24 35.56 0)
 			(hide yes)
 			(effects
 				(font
@@ -9394,7 +9394,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 149.86 35.56 0)
+			(at 142.24 35.56 0)
 			(hide yes)
 			(effects
 				(font
@@ -9416,7 +9416,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 161.29 35.56 0)
+		(at 160.02 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9424,7 +9424,7 @@
 		(dnp no)
 		(uuid "5dbdf107-45c6-5594-bde1-8d79eecaed06")
 		(property "Reference" "#PWRMICRR090"
-			(at 161.29 35.56 0)
+			(at 160.02 35.56 0)
 			(hide yes)
 			(effects
 				(font
@@ -9434,7 +9434,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 161.29 40.132 0)
+			(at 160.02 40.132 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9442,7 +9442,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 161.29 35.56 0)
+			(at 160.02 35.56 0)
 			(hide yes)
 			(effects
 				(font
@@ -9451,7 +9451,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 161.29 35.56 0)
+			(at 160.02 35.56 0)
 			(hide yes)
 			(effects
 				(font
@@ -11287,13 +11287,13 @@
 		(uuid "0211ace9-3e4b-5433-860e-9150d9a0b60a")
 	)
 	(junction
-		(at 161.29 27.94)
+		(at 93.98 22.86)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a5e12907-1393-59e0-b6a1-8f236162b21f")
 	)
 	(junction
-		(at 93.98 22.86)
+		(at 142.24 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3274a009-1433-5680-a21a-35a2665423cc")
@@ -11311,25 +11311,25 @@
 		(uuid "54a3e6bc-b9a9-5ce9-85f9-4b74da1640a7")
 	)
 	(junction
-		(at 68.58 22.86)
+		(at 160.02 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f74c3700-041d-52c7-86e2-0a7c42f62d2f")
 	)
 	(junction
-		(at 101.6 22.86)
+		(at 68.58 22.86)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f1a03e88-56a3-5c53-a6e0-9d966425d1c8")
 	)
 	(junction
-		(at 27.94 43.18)
+		(at 101.6 22.86)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f87519bf-aebc-5ff4-b561-2658fc1782b2")
 	)
 	(junction
-		(at 149.86 27.94)
+		(at 27.94 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8ad2959b-461c-59c5-93dc-e9d7b31f4c08")

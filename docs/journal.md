@@ -266,3 +266,7 @@ CubeMX a relu et gardé les 24 réglages ajoutés. Le code C, lui, n'a pas été
 | 24,4 µF marqués sur le 3,3 V, pour 22 admis | Oui, en valeur marquée | Gardé : environ 20 µF utiles sous 3,3 V, et réduire C205 irait contre la recommandation de ST pour le F103 |
 
 **Déclencheur des alarmes :** il manquait aussi dans le projet CubeMX. Sans lui, les deux ADC n'auraient jamais mesuré, et les alarmes seraient restées muettes sans aucun signe. Il est réglé, avec des rapports cycliques de départ sans danger (Q301 bloqué).
+
+**Liste de pièces :** un défaut trouvé en allant plus loin dans le devis. Les trois boutons sont la même pièce, écrite sur trois lignes (RST, BOOT, USER). JLCPCB décoche une pièce présente deux fois : la carte serait arrivée sans boutons. Il y a maintenant une ligne par référence, 52 lignes pour 193 pièces.
+
+**Schéma :** textes qui se touchaient écartés (feuilles 2, 4 et 6), note sur l'alarme ajoutée (feuille 7), rendement cité mis à jour. Aucune liaison changée : parité avec la carte à 0 écart.

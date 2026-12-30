@@ -58,7 +58,7 @@ Ils sont prêts dans le dossier [`fabrication`](../fabrication) :
 
 1. Déposer l'archive, régler la carte comme au début de cette page, quantité 5.
 2. Activer le montage : face du dessus, **2 cartes montées sur 5** possible.
-3. Déposer la liste et les positions. Les pièces du stock sont signalées manquantes : c'est normal, les laisser de côté.
+3. Déposer la liste et les positions. **Vérifier que les 52 lignes sont cochées** : JLCPCB décoche sans bruit une pièce en rupture ou écrite deux fois. Les pièces du stock n'y sont pas : elles apparaissent seulement comme emplacements vides sur l'aperçu.
 4. Contrôler l'aperçu avec la liste ci-dessous.
 
 Après une modification de la carte : `bash outils/fabrication.sh`. Le script refuse une carte avec une erreur. Il utilise la commande `pcb`, installée sur ce PC mais absente du dépôt.
