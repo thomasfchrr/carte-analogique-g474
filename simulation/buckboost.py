@@ -35,9 +35,12 @@ D{k}6 g{k} {s} {DG}
 R{k}7 x{k} o{k} {RBE}
 R{k}5 x{k} g{k} {RS}
 """
-def simule(vin, vout, da, db, il, n=160, m=8, trace=None):
+def simule(vin, vout, da, db, il, n=160, m=8, trace=None, pause=None, mesures=()):   # pause : (début, fin) en périodes, quatre transistors ouverts entre les deux
     T = 1/F
-    def cmd(k, d):   # d = part du temps où le haut conduit ; None = toujours passant
+    def cmd(k, d):
+        if not pause: return cmd1(k, d)
+        return cmd1(k, d).replace(f" hi{k} 0", f" hx{k} 0").replace(f" li{k} 0", f" lx{k} 0")+"".join(f"B{x}{k} {x}i{k} 0 V=(time<{pause[0]*T} || time>{pause[1]*T}) ? V({x}x{k}) : 0\n" for x in "hl")
+    def cmd1(k, d):   # d = part du temps où le haut conduit ; None = toujours passant
         if d >= .999: return f"Vh{k} hi{k} 0 3.3\nVl{k} li{k} 0 0\n"
         if k == "b" and DIODE: return f"Vh{k} hi{k} 0 0\nVl{k} li{k} 0 PULSE(0 3.3 {d*T+TDH} 3n 3n {(1-d)*T-TDH-TDB[k]} {T})\n"
         return f"Vh{k} hi{k} 0 PULSE(0 3.3 0 3n 3n {d*T} {T})\nVl{k} li{k} 0 PULSE(0 3.3 {d*T+TDH} 3n 3n {(1-d)*T-TDH-TDB[k]} {T})\n"
@@ -92,7 +95,7 @@ Vo vo 0 {vout}
     ng.ngSpice_Circ((C.c_char_p*(len(net)+1))(*[l.encode() for l in net], None)); log.clear(); ng.ngSpice_Command(b"run"); suivi = log[-4:]
     for c in ("pin=-v(ext)*i(vext)", "pen=-(v(ext)-v(vin))*i(vext)", "pt=v(vo)*i(vo)", "pph=(v(vin)-v(swa))*i(vsa)", "pna=v(swa)*i(vna)", "pnb=v(swb)*i(vnb)", "ppb=(v(swb)-v(vo))*i(vsb)", "vgs=v(ga)-v(sa)", "vha=v(sa)-v(swa)", "vla=v(swa)-v(sh)", "vhb=v(sb)-v(swb)", "vlb=v(swb)-v(sh)", "vgl=v(gla)-v(sh)"): ng.ngSpice_Command(f"let {c}".encode())
     r = {}
-    for k, e in (("io", "avg i(vo)"), ("zin", "avg pin"), ("qen", "avg pen"), ("zout", "avg pt"), ("qha", "avg pph"), ("qba", "avg pna"), ("qbb", "avg pnb"), ("qhb", "avg ppb"), ("ipk", "max i(la)"), ("vgmin", "min vgs"), ("croise", "max i(vna)"), ("vha", "max vha"), ("vla", "max vla"), ("vhb", "max vhb"), ("vlb", "max vlb"), ("vgl", "min vgl")):
+    for k, e in (("io", "avg i(vo)"), ("zin", "avg pin"), ("qen", "avg pen"), ("zout", "avg pt"), ("qha", "avg pph"), ("qba", "avg pna"), ("qbb", "avg pnb"), ("qhb", "avg ppb"), ("ipk", "max i(la)"), ("vgmin", "min vgs"), ("croise", "max i(vna)"), ("vha", "max vha"), ("vla", "max vla"), ("vhb", "max vhb"), ("vlb", "max vlb"), ("vgl", "min vgl"), *mesures):
         log.clear(); ng.ngSpice_Command(f"meas tran {k} {e}".encode()); t = [l for l in log if "=" in l and k in l]
         if not t: raise SystemExit("ngspice : " + " | ".join(suivi+log[-3:]))
         r[k] = float(t[-1].split("=")[1].split()[0])

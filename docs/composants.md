@@ -71,7 +71,7 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | C342 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Fusible électronique : avec R347 et R348, ouvre Q307 à vitesse constante. L'appel de courant au branchement reste à 0,41 A. |
 | C343, C344 | 10 nF | 0603B103K500NT (C57112) | 0,004 $ | Fusible électronique : évite une coupure sur une pointe de quelques microsecondes. |
 | C351, C352, C361 à C363 | 10 µF, 50 V | CL31A106KBHNNNE (C13585) | 0,067 $ | Réserve rapide du convertisseur. 50 V pour 20 V utiles, car une céramique perd plus de la moitié de sa valeur près de sa tension maximale. |
-| C353, C364 | 220 µF, 35 V | à fournir |  | Réserve lente et amortissement de la régulation (30 à 500 mΩ de résistance interne admis). Empreinte 8 x 10 mm. **En stock**, à souder à la main. |
+| C353, C364 | 220 µF, 35 V | à fournir |  | Réserve lente et amortissement de la régulation (C364 : 30 à 500 mΩ de résistance interne, 47 µF au moins, [simulé](simulations.md#condensateurs-du-stock--secs-trop-petits-ou-oubliés) ; C353 peu critique). Empreinte 8 x 10 mm. **En stock**, à souder à la main. |
 | C301, C306, C602, C603 | 220 pF | CL10B221KB8NNNC (C1603) | 0,007 $ | Filtre des mesures devant l'ADC : fournit la charge que l'échantillonneur prend d'un coup. |
 | C302, C304 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Transmet les fronts à la grille du transistor P et permet de la pousser au-dessus de la source pour bien le bloquer. |
 | C303 | 2,2 nF | 0603B222K500NT (C1604) | 0,004 $ | Grille de Q302 : empêche le découpage de le rallumer. 1 nF : pertes doublées avec un transistor au seuil bas. 4,7 nF : trop lent avec une broche du G474 faible. |

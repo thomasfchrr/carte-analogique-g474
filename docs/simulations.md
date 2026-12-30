@@ -14,6 +14,8 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 | [Domaine d'emploi](#domaine-demploi) | 1 A en abaisseur, moins en élévateur | `campagne.py limites` |
 | [Tolérances](#tolérances-des-transistors) | jusqu'à 5 points de moins au seuil le plus bas, aucun emballement | `balayage.py` |
 | [Régulation](#régulation) | moins de 4 % d'écart sur un saut d'entrée | `regulation_g4.py` |
+| [À vide](#à-vide-ou-charge-débranchée) | 4 % au-dessus de la consigne au plus, grâce à une règle à programmer | `regulation_g4.py`, `pause.py` |
+| [Condensateurs du stock](#condensateurs-du-stock--secs-trop-petits-ou-oubliés) | 0,5 Ω au plus en sortie | `condensateurs.py` |
 | [Fusible](#fusible-électronique) | coupe entre 2,1 et 2,9 A | `fusible.py` |
 | [Court-circuit en sortie](#court-circuit-en-sortie) | 10 A au pire avec l'alarme de courant, 7 A avec les deux, **53 A sans alarme** | `court_circuit.py` |
 | [Deux prises USB](#deux-prises-usb) | aucune remise à zéro sur 27 cas | `usb_branchement.py` |
@@ -113,21 +115,72 @@ Le calcul du G474 est simulé période par période : mesures sur 12 bits, une p
 
 | Saut d'entrée | Sortie | Écart maximal | Retour à 1 % | Ondulation ensuite | Courant lu |
 |---|---|---|---|---|---|
-| 3,3 vers 5 V | 5 V, 0,3 A | 1,9 % | 1,2 ms | 51 mV | 40 % du temps |
+| 3,3 vers 5 V | 5 V, 0,3 A | 1,9 % | 1,2 ms | 51 mV | 40 % |
 | 5 vers 3,3 V | 5 V, 0,3 A | 1,4 % | 1,4 ms | 6 mV | 58 % |
-| 3,3 vers 5 V | 5 V, 0,03 A | 2,7 % | 3,3 ms | 91 mV | 60 % |
-| 3,3 vers 12 V | 5 V, 0,3 A | 3,3 % | 2,4 ms | 8 mV | 99 % |
-| 5 vers 12 V | 5 V, 1 A | 3,1 % | 0,6 ms | 18 mV | 59 % |
+| 3,3 vers 5 V | 5 V, 0,03 A | 2,4 % | 2,6 ms | 46 mV | 63 % |
+| 3,3 vers 12 V | 5 V, 0,3 A | 3,1 % | 1,7 ms | 4 mV | 99 % |
+| 5 vers 12 V | 5 V, 1 A | 3,1 % | 0,8 ms | 16 mV | 59 % |
 | 12 vers 5 V | 5 V, 0,8 A | 2,8 % | 3,3 ms | 50 mV | 42 % |
 | 12 vers 20 V | 5 V, 1 A | 1,1 % | aussitôt | 22 mV | 100 % |
 | 12 vers 20 V | 12 V, 0,8 A | 1,0 % | 18 ms | 196 mV | 1 % |
 | 20 vers 12 V | 12 V, 0,8 A | 1,4 % | 13 ms | 0 mV | 1 % |
-| 12 vers 5 V | 20 V, 0,2 A | 0,7 % | aussitôt | 10 mV | 100 % |
-| 5 vers 12 V | 20 V, 0,2 A | 1,3 % | 0,9 ms | 6 mV | 100 % |
+| 12 vers 5 V | 20 V, 0,2 A | 0,7 % | aussitôt | 9 mV | 100 % |
+| 5 vers 12 V | 20 V, 0,2 A | 1,3 % | 0,9 ms | 3 mV | 100 % |
 
 **Essayé puis écarté :** forcer une lecture du courant toutes les 5 ou 20 périodes. Le retour est plus rapide dans les cas à 1 %, mais le convertisseur change de mode sans arrêt et l'ondulation monte jusqu'à 220 mV.
 
 Stabilité : la boucle supporte un condensateur de 30 à 500 mΩ de résistance interne, et trois fois le retard prévu (`regulation.py`).
+
+### À vide, ou charge débranchée
+
+![Sortie à vide](figures/a_vide.png)
+
+**Défaut trouvé à la passe 7 :** sans charge, la régulation décrite jusque-là perdait le contrôle. Réglée à 5 V, la sortie montait jusqu'à la tension d'entrée, 20 V. Un appareil branché ensuite aurait été détruit. À très faible courant, le programme se trompe sur le courant de la bobine et continue de pousser.
+
+**Règle ajoutée :** au-dessus de 1,03 fois la consigne, les quatre transistors s'ouvrent, quoi que dise la boucle de courant. Le découpage reprend sous 1,01 fois.
+
+| Sortie, entrée | Charge | Tension la plus haute | La plus basse | À la fin |
+|---|---|---|---|---|
+| 5 V, 12 vers 20 V | à vide | 5,09 V | 5,06 V | 5,06 V |
+| 5 V, 3,3 vers 5 V | à vide | 5,12 V | 5,09 V | 5,09 V |
+| 12 V, 12 vers 20 V | à vide | 12,39 V | 12,23 V | 12,31 V |
+| 20 V, 5 vers 12 V | à vide | 20,58 V | 20,54 V | 20,54 V |
+| 5 V, 12 V | 1 A puis à vide | 5,18 V | 5,05 V | 5,10 V |
+| 12 V, 12 V | 0,8 A puis à vide | 12,36 V | 12,07 V | 12,32 V |
+| 20 V, 5 V | 0,3 A puis à vide | 20,60 V | 20,03 V | 20,56 V |
+| 5 V, 12 V | à vide puis 1 A | 5,01 V | 4,66 V | 5,00 V |
+| 12 V, 12 V | à vide puis 0,8 A | 12,15 V | 11,42 V | 12,00 V |
+| 20 V, 5 V | à vide puis 0,3 A | 20,55 V | 19,64 V | 20,00 V |
+
+- Avec un zéro de courant faux de 0,3 A, la sortie reste à moins de 5 % de la consigne, à vide comme en charge.
+- Rebrancher 1 A d'un coup fait plonger la sortie de 7 % au plus, pendant 1 ms.
+- Au transistor près ([données](../simulation/donnees/pause.txt), `pause.py`), la reprise après 1 ms d'arrêt ne crée aucune pointe de courant : 12 cas, dont les transistors aux seuils les plus bas.
+
+### Condensateurs du stock : secs, trop petits ou oubliés
+
+C353 et C364 viennent de ton stock. Le programme, lui, croit toujours qu'ils font 220 µF.
+
+![Condensateurs](figures/condensateurs.png)
+
+| Condensateur | Écart maximal | Ondulation maximale | Sauts d'entrée hors limites |
+|---|---|---|---|
+| Prévu : 220 µF, 0,15 Ω | 3,1 % | 1,6 % | 0 sur 12 |
+| Sortie 220 µF, 0,03 Ω | 3,0 % | 1,9 % | 0 sur 12 |
+| Sortie 220 µF, 0,5 Ω | 7,0 % | 1,6 % | 0 sur 12 |
+| Sortie 220 µF, 1 Ω | 12,0 % | 16,8 % | 1 sur 12 |
+| Sortie 220 µF, 2 Ω (sec) | 15,5 % | 20,7 % | 5 sur 12 |
+| Sortie 220 µF, 5 Ω (très sec) | 19,2 % | 23,9 % | 7 sur 12 |
+| Sortie oubliée | 21,6 % | 28,8 % | 11 sur 12 |
+| Sortie 47 µF | 5,4 % | 2,6 % | 0 sur 12 |
+| Sortie 100 µF | 4,0 % | 1,9 % | 0 sur 12 |
+| Sortie 470 µF | 2,9 % | 1,6 % | 0 sur 12 |
+| Sortie 1000 µF | 2,7 % | 1,6 % | 0 sur 12 |
+| Entrée 220 µF, 5 Ω (très sec) | 7,1 % | 2,1 % | 0 sur 12 |
+| Entrée oubliée | 7,4 % | 2,1 % | 0 sur 12 |
+| Les deux oubliés | 36,8 % | 27,6 % | 11 sur 12 |
+
+- **En sortie, C364 est indispensable** : de 47 à 1000 µF, et 0,5 Ω de résistance interne au plus. Un vieux condensateur sec dépasse souvent 1 Ω : la sortie oscille.
+- **En entrée, C353 est peu critique** : même oublié, la régulation tient.
 
 ## Fusible électronique
 

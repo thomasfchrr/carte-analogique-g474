@@ -272,3 +272,18 @@ CubeMX a relu et gardé les 24 réglages ajoutés. Le code C, lui, n'a pas été
 **Schéma :** textes qui se touchaient écartés (feuilles 2, 4 et 6), note sur l'alarme ajoutée (feuille 7), rendement cité mis à jour. Aucune liaison changée : parité avec la carte à 0 écart.
 
 **Devis complet obtenu pour la première fois :** 29,45 € pour 2 cartes montées sur 5, 40,91 € pour 5 montées, hors livraison. Une seule référence avec frais, la bobine. Aperçu de JLCPCB : 193 pièces, 0 écart, orientations contrôlées à l'œil.
+
+## Passe 7 (30/12/2026, 5 h)
+
+Question de départ : qu'est-ce qui n'a jamais été simulé ? Réponse : la sortie sans charge, et les pièces que tu soudes toi-même. La carte ne change pas, mais le futur programme, oui.
+
+| Trouvé | Gravité | Correction |
+|---|---|---|
+| **À vide, la sortie réglée à 5 V montait à 20 V** | Détruit l'appareil branché ensuite | Règle de pause à 1,03 fois la consigne : 5,18 V au plus dans tous les cas simulés à 5 V |
+| COMP3 réglé à 22 V fixes ne protégeait pas un appareil en 5 V | Idem | Seuil qui suit la consigne, 1,15 fois. Il vient d'un convertisseur interne : aucune pièce à changer |
+| De 5 vers 20 V à 0,3 A, la sortie plafonnait à 19,25 V | Gênant | Q304 autorisé jusqu'à 85 % de la période quand D313 conduit seule |
+| Condensateur de sortie sec ou oublié | La sortie oscille de plus de 1 V | Limite écrite : 47 µF au moins, 0,5 Ω au plus |
+
+**Contrôlé en plus :** charge débranchée ou branchée d'un coup (22 cas sur 22 dans les limites), zéro du courant faux de 0,3 A, retard trois fois plus long que prévu, et reprise après une pause au transistor près (aucune pointe, 12 cas).
+
+**Pourquoi c'était passé inaperçu :** toutes les simulations de régulation avaient une charge d'au moins 30 mA. Le modèle traitait aussi mal les diodes à courant nul ; c'est corrigé.

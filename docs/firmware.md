@@ -19,7 +19,7 @@ Le firmware n'est pas écrit. Cette page fixe les réglages dont les simulations
 | Alarme de sortie | ADC2, IN7 sur le même déclencheur, chien de garde 1. **Seuil bas à 0 au départ**, donc sans effet | Événement 4 puis défaut 4. Voit un court-circuit une période plus tôt |
 | ADC2 | IN4, IN7 | AIN2, tension de sortie |
 | ADC1 et ADC2 | Horloge asynchrone à 42,5 MHz (PLL « P », 340 / 8), non divisée | 52 MHz au plus dans la fiche avec plusieurs ADC. **Par défaut, CubeMX met 85 MHz** |
-| COMP3 et DAC3 | PC1 contre DAC3, hystérésis 20 mV | Surtension : coupe le timer sans passer par le programme. 22 V = 3983 sur le DAC3 |
+| COMP3 et DAC3 | PC1 contre DAC3, hystérésis 20 mV | Surtension : coupe le timer sans passer par le programme. Seuil à faire suivre à la consigne : 1,15 fois, 22 V au plus. DAC3 = seuil en volts × 181, donc 1041 pour une sortie de 5 V et 3983 à 22 V. Quand la consigne baisse, baisser le seuil seulement une fois la sortie descendue |
 | SAI1 A | Maître, réception, 32 bits, 48 kHz demandés, 48,3 kHz réels (170 MHz / 64 / 55) | INMP441 |
 | QUADSPI1 | 56,7 MHz, 8 Mo | W25Q64JV, 133 MHz au plus |
 | TIM4 | Codeur, filtre maximal | Encodeur en quadrature |
@@ -71,8 +71,9 @@ Reste à faire dans le code : rapports cycliques (comparateur 1 de chaque timer)
 | 0,74 à 1,05 | mixte | découpe | découpe, Q303 au plus 55 % du temps |
 | au-dessus de 1,05 | élévateur | Q301 passant | découpe |
 
-- **Fort rapport élévateur** (Q303 passant moins de 10 % du temps, par exemple 5 V vers 20 V) : ne pas allumer Q303. La diode D313 conduit seule, et le rendement gagne environ 5 points.
+- **Fort rapport élévateur** (Q303 passant moins de 10 % du temps, par exemple 5 V vers 20 V) : ne pas allumer Q303. La diode D313 conduit seule, et le rendement gagne environ 5 points. Q304 peut alors conduire jusqu'à 85 % de la période : nécessaire pour 20 V, 0,3 A depuis 5 V.
 - Les temps morts prolongent de 20 % la conduite du bras B : les retirer du rapport cyclique calculé.
+- **Pause si la sortie est trop haute : obligatoire.** Au-dessus de 1,03 fois la consigne, ouvrir les quatre transistors et remettre à zéro l'intégrale du courant ; reprendre sous 1,01 fois. Sans cette règle, la sortie à vide monte jusqu'à la tension d'entrée ([simulation](simulations.md#à-vide-ou-charge-débranchée)).
 - **Deux boucles** à chaque période : courant (8 kHz) et tension (1,5 kHz), avec anticipation de la tension d'entrée.
 - **Entrée :** 1,8 A au plus, 1,5 A en continu. Elle se calcule : courant de bobine × part du temps où Q301 conduit.
 - **Limites :** bobine à 2 A en moyenne (2,5 A en crête avec l'ondulation), alarme de l'ADC à 3 A, sortie à 20 V, consigne qui monte de 0,5 V/ms au plus.
@@ -115,7 +116,7 @@ Ne pas le placer au milieu du créneau : l'ampli n'aurait pas le temps de s'éta
 2. Référence interne à 2,9 V, puis attendre qu'elle soit stable.
 3. Relever le zéro du courant.
 4. Attendre que la tension d'entrée soit stable pendant 100 ms.
-5. Armer COMP3 et le défaut du timer.
+5. Régler COMP3 à 1,15 fois la consigne finale (22 V au plus), puis armer le défaut du timer.
 6. Lire la tension de sortie. Si elle est vide, démarrer à consigne nulle. **Si elle est encore chargée**, partir du rapport cyclique qui correspond à cette tension.
 7. Garder Q303 éteint pendant les premières périodes : D313 conduit à sa place et la sortie ne peut pas se vider à l'envers dans l'entrée.
 8. Monter la consigne de 0,5 V/ms au plus.

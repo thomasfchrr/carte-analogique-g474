@@ -81,6 +81,7 @@ Un MOSFET AO3401A coupe l'entrée quand le courant dépasse un seuil lu sur deux
 - Résistances de rappel sur toutes les commandes : transistors à l'arrêt au démarrage.
 - **Temps morts imposés au timer :** 500 ns après chaque arrêt, 800 ns après celui de Q302. Règles de passage entre abaisseur, mixte et élévateur : voir [firmware.md](firmware.md).
 - **Le firmware doit** limiter le courant de bobine à 2 A en moyenne, et l'entrée à 1,8 A (1,5 A en continu). **L'alarme de l'ADC est obligatoire avant toute charge** : sans elle, un court-circuit en sortie dépasse le courant admis par les transistors. Il doit aussi surveiller la bobine (chien de garde de l'ADC) et couper la sortie au-dessus de 20 V. En élévateur, une sortie débranchée monte toute seule si la régulation s'arrête.
+- **À vide, le programme doit couper le découpage au-dessus de 1,03 fois la consigne.** Sinon la sortie monte jusqu'à la tension d'entrée. COMP3, réglé à 1,15 fois la consigne, sert de secours sans programme. Voir [la simulation](simulations.md#à-vide-ou-charge-débranchée).
 - Transistors donnés pour 30 V : la marge est faible à 20 V. Les écrêteurs SMAJ20A laissent monter jusqu'à 32 V environ sur une forte surtension : ils aident, sans garantir la survie des transistors. Vérifier les pointes de tension à l'oscilloscope sur SWA et SWB en montant l'entrée progressivement.
 
 ### Simulation

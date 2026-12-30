@@ -86,6 +86,18 @@ def court():
     ax.legend(loc="lower right", bbox_to_anchor=(1, .1), frameon=False)
     ax.set_xlim(-10, 100); ax.set_ylim(0, 52); ax.set_xlabel("temps après le court-circuit (µs)"); ax.set_ylabel("courant dans la bobine (A)")
     titre(ax, "Les alarmes coupent un court-circuit avant que la bobine s'emballe", "Pire des neuf points : 18 V vers 20 V, 0,7 A, sortie court-circuitée à t = 0 ; Q301 est donné pour 27 A en impulsion"); garde(fig, "court_circuit")
+def condensateurs():
+    L = lire("condensateurs_trace.csv"); fig, ax = plt.subplots(figsize=(9, 4)); fig.subplots_adjust(top=.84); ax.axhspan(4.5, 5.5, color="#f2f2f2", zorder=0); ax.text(-.95, 5.53, "± 10 %", color=GRIS, fontsize=9)
+    for n, t, c, w in (("Sortie oubliée", "oublié", C[1], 1.2), ("Sortie 220 µF, 2 Ω (sec)", "sec, 2 Ω", C[2], 1.6), ("Prévu : 220 µF, 0,15 Ω", "prévu, 0,15 Ω", C[0], 2)):
+        d = np.array([(float(r["t_ms"]), float(r["sortie_v"])) for r in L if r["condensateurs"] == n and float(r["t_ms"]) <= 4]); ax.plot(*d.T, color=c, lw=w, label=t); print(n, d[:, 1].min(), d[:, 1].max())
+    ax.set_xlim(-1, 4); ax.set_xlabel("temps après le saut (ms)"); ax.set_ylabel("tension de sortie (V)"); ax.legend(title="C364", ncols=3, frameon=False, loc="lower center", bbox_to_anchor=(.5, -.36))
+    titre(ax, "Un condensateur de sortie sec ou oublié fait osciller la sortie", "L'entrée saute de 12 à 5 V, sortie réglée à 5 V et chargée à 0,8 A"); garde(fig, "condensateurs")
+def a_vide():
+    fig, ax = plt.subplots(figsize=(9, 4)); fig.subplots_adjust(top=.84, right=.8)
+    for f, t, c in (("regulation_sans_pause.csv", "sans la règle", C[1]), ("regulation.csv", "avec la règle", C[0])):
+        d = np.array([(float(r["t_ms"]), float(r["sortie_v"])) for r in lire(f) if r["cas"] == "12 à 12 V, sortie 5 V 1 A puis à vide"]); ax.plot(*d.T, color=c, lw=2); ax.text(d[-1, 0]+.15, d[-1, 1], f"{t}\n{d[-1, 1]:.1f} V".replace(".", ","), va="center", fontweight="bold"); print(f, d[:, 1].max())
+    ax.set_xlim(-1, 8); ax.set_ylim(0, 13); ax.set_xlabel("temps après le débranchement (ms)"); ax.set_ylabel("tension de sortie (V)")
+    titre(ax, "Sans règle de pause, débrancher la charge laisse la sortie s'échapper", "Entrée 12 V, sortie réglée à 5 V ; la charge de 1 A est retirée à l'instant 0"); garde(fig, "a_vide")
 def domaine():
     from matplotlib.colors import LinearSegmentedColormap
     v, o = np.meshgrid(np.linspace(3.3, 20, 300), np.linspace(1.8, 20, 300)); i = np.minimum(1, np.interp(v, [3.3, 5, 9, 12, 20], [.68, .77, .86, .88, .88])*v*1.8/o); R = lire("limites.csv"); fig, ax = plt.subplots(figsize=(7.6, 5.6)); fig.subplots_adjust(top=.84)
@@ -110,6 +122,6 @@ def tableaux():   # réécrit dans docs/simulations.md les tableaux tirés des d
     for entete, t in (("| Conversion | Mode | 0,1 A |", t1), ("| Conversion au bord du domaine |", t2), ("| Conversion | Seuils au plus bas |", t3)):
         s, n = re.subn(re.escape(entete)+r"([^\n]*\n\|[-|]+\n)(?:\|[^\n]*\n)+", lambda m: entete+m[1]+"".join(t), s); assert n == 1, entete
     open(p, "w", encoding="utf-8", newline="\n").write(s); print("tableaux de simulations.md")
-T = dict(tableaux=tableaux, rendement=rendement, pertes=pertes, ondes=ondes, couches=couches, rebonds=rebonds, fusible=fusible, usb=usb, regulation=regulation, court=court, domaine=domaine, audio=audio, thermique=thermique)
+T = dict(tableaux=tableaux, rendement=rendement, pertes=pertes, ondes=ondes, couches=couches, rebonds=rebonds, fusible=fusible, usb=usb, regulation=regulation, court=court, condensateurs=condensateurs, a_vide=a_vide, domaine=domaine, audio=audio, thermique=thermique)
 if __name__ == "__main__":
     for n in sys.argv[1:] or T: T[n]()

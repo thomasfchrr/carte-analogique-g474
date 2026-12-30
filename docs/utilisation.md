@@ -59,7 +59,8 @@ Le nom de chaque broche des connecteurs est écrit au dos :
 | Reset pendant que le convertisseur travaille | Transistors dans un état inconnu | Les rappels les ouvrent tous, la bobine se vide sans pointe (simulé) | Rien |
 | Fusible déclenché | La carte semble morte | Il se réarme en débranchant l'entrée 10 secondes | L'afficher à l'écran : entrée présente, courant nul |
 | Baisse rapide de la consigne | L'énergie de la sortie revient dans l'entrée et la fait monter | 10 kΩ vident la sortie | Descendre lentement, interdire le courant négatif |
-| Sortie débranchée en mode élévateur | La tension grimpe | Écrêteur à 22 V, comparateur interne COMP3 qui coupe le timer à 22 V sans le programme | Activer COMP3 avant le découpage |
+| Sortie à vide, ou charge débranchée en marche | Réglée à 5 V, la sortie peut monter à la tension d'entrée et détruire l'appareil suivant | COMP3 coupe sans programme, à un seuil réglable. Écrêteur à partir de 22 V | **Programmer la [règle de pause](firmware.md#règles-du-convertisseur)**, régler COMP3 à 1,15 fois la consigne, et mesurer la sortie avant de brancher un appareil |
+| Condensateur de sortie sec, trop petit ou oublié | La sortie oscille de plus de 1 V | Place prévue pour 8 x 10 mm | C364 récent, 100 à 470 µF, 35 V, « low ESR » de préférence. Ne pas en prendre un sur une vieille alimentation |
 | Sortie encore chargée après l'arrêt | Surprise en branchant une charge, ou courant inverse au redémarrage | 10 kΩ : il faut environ 5 s pour passer sous 2 V | Suivre l'[ordre de démarrage](firmware.md#ordre-de-démarrage) |
 | 20 V sur une entrée de mesure | Broche du G474 détruite | 10 kΩ et deux diodes : 1,7 mA | Rien |
 | 20 V sur une sortie GEN | Ampli détruit | Deux fois 1 kΩ : 10 mA au plus, le MCP6002 en admet 30 | Débrancher vite : chaque résistance est à sa limite de 0,1 W |
