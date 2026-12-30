@@ -359,3 +359,29 @@ La carte ne change pas. Question de départ : quelles analyses manquaient ?
 | Pics de tension : calculés avec le routage 0.8, par pas de 2 ns | 21,6 V sur le routage 1.1, par pas de 0,3 ns | Rien |
 | Températures de la version 1.1 | 136 °C au pire, comme avant | Rien |
 | Bobine de 15 à 26 µH au lieu de 22 | Rendement inchangé | Exiger 3 A de saturation au moins |
+
+## Version 1.2 (30/12/2026, après-midi et soir)
+
+Carte replacée et reroutée, en grande partie à la main. **C'est la première version poussée depuis la 1.1.**
+
+| Changement | Raison | Effet |
+|---|---|---|
+| Empilage signaux, masse, puissance, signaux | Des signaux passaient sur la couche du 3,3 V | Aucune piste sur les couches intérieures, 507 mm avant |
+| G474 tourné, LED, encodeur et AIN1 changés de broche | 34 signaux partaient dos à leur destination | Un tiers de croisements en moins, 415 vias au lieu de 491 |
+| Rectangles pleins pour tout le courant fort | Pistes en « doigts » entre les vias | Q304 à 129 °C au lieu de 136 |
+| Carte de 100 x 74 mm au lieu de 64 | Pièces trop serrées, texte trop près du bord | Rien à moins de 1 mm du bord, même prix |
+| Résistances et découplages en 0402 | Gagner de la place | 82 pièces en 0402, toutes sans frais |
+| Références écrites sur la carte | Il en manquait partout | 188 sur 207 |
+| Gouttes d'eau sur toute la carte | Jonctions plus solides | |
+| USB du G474 en vraie paire | Une ligne faisait un grand détour | 42,0 et 42,4 mm |
+| Boutons RST et BOOT écartés, régulateur entre les prises USB, J203 en pastilles | Usage plus simple | |
+| Quatrième point de test du convertisseur (TP304) retiré | Doublon de masse | |
+| Bobine du stock, empreinte de 12 x 12 mm | Une bobine montée coûterait 4,15 € de plus pour cinq cartes | C110 et C112 décalés |
+
+**Quartz de 8 MHz :** un modèle moins cher existe, écarté. Le gain ne valait pas un changement d'empreinte.
+
+**Prix :** 25,98 € les cinq circuits dont deux montés, hors livraison et taxes. Détail et gain du stock dans [Fabrication](fabrication.md#prix-du-montage).
+
+**Contrôles :** 0 erreur électrique, 0 erreur de règle, 0 liaison ouverte, 0 écart avec le schéma. Températures et pics de tension recalculés sur la carte finale.
+
+**Reste ouvert :** saturation de la bobine inconnue ; pertes des transistors reprises de la 1.1 dans le calcul thermique ; 19 petites références sans place sur la carte, lisibles dans KiCad.

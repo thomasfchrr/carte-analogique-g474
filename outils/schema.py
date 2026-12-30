@@ -71,11 +71,17 @@ def broches(s):
 
 # --- description du circuit
 R_ = dict(zip("0 15 4.7 10 22 47 100 330 470 1k 1.5k 2.2k 4.7k 5.1k 10k 15k 20k 33k 39k 47k 68k 100k 150k 1M".split(), "C21189 C22810 C23164 C22859 C23345 C23182 C22775 C23138 C23179 C21190 C22843 C4190 C23162 C23186 C25804 C22809 C4184 C4216 C23153 C25819 C23231 C25803 C22807 C22935".split()))
+R4 = dict(zip("0 10 22 47 100 470 1k 1.5k 2.2k 4.7k 5.1k 10k 15k 20k 39k 47k 68k 100k 1M".split(), "C17168 C25077 C25092 C25118 C25076 C25117 C11702 C25867 C25879 C25900 C25905 C25744 C25756 C25765 C25783 C25792 C36871 C25741 C26083".split()))
+def petite(ref):   # 0402 pour les résistances de signal ; 0603 dans la puissance, le fusible et l'ampli (chaleur, impulsions, retouches au fer)
+    n = int(ref[1:]); return n in (301, 306, 317, 318, 340, 351, 352, 353, 354, 355) and ref != "R301" and ref != "R306" or not (300 <= n < 400 or n in (502, 504, 506))
+C4 = {"100n": "C307331", "10n": "C15195", "220p": "C1530", "100p": "C1546", "33p": "C1562", "10p": "C32949"}   # 50 V ; 1 et 4,7 uF restent en 0603, un 0402 perd trop de capacité sous tension
 C_ = {"100n": ("C14663", "0603"), "18p": ("C1647", "0603"), "33p": ("C1663", "0603"), "10p": ("C1634", "0603"), "1u": ("C15849", "0603"), "4.7u": ("C19666", "0603"), "10n": ("C57112", "0603"), "1n": ("C1588", "0603"), "2.2n": ("C1604", "0603"), "4.7n": ("C53987", "0603"), "220p": ("C1603", "0603"), "100p": ("C14858", "0603"), "20p": ("C1648", "0603"), "10u": ("C15850", "0805"), "4.7u/25V": ("C1779", "0805"), "10u/50V": ("C13585", "1206"), "22u/25V": ("C12891", "1206")}
 MET = {"0603": "1608", "0805": "2012", "1206": "3216"}
 pieces = []; cpt = collections.Counter(); bloc = None; TITRES = {}
 def piece(ref, lid, val, fp, lcsc, nets, dnp=False):
     if ref[-1] == "?": cpt[ref] += 1; ref = f"{ref[:-1]}{base+cpt[ref]}"
+    if fp == "Resistor_SMD:R_0603_1608Metric" and petite(ref): fp, lcsc = "Resistor_SMD:R_0402_1005Metric", R4[val]
+    if fp == "Capacitor_SMD:C_0603_1608Metric" and val in C4 and petite(ref): fp, lcsc = "Capacitor_SMD:C_0402_1005Metric", C4[val]
     pieces.append(dict(ref=ref, lid=lid, val=val, fp=fp, lcsc=lcsc, nets={str(k): v for k, v in nets.items()}, bloc=bloc, dnp=dnp)); return ref
 def R(v, a, b, dnp=False): return piece("R?", "Device:R", v, "Resistor_SMD:R_0603_1608Metric", R_[v], {1: a, 2: b}, dnp)
 def C(v, a, b="GND", n=1, dnp=False):
@@ -102,9 +108,9 @@ def debut(nom, titre, b):
 
 # erreur connue ES0430 2.8.1 : PB10, PB11, PB13, PB14 et PD14 qui commutent perturbent la référence interne VREF+ ; ces broches restent libres
 G474 = {"PA8": "BB1_HIA", "PA9": "BB1_LIA", "PC8": "BB1_HIB", "PC9": "BB1_LIB", "PA1": "BB1_IP", "PC5": "BB1_IM", "PA2": "BB1_IL", "PC0": "BB1_VIN_S", "PC1": "BB1_VOUT_S", "PE10": "QSPI_CLK", "PE11": "QSPI_CS", "PE12": "QSPI_IO0", "PE13": "QSPI_IO1", "PE14": "QSPI_IO2", "PE15": "QSPI_IO3",
-        "PC6": "HP_H", "PC7": "HP_L", "PA4": "DAC1", "PA5": "DAC2", "PD9": "AIN1", "PB0": "AIN2", "PA15": "I2C_SCL", "PB7": "I2C_SDA", "PD12": "ENC_A", "PD13": "ENC_B", "PE9": "ENC_SW",
-        "PE0": "UART_G4_TX", "PE1": "UART_G4_RX", "PA13": "SWDIO", "PA14": "SWCLK", "PB3": "SWO", "PA11": "USB_G4_D-", "PA12": "USB_G4_D+", "PF0": "G4_OSC_IN", "PF1": "G4_OSC_OUT", "PG10": "NRST", "PB8": "BOOT0", "PC13": "BTN_USER", "PD15": "VBUS_USR_S",
-        "PD10": "LED1", "PD11": "LED2", "PA10": "SYNC1", "PB9": "SYNC2", "PE4": "MIC_WS", "PE5": "MIC_SCK", "PE6": "MIC_SD", "PB12": "EXT_PWM1", "PB15": "EXT_PWM2", "PC10": "EXT_SCK", "PC11": "EXT_MISO", "PC12": "EXT_MOSI", "PD0": "EXT_CAN_RX", "PD1": "EXT_CAN_TX", "PD5": "EXT_TX", "PD6": "EXT_RX",
+        "PC6": "HP_H", "PC7": "HP_L", "PA4": "DAC1", "PA5": "DAC2", "PE8": "AIN1", "PB0": "AIN2", "PA15": "I2C_SCL", "PB7": "I2C_SDA", "PE2": "ENC_A", "PE3": "ENC_B", "PC2": "ENC_SW",
+        "PE0": "UART_G4_TX", "PE1": "UART_G4_RX", "PA13": "SWDIO", "PA14": "SWCLK", "PA11": "USB_G4_D-", "PA12": "USB_G4_D+", "PF0": "G4_OSC_IN", "PF1": "G4_OSC_OUT", "PG10": "NRST", "PB8": "BOOT0", "PC13": "BTN_USER", "PD15": "VBUS_USR_S",
+        "PF9": "LED1", "PF10": "LED2", "PA10": "SYNC1", "PB9": "SYNC2", "PE4": "MIC_WS", "PE5": "MIC_SCK", "PE6": "MIC_SD", "PB12": "EXT_PWM1", "PB15": "EXT_PWM2", "PC10": "EXT_SCK", "PC11": "EXT_MISO", "PC12": "EXT_MOSI", "PD0": "EXT_CAN_RX", "PD1": "EXT_CAN_TX", "PD5": "EXT_TX", "PD6": "EXT_RX",
         "PD2": "EXT_PD2", "PD3": "EXT_PD3", "PD4": "EXT_PD4", "PD7": "EXT_PD7", "PB4": "EXT_PB4", "PB5": "EXT_PB5", "PB6": "EXT_PB6"}
 
 def blocs():
@@ -130,11 +136,11 @@ def blocs():
     piece("U?", "Power_Protection:USBLC6-2SC6", "SRV05-4", "carte:C2827654", "C7420376", {1: "USB_G4_D+", 6: "USB_G4_D+", 3: "USB_G4_D-", 4: "USB_G4_D-", 5: "VBUS_USR", 2: "GND"})
     VERS5V("VBUS_USR")
     R("10k", "VBUS_USR", "VBUS_USR_S"); R("15k", "VBUS_USR_S", "GND")   # le G474 sait si son câble est branché (ST AN4879, carte alimentée par ailleurs)
-    groupe("Extension et synchronisation"); HDR("J102", 10, "Extension", ["+3V3", "+5V", "GND", "GND", "EXT_PWM1", "EXT_PWM2", "EXT_SCK", "EXT_MISO", "EXT_MOSI", "EXT_CAN_RX", "EXT_CAN_TX", "EXT_TX", "EXT_RX", "EXT_PD2", "EXT_PD3", "EXT_PD4", "EXT_PD7", "EXT_PB4", "EXT_PB5", "EXT_PB6"], 2)
+    groupe("Extension et synchronisation"); HDR("J102", 10, "Extension", ["+3V3", "+5V", "EXT_PWM1", "EXT_PWM2", "EXT_SCK", "EXT_MISO", "EXT_MOSI", "EXT_CAN_RX", "EXT_CAN_TX", "EXT_PD2", "EXT_PD3", "EXT_PD4", "EXT_TX", "EXT_RX", "EXT_PD7", "EXT_PB4", "EXT_PB5", "EXT_PB6", "GND", "GND"], 2)
     TP("SYNC1"); TP("SYNC2"); TP("GND")
 
     debut("debogueur", "Debogueur : STM32F103 en sonde CMSIS-DAP (OpenOCD) et port serie", 200)
-    groupe("STM32F103 (sonde CMSIS-DAP)"); piece("U?", "MCU_ST_STM32F1:STM32F103CBTx", "STM32F103CBT6", "Package_QFP:LQFP-48_7x7mm_P0.5mm", "", {"VDD": "+3V3", "VDDA": "+3V3", "VBAT": "+3V3", "VSS": "GND", "VSSA": "GND", "PD0": "F1_OSC_IN", "PD1": "F1_OSC_OUT", "NRST": "F1_NRST", "BOOT0": "F1_BOOT0", "PB2": "F1_BOOT1", "PA13": "F1_SWDIO", "PA14": "F1_SWCLK", "PA11": "F1_DM", "PA12": "F1_DP", "PA15": "F1_USB_PU", "PB13": "SWCLK", "PB14": "SWDIO_OUT", "PB12": "SWDIO", "PB0": "NRST", "PA2": "UART_G4_RX", "PA3": "UART_G4_TX", "PB6": "F1_LED1", "PA9": "F1_LED2"})
+    groupe("STM32F103 (sonde CMSIS-DAP)"); piece("U?", "MCU_ST_STM32F1:STM32F103CBTx", "STM32F103CBT6", "Package_QFP:LQFP-48_7x7mm_P0.5mm", "", {"VDD": "+3V3", "VDDA": "+3V3", "VBAT": "+3V3", "VSS": "GND", "VSSA": "GND", "PD0": "F1_OSC_IN", "PD1": "F1_OSC_OUT", "NRST": "F1_NRST", "BOOT0": "F1_BOOT0", "PB2": "F1_BOOT1", "PA13": "F1_SWDIO", "PA14": "F1_SWCLK", "PA11": "F1_DM", "PA12": "F1_DP", "PA15": "F1_USB_PU", "PB13": "SWCLK_OUT", "PB14": "SWDIO_OUT", "PB12": "SWDIO", "PB0": "NRST", "PA2": "UART_G4_RX", "PA3": "UART_G4_TX", "PB6": "F1_LED1", "PA9": "F1_LED2"})
     C("100n", "+3V3", n=4); C("4.7u", "+3V3"); R("100", "SWDIO_OUT", "SWDIO")
     groupe("Horloge, reset, boot"); piece("Y?", "Device:Crystal", "8MHz", "Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm", "C115962", {1: "F1_OSC_IN", 2: "F1_OSC_OUT"}); C("33p", "F1_OSC_IN"); C("33p", "F1_OSC_OUT")
     R("10k", "F1_NRST", "+3V3"); C("100n", "F1_NRST"); R("10k", "F1_BOOT0", "GND"); R("10k", "F1_BOOT1", "GND"); C("1u", "+3V3")   # C209 : VDDA
@@ -143,7 +149,7 @@ def blocs():
     VERS5V("VBUS_DBG")
     R("22", "USB_F1_D+", "F1_DP"); R("22", "USB_F1_D-", "F1_DM"); R("1.5k", "F1_USB_PU", "F1_DP")
     groupe("LED et connecteurs SWD de secours"); LED("F1_LED1", "+3V3"); LED("F1_LED2", "+3V3")
-    HDR("J202", 4, "SWD F103", ["+3V3", "F1_SWCLK", "GND", "F1_SWDIO"]); HDR("J203", 6, "SWD G474", ["+3V3", "SWCLK", "GND", "SWDIO", "NRST", "SWO"])
+    HDR("J202", 4, "SWD F103", ["+3V3", "F1_SWCLK", "GND", "F1_SWDIO"]); piece("J203", "Connector_Generic:Conn_01x04", "SWD G474", "carte:PADS_SWD_1x04", "", dict(enumerate(["+3V3", "SWCLK", "GND", "SWDIO"], 1))); R("100", "SWCLK_OUT", "SWCLK")   # pastilles nues ; la résistance limite le courant si une sonde externe parle en même temps
 
     for n in (1,):
         b = f"BB{n}_"; debut(f"buckboost{n}", "Buck-boost : 3,3 a 20 V vers 1,8 a 20 V, 1 A max, sans driver", 200+100*n); r = 200+100*n
@@ -179,14 +185,16 @@ def blocs():
             if x == "A": piece(f"C{r+7}", "Device:C", "10n", "Capacitor_SMD:C_0603_1608Metric", C_["10n"][0], {1: haut, 2: gh})
             piece(f"C{r+(45 if x == 'A' else 46)}", "Device:C", "100n", "Capacitor_SMD:C_0603_1608Metric", C_["100n"][0], {1: haut, 2: b+"SH"})   # boucle rapide du bras, sans passer par le shunt
             if x == "B": piece(f"D{r+13}", "Device:D_Schottky", "SS34", "Diode_SMD:D_SMA", "C8678", {1: haut, 2: sw})
-        groupe("Bobine ; courant mesure cote masse par l ampli interne du G474 (0,2 V/A, 1,49 V a 0 A)"); piece("L?", "Device:L", "22u 5A", "carte:C475917", "C475917", {1: b+"SWA", 2: b+"SWB"}); piece(f"R{r+50}", "Device:R", "10m 1%", "Resistor_SMD:R_2512_6332Metric", "", {1: b+"SH", 2: "GND"})   # stock utilisateur (R010) ; neuf : C5375464
+        groupe("Bobine ; courant mesure cote masse par l ampli interne du G474 (0,2 V/A, 1,49 V a 0 A)"); piece("L?", "Device:L", "22u 5A", "carte:L_12x12mm_stock", "", {1: b+"SWA", 2: b+"SWB"}); piece(f"R{r+50}", "Device:R", "10m 1%", "Resistor_SMD:R_2512_6332Metric", "", {1: b+"SH", 2: "GND"})   # stock utilisateur (R010) ; neuf : C5375464
         [piece(f"NT{r+k}", "Device:NetTie_2", "Kelvin", "NetTie:NetTie-2_SMD_Pad0.5mm", "", {1: x_, 2: y_}) for k, x_, y_ in ((1, b+"SH", b+"SH_P"), (2, "GND", b+"SH_N"))]   # prises directement sur les pastilles du shunt : la chute dans le cuivre ne compte pas
         res(51, "1k", b+"SH_P", b+"IP"); res(52, "39k", "VREF", b+"IP"); res(53, "39k", b+"IP", "GND"); res(54, "1k", b+"SH_N", b+"IM"); res(55, "20k", b+"IM", b+"IL"); piece(f"C{r+40}", "Device:C", "100p", "Capacitor_SMD:C_0603_1608Metric", C_["100p"][0], {1: b+"IP", 2: b+"IM"})
         groupe("Borne de sortie : condensateurs, mesure de tension, surtension"); cap(60, "100n", b+"VOUT"); [cap(k, "10u/50V", b+"VOUT") for k in (61, 62, 63)]; chimique(64, b+"VOUT"); pont(b+"VOUT", b+"VOUT_S"); tvs(12, b+"VOUT"); res(60, "10k", b+"VOUT", "GND")   # vide la sortie en quelques secondes après l'arrêt
         piece(f"J{r+2}", "Connector:Screw_Terminal_01x02", "SORTIE", "carte:C8465", "", {1: b+"VOUT", 2: "GND"})
         groupe("Points de test")
         for t in ("SWA", "SWB", "IL"): TP(b+t)
-        TP("GND")
+        cpt["TP?"] += 1   # TP304 (masse en double) retiré, les numéros suivants ne bougent pas
+        for t in ("VIN", "VOUT"): TP(b+t)   # oscilloscope : entrée et sortie, avec une masse près de VOUT et une près de SWB
+        TP("GND"); TP("GND")
 
     debut("audio", "Audio : module micro I2S, haut-parleur", 500)
     groupe("Micro numerique : module INMP441 sur SAI1"); piece("MK?", "carte:INMP441", "Module INMP441", "carte:INMP441", "", {1: "GND", 2: "+3V3", 3: "MIC_SD", 4: "GND", 5: "MIC_WS", 6: "MIC_SCK"})
@@ -326,7 +334,7 @@ class Feuille:
             k = sum((2 if p not in f else 1) for f in s.fils if sur(p, f))+len({b[4] for b in s.br if (b[0], b[1]) == p})
             if k >= 3: s.corps.append(f'(junction (at {g_(p[0])} {g_(p[1])}) (diameter 0) (color 0 0 0 0) (uuid "{s.uid("j")}"))')
         s._texte(feuilles.TITRES[s.nom], 12, 12.6, 2.5, True)
-        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-30") (rev "1.1")) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
+        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-30") (rev "1.2")) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
         open(f"{K}/{s.nom}.kicad_sch", "w", encoding="utf-8", newline="\n").write(ecrit(lire(t))+"\n")
 
 # module rond de 14 mm vu de dessus, inscriptions (et trou du micro) vers le haut : 2 barrettes femelles 1x3
@@ -363,7 +371,7 @@ if __name__ == "__main__":
         def finit(s): [where[b[3]].add(s.nom) for b in s.br if b[3] and b[4][0] != "#"]
     GLOBAUX = collections.defaultdict(int); [(lambda q: (getattr(feuilles, n)(q), q.finit()))(Sonde(n)) for n in feuilles.TITRES]
     GLOBAUX = {n for n, l in where.items() if len(l) > 1} | {"+3V3A"}
-    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-30") (rev "1.1")) (lib_symbols)'
+    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-30") (rev "1.2")) (lib_symbols)'
     poses = set()
     for i, n in enumerate(feuilles.TITRES):
         q = Feuille(n); getattr(feuilles, n)(q); q.finit(); poses |= q.poses; x, y = 20.32+(i % 3)*88.9, 45.72+(i//3)*40.64

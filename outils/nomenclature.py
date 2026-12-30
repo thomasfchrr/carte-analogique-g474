@@ -24,7 +24,7 @@ POURQUOI = [
  ("Diodes", "BZT52C5V6", None, "Limite la grille du transistor du fusible : son courant de court-circuit reste borné."),
  ("Diodes", "SMAJ20A", None, "Écrête les surtensions aux deux borniers. Ne conduit pas à 20 V (claquage à 22,2 V au moins) et limite plus tôt que la SMAJ22A de la version 0.4."),
  ("Diodes", "rouge", None, "LED indicatrices. Une seule couleur pour une seule référence ; 1 kΩ donne environ 1,3 mA."),
- ("Bobine et ferrites", "22u 5A", None, "Seule pièce avec frais. 22 µH à 200 kHz donnent 1 A d'ondulation au pire cas, et 5 A de saturation couvrent les 2 A de limite. Aucune bobine sans frais au-dessus de 10 µH ne tient 2 A. **Probablement en stock.**"),
+ ("Bobine et ferrites", "22u 5A", None, "**En stock** : récupérée sur une carte de moniteur, marquée « 220 », 12 x 12 mm, à souder à la main. Montée par JLCPCB, une bobine ajouterait 4,15 € pour cinq cartes, dont 2,90 € de frais fixes. 22 µH à 200 kHz donnent 1 A d'ondulation au pire cas. **Saturation inconnue**, 3 A nécessaires : premiers essais avec la limite de courant à 3 A."),
  ("Bobine et ferrites", "600R 500mA", None, "Filtre de sortie du haut-parleur : arrête les fronts du classe D avant les fils. 500 mA pour 210 mA de crête."),
  ("Bobine et ferrites", "600R", None, "Sépare le 3,3 V analogique du 3,3 V numérique, comme le demande le guide ST AN5093. La valeur est notre choix : 600 Ω à 100 MHz, chute négligeable à quelques mA."),
  ("Quartz", "16MHz", None, "Horloge du G474 : 16 / 4 x 85 / 2 = 170 MHz. Boîtier 3225 à 4 pastilles, blindage à la masse."),
@@ -79,7 +79,7 @@ POURQUOI = [
  ("Résistances", "47", None, "Grilles de l'ampli classe D : adoucit les fronts."),
  ("Résistances", "10", ("R506",), "Amortit le filtre du haut-parleur : sans elle, il triple les parasites de 1 à 5 MHz."),
  ("Résistances", "10", None, "Grille des transistors du bas : amortit les oscillations sans ralentir la broche du G474."),
- ("Résistances", "100", None, "Série sur SWDIO, valeur du montage DAPLink."),
+ ("Résistances", "100", None, "Série sur SWDIO (valeur du montage DAPLink) et sur SWCLK : limitent le courant si une seconde sonde parle en même temps."),
  ("Résistances", "4.7k", ("R701", "R702"), "Rappels de l'I2C : 0,7 mA, tient 400 kHz avec le câble court de l'écran."),
  ("Résistances", "4.7k", ("R311",), "Rappel de grille de Q304, plus fort que celui de Q302 : en mode BOOT, le G474 tire sa broche vers le haut (I2C3)."),
  ("Résistances", "4.7k", None, "Fusible électronique : R356 précharge les condensateurs, R344 entretient le verrou."),
@@ -90,7 +90,7 @@ POURQUOI = [
  ("Connecteurs et commandes", "RST", None, "Bouton de remise à zéro du G474."), ("Connecteurs et commandes", "BOOT", None, "Démarre le G474 en mode USB DFU : programmation sans sonde."), ("Connecteurs et commandes", "USER", None, "Bouton libre."),
  ("Connecteurs et commandes", "USB-C", None, "Une prise pour le G474, une pour la sonde ; l'une ou l'autre alimente la carte. **En stock.**"),
  ("Connecteurs et commandes", "Extension", None, "Barrette mâle 2 x 10 : 2 PWM, SPI, CAN, UART, 7 broches libres, 3,3 V, 5 V et masse."),
- ("Connecteurs et commandes", "SWD F103", None, "Première programmation de la sonde."), ("Connecteurs et commandes", "SWD G474", None, "Sonde externe de secours."),
+ ("Connecteurs et commandes", "SWD F103", None, "Première programmation de la sonde."), ("Connecteurs et commandes", "SWD G474", None, "Quatre pastilles nues : sonde externe de secours, à relier par des fils soudés. Jamais en même temps que celle de la carte."),
  ("Connecteurs et commandes", "ENTREE", None, "Bornier à vis 5,08 mm."), ("Connecteurs et commandes", "SORTIE", None, "Bornier à vis 5,08 mm."), ("Connecteurs et commandes", "Haut-parleur", None, "Haut-parleur de 8 Ω, 0,25 W ou plus."),
  ("Connecteurs et commandes", "Generateur", None, "Barrette des générateurs et des entrées de mesure, avec une masse par voie."), ("Connecteurs et commandes", "OLED", None, "Barrette femelle : l'écran se retire. **Module en stock.**"),
  ("Connecteurs et commandes", "Module INMP441", None, "Deux barrettes femelles. Micro numérique : le bruit du découpage ne l'atteint pas. **Module en stock.**"), ("Connecteurs et commandes", "EC11", None, "Encodeur avec poussoir : règle la tension de sortie."),
@@ -133,9 +133,10 @@ tete = f"""# Composants : quoi et pourquoi
 Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse une pièce dont le choix n'est pas justifié.
 
 - **{len(P)} composants**, dont {n} montés par JLCPCB ({d} références différentes). Les autres viennent du stock ou se soudent à la main.
-- **{len(ext)} seule référence avec frais** : la bobine {ext[0] if ext else ''}. Toutes les autres sont au catalogue sans frais (« Basic » ou « Preferred »).
+- **{len(ext) or "Aucune"} référence avec frais au montage** : tout ce que JLCPCB monte est au catalogue sans frais (« Basic » ou « Preferred »).
+- **Pièces déjà en stock utilisées en priorité** : ne pas racheter ce qu'on possède est le premier levier de prix. Détail dans [Fabrication](fabrication.md#ce-que-le-stock-fait-gagner).
 - Pièces à faire monter : environ **{('%.2f' % prix).replace('.', ',')} $ par carte**, hors frais et montage. Prix du catalogue local, copié le {time.strftime('%d/%m/%Y', time.localtime(os.path.getmtime(BASE)))}.
-- Résistances de 0603 à 1 %. Condensateurs de 0603, sauf indication.
+- **Taille :** 0402 pour les signaux et le découplage. 0603 pour la puissance, le fusible et l'ampli (chaleur, retouches), et pour 1 µF et 4,7 µF, qui perdent moins de capacité sous tension. Le 0201 n'existe pas au catalogue sans frais.
 """
-assert len(ext) <= 1, f"références avec frais : {ext}"
+assert not ext, f"références avec frais : {ext}"
 open(ICI+"/../docs/composants.md", "w", encoding="utf-8", newline="\n").write(tete+"\n".join(o)+"\n"); print(len(P), "pièces,", d, "références JLC,", ext, "%.2f $" % prix)

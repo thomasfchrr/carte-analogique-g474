@@ -36,9 +36,9 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 |---|---|---|
 | STM32G474VET6 | Timer haute résolution, amplis et comparateurs internes, 5 ADC : une seule puce pilote tout | Contrôleur buck-boost dédié : moins intéressant à montrer, et payant en frais |
 | 4 couches | Un plan de masse complet sous les mesures et la puissance | 2 couches : possible, mais mesures plus bruitées, voir [couches.md](couches.md) |
-| 100 x 64 mm | Forme rectangulaire, blocs serrés | 100 x 70 mm : grands vides à droite |
+| 100 x 74 mm | Place pour écrire les références et garder 1 mm au bord | 100 x 64 mm (version 1.1) : blocs trop serrés |
 | Un seul buck-boost | Plus simple et moins cher | Deux voies |
-| Pièces sans frais | Environ 3 $ par référence non standard. Seule exception : la bobine | Drivers et ampli audio intégrés |
+| Pièces sans frais au montage | Environ 3 $ par référence non standard. La bobine, seule exception, vient du stock | Drivers et ampli audio intégrés |
 
 ## Alimentation et USB
 
@@ -49,7 +49,7 @@ La puissance et l'USB ne partagent que la masse : le convertisseur n'est jamais 
 - **LD39050PU33** : 5 V vers 3,3 V. Il dissipe 1,7 V x courant, soit 0,5 W à 300 mA, évacués par six vias sous la puce.
 - **5,1 kΩ sur CC1 et CC2** : obligatoires pour recevoir le 5 V d'un chargeur USB-C.
 - **MOSFET au lieu d'une diode** sur chaque prise : 0,05 V perdus à 0,5 A, au lieu de 0,3 à 0,5 V. Deux SS8550 comparent la prise au 5 V et coupent si le courant devait revenir.
-- **Pistes de 0,6 mm et vias doublés** pour le 5 V, des prises au régulateur et au connecteur d'extension.
+- **5 V en plan de cuivre** sur la couche de puissance, entre les prises, le régulateur et le connecteur d'extension. Pistes de 0,5 mm entre chaque prise et son transistor.
 - **11 µF sur le 5 V** : la norme USB admet 10 µF environ au branchement.
 - **Pas de fusible réarmable** sur le 5 V : le port du PC limite déjà, et la pièce ajouterait une chute de tension.
 
@@ -99,7 +99,7 @@ Sources : [LD39050](https://www.st.com/resource/en/datasheet/ld39050.pdf), table
 
 - **STM32F103CBT6 et DAPLink** : programmation, débogage et port série par le même câble, comme sur une Nucleo.
 - **1,5 kΩ sur D+ commandé par PA15** : le PC peut voir la sonde se débrancher sans toucher au câble.
-- **Deux connecteurs de secours** : J202 pour la première programmation du F103, J203 pour une sonde externe.
+- **Deux connecteurs de secours** : J202 pour la première programmation du F103, J203 (quatre pastilles nues) pour une sonde externe sur le G474.
 
 ## Buck-boost
 
@@ -113,7 +113,7 @@ Sources : [LD39050](https://www.st.com/resource/en/datasheet/ld39050.pdf), table
 - **1N4148WS entre grille et source (D301, D302)** : simple sécurité. En simulation, même un court-circuit en sortie ne la fait presque pas travailler (50 mA).
 - **10 nF sur les grilles du haut, 2,2 nF sur Q302** : empêchent le découpage de rallumer un transistor bloqué.
 - **100 nF collés à chaque bras** : la commutation se referme sur 12 mm au lieu de traverser le shunt. De 5 vers 20 V, le rendement passe de 24 à 83 %.
-- **200 kHz et 22 µH** : ondulation d'environ 1 A au pire cas, avec une bobine courante.
+- **200 kHz et 22 µH** : ondulation d'environ 1 A au pire cas. La bobine vient du stock ([gain](fabrication.md#ce-que-le-stock-fait-gagner)).
 - **Shunt de 10 mΩ côté masse**, amplifié par l'ampli interne : 0,2 V par ampère, 1,49 V à courant nul.
 - **Mesure à 4 fils du shunt** : deux ponts de cuivre prennent la tension sur ses pastilles, et les résistances de l'ampli sont au pied du G474. La chute dans le cuivre et les parasites captés en route ne comptent plus.
 - **10 kΩ en sortie** : la vide en quelques secondes après l'arrêt.
@@ -163,46 +163,60 @@ Sources : [LD39050](https://www.st.com/resource/en/datasheet/ld39050.pdf), table
 
 ## Placement
 
-- Buck-boost en ligne : entrée à gauche, bobine au centre, sortie à droite.
-- Chaque petite pièce est sur le trajet de son signal. Une étape d'optimisation échange les pièces d'un même bloc pour raccourcir les pistes.
-- Les diviseurs de mesure du buck-boost sont au pied du G474 : la partie sensible de la piste est courte.
-- Quartz : les condensateurs sont entre le processeur et le quartz.
-- Le F103 est tourné pour que ses broches USB fassent face à la prise.
+La version 1.2 a été replacée pièce par pièce, en pensant au routage. L'autorouteur de la 1.1 montrait que 34 signaux du G474 partaient dos à leur destination.
+
+- **G474 tourné d'un quart de tour** : extension et débogage en bas, commandes des transistors et USB à gauche, mesures en haut, quartz et micro à droite. Un tiers de croisements en moins.
+- **Buck-boost en ligne** : entrée à gauche, bobine au centre, sortie à droite. Les rectangles de cuivre ont été dessinés d'abord, les pièces posées dessus ensuite.
+- **Diviseurs de mesure et résistances de l'ampli de courant au pied du G474** : la partie sensible de la piste est courte.
+- **Fusible électronique groupé** entre ses shunts et la borne de sortie.
+- **Régulateur 3,3 V entre les deux prises USB**, là où arrive le 5 V.
+- **Condensateurs du quartz** entre le processeur et le quartz.
+- **F103 tourné** pour que ses broches USB fassent face à la prise.
+- **Rien à moins de 1 mm du bord.** La carte est passée de 64 à 74 mm de haut, sans surcoût au devis.
+- **Référence écrite à côté de chaque pièce** quand la place le permet. Les fonctions des boutons, LED, bornes et points de test sont toutes écrites.
+
+**La bobine a son empreinte propre**, 12 x 12 mm, relevée sur la pièce du stock. Elle est plus grande que la FXL1040 prévue au départ : deux condensateurs du filtre analogique (C110 et C112) se sont décalés.
 
 ## Routage
 
-| Dessus : signaux et puissance | Masse |
+| Dessus : signaux sensibles et courant fort | Intérieure 1 : masse seule |
 |---|---|
 | ![Dessus](images/couches/1.png) | ![Masse](images/couches/2.png) |
-| **3,3 V et puissance** | **Dessous : signaux** |
-| ![3,3 V](images/couches/3.png) | ![Dessous](images/couches/4.png) |
+| **Intérieure 2 : puissance** | **Dessous : signaux lents et masse** |
+| ![Puissance](images/couches/3.png) | ![Dessous](images/couches/4.png) |
 
-Couches : signaux et puissance, masse, 3,3 V et puissance, signaux. La couche de masse ne porte aucune piste.
+Empilage **signaux, masse, puissance, signaux**, courant dans l'industrie. **Aucune piste sur les deux couches intérieures** : la masse est entière, et la couche de puissance porte cinq plans (3,3 V, 5 V, entrée, sortie, masse).
+
+- **Nœuds de découpage SWA et SWB sur le dessus seulement**, en rectangles pleins. Plus grands, ils rayonneraient davantage.
+- **Chaque liaison de courant fort est un rectangle plein**, jamais des pistes parallèles en « doigts ».
+- **USB du G474 en paire** : 42,0 et 42,4 mm, côte à côte. USB de la sonde : 17,3 mm chacune, sans via.
+- **Gouttes d'eau** (teardrops) à chaque jonction entre piste, pastille et via : la jonction supporte mieux un perçage un peu décalé.
 
 Trois règles sont écrites dans KiCad, qui les contrôle :
 
 - **0,5 mm** entre les mesures et tout ce qui commute (transistors, horloges, ampli audio).
-- **Ni mesure ni signal rapide sur la couche du 3,3 V.** Elle touche presque celle du dessous, sans plan entre les deux : deux pistes superposées s'y perturberaient. Les lignes lentes y passent encore (507 mm). Les interdire toutes laissait neuf liaisons ouvertes.
+- **Aucune mesure ni signal rapide sur la couche de puissance.** En pratique, aucune piste du tout.
 - **0,3 mm de perçage** au moins, pour le prix.
 
-Ordre donné à l'autorouteur : USB, quartz, mesure de courant et grilles, références, mesures de tension, puis le reste. Les liaisons critiques et courtes (grilles, découplage, reset, 3,3 V analogique, quartz, USB, 5 V, entrée de l'ampli de courant) sont posées à la main par `outils/cuivre.py`.
+Ordre suivi : plans de puissance, USB, quartz, découplage, mesure de courant, grilles, puis les signaux lents. Les liaisons critiques sont tracées à la main, le reste à l'autorouteur puis repris.
 
 ![Carte vue du dessus](images/vue3d.png)
 
-| Mesure sur la carte routée | Valeur |
-|---|---|
-| Boucles rapides des deux bras | 12 et 11 mm |
-| Boucles complètes A et B | 26 et 17 mm |
-| Plan de masse | 5764 mm², un seul morceau, aucune piste dessus |
-| Pistes sensibles avec un plan en face | 99 % |
-| Commandes des transistors, du G474 aux étages de grille | 11 à 31 mm |
-| Entrées de l'ampli de courant | 17 et 12 mm |
-| Quartz du G474 | 6 et 4 mm, sans via |
-| USB du G474 | 23 et 26 mm |
-| Vias | 491, tous percés à 0,3 mm |
+| Mesure sur la carte routée | Version 1.1 | Version 1.2 |
+|---|---|---|
+| Taille | 100 x 64 mm | 100 x 74 mm |
+| Vias, tous percés à 0,3 mm | 491 | 415 |
+| Pistes sur les couches intérieures | 507 mm | 0 |
+| Plan de masse | 5764 mm² | 6639 mm² |
+| Inductance des boucles des bras (calculée) | 4 à 6 nH | 6,2 et 4,8 nH |
+| Entrées de l'ampli de courant | 17 et 12 mm | 16 et 13 mm |
+| Quartz du G474, sans via | 6 et 4 mm | 6 et 4 mm |
+| USB du G474 | 23 et 26 mm | 42,0 et 42,4 mm |
+| Transistor le plus chaud, de 5 vers 20 V | 136 °C | 129 °C |
 
 ## Risques et points non vérifiés
 
+- **Bobine de récupération** : saturation inconnue, 3 A nécessaires. Premiers essais avec la limite de courant à 3 A.
 - Transistors donnés pour 30 V : marge faible à 20 V. Pointes simulées de 21 à 22 V.
 - Firmware pas encore écrit : la régulation n'existe qu'en simulation.
 - Inductances des pistes estimées par formules, pas par un solveur de champ. À vérifier à l'oscilloscope sur SWA et SWB.

@@ -7,7 +7,7 @@
 	(title_block
 		(title "Buck-boost 1/2 : entrée et fusible")
 		(date "2026-12-30")
-		(rev "1.1")
+		(rev "1.2")
 	)
 	(lib_symbols
 		(symbol "Connector:Screw_Terminal_01x02"
@@ -2035,7 +2035,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 43.18 62.23 0)
 			(hide yes)
 			(effects
@@ -2053,7 +2053,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25741"
 			(at 43.18 62.23 0)
 			(hide yes)
 			(effects
@@ -4204,7 +4204,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 226.06 64.77 0)
 			(hide yes)
 			(effects
@@ -4222,7 +4222,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1603"
+		(property "LCSC" "C1530"
 			(at 226.06 64.77 0)
 			(hide yes)
 			(effects

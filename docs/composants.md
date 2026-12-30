@@ -2,10 +2,11 @@
 
 Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse une pièce dont le choix n'est pas justifié.
 
-- **231 composants**, dont 193 montés par JLCPCB (52 références différentes). Les autres viennent du stock ou se soudent à la main.
-- **1 seule référence avec frais** : la bobine C475917. Toutes les autres sont au catalogue sans frais (« Basic » ou « Preferred »).
-- Pièces à faire monter : environ **3,43 $ par carte**, hors frais et montage. Prix du catalogue local, copié le 29/12/2026.
-- Résistances de 0603 à 1 %. Condensateurs de 0603, sauf indication.
+- **235 composants**, dont 193 montés par JLCPCB (61 références différentes). Les autres viennent du stock ou se soudent à la main.
+- **Aucune référence avec frais au montage** : tout ce que JLCPCB monte est au catalogue sans frais (« Basic » ou « Preferred »).
+- **Pièces déjà en stock utilisées en priorité** : ne pas racheter ce qu'on possède est le premier levier de prix. Détail dans [Fabrication](fabrication.md#ce-que-le-stock-fait-gagner).
+- Pièces à faire monter : environ **3,20 $ par carte**, hors frais et montage. Prix du catalogue local, copié le 29/12/2026.
+- **Taille :** 0402 pour les signaux et le découplage. 0603 pour la puissance, le fusible et l'ampli (chaleur, retouches), et pour 1 µF et 4,7 µF, qui perdent moins de capacité sous tension. Le 0201 n'existe pas au catalogue sans frais.
 
 ## Puces
 
@@ -46,7 +47,7 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | Références | Valeur | Pièce (LCSC) | Prix | Pourquoi |
 |---|---|---|---|---|
 | FB101 | 600 Ω | GZ1608D601TF (C1002) | 0,011 $ | Sépare le 3,3 V analogique du 3,3 V numérique, comme le demande le guide ST AN5093. La valeur est notre choix : 600 Ω à 100 MHz, chute négligeable à quelques mA. |
-| L301 | 22 µH, 5 A | FXL1040-220-M (C475917) | 0,263 $ | Seule pièce avec frais. 22 µH à 200 kHz donnent 1 A d'ondulation au pire cas, et 5 A de saturation couvrent les 2 A de limite. Aucune bobine sans frais au-dessus de 10 µH ne tient 2 A. **Probablement en stock.** **Frais de 3 $.** |
+| L301 | 22 µH, 5 A | à fournir |  | **En stock** : récupérée sur une carte de moniteur, marquée « 220 », 12 x 12 mm, à souder à la main. Montée par JLCPCB, une bobine ajouterait 4,15 € pour cinq cartes, dont 2,90 € de frais fixes. 22 µH à 200 kHz donnent 1 A d'ondulation au pire cas. **Saturation inconnue**, 3 A nécessaires : premiers essais avec la limite de courant à 3 A. |
 | FB501 | 600 Ω, 500 mA | GZ2012D601TF (C1017) | 0,015 $ | Filtre de sortie du haut-parleur : arrête les fronts du classe D avant les fils. 500 mA pour 210 mA de crête. |
 
 ## Quartz
@@ -61,50 +62,55 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | Références | Valeur | Pièce (LCSC) | Prix | Pourquoi |
 |---|---|---|---|---|
 | C1 | 10 µF | CL21A106KAYNNNE (C15850) | 0,022 $ | Réserve : 5 V des prises (11 µF au total, l'USB en admet 10 au branchement). |
-| C2, C5, C101 à C106, C109, C111, C113, C201 à C204, C208, C350, C360, C501, C601, C701, C704 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Découplage : un par broche d'alimentation, au plus près, comme le demandent les fiches. |
+| C2, C5, C101 à C106, C109, C111, C113, C201 à C204, C208, C501, C601, C701, C704 | 100 nF | CL05B104KB54PNC (C307331) | 0,009 $ | Découplage : un par broche d'alimentation, au plus près, comme le demandent les fiches. |
 | C3, C4, C110, C112, C209, C502 | 1 µF | CL10A105KB8NNNC (C15849) | 0,009 $ | Entrée et sortie du régulateur (1 µF demandé), VDDA et VREF+ (1,5 µF au plus pour la référence interne), VDDA du F103. |
 | C107, C205, C341 | 4,7 µF | CL10A475KO8NNNC (C19666) | 0,014 $ | Réserve de chaque processeur (valeur de la fiche ST), et retard d'ouverture du fusible. |
 | C108, C503 | 4,7 µF, 25 V | CL21A475KAQNNNE (C1779) | 0,019 $ | Ampli audio, et 3,3 V analogique où il amortit la ferrite. 4,7 µF et pas 10 : ST conseille 22 µF au plus derrière le régulateur ([bilan](conception.md#bilan-du-33-v)). |
-| C114, C115 | 10 pF | CL10C100JB8NNNC (C1634) | 0,006 $ | Charge du quartz de 16 MHz : 5 pF en série plus 4 pF de pistes, pour 9 pF demandés. |
-| C116, C117 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Anti-rebond des boutons RST et USER : un appui donne un seul front (44 à 58 sans lui). |
-| C206, C207 | 33 pF | CL10C330JB8NNNC (C1663) | 0,009 $ | Charge du quartz de 8 MHz : 16,5 pF en série plus les pistes, pour 20 pF demandés. |
+| C114, C115 | 10 pF | CL05C100JB5NNNC (C32949) | 0,005 $ | Charge du quartz de 16 MHz : 5 pF en série plus 4 pF de pistes, pour 9 pF demandés. |
+| C116, C117 | 100 nF | CL05B104KB54PNC (C307331) | 0,009 $ | Anti-rebond des boutons RST et USER : un appui donne un seul front (44 à 58 sans lui). |
+| C206, C207 | 33 pF | 0402CG330J500NT (C1562) | 0,002 $ | Charge du quartz de 8 MHz : 16,5 pF en série plus les pistes, pour 20 pF demandés. |
 | C342 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Fusible électronique : avec R347 et R348, ouvre Q307 à vitesse constante. L'appel de courant au branchement reste à 0,41 A. |
 | C343, C344 | 10 nF | 0603B103K500NT (C57112) | 0,004 $ | Fusible électronique : évite une coupure sur une pointe de quelques microsecondes. |
+| C350, C360 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Découplage : un par broche d'alimentation, au plus près, comme le demandent les fiches. |
 | C351, C352, C361 à C363 | 10 µF, 50 V | CL31A106KBHNNNE (C13585) | 0,067 $ | Réserve rapide du convertisseur. 50 V pour 20 V utiles, car une céramique perd plus de la moitié de sa valeur près de sa tension maximale. |
 | C353, C364 | 220 µF, 35 V | à fournir |  | Réserve lente et amortissement de la régulation (C364 : 30 à 500 mΩ de résistance interne, 47 µF au moins, [simulé](simulations.md#condensateurs-du-stock--secs-trop-petits-ou-oubliés) ; C353 peu critique). Empreinte 8 x 10 mm. **En stock**, à souder à la main. |
-| C301, C306, C602, C603 | 220 pF | CL10B221KB8NNNC (C1603) | 0,007 $ | Filtre des mesures devant l'ADC : fournit la charge que l'échantillonneur prend d'un coup. |
+| C301, C306, C602, C603 | 220 pF | 0402B221K500NT (C1530) | 0,002 $ | Filtre des mesures devant l'ADC : fournit la charge que l'échantillonneur prend d'un coup. |
 | C303 | 2,2 nF | 0603B222K500NT (C1604) | 0,004 $ | Grille de Q302 : empêche le découpage de le rallumer. 1 nF : pertes doublées avec un transistor au seuil bas. 4,7 nF : trop lent avec une broche du G474 faible. |
 | C305, C307 | 10 nF | 0603B103K500NT (C57112) | 0,004 $ | Grille des transistors P : empêche les fronts de l'autre transistor de les rallumer. |
 | C345, C346 | 100 nF | CC0603KRX7R9BB104 (C14663) | 0,004 $ | Boucle rapide de chaque bras, collés aux transistors : la commutation ne passe plus par le shunt. De 5 V vers 20 V, le rendement passe de 24 à 83 %. |
-| C340 | 100 pF | CL10C101JB8NNNC (C14858) | 0,005 $ | Filtre l'entrée de l'ampli de courant sans le ralentir. |
+| C340 | 100 pF | 0402CG101J500NT (C1546) | 0,002 $ | Filtre l'entrée de l'ampli de courant sans le ralentir. |
 | C504 à C506 | 22 µF, 25 V | CL31A226KAHNNNE (C12891) | 0,080 $ | 66 µF en série avec le haut-parleur : bloque la tension continue. Coupe sous 300 Hz. |
-| C507 | 10 nF | 0603B103K500NT (C57112) | 0,004 $ | Filtre du haut-parleur, avec 10 Ω en série pour éviter la résonance. |
-| C702, C703 | 10 nF | 0603B103K500NT (C57112) | 0,004 $ | Contacts de l'encodeur (valeur de la fiche ALPS). |
+| C507 | 10 nF | CL05B103KB5NNNC (C15195) | 0,005 $ | Filtre du haut-parleur, avec 10 Ω en série pour éviter la résonance. |
+| C702, C703 | 10 nF | CL05B103KB5NNNC (C15195) | 0,005 $ | Contacts de l'encodeur (valeur de la fiche ALPS). |
 
 ## Résistances
 
 | Références | Valeur | Pièce (LCSC) | Prix | Pourquoi |
 |---|---|---|---|---|
-| R1, R104, R105, R212, R213, R343 | 1 kΩ | 0603WAF1001T5E (C21190) | 0,002 $ | Courant des LED (1,3 mA), et base du transistor du fusible. |
-| R101 à R103, R202 à R204, R304, R503, R505 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Rappels : chaque commande a un niveau connu quand le processeur démarre. |
-| R106, R107, R205, R206 | 5,1 kΩ | 0603WAF5101T5E (C23186) | 0,002 $ | Une par ligne CC : la norme USB-C les impose pour recevoir le 5 V. |
-| R108, R207 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Courant des transistors qui comparent les deux prises USB. |
-| R109, R208 | 47 kΩ | 0603WAF4702T5E (C25819) | 0,003 $ | Rappel de grille des transistors USB. |
-| R110, R302, R318 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Bas des ponts diviseurs de mesure, et haut de celui qui surveille la prise USB. |
-| R111 | 15 kΩ | 0603WAF1502T5E (C22809) | 0,002 $ | Avec 10 kΩ, ramène le 5 V de la prise à 3 V pour prévenir le G474 que son câble est branché. |
-| R201 | 100 Ω | 0603WAF1000T5E (C22775) | 0,002 $ | Série sur SWDIO, valeur du montage DAPLink. |
-| R209, R210 | 22 Ω | 0603WAF220JT5E (C23345) | 0,001 $ | Adapte les lignes USB du F103. Le G474 les a déjà en interne. |
-| R211 | 1,5 kΩ | 0603WAF1501T5E (C22843) | 0,002 $ | Annonce la sonde au PC sur D+, commandée par une broche comme le veut DAPLink. |
-| R340, R347, R501 | 100 kΩ | 0603WAF1003T5E (C25803) | 0,002 $ | Rappels à très faible courant : grille d'inversion, ouverture lente du fusible, ligne de données du micro. |
+| R1, R104, R105, R212, R213 | 1 kΩ | 0402WGF1001TCE (C11702) | 0,001 $ | Courant des LED (1,3 mA), et base du transistor du fusible. |
+| R101 à R103, R202 à R204, R503, R505 | 10 kΩ | 0402WGF1002TCE (C25744) | 0,001 $ | Rappels : chaque commande a un niveau connu quand le processeur démarre. |
+| R106, R107, R205, R206 | 5,1 kΩ | 0402WGF5101TCE (C25905) | 0,001 $ | Une par ligne CC : la norme USB-C les impose pour recevoir le 5 V. |
+| R108, R207 | 10 kΩ | 0402WGF1002TCE (C25744) | 0,001 $ | Courant des transistors qui comparent les deux prises USB. |
+| R109, R208 | 47 kΩ | 0402WGF4702TCE (C25792) | 0,002 $ | Rappel de grille des transistors USB. |
+| R110, R318 | 10 kΩ | 0402WGF1002TCE (C25744) | 0,001 $ | Bas des ponts diviseurs de mesure, et haut de celui qui surveille la prise USB. |
+| R111 | 15 kΩ | 0402WGF1502TCE (C25756) | 0,001 $ | Avec 10 kΩ, ramène le 5 V de la prise à 3 V pour prévenir le G474 que son câble est branché. |
+| R201, R214 | 100 Ω | 0402WGF1000TCE (C25076) | 0,001 $ | Série sur SWDIO (valeur du montage DAPLink) et sur SWCLK : limitent le courant si une seconde sonde parle en même temps. |
+| R209, R210 | 22 Ω | 0402WGF220JTCE (C25092) | 0,001 $ | Adapte les lignes USB du F103. Le G474 les a déjà en interne. |
+| R211 | 1,5 kΩ | 0402WGF1501TCE (C25867) | 0,002 $ | Annonce la sonde au PC sur D+, commandée par une broche comme le veut DAPLink. |
+| R340, R501 | 100 kΩ | 0402WGF1003TCE (C25741) | 0,001 $ | Rappels à très faible courant : grille d'inversion, ouverture lente du fusible, ligne de données du micro. |
 | R341, R342 | 100 mΩ, 1 W | à fournir |  | Deux en série : 0,2 Ω, soit environ 0,6 V à 3 A, le seuil d'un SS8550. **En stock** (R100). |
+| R343 | 1 kΩ | 0603WAF1001T5E (C21190) | 0,002 $ | Courant des LED (1,3 mA), et base du transistor du fusible. |
 | R344, R356 | 4,7 kΩ | 0603WAF4701T5E (C23162) | 0,002 $ | Fusible électronique : R356 précharge les condensateurs, R344 entretient le verrou. |
 | R305, R312, R345 | 2,2 kΩ | 0603WAF2201T5E (C4190) | 0,002 $ | Étage de grille et verrou du fusible. |
 | R346, R348 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Fusible électronique : seuil du verrou, et ouverture lente de Q307. |
-| R301, R317, R349 | 68 kΩ | 0603WAF6802T5E (C23231) | 0,002 $ | Avec 10 kΩ, divise par 7,8 : 22,6 V d'entrée ou de sortie donnent les 2,9 V de pleine échelle. R349 abaisse le seuil du fusible quand sa sortie s'effondre. |
+| R347 | 100 kΩ | 0603WAF1003T5E (C25803) | 0,002 $ | Rappels à très faible courant : grille d'inversion, ouverture lente du fusible, ligne de données du micro. |
+| R301, R349 | 68 kΩ | 0603WAF6802T5E (C23231) | 0,002 $ | Avec 10 kΩ, divise par 7,8 : 22,6 V d'entrée ou de sortie donnent les 2,9 V de pleine échelle. R349 abaisse le seuil du fusible quand sa sortie s'effondre. |
 | R357 | 47 kΩ | 0603WAF4702T5E (C25819) | 0,003 $ | Haut du pont qui surveille la précharge du fusible. |
 | R358 | 20 kΩ | 0603WAF2002T5E (C4184) | 0,002 $ | Avec 47 kΩ, n'autorise l'ouverture du fusible que si la précharge dépasse 2 V. |
 | R359 | 1 MΩ | 0603WAF1004T5E (C22935) | 0,002 $ | Garde le fusible fermé quand rien n'est branché. |
+| R302 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Bas des ponts diviseurs de mesure, et haut de celui qui surveille la prise USB. |
 | R303, R310 | 10 Ω | 0603WAF100JT5E (C22859) | 0,001 $ | Grille des transistors du bas : amortit les oscillations sans ralentir la broche du G474. |
+| R304 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Rappels : chaque commande a un niveau connu quand le processeur démarre. |
 | R306, R313 | 1,5 kΩ | 0603WAF1501T5E (C22843) | 0,002 $ | Étage de grille : fixe la limite de 6 V. |
 | R307, R314 | 47 Ω | 0603WAF470JT5E (C23182) | 0,002 $ | Étage de grille : courant du décaleur, limite la commande à 6 V. |
 | R308, R315 | 470 Ω | 0603WAF4700T5E (C23179) | 0,002 $ | Étage de grille : rapide sans trop consommer (1 kΩ coupait deux fois moins vite). |
@@ -112,16 +118,17 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | R361, R362 | 0 Ω | 0603WAF0000T5E (C21189) | 0,002 $ | Relient les grilles des transistors P à leur étage de commande. Un condensateur de 100 nF à cette place, jusqu'à la version 1.0, laissait la grille dériver : un transistor à seuil bas chauffait jusqu'à s'emballer. |
 | R311 | 4,7 kΩ | 0603WAF4701T5E (C23162) | 0,002 $ | Rappel de grille de Q304, plus fort que celui de Q302 : en mode BOOT, le G474 tire sa broche vers le haut (I2C3). |
 | R350 | 10 mΩ, 1 % | à fournir |  | Mesure du courant de bobine : 20 mW à 1,4 A. **En stock** (R010, 1 W). |
-| R351, R354 | 1 kΩ | 0603WAF1001T5E (C21190) | 0,002 $ | Entrées de l'ampli de courant. |
-| R352, R353 | 39 kΩ | 0603WAF3902T5E (C23153) | 0,002 $ | Ampli de courant : avec 1 kΩ et 20 kΩ, gain de 20 et zéro à 1,49 V. Mesure de -7 A à +7 A. |
-| R355 | 20 kΩ | 0603WAF2002T5E (C4184) | 0,002 $ | Contre-réaction de l'ampli de courant : 20 k / 1 k donne un gain de 20. |
+| R351, R354 | 1 kΩ | 0402WGF1001TCE (C11702) | 0,001 $ | Entrées de l'ampli de courant. |
+| R352, R353 | 39 kΩ | 0402WGF3902TCE (C25783) | 0,001 $ | Ampli de courant : avec 1 kΩ et 20 kΩ, gain de 20 et zéro à 1,49 V. Mesure de -7 A à +7 A. |
+| R355 | 20 kΩ | 0402WGF2002TCE (C25765) | 0,001 $ | Contre-réaction de l'ampli de courant : 20 k / 1 k donne un gain de 20. |
+| R317 | 68 kΩ | 0402WGF6802TCE (C36871) | 0,001 $ | Avec 10 kΩ, divise par 7,8 : 22,6 V d'entrée ou de sortie donnent les 2,9 V de pleine échelle. R349 abaisse le seuil du fusible quand sa sortie s'effondre. |
 | R360 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Vide la sortie en quelques secondes après l'arrêt. Perd 40 mW à 20 V. |
 | R502, R504 | 47 Ω | 0603WAF470JT5E (C23182) | 0,002 $ | Grilles de l'ampli classe D : adoucit les fronts. |
 | R506 | 10 Ω | 0603WAF100JT5E (C22859) | 0,001 $ | Amortit le filtre du haut-parleur : sans elle, il triple les parasites de 1 à 5 MHz. |
-| R601 à R604 | 1 kΩ | 0603WAF1001T5E (C21190) | 0,002 $ | Deux en série par sortie GEN : 20 V branchés par erreur font passer 10 mA au plus, le MCP6002 en admet 30. Deux boîtiers partagent la chaleur. |
-| R605, R606 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Protège les entrées de mesure : 20 V branchés par erreur ne donnent que 1,7 mA. |
-| R701, R702 | 4,7 kΩ | 0603WAF4701T5E (C23162) | 0,002 $ | Rappels de l'I2C : 0,7 mA, tient 400 kHz avec le câble court de l'écran. |
-| R703 à R705 | 10 kΩ | 0603WAF1002T5E (C25804) | 0,002 $ | Rappel des contacts de l'encodeur (valeur de la fiche ALPS). |
+| R601 à R604 | 1 kΩ | 0402WGF1001TCE (C11702) | 0,001 $ | Deux en série par sortie GEN : 20 V branchés par erreur font passer 10 mA au plus, le MCP6002 en admet 30. Deux boîtiers partagent la chaleur. |
+| R605, R606 | 10 kΩ | 0402WGF1002TCE (C25744) | 0,001 $ | Protège les entrées de mesure : 20 V branchés par erreur ne donnent que 1,7 mA. |
+| R701, R702 | 4,7 kΩ | 0402WGF4701TCE (C25900) | 0,001 $ | Rappels de l'I2C : 0,7 mA, tient 400 kHz avec le câble court de l'écran. |
+| R703 à R705 | 10 kΩ | 0402WGF1002TCE (C25744) | 0,001 $ | Rappel des contacts de l'encodeur (valeur de la fiche ALPS). |
 
 ## Connecteurs et commandes
 
@@ -134,7 +141,7 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 | J102 | Extension | à fournir |  | Barrette mâle 2 x 10 : 2 PWM, SPI, CAN, UART, 7 broches libres, 3,3 V, 5 V et masse. |
 | J201 | USB-C debogueur | à fournir |  | Une prise pour le G474, une pour la sonde ; l'une ou l'autre alimente la carte. **En stock.** |
 | J202 | SWD F103 | à fournir |  | Première programmation de la sonde. |
-| J203 | SWD G474 | à fournir |  | Sonde externe de secours. |
+| J203 | SWD G474 | à fournir |  | Quatre pastilles nues : sonde externe de secours, à relier par des fils soudés. Jamais en même temps que celle de la carte. |
 | J301 | ENTREE | à fournir |  | Bornier à vis 5,08 mm. |
 | J302 | SORTIE | à fournir |  | Bornier à vis 5,08 mm. |
 | MK501 | Module INMP441 | à fournir |  | Deux barrettes femelles. Micro numérique : le bruit du découpage ne l'atteint pas. **Module en stock.** |
@@ -147,6 +154,6 @@ Page écrite par `outils/nomenclature.py` à partir du schéma. Le script refuse
 
 | Références | Valeur | Pièce (LCSC) | Prix | Pourquoi |
 |---|---|---|---|---|
-| TP1 à TP4, TP101 à TP103, TP301 à TP304 | Points de test | à fournir |  | Point de test pour pince d'oscilloscope. |
+| TP1 à TP4, TP101 à TP103, TP301 à TP303, TP305 à TP308 | Points de test | à fournir |  | Point de test pour pince d'oscilloscope. |
 | NT301, NT302 | Kelvin | à fournir |  | Rien à souder : deux ponts de cuivre qui prennent la mesure sur les pastilles du shunt. |
 | H1 à H4 | M3 | à fournir |  | Trous reliés à la masse. |

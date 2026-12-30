@@ -1,6 +1,6 @@
 # Carte de développement analogique et puissance
 
-Version 1.1, 30/12/2026. Prototype, jamais fabriqué ni testé.
+Version 1.2, 30/12/2026. Prototype, jamais fabriqué ni testé.
 
 ## But
 
@@ -26,7 +26,7 @@ Le schéma tient sur des feuilles A4, avec les raisons des choix écrites à cô
 
 Les raisons des choix sont dans [conception.md](conception.md), les résultats dans [simulations.md](simulations.md).
 
-Carte : 100 x 64 mm, coins arrondis de 4 mm, cuivre à au moins 0,8 mm du bord, 4 trous M3 reliés à la masse, 4 couches (signaux et puissance / masse / alimentations / signaux).
+Carte : 100 x 74 mm, coins arrondis de 4 mm, cuivre à au moins 1 mm du bord, 4 trous M3 reliés à la masse, 4 couches (signaux et puissance / masse / alimentations / signaux).
 
 ## Bloc Alimentation
 

@@ -27,7 +27,7 @@
 	(fp_line (start 5.75 -5.00) (end 5.75 5.00) (layer F.CrtYd) (width 0.05))
 	(fp_line (start 5.75 5.00) (end -5.75 5.00) (layer F.CrtYd) (width 0.05))
 	(fp_line (start -5.75 5.00) (end -5.75 -5.00) (layer F.CrtYd) (width 0.05))
-	(model "C:/Users/Thomas/AppData/Local/Temp/claude/s/901104465302/scratchpad/ee/C475917.3dshapes/IND-SMD_L11.5-W10.0-H3.8_FXL1040.wrl"
+	(model "IND-SMD_L11.5-W10.0-H3.8_FXL1040.wrl"
 		(offset (xyz 0.000 0.000 0.000))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

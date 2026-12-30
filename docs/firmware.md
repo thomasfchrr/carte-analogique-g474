@@ -18,12 +18,12 @@ Le firmware n'est pas écrit. Cette page fixe les réglages dont les simulations
 | Alarme de courant | ADC1, IN3 mesurée deux fois par période sur le déclencheur 2 du HRTIM, chien de garde 1 entre 1257 et 2951, soit ± 3 A | Événement 1 puis défaut 1 : les quatre transistors s'ouvrent sans programme |
 | Alarme de sortie | ADC2, IN7 sur le même déclencheur, chien de garde 1. **Seuil bas à 0 au départ**, donc sans effet | Événement 4 puis défaut 4. Voit un court-circuit une période plus tôt |
 | ADC2 | IN7 | Tension de sortie, seule : rien ne doit partager cet ADC ([pourquoi](simulations.md#deux-voies-sur-un-même-adc)) |
-| ADC3, ADC4 | IN12 (PB0), IN13 (PD9) | AIN2 et AIN1, chacune sur son ADC : lisibles au même instant. Gain interne de 2 à 64 possible, par OPAMP3 et OPAMP6 |
+| ADC3, ADC4 | IN12 (PB0), IN6 (PE8) | AIN2 et AIN1, chacune sur son ADC : lisibles au même instant. Gain interne de 2 à 64 possible sur AIN2 seulement, par OPAMP3 |
 | Les quatre ADC | Horloge asynchrone à 42,5 MHz (PLL « P », 340 / 8), non divisée | 52 MHz au plus dans la fiche avec plusieurs ADC. **Par défaut, CubeMX met 85 MHz** |
 | COMP3 et DAC3 | PC1 contre DAC3, hystérésis 20 mV | Surtension : coupe le timer sans passer par le programme. Seuil à faire suivre à la consigne : **1,15 fois, au moins 0,5 V au-dessus, 22 V au plus**. DAC3 = seuil en volts × 181, donc 1041 pour une sortie de 5 V et 3983 à 22 V. Quand la consigne baisse, baisser le seuil seulement une fois la sortie descendue |
 | SAI1 A | Maître, réception, 32 bits, 48 kHz demandés, 48,3 kHz réels (170 MHz / 64 / 55) | INMP441 |
 | QUADSPI1 | 56,7 MHz, 8 Mo | W25Q64JV, 133 MHz au plus |
-| TIM4 | Codeur, filtre maximal | Encodeur en quadrature |
+| TIM3 | Codeur, filtre maximal | Encodeur en quadrature |
 | FDCAN1 | 500 kbit/s, échantillon à 80 % | Extension |
 | SPI3 | 10,6 MHz | Extension |
 | USB-C interne (UCPD) | « Dead battery » désactivé | Sinon PA9, qui commande Q302, active 5,1 kΩ vers la masse sur PB6, une broche de l'extension |

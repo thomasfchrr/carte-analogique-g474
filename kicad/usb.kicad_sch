@@ -7,7 +7,7 @@
 	(title_block
 		(title "Prises USB-C et sélection du 5 V")
 		(date "2026-12-30")
-		(rev "1.1")
+		(rev "1.2")
 	)
 	(lib_symbols
 		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
@@ -2546,7 +2546,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 57.15 48.26 90)
 			(hide yes)
 			(effects
@@ -2564,7 +2564,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23186"
+		(property "LCSC" "C25905"
 			(at 57.15 48.26 90)
 			(hide yes)
 			(effects
@@ -2670,7 +2670,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 74.93 45.72 90)
 			(hide yes)
 			(effects
@@ -2688,7 +2688,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23186"
+		(property "LCSC" "C25905"
 			(at 74.93 45.72 90)
 			(hide yes)
 			(effects
@@ -3173,7 +3173,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 139.7 72.39 0)
 			(hide yes)
 			(effects
@@ -3191,7 +3191,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C25744"
 			(at 139.7 72.39 0)
 			(hide yes)
 			(effects
@@ -3242,7 +3242,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 175.26 72.39 0)
 			(hide yes)
 			(effects
@@ -3260,7 +3260,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25819"
+		(property "LCSC" "C25792"
 			(at 175.26 72.39 0)
 			(hide yes)
 			(effects
@@ -3506,7 +3506,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 57.15 119.38 90)
 			(hide yes)
 			(effects
@@ -3524,7 +3524,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23186"
+		(property "LCSC" "C25905"
 			(at 57.15 119.38 90)
 			(hide yes)
 			(effects
@@ -3630,7 +3630,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 74.93 116.84 90)
 			(hide yes)
 			(effects
@@ -3648,7 +3648,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23186"
+		(property "LCSC" "C25905"
 			(at 74.93 116.84 90)
 			(hide yes)
 			(effects
@@ -4133,7 +4133,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 139.7 143.51 0)
 			(hide yes)
 			(effects
@@ -4151,7 +4151,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C25744"
 			(at 139.7 143.51 0)
 			(hide yes)
 			(effects
@@ -4202,7 +4202,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 175.26 143.51 0)
 			(hide yes)
 			(effects
@@ -4220,7 +4220,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25819"
+		(property "LCSC" "C25792"
 			(at 175.26 143.51 0)
 			(hide yes)
 			(effects
@@ -4271,7 +4271,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 185.42 57.15 0)
 			(hide yes)
 			(effects
@@ -4289,7 +4289,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C25744"
 			(at 185.42 57.15 0)
 			(hide yes)
 			(effects
@@ -4340,7 +4340,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 185.42 69.85 0)
 			(hide yes)
 			(effects
@@ -4358,7 +4358,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22809"
+		(property "LCSC" "C25756"
 			(at 185.42 69.85 0)
 			(hide yes)
 			(effects

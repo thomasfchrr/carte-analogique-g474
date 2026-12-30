@@ -12,17 +12,16 @@ PC6,Haut-parleur transistor haut,HRTIM1_CHF1,Audio
 PC7,Haut-parleur transistor bas,HRTIM1_CHF2,Audio
 PA4,Générateur voie 1,DAC1_OUT1,Générateur
 PA5,Générateur voie 2,DAC1_OUT2,Générateur
-PD9,Entrée analogique 1,ADC4_IN13;OPAMP6_VINP,Mesure
+PE8,Entrée analogique 1,ADC4_IN6,Mesure
 PB0,Entrée analogique 2,ADC3_IN12;OPAMP3_VINP,Mesure
 PA15,I2C SCL (OLED),I2C1_SCL,Capteurs
 PB7,I2C SDA (OLED),I2C1_SDA,Capteurs
-PD12,Encodeur A,TIM4_CH1,Interface
-PD13,Encodeur B,TIM4_CH2,Interface
+PE2,Encodeur A,TIM3_CH1,Interface
+PE3,Encodeur B,TIM3_CH2,Interface
 PE0,UART vers débogueur TX,USART1_TX,Débogage
 PE1,UART vers débogueur RX,USART1_RX,Débogage
 PA13,SWDIO,SYS_JTMS-SWDIO,Débogage
 PA14,SWCLK,SYS_JTCK-SWCLK,Débogage
-PB3,SWO,SYS_JTDO-SWO,Débogage
 PA11,USB D-,USB_DM,USB
 PA12,USB D+,USB_DP,USB
 PF0,Quartz,,Horloge
@@ -42,11 +41,11 @@ PE12,Flash QSPI IO0,QUADSPI1_BK1_IO0,Mémoire
 PE13,Flash QSPI IO1,QUADSPI1_BK1_IO1,Mémoire
 PE14,Flash QSPI IO2,QUADSPI1_BK1_IO2,Mémoire
 PE15,Flash QSPI IO3,QUADSPI1_BK1_IO3,Mémoire
-PE9,Encodeur bouton,,Interface
+PC2,Encodeur bouton,,Interface
 PC13,Bouton USER,,Interface
 PD15,Câble USB du G474 branché,,USB
-PD10,LED 1,,Interface
-PD11,LED 2,,Interface
+PF9,LED 1,,Interface
+PF10,LED 2,,Interface
 PG10,Reset,,Débogage
 PB8,BOOT0,,Débogage
 PD2,GPIO libre,,Extension

@@ -15,7 +15,7 @@
 	(fp_circle (center 0.00 0.00) (end 1.27 0.00) (layer F.SilkS) (width 0.25))
 	(fp_line (start -1.27 0.00) (end 1.27 0.00) (layer F.CrtYd) (width 0.05))
 	(fp_line (start 1.27 0.00) (end -1.27 0.00) (layer F.CrtYd) (width 0.05))
-	(model "C:/Users/Thomas/AppData/Local/Temp/claude/s/901104465302/scratchpad/ee/C5277086.3dshapes/TEST-TH_BD2.54-P1.4_RED.wrl"
+	(model "TEST-TH_BD2.54-P1.4_RED.wrl"
 		(offset (xyz 0.000 0.000 0.000))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

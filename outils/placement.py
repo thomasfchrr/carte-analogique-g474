@@ -4,27 +4,15 @@ import pcbnew, json, os, sys, subprocess, math, collections, xml.etree.ElementTr
 import numpy as np
 sys.stdout.reconfigure(encoding="utf-8")
 ICI = os.path.dirname(os.path.abspath(__file__)); K = ICI+"/../kicad/"; NOM = "carte_analogique"
-FP = "C:/Program Files/KiCad/10.0/share/kicad/footprints/"; L, H = 100.0, 64.0; PAS = 0.25; MARGE = 0.15
+FP = "C:/Program Files/KiCad/10.0/share/kicad/footprints/"; L, H = 100.0, 74.0; PAS = 0.25; MARGE = 0.15
 mm = pcbnew.FromMM; V = lambda x, y: pcbnew.VECTOR2I(mm(float(x)), mm(float(y)))
 pieces = json.load(open(ICI+"/pieces.json", encoding="utf-8"))
-ZONES = {"buckboost1": (0.5, 0.5, 58, 38), "alimentation": (0.5, 0.5, 58, 38), "microcontroleur": (0.8, 39, 63.7, 63.2),
-         "debogueur": (64.3, 39, 99.2, 63.2), "audio": (77, 0.8, 99.2, 20.6), "signaux": (59, 0.8, 76.4, 20.6), "interface": (59, 21.4, 99.2, 38.1)}
-FIXE = {"J301": (13.5, 6, 0), "J302": (36.5, 6, 0), "Q306": (20.8, 4.2, 90), "R341": (24.8, 5, 90), "R342": (28.9, 5, 90), "C342": (12, 12.95, 180), "R348": (15.4, 12.95, 0), "Q307": (28, 11.3, 270), "D311": (22.4, 11, 180), "D312": (38.2, 14.05, 0),   # buck-boost : bornes, protections
-        "C353": (5, 19, 270), "C364": (46.5, 19.5, 270), "C352": (16, 16.5, 0), "C351": (16, 18.8, 0), "C345": (17.3, 20.7, 0), "C307": (17, 22.2, 0), "C346": (31, 21.8, 180), "C305": (34, 22.2, 0),   # C345 et C346 ferment la boucle de chaque bras au plus court
-        "C360": (30.05, 16.2, 180), "C350": (13, 14.5, 0), "C361": (34, 19.9, 0), "C362": (34, 17.4, 0),
-        "Q301": (17, 25, 270), "Q302": (21.5, 25, 270), "Q304": (28.5, 25, 270), "Q303": (33.5, 25, 270), "D313": (37.6, 26.1, 270), "L301": (24.5, 32.6, 0), "R350": (25, 19.5, 90),
-        "C303": (24.7, 24.2, 0), "R303": (21.45, 19.9, 180), "NT301": (25, 20.85, 90), "NT302": (25, 18.05, 270), "R310": (31, 24.05, 270), "Q309": (55, 2.6, 180), "Q310": (50.9, 2.8, 0),   # au plus près des grilles
-         "R355": (40.6, 52.4, 0), "C340": (40.6, 54.1, 180), "R352": (44, 52.4, 0), "R353": (44, 54.1, 0), "R351": (47.4, 54.1, 180), "R354": (47.4, 52.45, 180), "TP301": (16.5, 34.6, 0), "TP302": (32.6, 34.6, 0), "TP304": (16.5, 40.3, 0), "U1": (54.4, 30, 0), "Q315": (42.6, 28.7, 0), "Q316": (42.6, 32.6, 0), "Q314": (47.4, 30.4, 0),
-        "H1": (4, 4, 0), "H2": (96, 4, 0), "H3": (4, 60, 0), "H4": (96, 60, 0), "U101": (30, 49, 90), "Y101": (28.6, 61.4, 0), "J101": (14, 60, 0), "J201": (71, 60, 0), "U201": (81, 48, 180), "R210": (73.7, 48.2, 0), "R209": (73.7, 49.8, 0), "Y201": (91.1, 52.75, 0), "C202": (88, 45.1, 0), "C206": (87.1, 50.4, 270), "C207": (87.1, 47.4, 90), "C201": (83.8, 55.2, 270), "C203": (78.2, 41.3, 90), "C204": (74.9, 52.1, 270),
-        "C109": (40.6, 49, 0), "C111": (40.6, 50.6, 0), "C110": (43.8, 49, 0), "C112": (43.8, 50.6, 0), "U102": (47.3, 44.8, 180), "C113": (41.1, 46.72, 180), "FB101": (47, 48.9, 180), "C108": (47.6, 50.65, 0),   # filtre analogique collé aux broches 36 et 37
-        "C114": (27, 58.7, 180), "C115": (30.2, 58.7, 0), "C116": (32.5, 59.4, 270), "C306": (34.05, 59.4, 270), "C301": (34, 61.7, 0), "C209": (88, 43.6, 0), "C106": (19.6, 53.5, 180), "C104": (29.5, 39.35, 0), "C105": (24, 39.35, 0),
-        "J102": (39.1, 59.95, 90), "SW701": (60.4, 25.4, 0), "J501": (97.6, 10.2, 0), "J601": (60.6, 2.4, 90), "J701": (73.4, 36.9, 90),
-        "J203": (97.4, 41, 0), "J202": (92.6, 41, 0), "SW101": (57.6, 44.8, 0), "SW102": (57.6, 51.8, 0), "SW103": (82, 27.9, 0), "C701": (84.8, 36.9, 0), "C704": (62.6, 36.7, 0), "R705": (65.9, 36.7, 0), "C703": (69.2, 36.7, 0),   # USER et LED hors de l'ombre de l'écran
-        "C101": (24.7, 59.4, 270), "C102": (35.6, 59.4, 270), "C103": (40.6, 43.2, 0),
-        "D1": (89.4, 23.2, 0), "D101": (93.4, 23.2, 0), "D102": (97.4, 23.2, 0), "D201": (89.4, 27.4, 0), "D202": (93.4, 27.4, 0), "MK501": (84.4, 8.8, 0)}
+ZONES = {"buckboost1": (0.5, 0.5, 58, 43.2), "alimentation": (0.5, 0.5, 58, 43.2), "microcontroleur": (0.8, 40.5, 63.7, 73.2),
+         "debogueur": (64.3, 44, 99.2, 73.2), "audio": (77, 0.8, 99.2, 23), "signaux": (59, 0.8, 76.4, 23), "interface": (59, 23.8, 99.2, 43.3)}
 # pièces à coller à une broche précise ; commandes de grille à placer avant tout le reste, dans leur zone
-CIBLE = {"C113": ("U102", "8"), "C503": ("Q501", "2"), "C116": ("U101", "14"), "C301": ("U101", "15"), "C306": ("U101", "16"), "C117": ("SW103", "1")}
-GRILLES = (((0.5, 25.4, 15.2, 36.4), "D301 R361 Q312 Q313 R309 Q311 R308 R307 R306 R305"), ((33.8, 26.6, 50.4, 37.9), "D302 R362 R316 R315 R314 R313 R312"))
+CIBLE = {"C113": ("U102", "8"), "C503": ("Q501", "2"), "C116": ("U101", "14"), "C301": ("U101", "15"), "C306": ("U101", "16"), "C117": ("SW103", "1"), "R355": ("U101", "31"), "R354": ("U101", "31"), "C340": ("U101", "31"), "R352": ("U101", "21"), "R353": ("U101", "21"), "R318": ("U101", "16"), "R302": ("U101", "15")}
+FIXE = {k: (v[0], v[1], round(v[2]) % 360) for k, v in json.load(open(ICI+"/placement_fige.json")).items()}   # positions validées ; le reste se pose dans l'ordre donné plus bas
+GRILLES = ()   # rangées de commande des grilles : figées avec le reste dans placement_fige.json
 RAILS = {"GND", "+3V3", "+3V3A", "+5V", "VREF"}
 
 b = pcbnew.NewBoard(K+NOM+".kicad_pcb"); b.SetCopperLayerCount(4)
@@ -80,7 +68,7 @@ def cherche(r, zone=None):
         S = I[np.ix_(jj+h, ii+w)]-I[np.ix_(jj, ii+w)]-I[np.ix_(jj+h, ii)]+I[np.ix_(jj, ii)]
         X = ii*PAS+MARGE-x0; Y = jj*PAS+MARGE-y0; cout = np.zeros((len(jj), len(ii)))
         for n, u, v in ps:
-            if r in CIBLE and n != "GND": o, k = CIBLE[r]; q = fps[o].FindPadByNumber(k); assert q.GetNetname() == n, r; q = q.GetPosition(); cibles, w_ = [(pcbnew.ToMM(q.x), pcbnew.ToMM(q.y))] if o in posees else [], 1
+            if r in CIBLE and fps[CIBLE[r][0]].FindPadByNumber(CIBLE[r][1]).GetNetname() == n: o, k = CIBLE[r]; q = fps[o].FindPadByNumber(k).GetPosition(); cibles, w_ = [(pcbnew.ToMM(q.x), pcbnew.ToMM(q.y))] if o in posees else [], 1
             elif n in signal: cibles, w_ = [q[1:] for q in pads[n] if q[0] != r], 1
             elif n in RAILS and n != "GND" and r in cible_rail: cibles, w_ = [cible_rail[r]], 2
             elif n in RAILS and n != "GND" and not r.startswith("C"): cibles, w_ = [q[1:] for q in pads[n] if blk[q[0]] == blk[r] and q[0][0] in "UC"], .3
@@ -93,7 +81,7 @@ cible_rail = {}; pris = collections.Counter(); ratees = []
 for r, p in FIXE.items(): pose(r, *p)
 x, y, _ = FIXE["MK501"]; occ[int((y-2)/PAS):int((y+2)/PAS), int((x-6.5)/PAS):int((x+6.5)/PAS)] = False   # le module est surélevé : de petites pièces tiennent dessous
 # réservé au cuivre des nœuds de commutation et aux passages de puissance
-for x0, y0, x1, y1 in ((15.4, 26.7, 22.6, 29), (27.4, 26.7, 39.6, 30), (15.2, 29, 18.7, 34.6), (9.6, 16, 13.4, 24.8), (30.8, 14.6, 32.4, 25), (17.5, 20, 28.6, 25), (28.3, 21, 30.9, 25.2), (13.9, 19.6, 17.4, 25), (38.2, 16.4, 41.6, 24.8), (31.3, 11.4, 34.6, 15.6),
+for x0, y0, x1, y1 in ((15.4, 26.7, 22.6, 29), (27.4, 26.7, 39.6, 30), (15.2, 29, 18.7, 34.6), (9.6, 16, 13.4, 24.8), (30.8, 14.6, 32.4, 25), (17.5, 20, 28.6, 25), (28.3, 21, 30.9, 25.2), (13.9, 19.6, 17.4, 25), (38.2, 16.4, 41.6, 24.8), (41.6, 11.2, 45.4, 15.6),
                        (14.6, 1.8, 22.6, 7.4), (14, 11.6, 26.4, 14.2), (3.7, 24, 6.4, 26.2), (45.2, 24.5, 47.9, 26.7)): occ[int(y0/PAS):int(y1/PAS), int(x0/PAS):int(x1/PAS)] = True
 BOUTONS = ("SW101", "SW102", "SW103"); LED = {"D1": "3V3", "D101": "LED1", "D102": "LED2", "D201": "DAP", "D202": "ACT"}
 for r in LED: x0, y0, x1, y1 = posees[r]; occ[int(y1/PAS):int((y1+2.5)/PAS), int((x0-.3)/PAS):int((x1+.3)/PAS)] = True   # nom de la LED, dessous
@@ -119,15 +107,24 @@ def remplis(z, points=True):
         m = cherche(r) or (r.startswith("TP") and cherche(r, (.8, 39, 99.2, 63.2)))   # bloc plein : au plus près, moitié basse
         if m: pose(r, *m[1:])
         else: ratees.append(r); pose(r, 135+4*(len(ratees) % 20), 5+6*(len(ratees)//20), 0)
-for x0, y0, x1, y1 in ((1, 38.2, 99, 38.8), (58.2, 1, 58.8, 38.5), (76.4, 1, 77, 21), (58.5, 20.7, 99, 21.3), (63.7, 38.5, 64.3, 63), (8.3, 10.7, 18.8, 12.1), (31, 11, 42, 12.2), (6.6, 7, 8.6, 10.7), (77, 21.3, 87, 25.3), (91, 54, 95.5, 55.8)): occ[int(y0/PAS):int(y1/PAS), int(x0/PAS):int(x1/PAS)] = True   # séparations, titres, IN et USER
+for x0, y0, x1, y1 in ((1, 38.2, 24, 38.8), (58, 38.2, 99, 38.8), (58.2, 1, 58.8, 38.5), (76.4, 1, 77, 21), (58.5, 20.7, 99, 21.3), (63.7, 38.5, 64.3, 63), (8.3, 10.7, 18.8, 12.1), (31, 11, 42, 12.2), (6.6, 7, 8.6, 10.7), (77, 21.3, 87, 25.3), (91, 54, 95.5, 55.8)): occ[int(y0/PAS):int(y1/PAS), int(x0/PAS):int(x1/PAS)] = True   # séparations, titres, IN et USER
 YY, XX = np.mgrid[0:NY, 0:NX]*PAS
 for x0, x1, y1 in ((1.5, 17.6, 38.2), (52.5, 62.5, 63.3), (77.5, 83, 20.8), (59.5, 67, 20.8), (59.5, 69, 38.2)): occ[int((y1-1.8)/PAS):int(y1/PAS), int(x0/PAS):int(x1/PAS)] = True   # titres des blocs
 for zone, l in GRILLES:
     for r in l.split():
         m = cherche(r, zone); m and pose(r, *m[1:])
         if not m: print("grille : pas de place pour", r)
+# Pièces posées une par une, dans cet ordre : la place libre la plus proche de la broche visée (voir CIBLE), sinon des pièces déjà posées
+HAUT_D, DROITE, FUSIBLE, FUS2 = (37.5, 36.2, 57, 46), (42.6, 38.8, 63.5, 55), (30.9, .8, 41.3, 14.4), (51.2, .8, 58.1, 38)
+for zone, l in ((HAUT_D, "R355 R354 C340 R351 R352 R353 C110 C112 FB101 C108"), (DROITE, "C116 C301 R318 R317 C306 R302 R301"), ((9, 39, 25, 50), "C113 R101"), ((45, 50, 63.5, 63), "R102"),
+                (FUSIBLE, "Q308 R343 C343 R359 D306 D307 C341 R347 Q310 R349 C342 R348 R345 R344"), ((.8, 11.5, 40.5, 16), "C350"), (FUS2, "Q310 R347 R349 R358 R357 R345 Q309 C344 R344 R346 C342 R348 D307 C341")):
+    for r in l.split():
+        if r in posees: continue
+        c_ = [q for n, *_ in forme[r][0][4] if n in RAILS and n != "GND" for q in pads[n] if q[0] == "U101"]
+        m = cherche(r, zone); m and pose(r, *m[1:])
+        if not m and zone != FUSIBLE: print("à la main : pas de place pour", r)
 remplis("alimentation", False); remplis("buckboost1", False); remplis("alimentation"); remplis("buckboost1")   # le régulateur d'abord : ses condensateurs doivent rester collés
-for r in "Q501 C503".split(): pose(r, *cherche(r)[1:])   # condensateurs collés à leur broche
+for r in [r for r in "Q501 C503".split() if r not in FIXE]: pose(r, *cherche(r)[1:])   # condensateurs collés à leur broche
 for z in ("microcontroleur", "debogueur", "audio", "signaux", "interface"): remplis(z)
 # Amélioration : le rangement ci-dessus ne revient jamais en arrière. On échange et on déplace les petites pièces tant que les pistes raccourcissent, sans sortir de leur bloc.
 MASSIFS = {"BB1_EXT", "BB1_EXT_P", "BB1_EXT_S", "BB1_VIN", "BB1_VOUT", "BB1_SWA", "BB1_SWB", "BB1_SH", "BB1_FM"}; court = lambda n: n.rsplit("/", 1)[-1]
@@ -178,9 +175,9 @@ def ameliore():
             if local(r) > av-.01: ote(r); remet(r, *e)
     chevauche[:] = [(r, [q]) for r in posees for q in posees if r < q and "MK501" not in (r, q) and all(posees[r][k]+.05 < posees[q][k+2] and posees[q][k]+.05 < posees[r][k+2] for k in (0, 1))]   # bilan de l'état final seulement
     print(f"amélioration : {avant:.0f} -> {total():.0f} mm pondérés")
-ameliore()
+if not os.path.exists(ICI+"/placement_fige.json"): ameliore()   # placement figé : rien à échanger
 CADRES = {n: (x0-.2, y0-.2, x1+.2, y1+.2) for n, (x0, y0, x1, y1) in ZONES.items()}
-TITRES = (("BUCK-BOOST + ALIM", 1.5, 37.3), ("STM32G474", 52.8, 62.6), ("DEBUG", 90.9, 56.3), ("SIGNAUX", 59.8, 19.9), ("AUDIO", 78, 19.9), ("INTERFACE", 77.6, 22.1))
+TITRES = (("BUCK-BOOST + ALIM", 1.5, 42.6), ("STM32G474", 52.8, 72.6), ("DEBUG", 93.4, 63.2), ("SIGNAUX", 59.8, 22.4), ("AUDIO", 78, 22.4), ("INTERFACE", 77.6, 24.8))
 def texte(t, x, y, h=1.0, a=0):
     q = pcbnew.PCB_TEXT(b); q.SetText(t); q.SetPosition(V(x, y)); q.SetTextSize(V(h, h)); q.SetTextThickness(mm(h*.15)); q.SetLayer(pcbnew.F_SilkS); q.SetTextAngleDegrees(a); b.Add(q)
 def trait(c, x0, y0, x1, y1, w): s = pcbnew.PCB_SHAPE(b, pcbnew.SHAPE_T_SEGMENT); s.SetLayer(c); s.SetStart(V(x0, y0)); s.SetEnd(V(x1, y1)); s.SetWidth(mm(w)); b.Add(s)
@@ -189,12 +186,12 @@ for a in ((RC, 0, L-RC, 0), (L, RC, L, H-RC), (L-RC, H, RC, H), (0, H-RC, 0, RC)
 k = RC*(1-math.sqrt(.5))
 for d, m_, e in (((0, RC), (k, k), (RC, 0)), ((L-RC, 0), (L-k, k), (L, RC)), ((L, H-RC), (L-k, H-k), (L-RC, H)), ((RC, H), (k, H-k), (0, H-RC))):
     s = pcbnew.PCB_SHAPE(b, pcbnew.SHAPE_T_ARC); s.SetLayer(pcbnew.Edge_Cuts); s.SetArcGeometry(V(*d), V(*m_), V(*e)); s.SetWidth(mm(.1)); b.Add(s)
-for q in ((1, 38.5, 99, 38.5), (58.5, 1, 58.5, 38.5), (76.7, 1, 76.7, 21), (58.5, 21, 99, 21), (64, 38.5, 64, 63)): trait(pcbnew.F_SilkS, *q, .2)   # séparations entre blocs ; rien au bord de la carte, où borniers, prises et vis couperaient le trait
+for q in ((1, 43.6, 26, 43.6), (51.5, 43.6, 99, 43.6), (58.5, 1, 58.5, 43.6), (76.7, 1, 76.7, 23.4), (58.5, 23.4, 99, 23.4), (64, 43.6, 64, 73)): trait(pcbnew.F_SilkS, *q, .2)   # séparations entre blocs ; rien au bord de la carte, où borniers, prises et vis couperaient le trait
 for t, x, y in TITRES: texte(t, x+len(t)*.5, y)
 # noms des broches : au dos partout, devant s'il y a la place. sens = côté du texte ; titre = (texte, x, y)
-NOMS = {"J102": ("3V3 5V GND GND PW1 PWM2 SCK MISO MOS CRX CTX TX RX PD2 PD3 PD4 PD7 PB4 PB5 PB6", "bh", ("EXTENSION", 50, 49)), "J202": ("3V3 CLK GND DIO", "g", ("SONDE", 90, 38.6)), "J203": ("3V3 CLK GND DIO RST SWO", "g", ("G474", 97, 38.6)),
-        "J301": ("GND +", "b", ("ENTREE 3,3-20 V", 13.5, 11.6)), "J302": ("+ GND", "b", ("SORTIE 1,8-20 V 1 A", 36.5, 11.6)), "J501": ("HP GND", "g", ("HP 8 OHMS", 94.6, 14.8)),
-        "J601": ("GEN1 GND GEN2 AIN1 GND AIN2", "b", ("SIGNAUX", 67, 8.6)), "J701": ("GND 3V3 SCL SDA", "h", ("OLED SSD1306", 88.2, 36.6)), "MK501": ("GND VDD SD L/R WS SCK", "bh", ("MICRO INMP441", 84.4, 18.2))}
+NOMS = {"J102": ("3V3 5V PW1 PWM2 SCK MISO MOS CRX CTX PD2 PD3 PD4 TX RX PD7 PB4 PB5 PB6 GND GND", "hh", ("EXTENSION (1er rang au bord)", 34, 57)), "J202": ("3V3 CLK GND DIO", "g", ("SWD F103", 94.6, 57)), "J203": ("3V3 CLK GND DIO", "g", ("SWD G474", 94.6, 58.8)),
+        "J301": ("GND +", "b", ("ENTREE 3,3-20 V", 13.5, 11.6)), "J302": ("+ GND", "b", ("SORTIE 1,8-20 V 1 A", 36.5, 11.6)), "J501": ("HP GND", "g", ("HP 8 OHMS", 94.4, 17)),
+        "J601": ("GEN1 GND GEN2 AIN1 GND AIN2", "b", ("SIGNAUX", 67, 8.6)), "J701": ("GND 3V3 SCL SDA", "h", ("OLED SSD1306", 89.2, 41.3)), "MK501": ("GND VDD SD L/R WS SCK", "bh", ("MICRO INMP441", 84.4, 19.9))}
 def ecris(t, x, y, a, dos, h=0):   # JLCPCB conseille 1 mm de haut et un trait de 0,15 mm ; 0,8 mm devant, faute de place
     h = h or (1.0 if dos else .8)
     q = pcbnew.PCB_TEXT(b); q.SetText(t); q.SetPosition(V(x, y)); q.SetTextSize(V(h, h)); q.SetTextThickness(mm(.15)); q.SetLayer(pcbnew.B_SilkS if dos else pcbnew.F_SilkS); q.SetMirrored(dos); q.SetTextAngleDegrees(a); q.SetKeepUpright(False); b.Add(q)
@@ -212,7 +209,7 @@ for r, (noms, sens, titre) in NOMS.items():
         c = sens if len(sens) == 1 else (sens[0] if n % 2 else sens[1]) if r == "J102" else ("h" if n <= 3 else "b"); pas_ = 1.3 if r[:3] != "J30" else 2.4
         for dos in (True, False):
             droit = r in ("J301", "J302") or c == "g"; q = ecris(t, x_, y_, 0 if droit else 90, dos, .8 if r in ("J102", "J202", "J203") else 0); bb_ = q.GetBoundingBox(); w, h_ = pcbnew.ToMM(bb_.GetWidth())/2, pcbnew.ToMM(bb_.GetHeight())/2
-            q.SetPosition(V(x_-pas_-w if c == "g" else x_, y_+{"g": 0, "b": pas_+h_, "h": -pas_-h_}[c]))
+            q.SetPosition(V(x_-(-.9 if r == "J203" and dos else pas_)-w if c == "g" else x_, y_+{"g": 0, "b": pas_+h_, "h": -pas_-h_-(6.1 if r == "J102" and n % 2 else 0)}[c]))
             if not dos:
                 if r in ("J301", "J302"): q.SetPosition(V(x_, 11.4))   # sous le corps du bornier
                 devant.append(q)
@@ -221,8 +218,8 @@ for r, (noms, sens, titre) in NOMS.items():
         print("noms devant :", r); textes += devant
         if r in ("J301", "J302"): textes.append(ecris("IN" if r == "J301" else "OUT", (ps[0][1]+ps[1][1])/2-(r == "J302")*.45, 11.4, 0, False))
     ecris(titre[0], titre[1], titre[2], 0, True, 1.0)
-ecris("CARTE ANALOGIQUE  V1.1", 74, 47, 0, True, 1.5); ecris("USB G474", 13.8, 53.2, 0, True, 1.0); ecris("USB SONDE", 71, 53.2, 0, True, 1.0)
-for q in ((63.5, 35, 90.9, 35), (90.9, 35, 90.9, 62.3), (90.9, 62.3, 63.5, 62.3), (63.5, 62.3, 63.5, 35)): trait(pcbnew.Dwgs_User, *q, .1)   # place de l'écran OLED, au-dessus du débogueur
+ecris("CARTE ANALOGIQUE  V1.2", 74, 57.5, 0, True, 1.5); ecris("USB G474", 13.8, 63.2, 0, True, 1.0); ecris("USB SONDE", 71, 63.2, 0, True, 1.0)
+for q in ((63.5, 39.4, 90.9, 39.4), (90.9, 39.4, 90.9, 66.7), (90.9, 66.7, 63.5, 66.7), (63.5, 66.7, 63.5, 39.4)): trait(pcbnew.Dwgs_User, *q, .1)   # place de l'écran OLED, au-dessus du débogueur
 for r, f in sorted(fps.items(), key=lambda q: (q[0] not in BOUTONS and q[0] not in LED, not q[0].startswith("TP"))):   # les boutons choisissent leur place en premier
     t = f.Value() if r.startswith("TP") or r in BOUTONS else f.Reference(); t.SetTextSize(V(.8, .8)); t.SetTextThickness(mm(.15)); t.SetVisible(True); t.SetLayer(pcbnew.F_SilkS)
     if r in LED: t.SetLayer(pcbnew.F_Fab); t = ecris(LED[r], 0, 0, 0, False)

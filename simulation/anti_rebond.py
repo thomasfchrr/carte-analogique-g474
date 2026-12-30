@@ -17,7 +17,7 @@ def fronts(r_haut, r_serie, c, ev, fin):
         if niv and v < VIL or not niv and v > VIH: niv = 1-niv; n += 1
         tr.append((t, 0 if ferme else VCC, v, niv)); t += DT
     return n, tr
-def position(c, vitesse, graine):   # 20 crans par seconde ou plus : quatre fronts par cran, chacun avec ses rebonds ; le compteur du TIM4 additionne les pas
+def position(c, vitesse, graine):   # 20 crans par seconde ou plus : quatre fronts par cran, chacun avec ses rebonds ; le compteur du TIM3 additionne les pas
     T = 1/vitesse; evA, evB = [], []; r = random.Random(graine); reb = min(2e-3, T/4*.8)
     for k in range(10):
         for ev, d in ((evA, 0), (evB, T/4)):

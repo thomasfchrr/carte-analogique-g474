@@ -7,7 +7,7 @@
 	(title_block
 		(title "Alimentation 3,3 V")
 		(date "2026-12-30")
-		(rev "1.1")
+		(rev "1.2")
 	)
 	(lib_symbols
 		(symbol "power:+5V"
@@ -1536,7 +1536,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 50.8 62.23 0)
 			(hide yes)
 			(effects
@@ -1554,7 +1554,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C307331"
 			(at 50.8 62.23 0)
 			(hide yes)
 			(effects
@@ -1932,7 +1932,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 160.02 62.23 0)
 			(hide yes)
 			(effects
@@ -1950,7 +1950,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C307331"
 			(at 160.02 62.23 0)
 			(hide yes)
 			(effects
@@ -2001,7 +2001,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 177.8 62.23 0)
 			(hide yes)
 			(effects
@@ -2019,7 +2019,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C11702"
 			(at 177.8 62.23 0)
 			(hide yes)
 			(effects

@@ -142,7 +142,7 @@
         "max_error": 0.005,
         "min_clearance": 0.127,
         "min_connection": 0.0,
-        "min_copper_edge_clearance": 0.5,
+        "min_copper_edge_clearance": 1.0,
         "min_groove_width": 0.0,
         "min_hole_clearance": 0.15,
         "min_hole_to_hole": 0.25,
@@ -319,6 +319,25 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
+        "name": "Commande",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.25,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
         "name": "Grille",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2,
@@ -359,7 +378,7 @@
         "microvia_drill": 0.1,
         "name": "USB",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 3,
+        "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
@@ -549,6 +568,142 @@
       {
         "netclass": "Grille",
         "pattern": "/*/BB1_GLB"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_FA"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_FA"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_FB"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_FB"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_FC"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_FC"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_FD"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_FD"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_FE"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_FE"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_FG"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_FG"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_FK"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_FK"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_FL"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_FL"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_PG"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_PG"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_XA"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_XA"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_XB"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_XB"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_OA"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_OA"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_OB"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_OB"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_BA"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_BA"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_BB"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_BB"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_EA"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_EA"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "BB1_EB"
+      },
+      {
+        "netclass": "Commande",
+        "pattern": "/*/BB1_EB"
       },
       {
         "netclass": "USB",

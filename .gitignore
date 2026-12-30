@@ -15,3 +15,5 @@ __pycache__/
 *.op.raw
 # calculs thermiques bruts
 simulation/donnees/_*
+# historique local de KiCad
+.history/

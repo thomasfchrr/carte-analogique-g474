@@ -45,10 +45,10 @@ def couches():
         ax.text(0, 1.06, "\n".join(__import__("textwrap").wrap(t, 24)), transform=ax.transAxes, color=GRIS, fontsize=9.5, va="bottom")
     fig.text(.125, .97, "Le 2 couches marche, mais le 4 couches protège les mesures pour 3,74 € de plus", fontsize=13, fontweight="bold"); garde(fig, "couches")
 def thermique():
-    fig, axs = plt.subplots(2, 2, figsize=(10, 7.4)); fig.subplots_adjust(hspace=.16, wspace=.04, top=.86, right=.9); d = [np.load(D+f"_therm_{i}.npz") for i in range(4)]; h = max(np.nanmax(q["T"][0]) for q in d)
+    fig, axs = plt.subplots(2, 2, figsize=(10, 8.2)); fig.subplots_adjust(hspace=.16, wspace=.04, top=.87, right=.9); d = [np.load(D+f"_therm_{i}.npz") for i in range(4)]; h = max(np.nanmax(q["T"][0]) for q in d)
     for ax, q in zip(axs.flat, d):
         T = q["T"][0]; im = ax.pcolormesh(q["x"], q["y"], T, cmap=matplotlib.colors.LinearSegmentedColormap.from_list("t", ("#fff7f0", "#f9c39f", "#f47230", "#9c3a08", "#4a1500")), vmin=25, vmax=h, shading="nearest", rasterized=True)
-        ax.add_collection(matplotlib.collections.PatchCollection([plt.Rectangle((a, b), c-a, e-b) for a, b, c, e in q["pads"]], facecolor="none", edgecolor="#19191966", linewidth=.35)); ax.set_aspect("equal"); ax.set_xlim(0, 100); ax.set_ylim(64, 0); ax.axis("off")
+        ax.add_collection(matplotlib.collections.PatchCollection([plt.Rectangle((a, b), c-a, e-b) for a, b, c, e in q["pads"]], facecolor="none", edgecolor="#19191966", linewidth=.35)); ax.set_aspect("equal"); ax.set_xlim(0, 100); ax.set_ylim(74, 0); ax.axis("off")
         k = np.nanargmax(T); X, Y = q["x"][k % len(q["x"])], q["y"][k//len(q["x"])]; ax.annotate(f"{np.nanmax(T):.0f} °C", (X, Y), (X+9, Y+17), fontweight="bold", arrowprops=dict(arrowstyle="-", color=ENCRE, lw=.8)); ax.text(0, -1.2, str(q["cas"]).replace(".", ","), fontweight="bold"); ax.text(100, -1.2, f"puce la plus chaude : {q['pire']}, {float(q['jonction']):.0f} °C", ha="right", color=GRIS, fontsize=9)
     cb = fig.colorbar(im, cax=fig.add_axes((.92, .25, .013, .45))); cb.outline.set_visible(False); cb.set_label("cuivre du dessus (°C)")
     fig.text(.125, .955, f"Le cuivre reste sous {np.ceil(h/5)*5:.0f} °C, même de 5 V vers 20 V", fontsize=13, fontweight="bold"); fig.text(.125, .922, "Air immobile à 25 °C, carte seule, régime établi", color=GRIS, fontsize=9.5); garde(fig, "thermique")
