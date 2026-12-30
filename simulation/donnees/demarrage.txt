@@ -35,4 +35,10 @@ entrée 20 V, limitée à 0.2 A, sortie 5 V 0.2 A puis 1 A, sans arrêt : entré
 entrée 20 V, limitée à 0.2 A, sortie 5 V 0.2 A puis 1 A, avec arrêt : entrée 15.0 à 20.0 V, sortie 0.0 à 5.0 V, bobine 1.1 A au plus ok
 entrée 12 V puis 2 V, sortie 5 V 0.5 A, sans arrêt : entrée 1.1 à 1.1 V, sortie 2.8 à 2.8 V, bobine 2.0 A au plus ok
 entrée 12 V puis 2 V, sortie 5 V 0.5 A, avec arrêt : entrée 9.0 à 9.0 V, sortie 0.0 à 0.0 V, bobine 0.4 A au plus ok
+sans régulation, entrée 5 V, bras A à 40 %, 0 A : sortie 2.8 V, bobine -0.2 à 0.2 A
+sans régulation, entrée 5 V, bras A à 40 %, 0.5 A : sortie 1.7 V, bobine -0.0 à 0.7 A
+sans régulation, entrée 12 V, bras A à 40 %, 0 A : sortie 6.8 V, bobine -0.4 à 0.5 A
+sans régulation, entrée 12 V, bras A à 40 %, 0.5 A : sortie 4.5 V, bobine -0.0 à 1.0 A
+sans régulation, entrée 20 V, bras A à 40 %, 0 A : sortie 11.2 V, bobine -0.7 à 0.8 A
+sans régulation, entrée 20 V, bras A à 40 %, 0.5 A : sortie 8.2 V, bobine 0.0 à 1.2 A
 tout est bon

@@ -22,9 +22,9 @@ Le nom de chaque broche des connecteurs est écrit au dos :
 2. **Sans rien brancher, à l'ohmmètre :** 3V3 contre GND, 5V contre GND, entrée contre GND, sortie contre GND. Aucun ne doit être en court-circuit.
 3. **USB de la sonde seul**, limité à 0,5 A si possible. Mesurer 4,8 à 5,1 V sur le point « +5V » puis 3,3 V sur « +3V3 ». La LED 3V3 s'allume.
 4. **Programmer la sonde, puis le G474** : voir [ci-dessous](#programmer-les-deux-processeurs).
-5. **Charger un programme d'essai.** Avec un G474 vierge, les quatre transistors restent ouverts et rien ne commute. Le plus simple : pas de régulation, bras A **monté de 0 à 40 % en 50 ms ou plus** et Q303 toujours passant, soit environ 2 V en sortie pour 5 V en entrée. Respecter les [temps morts](firmware.md#règles-du-convertisseur).
+5. **Charger un programme d'essai.** Avec un G474 vierge, les quatre transistors restent ouverts et rien ne commute. Le plus simple : pas de régulation, bras A **monté de 0 à 40 % en 50 ms ou plus** et Q303 toujours passant, soit **2,8 V en sortie à vide** pour 5 V en entrée, et 1,7 V à 0,5 A. L'écart avec 40 % est normal : pendant les temps morts, le courant passe par les diodes, dans un sens ou dans l'autre selon la charge. Respecter les [temps morts](firmware.md#règles-du-convertisseur).
 6. **Convertisseur, sortie vide :** alimentation de laboratoire à 5 V, limitée à **0,2 A**. Attendre l'ouverture du fusible (jusqu'à 1,4 s à 3,3 V). Regarder les points « SWA » et « SWB » à l'oscilloscope.
-7. **Monter par étapes :** 5, 12 puis 20 V, courant limité à 1 A, en vérifiant à chaque fois que les pointes sur SWA et SWB restent sous 25 V.
+7. **Monter par étapes :** 5, 12 puis 20 V, courant limité à 1 A. Toujours à 40 % et à vide, la sortie doit lire environ 2,8, 6,8 puis 11,2 V. **Aucun appareil branché** : sans régulation, la tension dépend de la charge. À chaque étape, vérifier que les pointes sur SWA et SWB restent sous 25 V.
 8. **Charger :** 0,1 A, puis 0,5 A, puis 1 A. Toucher les transistors, ou mieux, regarder à la caméra thermique.
 
 ## Programmer les deux processeurs

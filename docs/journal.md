@@ -288,3 +288,5 @@ Question de départ : qu'est-ce qui n'a jamais été simulé ? Réponse : la sor
 **Contrôlé en plus :** charge débranchée ou branchée d'un coup (22 cas sur 22 dans les limites), zéro du courant faux de 0,3 A, retard trois fois plus long que prévu, reprise après une pause au transistor près (aucune pointe, 12 cas), et 21 démarrages dont trois sur une sortie déjà chargée (3,3 % de dépassement au plus).
 
 **Pourquoi c'était passé inaperçu :** toutes les simulations de régulation avaient une charge d'au moins 30 mA. Le modèle traitait aussi mal les diodes à courant nul ; c'est corrigé.
+
+**Mode d'emploi corrigé :** le premier essai sans régulation annonçait 2 V en sortie. À vide, ce sera 2,8 V sous 5 V, 6,8 V sous 12 V et 11,2 V sous 20 V : les temps morts allongent la conduite. De quoi croire à une panne qui n'en est pas une.
