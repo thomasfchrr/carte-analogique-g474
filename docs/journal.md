@@ -291,7 +291,7 @@ Question de départ : qu'est-ce qui n'a jamais été simulé ? Réponse : la sor
 
 **Mode d'emploi corrigé :** le premier essai sans régulation annonçait 2 V en sortie. À vide, ce sera 2,8 V sous 5 V, 6,8 V sous 12 V et 11,2 V sous 20 V : les temps morts allongent la conduite. De quoi croire à une panne qui n'en est pas une.
 
-## Passe 8, version 1.0 (30/12/2026, 5 h 30)
+## Passe 8, version 1.0 (30/12/2026, 5 h 20)
 
 **Une erreur de brochage trouvée, et la relecture de la passe 7 corrigée.**
 
@@ -312,7 +312,7 @@ Question de départ : qu'est-ce qui n'a jamais été simulé ? Réponse : la sor
 
 **Deux cas d'utilisation ajoutés :** USB débranché alors que 20 V restent à l'entrée (sans danger, vérifié dans la fiche du G474), et fils du haut-parleur en court-circuit (reset, sans casse).
 
-## Passe 9 (30/12/2026, 5 h 45)
+## Passe 9 (30/12/2026, 5 h 40)
 
 La carte ne change pas. Deux questions jamais posées :
 
@@ -321,7 +321,7 @@ La carte ne change pas. Deux questions jamais posées :
 | Le dépôt suffit-il à tout refaire ? | Oui. Depuis une copie neuve de GitHub : schéma régénéré identique, 0 erreur, et cinq jeux de données de simulation retrouvés à la ligne près. Le README dit maintenant ce qu'il faut installer |
 | La régulation tient-elle avec des mesures bruitées ? | Oui jusqu'à 20 mV efficaces. **Un défaut trouvé :** une seule mesure fausse sous 2,4 V coupait la sortie quand l'entrée est à 3,3 V. L'arrêt demande 10 mesures de suite |
 
-## Passe 10 (30/12/2026, 6 h)
+## Passe 10 (30/12/2026, 5 h 45)
 
 | Question | Réponse |
 |---|---|
