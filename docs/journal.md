@@ -282,7 +282,7 @@ Question de départ : qu'est-ce qui n'a jamais été simulé ? Réponse : la sor
 | **À vide, la sortie réglée à 5 V montait à 20 V** | Détruit l'appareil branché ensuite | Règle de pause à 1,03 fois la consigne : 5,18 V au plus dans tous les cas simulés à 5 V |
 | COMP3 réglé à 22 V fixes ne protégeait pas un appareil en 5 V | Idem | Seuil qui suit la consigne, 1,15 fois. Il vient d'un convertisseur interne : aucune pièce à changer |
 | De 5 vers 20 V à 0,3 A, la sortie plafonnait à 19,25 V | Gênant | Q304 autorisé jusqu'à 85 % de la période quand D313 conduit seule |
-| Alimentation de laboratoire limitée trop bas : l'entrée reste bloquée près de 0 V | Transistors mal commandés, échauffement | Arrêt sous 75 % de l'entrée de départ, puis nouvel essai après 1 s |
+| Alimentation de laboratoire limitée trop bas : l'entrée reste bloquée près de 0 V | Transistors mal commandés, échauffement | Arrêt sous 2,4 V à l'entrée, puis nouvel essai après 1 s |
 | Condensateur de sortie sec ou oublié | La sortie oscille de plus de 1 V | Limite écrite : 47 µF au moins, 0,5 Ω au plus |
 
 **Contrôlé en plus :** charge débranchée ou branchée d'un coup (22 cas sur 22 dans les limites), zéro du courant faux de 0,3 A, retard trois fois plus long que prévu, reprise après une pause au transistor près (aucune pointe, 12 cas), et 21 démarrages dont trois sur une sortie déjà chargée (3,3 % de dépassement au plus).
@@ -290,3 +290,19 @@ Question de départ : qu'est-ce qui n'a jamais été simulé ? Réponse : la sor
 **Pourquoi c'était passé inaperçu :** toutes les simulations de régulation avaient une charge d'au moins 30 mA. Le modèle traitait aussi mal les diodes à courant nul ; c'est corrigé.
 
 **Mode d'emploi corrigé :** le premier essai sans régulation annonçait 2 V en sortie. À vide, ce sera 2,8 V sous 5 V, 6,8 V sous 12 V et 11,2 V sous 20 V : les temps morts allongent la conduite. De quoi croire à une panne qui n'en est pas une.
+
+## Passe 8, version 1.0 (30/12/2026, 5 h 30)
+
+**Une erreur de brochage trouvée, et la relecture de la passe 7 corrigée.**
+
+| Constat | Gravité | Correction |
+|---|---|---|
+| L'entrée AIN2 partageait l'ADC2 avec la tension de sortie : jusqu'à 23 % d'erreur sur la sortie, donc une mauvaise régulation ou une coupure à tort | Haute | AIN1 sur PD9 (ADC4), AIN2 sur PB0 (ADC3). Deux fins de piste redessinées, AIN1 raccourcie de 19 mm, aucune pièce ajoutée |
+| L'arrêt à 75 % de l'entrée, écrit en passe 7, bloquait la carte quand on baisse l'entrée de 12 à 5 V | Haute | Seuil fixe de 2,4 V, vérifié sur 16 cas |
+| COMP3 à 1,15 fois la consigne pouvait couper à tort à 1,8 V | Moyenne | Au moins 0,5 V au-dessus de la consigne |
+| « 7 % de creux au plus » et « moins de 5 % avec un zéro faux » : faux à basse tension | Moyenne | Chiffres refaits sur 32 cas : jusqu'à 23 % à 1,8 V, 15 % avec un zéro faux |
+| Rien ne disait comment repartir après une coupure, ni combien de courant négatif est permis | Moyenne | Deux règles ajoutées |
+
+**Broches écartées :** PB13 et PB14 étaient les plus proches, mais ST signale qu'elles perturbent la référence interne (ES0430, 2.8.1).
+
+**L'autorouteur annonçait des réussites fausses** : vias de 0,15 mm, pistes de 0,09 mm, ou broche non reliée. Les deux bouts de piste ont été dessinés à la main et contrôlés par KiCad : 0 erreur, 491 vias de 0,3 mm, comme avant.

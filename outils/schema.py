@@ -102,7 +102,7 @@ def debut(nom, titre, b):
 
 # erreur connue ES0430 2.8.1 : PB10, PB11, PB13, PB14 et PD14 qui commutent perturbent la référence interne VREF+ ; ces broches restent libres
 G474 = {"PA8": "BB1_HIA", "PA9": "BB1_LIA", "PC8": "BB1_HIB", "PC9": "BB1_LIB", "PA1": "BB1_IP", "PC5": "BB1_IM", "PA2": "BB1_IL", "PC0": "BB1_VIN_S", "PC1": "BB1_VOUT_S", "PE10": "QSPI_CLK", "PE11": "QSPI_CS", "PE12": "QSPI_IO0", "PE13": "QSPI_IO1", "PE14": "QSPI_IO2", "PE15": "QSPI_IO3",
-        "PC6": "HP_H", "PC7": "HP_L", "PA4": "DAC1", "PA5": "DAC2", "PA0": "AIN1", "PA7": "AIN2", "PA15": "I2C_SCL", "PB7": "I2C_SDA", "PD12": "ENC_A", "PD13": "ENC_B", "PE9": "ENC_SW",
+        "PC6": "HP_H", "PC7": "HP_L", "PA4": "DAC1", "PA5": "DAC2", "PD9": "AIN1", "PB0": "AIN2", "PA15": "I2C_SCL", "PB7": "I2C_SDA", "PD12": "ENC_A", "PD13": "ENC_B", "PE9": "ENC_SW",
         "PE0": "UART_G4_TX", "PE1": "UART_G4_RX", "PA13": "SWDIO", "PA14": "SWCLK", "PB3": "SWO", "PA11": "USB_G4_D-", "PA12": "USB_G4_D+", "PF0": "G4_OSC_IN", "PF1": "G4_OSC_OUT", "PG10": "NRST", "PB8": "BOOT0", "PC13": "BTN_USER", "PD15": "VBUS_USR_S",
         "PD10": "LED1", "PD11": "LED2", "PA10": "SYNC1", "PB9": "SYNC2", "PE4": "MIC_WS", "PE5": "MIC_SCK", "PE6": "MIC_SD", "PB12": "EXT_PWM1", "PB15": "EXT_PWM2", "PC10": "EXT_SCK", "PC11": "EXT_MISO", "PC12": "EXT_MOSI", "PD0": "EXT_CAN_RX", "PD1": "EXT_CAN_TX", "PD5": "EXT_TX", "PD6": "EXT_RX",
         "PD2": "EXT_PD2", "PD3": "EXT_PD3", "PD4": "EXT_PD4", "PD7": "EXT_PD7", "PB4": "EXT_PB4", "PB5": "EXT_PB5", "PB6": "EXT_PB6"}
@@ -325,7 +325,7 @@ class Feuille:
             k = sum((2 if p not in f else 1) for f in s.fils if sur(p, f))+len({b[4] for b in s.br if (b[0], b[1]) == p})
             if k >= 3: s.corps.append(f'(junction (at {g_(p[0])} {g_(p[1])}) (diameter 0) (color 0 0 0 0) (uuid "{s.uid("j")}"))')
         s._texte(feuilles.TITRES[s.nom], 12, 12.6, 2.5, True)
-        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-30") (rev "0.9")) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
+        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-30") (rev "1.0")) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
         open(f"{K}/{s.nom}.kicad_sch", "w", encoding="utf-8", newline="\n").write(ecrit(lire(t))+"\n")
 
 # module rond de 14 mm vu de dessus, inscriptions (et trou du micro) vers le haut : 2 barrettes femelles 1x3
@@ -362,7 +362,7 @@ if __name__ == "__main__":
         def finit(s): [where[b[3]].add(s.nom) for b in s.br if b[3] and b[4][0] != "#"]
     GLOBAUX = collections.defaultdict(int); [(lambda q: (getattr(feuilles, n)(q), q.finit()))(Sonde(n)) for n in feuilles.TITRES]
     GLOBAUX = {n for n, l in where.items() if len(l) > 1} | {"+3V3A"}
-    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-30") (rev "0.9")) (lib_symbols)'
+    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-30") (rev "1.0")) (lib_symbols)'
     poses = set()
     for i, n in enumerate(feuilles.TITRES):
         q = Feuille(n); getattr(feuilles, n)(q); q.finit(); poses |= q.poses; x, y = 20.32+(i % 3)*88.9, 45.72+(i//3)*40.64

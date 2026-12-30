@@ -221,7 +221,7 @@ for r, (noms, sens, titre) in NOMS.items():
         print("noms devant :", r); textes += devant
         if r in ("J301", "J302"): textes.append(ecris("IN" if r == "J301" else "OUT", (ps[0][1]+ps[1][1])/2-(r == "J302")*.45, 11.4, 0, False))
     ecris(titre[0], titre[1], titre[2], 0, True, 1.0)
-ecris("CARTE ANALOGIQUE  V0.9", 74, 47, 0, True, 1.5); ecris("USB G474", 13.8, 53.2, 0, True, 1.0); ecris("USB SONDE", 71, 53.2, 0, True, 1.0)
+ecris("CARTE ANALOGIQUE  V1.0", 74, 47, 0, True, 1.5); ecris("USB G474", 13.8, 53.2, 0, True, 1.0); ecris("USB SONDE", 71, 53.2, 0, True, 1.0)
 for q in ((63.5, 35, 90.9, 35), (90.9, 35, 90.9, 62.3), (90.9, 62.3, 63.5, 62.3), (63.5, 62.3, 63.5, 35)): trait(pcbnew.Dwgs_User, *q, .1)   # place de l'écran OLED, au-dessus du débogueur
 for r, f in sorted(fps.items(), key=lambda q: (q[0] not in BOUTONS and q[0] not in LED, not q[0].startswith("TP"))):   # les boutons choisissent leur place en premier
     t = f.Value() if r.startswith("TP") or r in BOUTONS else f.Reference(); t.SetTextSize(V(.8, .8)); t.SetTextThickness(mm(.15)); t.SetVisible(True); t.SetLayer(pcbnew.F_SilkS)

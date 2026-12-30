@@ -15,7 +15,7 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 | [Tolérances](#tolérances-des-transistors) | jusqu'à 5 points de moins au seuil le plus bas, aucun emballement | `balayage.py` |
 | [Régulation](#régulation) | moins de 4 % d'écart sur un saut d'entrée | `regulation_g4.py` |
 | [À vide](#à-vide-ou-charge-débranchée) | 4 % au-dessus de la consigne au plus, grâce à une règle à programmer | `regulation_g4.py`, `pause.py` |
-| [Démarrage, alimentation faible](#démarrage-et-alimentation-trop-faible) | 3,3 % de dépassement au plus ; arrêt à 75 % de l'entrée à programmer | `demarrage.py` |
+| [Démarrage, alimentation faible](#démarrage-et-alimentation-trop-faible) | 3,3 % de dépassement au plus ; arrêt sous 2,4 V à l'entrée, à programmer | `demarrage.py` |
 | [Condensateurs du stock](#condensateurs-du-stock--secs-trop-petits-ou-oubliés) | 0,5 Ω au plus en sortie | `condensateurs.py` |
 | [Fusible](#fusible-électronique) | coupe entre 2,1 et 2,9 A | `fusible.py` |
 | [Court-circuit en sortie](#court-circuit-en-sortie) | 10 A au pire avec l'alarme de courant, 7 A avec les deux, **53 A sans alarme** | `court_circuit.py` |
@@ -153,9 +153,22 @@ Stabilité : la boucle supporte un condensateur de 30 à 500 mΩ de résistance 
 | 12 V, 12 V | à vide puis 0,8 A | 12,15 V | 11,42 V | 12,00 V |
 | 20 V, 5 V | à vide puis 0,3 A | 20,55 V | 19,64 V | 20,00 V |
 
-- Avec un zéro de courant faux de 0,3 A, la sortie reste à moins de 5 % de la consigne, à vide comme en charge.
-- Rebrancher 1 A d'un coup fait plonger la sortie de 7 % au plus, pendant 1 ms.
-- Au transistor près ([données](../simulation/donnees/pause.txt), `pause.py`), la reprise après 1 ms d'arrêt ne crée aucune pointe de courant : 12 cas, dont les transistors aux seuils les plus bas.
+### Charge branchée ou débranchée d'un coup
+
+[Données complètes](../simulation/donnees/limites.txt), 32 cas de 3,3 à 20 V en entrée (`limites.py`). La charge passe d'un coup de zéro au maximum permis, puis l'inverse.
+
+| Sortie | Creux en branchant | Pointe en débranchant | COMP3 coupe au plus tôt à |
+|---|---|---|---|
+| 1,8 V | **0,42 V, soit 23 %** | 0,16 V | 2,14 V |
+| 3,3 V | 0,51 V, soit 16 % | 0,18 V | 3,64 V |
+| 5 V | 0,57 V, soit 11 % | 0,19 V | 5,59 V |
+| 12 V | 0,67 V, soit 6 % | 0,38 V | 13,64 V |
+| 20 V | 0,84 V, soit 4 % | 0,61 V | 21,84 V |
+
+- **Ne pas alimenter un circuit numérique en 1,8 ou 3,3 V avec de fortes variations de courant** : le creux peut le redémarrer. Ajouter 470 µF chez lui, ou un petit régulateur.
+- COMP3 ne coupe jamais à tort, même décalé de 0,16 V au pire.
+- Un zéro de courant faux de 0,3 A aggrave le creux jusqu'à 15 %. À 3,3 V en entrée et pleine charge, la sortie peut alors rester à 4,4 V au lieu de 5 V. D'où le relevé du zéro à chaque arrêt.
+- Au transistor près ([données](../simulation/donnees/pause.txt), `pause.py`), la reprise après 1 ms d'arrêt reste sans danger : 12 cas, dont les transistors aux seuils les plus bas. La plus forte hausse va de 0,9 à 1,4 A.
 
 ### Démarrage et alimentation trop faible
 
@@ -164,13 +177,25 @@ Stabilité : la boucle supporte un condensateur de 30 à 500 mΩ de résistance 
 - **Démarrage à 0,5 V/ms :** 3,3 % de dépassement au plus, de 3,3 à 20 V en entrée et de 1,8 à 20 V en sortie, à vide ou à 0,2 A. Même résultat si la sortie est déjà chargée. Bobine à 1,8 A au plus.
 - **Alimentation de laboratoire limitée trop bas :** quand la charge demande plus que la limite, l'entrée s'écroule.
 
-| Entrée | Limite | Charge | Sans règle | Avec l'arrêt à 75 % |
+| Entrée | Limite | Charge | Sans règle | Avec l'arrêt sous 2,4 V |
 |---|---|---|---|---|
-| 5 V | 0,5 A | 5 V, 0,8 A | bloquée à 0,2 V | entrée entre 3,8 et 5 V, nouvel essai périodique |
-| 12 V | 0,3 A | 5 V, 1 A | bloquée à 0,1 V | entre 9 et 12 V |
-| 20 V | 0,2 A | 5 V, 1 A | bloquée à 0,1 V | entre 15 et 20 V |
+| 5 V | 0,5 A | 5 V, 0,8 A | bloquée à 0,2 V | revient à 5 V, puis nouvel essai |
+| 12 V | 0,3 A | 5 V, 1 A | bloquée à 0,1 V | revient à 12 V, puis nouvel essai |
+| 20 V | 0,2 A | 5 V, 1 A | bloquée à 0,1 V | revient à 20 V, puis nouvel essai |
 
-Bloquée près de 0 V, l'entrée ne peut plus commander franchement les transistors, qui chauffent. Avec l'arrêt, la carte réessaie toute seule et repart dès que la charge redevient raisonnable.
+Avec l'arrêt, la carte réessaie toute seule et repart dès que la charge redevient raisonnable. Le seuil ne gêne pas l'usage normal : 12 baisses volontaires de l'entrée (jusqu'à 20 vers 5 V et 12 vers 3,3 V) passent sans coupure, et une entrée de 3,3 V chargée au maximum descend à 2,44 V : elle tient, mais sans marge. Depuis 3,3 V, rester un peu sous le courant maximal.
+
+### Deux voies sur un même ADC
+
+[Données complètes](../simulation/donnees/echantillonnage.txt) (`echantillonnage.py`). Entre deux mesures, le petit condensateur interne de l'ADC garde la tension de la voie précédente, puis la mélange à la suivante. Jusqu'à la version 0.9, l'entrée AIN2 partageait l'ADC2 avec la tension de sortie :
+
+| Sortie réglée | AIN2 à 2,9 V : erreur sur la sortie lue |
+|---|---|
+| 1,8 V | 0,42 V, soit 23 % : assez pour déclencher COMP3 à tort |
+| 5 V | 0,36 V, soit 7 % |
+| 12 V | 0,21 V, soit 2 % |
+
+**Corrigé dans la version 1.0** : AIN1 va sur l'ADC4 et AIN2 sur l'ADC3, que rien d'autre n'utilise. Aucune pièce ajoutée.
 
 ### Condensateurs du stock : secs, trop petits ou oubliés
 

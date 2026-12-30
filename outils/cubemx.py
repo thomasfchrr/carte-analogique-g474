@@ -24,9 +24,9 @@ def partage(p, *confs):   # broche analogique reliée à plusieurs périphériqu
     E[f"SH.{s}.ConfNb"] = str(len(confs))
 # puce réellement achetée, broches déplacées par la version 0.5
 met("Mcu.CPN", "STM32G474VET6")
-for k in [k for k in E if k.startswith(("PA3.", "PE2.", "PE3.", "SH.SharedAnalog_PA3."))]: del E[k]
-broche("PC5", "SharedAnalog_PC5"); partage("PC5", "OPAMP1_VINM1", "OPAMP1_VINM,Standalone"); broche("PD15", "GPIO_Input"); broche("PA0", "ADC1_IN1", "IN1-Single-Ended"); broche("PC0", "ADC1_IN6", "IN6-Single-Ended")
-met("SH.S_TIM4_CH1.0", "TIM4_CH1,Encoder_Interface"); met("SH.S_TIM4_CH2.0", "TIM4_CH2,Encoder_Interface"); partage("PA2", "OPAMP1_VOUT,Standalone", "ADC1_IN3,IN3-Single-Ended"); partage("PA7", "ADC2_IN4,IN4-Single-Ended"); partage("PC1", "ADC2_IN7,IN7-Single-Ended", "COMP3_INP,INP")
+for k in [k for k in E if k.startswith(("PA0.", "PA3.", "PA7.", "PE2.", "PE3.", "SH.SharedAnalog_PA3.", "SH.SharedAnalog_PA7."))]: del E[k]
+broche("PC5", "SharedAnalog_PC5"); partage("PC5", "OPAMP1_VINM1", "OPAMP1_VINM,Standalone"); broche("PD15", "GPIO_Input"); broche("PD9", "ADC4_IN13", "IN13-Single-Ended"); broche("PB0", "ADC3_IN12", "IN12-Single-Ended"); broche("PC0", "ADC1_IN6", "IN6-Single-Ended")
+met("SH.S_TIM4_CH1.0", "TIM4_CH1,Encoder_Interface"); met("SH.S_TIM4_CH2.0", "TIM4_CH2,Encoder_Interface"); partage("PA2", "OPAMP1_VOUT,Standalone", "ADC1_IN3,IN3-Single-Ended"); partage("PC1", "ADC2_IN7,IN7-Single-Ended", "COMP3_INP,INP")
 for p in ("PA8", "PA9", "PC8", "PC9"): broche(p, "HRTIM1_CH"+{"PA8": "A1", "PA9": "A2", "PC8": "E1", "PC9": "E2"}[p], "Output_TA1TA2" if p[1] == "A" else "Output_TE1TE2")
 broche("PB12", "HRTIM1_CHC1", "Output_TC1"); broche("PB15", "HRTIM1_CHD2", "Output_TD2"); broche("PA10", "HRTIM1_CHB1", "Output_TB1"); broche("PB9", "GPIO_Output"); broche("PD10", "GPIO_Output"); broche("PD11", "GPIO_Output")
 for p in ("PB10", "PB11", "PB13", "PB14", "PD14"): G[p] = "REPOS_"+p; broche(p, "GPIO_Output")   # tenues à 0 : ES0430 2.8.1, elles perturbent la référence interne si elles commutent
@@ -39,8 +39,10 @@ ip("SPI3", BaudRatePrescaler="SPI_BAUDRATEPRESCALER_16")   # 10,6 MHz sur la bar
 ip("QUADSPI1", ClockPrescaler=2, FlashSize=22, ChipSelectHighTime="QSPI_CS_HIGH_TIME_4_CYCLE", SampleShifting="QSPI_SAMPLE_SHIFTING_HALFCYCLE", FifoThreshold=4)   # W25Q64 : 2^23 octets, 56,7 MHz
 ip("TIM4", EncoderMode="TIM_ENCODERMODE_TI12", IC1Filter=15, IC2Filter=15, Period=65535)
 # ADC à 42,5 MHz (340 / 8) : par défaut CubeMX met 85 MHz, au-delà des 52 de la fiche. Horloge asynchrone non divisée : l'autre choix permis par ES0430 2.7.11, synchrone / 4, impose un déclencheur calé sur 4 cycles, or 200 kHz en font 850
-ip("RCC", ADC12CLockSelection="RCC_ADC12CLKSOURCE_PLL", PLLP="RCC_PLLP_DIV8")
-for a in ("ADC1", "ADC2"): ip(a, ClockPrescaler="ADC_CLOCK_ASYNC_DIV1")
+ip("RCC", ADC12CLockSelection="RCC_ADC12CLKSOURCE_PLL", ADC345CLockSelection="RCC_ADC345CLKSOURCE_PLL", PLLP="RCC_PLLP_DIV8")
+# une voie lente par ADC. AIN1 et AIN2 ont chacune le leur : sur l'ADC1 ou 2, le condensateur d'échantillonnage porterait leur tension dans les mesures du convertisseur (simulation/echantillonnage.py)
+for a, voie, temps in (("ADC1", 6, 92), ("ADC2", 7, 12), ("ADC3", 12, 47), ("ADC4", 13, 47)):
+    ip(a, ClockPrescaler="ADC_CLOCK_ASYNC_DIV1", NbrOfConversionFlag=1, **{k+r"-0\#ChannelRegularConversion": v for k, v in {"Rank": 1, "Channel": f"ADC_CHANNEL_{voie}", "SamplingTime": f"ADC_SAMPLETIME_{temps}CYCLES_5", "OffsetNumber": "ADC_OFFSET_NONE"}.items()})
 # à chaque période, sur ordre du timer, l'ADC1 mesure deux fois le courant de bobine (IN3 : régulation, puis alarme dans le temps mort) et l'ADC2 la tension de sortie (IN7).
 # Hors de +/- 3 A : alarme 1 de l'ADC1, événement 1, défaut 1. Sortie sous le seuil bas : alarme 1 de l'ADC2, événement 4, défaut 4. Les quatre transistors s'ouvrent sans programme.
 # Le seuil bas de la sortie reste à 0 ici (sinon pas de démarrage) : le programme le met à la moitié de la consigne. Preuve : simulation/court_circuit.py
@@ -67,13 +69,13 @@ ip("HRTIM1", Fault_Line5="HRTIM_FAULT_5", Source_FaultLine5="HRTIM_FAULTSOURCE_I
 for p, n in G.items():   # étiquettes à jour
     q = {"PF0": "PF0-OSC_IN", "PF1": "PF1-OSC_OUT"}.get(p, p)
     if q+".GPIO_Label" in E: E[q+".GPIO_Label"] = re.sub(r"[^A-Za-z0-9_]", "", n.replace("+", "P").replace("-", "N"))
-P = sorted({v for k, v in E.items() if re.match(r"Mcu\.Pin\d+$", k) and v not in ("PA3", "PE2", "PE3")} | {"PD10", "PD11", "PC5", "PD15", "PA10", "PB9", "PB10", "PB11", "PD14", "VP_DAC3_VS_DACI1"}); E = {k: v for k, v in E.items() if not re.match(r"Mcu\.Pin(\d+|sNb)$", k)}; E.update({f"Mcu.Pin{i}": p for i, p in enumerate(P)}); E["Mcu.PinsNb"] = str(len(P))
-I = [v for k, v in E.items() if re.match(r"Mcu\.IP\d+$", k)]+["ADC1", "ADC2", "TIM4", "DAC3"]; I = list(dict.fromkeys(I)); E = {k: v for k, v in E.items() if not re.match(r"Mcu\.IP(\d+|Nb)$", k)}; E.update({f"Mcu.IP{i}": p for i, p in enumerate(I)}); E["Mcu.IPNb"] = str(len(I))
+P = sorted({v for k, v in E.items() if re.match(r"Mcu\.Pin\d+$", k) and v not in ("PA0", "PA3", "PA7", "PE2", "PE3")} | {"PD9", "PB0", "PD10", "PD11", "PC5", "PD15", "PA10", "PB9", "PB10", "PB11", "PD14", "VP_DAC3_VS_DACI1"}); E = {k: v for k, v in E.items() if not re.match(r"Mcu\.Pin(\d+|sNb)$", k)}; E.update({f"Mcu.Pin{i}": p for i, p in enumerate(P)}); E["Mcu.PinsNb"] = str(len(P))
+I = [v for k, v in E.items() if re.match(r"Mcu\.IP\d+$", k)]+["ADC1", "ADC2", "ADC3", "ADC4", "TIM4", "DAC3"]; I = list(dict.fromkeys(I)); E = {k: v for k, v in E.items() if not re.match(r"Mcu\.IP(\d+|Nb)$", k)}; E.update({f"Mcu.IP{i}": p for i, p in enumerate(I)}); E["Mcu.IPNb"] = str(len(I))
 base = "".join(f.read_text(encoding="utf-8", errors="ignore") for f in pathlib.Path(os.environ["CUBEMX_MCP_CUBEMX_PATH"]).parent.glob("db/mcu/IP/*_Modes.xml"))   # CubeMX refuse un nom inconnu mais garde une valeur fausse
 faux = {k: v for k, v in DEMANDE.items() if re.fullmatch(r"(HRTIM|ADC|RCC|SAI|SPI|QSPI|TIM|COMP|GPIO|VM)_[A-Z0-9_]+", v) and v not in ("GPIO_Input", "GPIO_Output") and f'"{v}"' not in base and f">{v}<" not in base}; assert not faux, f"valeurs inconnues de CubeMX : {faux}"
 t = pathlib.Path(tempfile.mkdtemp(dir=os.environ.get("TEMP"))); (t/"plan.ioc").write_text("#MicroXplorer Configuration settings - do not modify\n"+"".join(f"{k}={v}\n" for k, v in sorted(E.items())), encoding="utf-8", newline="\n")
 run_cubemx_script([f'config load "{t/"plan.ioc"}"', f'config saveas "{t/"g474.ioc"}"', "exit"], _settings(), t)
 R = lire(t/"g474.ioc"); perdus = {k: (v, R.get(k)) for k, v in DEMANDE.items() if R.get(k) != v}
 print("puce", R.get("Mcu.CPN"), "| broches", R.get("Mcu.PinsNb"), "| périphériques", sorted(v for k, v in R.items() if re.match(r"Mcu\.IP\d+$", k)))
-print("horloges : ", {k: R.get("RCC."+k) for k in ("SYSCLKFreq_VALUE", "HRTIM1Freq_Value", "USBFreq_Value", "SAI1Freq_Value", "ADC12Freq_Value", "PLLPoutputFreq_Value")}); print("refusés ou modifiés par CubeMX :", *(f"\n  {k} : {a} -> {b}" for k, (a, b) in perdus.items()))
+print("horloges : ", {k: R.get("RCC."+k) for k in ("SYSCLKFreq_VALUE", "HRTIM1Freq_Value", "USBFreq_Value", "SAI1Freq_Value", "ADC12Freq_Value", "ADC345Freq_Value", "PLLPoutputFreq_Value")}); print("refusés ou modifiés par CubeMX :", *(f"\n  {k} : {a} -> {b}" for k, (a, b) in perdus.items()))
 if "--essai" not in sys.argv: shutil.copy(t/"g474.ioc", F); print("enregistré")

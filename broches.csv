@@ -12,8 +12,8 @@ PC6,Haut-parleur transistor haut,HRTIM1_CHF1,Audio
 PC7,Haut-parleur transistor bas,HRTIM1_CHF2,Audio
 PA4,Générateur voie 1,DAC1_OUT1,Générateur
 PA5,Générateur voie 2,DAC1_OUT2,Générateur
-PA0,Entrée analogique 1,ADC1_IN1,Mesure
-PA7,Entrée analogique 2,ADC2_IN4;OPAMP2_VINP,Mesure
+PD9,Entrée analogique 1,ADC4_IN13;OPAMP6_VINP,Mesure
+PB0,Entrée analogique 2,ADC3_IN12;OPAMP3_VINP,Mesure
 PA15,I2C SCL (OLED),I2C1_SCL,Capteurs
 PB7,I2C SDA (OLED),I2C1_SDA,Capteurs
 PD12,Encodeur A,TIM4_CH1,Interface

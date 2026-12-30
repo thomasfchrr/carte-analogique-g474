@@ -41,7 +41,7 @@ def microcontroleur(f):
     f.W((62, 42), (44, 42), (44, 44)); f.S("Y101", 44, 47, 270, tr=(3, -2.4), tv=(3, -0.6)); f.W((62, 44), (56, 44), (56, 50), (44, 50)); f.W((36, 42), (44, 42)); f.W((36, 50), (44, 50)); f.H("C114", 30, 42, "GND"); f.H("C115", 30, 50, "GND", bas=True)
     f.W((30, 42), (28, 42), (28, 50), (30, 50)); f.W((40, 47), (28, 47)); f.W((28, 50), (28, 52)); f.P("GND", 28, 52); f.L("G4_OSC_IN", 46, 42); f.L("G4_OSC_OUT", 48, 50)
     f.W((80, 140), (80, 142), (82, 142), (82, 140)); f.P("GND", 80, 142)
-    f.W((62, 74), (49, 74)); f.L("QSPI_CLK", 49, 74, "g"); f.W((98, 84), (110, 84)); f.L("BOOT0", 110, 84); f.W((98, 128), (110, 128)); f.L("BTN_USER", 110, 128)   # à l'écart des étiquettes voisines
+    f.W((62, 74), (49, 74)); f.L("QSPI_CLK", 49, 74, "g"); [(f.W((62, v), (49, v)), f.L(n, 49, v, "g")) for n, v in (("LED1", 108), ("LED2", 110))]; f.W((98, 84), (110, 84)); f.L("BOOT0", 110, 84); f.W((98, 128), (110, 128)); f.L("BTN_USER", 110, 128)   # à l'écart des étiquettes voisines
     f.cadre(120, 38, 222, 78, "Flash QSPI 8 Mo"); f.S("U102", 180, 60, tr=(9, 6.5), tv=(9, 9)); f.W((162, 46), (194, 46)); f.W((180, 50), (180, 46)); f.P("+3V3", 180, 46); f.V("C113", 194, 46); f.V("R101", 162, 46, "+3V3"); f.W((162, 52), (162, 54), (172, 54)); f.W((154, 54), (162, 54)); f.L("QSPI_CS", 154, 54, "g")
     f.note(122, 43, ["Flash de ton stock.", "6 fils au lieu de 4 :", "lecture 4 fois plus", "rapide qu'en SPI.", "R101 la garde", "désactivée pendant", "le démarrage."])
     f.cadre(120, 84, 222, 126, "Reset, démarrage, bouton, LED")
@@ -141,7 +141,7 @@ def signaux(f):
     for y, r, c, d, n in ((104, "R605", "C602", "D601", "AIN1"), (128, "R606", "C603", "D602", "AIN2")):
         f.L(n+"_EXT", 30, y, "g"); f.W((30, y), (34, y)); f.H(r, 34, y); f.W((40, y), (78, y)); f.V(c, 46, y); f.S(d, 62, y-4, tr=(-4, -5), tv=(1, -5)); f.P("GND", 56, y-4, 270); f.L("+3V3A", 68, y-4, "d"); f.L(n, 78, y, "d")
     f.cadre(146, 22, 222, 60, "Connecteur"); f.S("J601", 190, 40, tr=(-1, -8), tv=(-6, 9))
-    f.note(146, 66, ["Générateur", "Le G474 fabrique le signal, mais sa sortie est faible.", "Le MCP6002 (monté en suiveur) fournit le courant.", "Deux fois 1 k par voie : 20 V branchés par erreur", "ne font passer que 10 mA (le MCP6002 en admet 30).", "Impédance de sortie : 2 k, à compter dans les mesures.", "", "Entrées", "R605 et R606 (10 k) limitent le courant, les diodes", "renvoient toute tension trop haute ou négative", "vers les alimentations. 220 pF : filtre à 72 kHz.", "", "Alimenté en +3V3A pour rester loin du bruit numérique."])
+    f.note(146, 66, ["Générateur", "Le G474 fabrique le signal, mais sa sortie est faible.", "Le MCP6002 (monté en suiveur) fournit le courant.", "Deux fois 1 k par voie : 20 V branchés par erreur", "ne font passer que 10 mA (le MCP6002 en admet 30).", "Impédance de sortie : 2 k, à compter dans les mesures.", "", "Entrées", "R605 et R606 (10 k) limitent le courant, les diodes", "renvoient toute tension trop haute ou négative", "vers les alimentations. 220 pF : filtre à 72 kHz.", "Chacune a son ADC (4 et 3), jamais partagé avec le", "convertisseur : une voie fausserait l'autre.", "", "Alimenté en +3V3A pour rester loin du bruit numérique."])
 
 def interface(f):
     f.cadre(12, 22, 108, 66, "Écran OLED SSD1306 (I2C)")
