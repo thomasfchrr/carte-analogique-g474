@@ -27,6 +27,30 @@ La règle de 0,3 mm est donc écrite dans le projet KiCad : le contrôle de règ
 
 ![Devis](images/devis_4_couches.png)
 
+## Prix du montage
+
+Devis réels du 30/12/2026, carte 0.9, **hors livraison et taxes**. Rien n'a été commandé.
+
+| Ligne du devis | 5 cartes, 2 montées | 5 cartes, 5 montées |
+|---|---|---|
+| Circuits nus | 7,52 € | 7,52 € |
+| Mise en route | 7,74 € | 7,74 € |
+| Pochoir | 1,46 € | 1,46 € |
+| Pièces | 7,44 € | 16,81 € |
+| Frais de pièce non standard (la bobine seule) | 2,90 € | 2,90 € |
+| Pose | 1,59 € | 3,62 € |
+| Four sous azote | 0,81 € | 0,85 € |
+| **Total** | **29,45 €** | **40,91 €** |
+
+- **La carte montée en plus coûte environ 3,80 €**, car les frais fixes ne changent pas. Cinq cartes montées reviennent à 8,20 € l'une, deux à 14,70 €.
+- **Conseil : 2 montées pour ce premier prototype.** Une erreur découverte à l'essai toucherait les cinq.
+- Tes pièces du stock ne sont pas comptées : G474, F103, LD39050, flash, prises USB, shunts, condensateurs de 220 µF, borniers et barrettes.
+- Les pièces les plus chères, pour deux cartes : AO3401A 1,11 € les 14, condensateurs de 10 µF 50 V 0,71 €, SRV05-4 0,68 €, MCP6002 0,58 €, bobine 0,53 €.
+
+![Aperçu du montage par JLCPCB](images/apercu_montage.png)
+
+JLCPCB place les 193 pièces sans aucun écart avec nos positions. Contrôlé pièce par pièce sur cette image : cathode des 13 diodes et LED à deux pattes du côté du trait gravé, broche 1 des transistors, de D601, D602, U601, U103, U202 et du quartz Y101 au bon endroit. Les emplacements vides sont ceux du stock.
+
 ## Ce que JLCPCB monte, ce que tu soudes
 
 - **JLCPCB :** toutes les résistances, condensateurs céramique, transistors, diodes, quartz, boutons, l'ampli MCP6002 et la bobine. Une seule référence avec frais, la bobine.
@@ -66,7 +90,7 @@ Après une modification de la carte : `bash outils/fabrication.sh`. Le script re
 ## Avant de commander
 
 1. Ouvrir la carte dans KiCad, lancer le contrôle de règles : 0 erreur attendue.
-2. Comparer l'orientation des pièces polarisées dans l'aperçu de JLCPCB : diodes, transistors, U601, U103, U202, quartz.
+2. Comparer l'aperçu de JLCPCB avec [l'image ci-dessus](#prix-du-montage), déjà contrôlée : seule une différence mérite l'attention.
 3. Lire l'ordre des broches gravé sur ton écran : la carte attend **GND, VCC, SCL, SDA**. Certains modules inversent les deux premières.
 4. Mesurer tes pièces : écran 27,3 x 27,3 mm, micro rond à 2 rangées de 3 broches écartées de 7,62 mm, condensateurs de 220 µF de 8 x 10 mm.
 5. Vérifier le marquage du régulateur récupéré : 3905 33.

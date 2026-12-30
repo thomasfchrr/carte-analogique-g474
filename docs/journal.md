@@ -270,3 +270,5 @@ CubeMX a relu et gardé les 24 réglages ajoutés. Le code C, lui, n'a pas été
 **Liste de pièces :** un défaut trouvé en allant plus loin dans le devis. Les trois boutons sont la même pièce, écrite sur trois lignes (RST, BOOT, USER). JLCPCB décoche une pièce présente deux fois : la carte serait arrivée sans boutons. Il y a maintenant une ligne par référence, 52 lignes pour 193 pièces.
 
 **Schéma :** textes qui se touchaient écartés (feuilles 2, 4 et 6), note sur l'alarme ajoutée (feuille 7), rendement cité mis à jour. Aucune liaison changée : parité avec la carte à 0 écart.
+
+**Devis complet obtenu pour la première fois :** 29,45 € pour 2 cartes montées sur 5, 40,91 € pour 5 montées, hors livraison. Une seule référence avec frais, la bobine. Aperçu de JLCPCB : 193 pièces, 0 écart, orientations contrôlées à l'œil.

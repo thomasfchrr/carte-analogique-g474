@@ -11,7 +11,7 @@ Une carte pour jouer avec l'analogique et la puissance : un convertisseur buck-b
 | Convertisseur | 3,3 à 20 V vers 1,8 à 20 V, 1 A au plus. Rendement simulé de borne à borne : 84 à 92 % à partir de 9 V et 0,75 A, 76 à 88 % avec 5 V en entrée |
 | Cerveau | STM32G474VET6 à 170 MHz |
 | Débogage | sonde DAPLink et port série par USB-C, comme sur une Nucleo |
-| Carte | 100 x 64 mm, 4 couches, 7,48 € les cinq nues hors livraison |
+| Carte | 100 x 64 mm, 4 couches. Hors livraison : 7,52 € les cinq nues, 29,45 € avec deux montées, 40,91 € avec cinq montées |
 | Pièces | une seule référence avec frais chez JLCPCB, la bobine |
 
 ![Rendement](docs/figures/rendement.png)
