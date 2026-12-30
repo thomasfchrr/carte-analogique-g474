@@ -1,6 +1,6 @@
 # Carte de développement analogique et puissance
 
-Version 0.9, 30/12/2026. Prototype, jamais fabriqué ni testé.
+Version 1.1, 30/12/2026. Prototype, jamais fabriqué ni testé.
 
 ## But
 

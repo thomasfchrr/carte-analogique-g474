@@ -24,6 +24,7 @@ Une carte pour jouer avec l'analogique et la puissance : un convertisseur buck-b
 | Comprendre pourquoi elle est faite ainsi | [Choix de conception](docs/conception.md) |
 | Connaître le rôle et la raison de chaque pièce | [Composants](docs/composants.md) |
 | Voir les courbes et les tableaux | [Simulations](docs/simulations.md) |
+| Tout lire dans un seul document (version 1.1) | [Rapport PDF](docs/rapport/rapport.pdf), sources LaTeX dans le même dossier |
 | Savoir pourquoi 4 couches et pas 2 | [2 ou 4 couches ?](docs/couches.md) |
 | La fabriquer | [Fabrication](docs/fabrication.md) |
 | L'allumer sans rien casser | [Utilisation](docs/utilisation.md) |

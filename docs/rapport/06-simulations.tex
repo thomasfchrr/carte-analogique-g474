@@ -1,0 +1,610 @@
+\chapter{Simulations}
+\label{chap:simulations}
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{Rien n'a été mesuré.} La carte n'existe pas encore. Tous les résultats de ce chapitre sont simulés. Ils servent à choisir les pièces et à savoir quoi vérifier en premier, mais ils ne remplacent pas une mesure.}}
+\end{center}
+
+\section{Outils et modèles}
+
+Les simulations utilisent trois outils :
+
+\begin{itemize}
+\item \textbf{ngspice}, le simulateur de circuit intégré à KiCad, pour les circuits : convertisseur, fusible, USB, audio, protections ;
+\item \textbf{KiPI}, un module qui calcule les températures et les chutes de tension sur la carte ;
+\item \textbf{Python}, pour la régulation numérique : le calcul du G474 est simulé période par période, avec ses mesures sur \num{12} bits.
+\end{itemize}
+
+Les modèles des transistors sont calés sur les fiches des fabricants. Le script \texttt{simulation/modeles.py} compare chaque modèle à sa fiche et échoue en cas d'écart. Les données tracées sont dans \texttt{simulation/donnees}.
+
+Certains effets ne sont pas comptés : les pertes dans le fer de la bobine, le bruit des amplificateurs internes et le rayonnement. Les rendements réels seront donc un peu plus bas que ceux qui suivent.
+
+Depuis la version 0.9, les rendements vont d'un bornier à l'autre. Ils incluent le fusible électronique et la protection contre l'inversion, soit environ \SI{0,3}{\ohm} en tout. Les versions antérieures ne comptaient que le convertisseur, et annonçaient 85 à 94 \,\%.
+
+
+\section{Rendement}
+\label{sec:rendement}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../figures/rendement.png}
+\caption{Rendement simulé en fonction du courant de sortie, pour plusieurs conversions}
+\label{fig:rendement}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Rendement simulé, borne à borne (fusible et protection compris)}
+\label{tab:rendement}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{1.8cm}rrrrrr}
+\toprule
+Conversion & Mode & \SI{0,1}{\ampere} & \SI{0,2}{\ampere} & \SI{0,35}{\ampere} & \SI{0,5}{\ampere} & \SI{0,75}{\ampere} & \SI{1}{\ampere} \\
+\midrule
+\SI{5}{\volt} vers \SI{3,3}{\volt} & abaissage & 76 \% & 83 \% & 86 \% & 87 \% & 86 \% & 84 \% \\
+\SI{12}{\volt} vers \SI{3,3}{\volt} & abaissage & 56 \% & 70 \% & 78 \% & 81 \% & 84 \% & 84 \% \\
+\SI{12}{\volt} vers \SI{5}{\volt} & abaissage & 63 \% & 76 \% & 82 \% & 85 \% & 87 \% & 88 \% \\
+\SI{20}{\volt} vers \SI{5}{\volt} & abaissage & 51 \% & 69 \% & 79 \% & 81 \% & 84 \% & 86 \% \\
+\SI{20}{\volt} vers \SI{12}{\volt} & abaissage & 63 \% & 77 \% & 86 \% & 89 \% & 91 \% & 91 \% \\
+\SI{12}{\volt} vers \SI{12}{\volt} & mixte & 66 \% & 78 \% & 83 \% & 85 \% & 86 \% & 86 \% \\
+\SI{5}{\volt} vers \SI{12}{\volt} & élévation & 78 \% & 83 \% & 82 \% & 80 \% & & \\
+\SI{12}{\volt} vers \SI{18}{\volt} & élévation & 72 \% & 84 \% & 88 \% & 89 \% & 90 \% & 89 \% \\
+\SI{18}{\volt} vers \SI{20}{\volt} & élévation & 71 \% & 84 \% & 89 \% & 91 \% & 92 \% & 92 \% \\
+\SI{5}{\volt} vers \SI{20}{\volt} & élévation & 85 \% & 83 \% & 76 \% & & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Une case vide signifie un courant au-delà du permis, ou un point que le calcul n'a pas réussi à régler.
+
+\begin{itemize}
+\item \textbf{À faible charge, le rendement chute.} La bobine garde son ondulation de \SI{1}{\ampere} même quand la sortie ne demande rien. Un mode par salves dans le programme améliorerait ce point.
+\item \textbf{Les pertes restent réparties.} Le transistor le plus chargé perd \SI{0,60}{\watt}, de \SI{5}{\volt} vers \SI{20}{\volt} à \SI{0,35}{\ampere}.
+\item \textbf{Le circuit d'entrée compte autant} dès que l'entrée dépasse \SI{1}{\ampere} : \SI{0,8}{\watt} à \SI{1,6}{\ampere}. C'est le prix d'un fusible électronique, qui ne se réarme qu'après débranchement de l'entrée, et d'une protection contre l'inversion.
+\end{itemize}
+
+
+
+\section{Domaine d'emploi}
+
+La limite de sortie vient de l'entrée : \SI{1,8}{\ampere} au plus, pour rester sous le seuil le plus bas du fusible. En continu, il faut viser \SI{1,5}{\ampere} à l'entrée (voir la section sur la température). La figure~\ref{fig:domaine} montre les points limites. La bobine sature vers \SI{5}{\ampere} : la marge est large. Le tableau~\ref{tab:domaine} du chapitre~\ref{chap:calculs} compare la crête de bobine à la valeur de la simulation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/domaine.png}
+\caption{Domaine d'emploi simulé : courant de sortie admissible selon la conversion}
+\label{fig:domaine}
+\end{figure}
+
+\section{Tolérances des transistors}
+
+Les transistors ont une dispersion de fabrication. Le tableau suivant donne le rendement et les pertes du transistor le plus chargé, avec les tirages extrêmes de la fiche.
+
+\begin{table}[htbp]
+\centering
+\caption{Rendement et pertes du transistor le plus chargé, selon les tirages des transistors}
+\label{tab:tolerances}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.5cm}X}
+\toprule
+Conversion & Seuils au plus bas & Seuils bas, puce à \SI{125}{\celsius} & Typiques & Seuils au plus haut \\
+\midrule
+\SI{12}{\volt} vers \SI{5}{\volt}, \SI{1}{\ampere} & 88 \%, \SI{0,14}{\watt} & 87 \%, \SI{0,19}{\watt} & 88 \%, \SI{0,14}{\watt} & 87 \%, \SI{0,17}{\watt} \\
+\SI{20}{\volt} vers \SI{5}{\volt}, \SI{1}{\ampere} & 85 \%, \SI{0,23}{\watt} & 83 \%, \SI{0,35}{\watt} & 86 \%, \SI{0,22}{\watt} & 86 \%, \SI{0,21}{\watt} \\
+\SI{20}{\volt} vers \SI{12}{\volt}, \SI{1}{\ampere} & 91 \%, \SI{0,24}{\watt} & 90 \%, \SI{0,34}{\watt} & 91 \%, \SI{0,23}{\watt} & 91 \%, \SI{0,22}{\watt} \\
+\SI{12}{\volt} vers \SI{18}{\volt}, \SI{0,7}{\ampere} & 88 \%, \SI{0,49}{\watt} & 84 \%, \SI{0,80}{\watt} & 90 \%, \SI{0,34}{\watt} & 90 \%, \SI{0,28}{\watt} \\
+\SI{12}{\volt} vers \SI{12}{\volt}, \SI{0,8}{\ampere} & 85 \%, \SI{0,30}{\watt} & 82 \%, \SI{0,44}{\watt} & 86 \%, \SI{0,24}{\watt} & 86 \%, \SI{0,27}{\watt} \\
+\SI{20}{\volt} vers \SI{1,8}{\volt}, \SI{1}{\ampere} & 69 \%, \SI{0,20}{\watt} & 64 \%, \SI{0,40}{\watt} & 70 \%, \SI{0,18}{\watt} & 68 \%, \SI{0,17}{\watt} \\
+\SI{20}{\volt} vers \SI{18}{\volt}, \SI{0,8}{\ampere} & 87 \%, \SI{0,51}{\watt} & 82 \%, \SI{0,81}{\watt} & 88 \%, \SI{0,35}{\watt} & 88 \%, \SI{0,33}{\watt} \\
+\SI{18}{\volt} vers \SI{20}{\volt}, \SI{0,7}{\ampere} & 90 \%, \SI{0,42}{\watt} & 88 \%, \SI{0,56}{\watt} & 92 \%, \SI{0,25}{\watt} & 92 \%, \SI{0,21}{\watt} \\
+\SI{5}{\volt} vers \SI{20}{\volt}, \SI{0,2}{\ampere} & 81 \%, \SI{0,41}{\watt} & 79 \%, \SI{0,46}{\watt} & 83 \%, \SI{0,31}{\watt} & 84 \%, \SI{0,27}{\watt} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Broche faible du G474} (\SI{65}{\ohm}, limite de la fiche) : \SI{20}{\volt} vers \SI{5}{\volt} perd encore 3 points.
+\item \textbf{Inductance des boucles rapides} de \SI{1,5}{} à \SI{6}{\nano\henry} : rendement inchangé. Les pointes atteignent \SI{21}{} à \SI{22}{\volt} sur les transistors, donnés pour \SI{30}{\volt}.
+\end{itemize}
+
+\section{Résistance de grille des transistors du bas}
+\label{sec:grille-sim}
+
+Q302 et Q304 sont commandés en direct par une broche du G474. La fiche ST limite une broche à \SI{20}{\milli\ampere}, sans donner de valeur pour une impulsion. Une résistance plus forte réduit la crête, mais ralentit le transistor. Le tableau~\ref{tab:grille} compare plusieurs valeurs.
+
+\begin{table}[htbp]
+\centering
+\caption{Résistance ajoutée à la grille des transistors du bas : crête et rendement simulés}
+\label{tab:grille}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+Résistance ajoutée & Crête calculée & \SI{20}{\volt} vers \SI{5}{\volt}, \SI{1}{\ampere} & \SI{12}{\volt} vers \SI{12}{\volt}, \SI{0,8}{\ampere} & \SI{18}{\volt} vers \SI{20}{\volt}, \SI{0,7}{\ampere} & \SI{5}{\volt} vers \SI{20}{\volt}, \SI{0,2}{\ampere} \\
+\midrule
+\SI{10}{\ohm} (choisie) & \SI{66}{\milli\ampere} & 87 \%, \SI{0,19}{\watt} & 88 \%, \SI{0,24}{\watt} & 93 \%, \SI{0,27}{\watt} & 83 \%, \SI{0,31}{\watt} \\
+\SI{35}{\ohm} & \SI{44}{\milli\ampere} & 87 \%, \SI{0,19}{\watt} & 87 \%, \SI{0,32}{\watt} & 92 \%, \SI{0,38}{\watt} & 81 \%, \SI{0,45}{\watt} \\
+\SI{60}{\ohm} & \SI{33}{\milli\ampere} & 86 \%, \SI{0,19}{\watt} & 86 \%, \SI{0,43}{\watt} & 92 \%, \SI{0,47}{\watt} & 79 \%, \SI{0,59}{\watt} \\
+\SI{125}{\ohm} & \SI{20}{\milli\ampere} & \textbf{61 \%, \SI{2,1}{\watt}} & 84 \%, \SI{0,72}{\watt} & 90 \%, \SI{0,75}{\watt} & 71 \%, \SI{1,1}{\watt} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Transistors typiques, broche comptée pour \SI{40}{\ohm}, calcul fait en version 0.8, sans le circuit d'entrée et avec l'ancienne liaison des grilles du haut. Pourcentage : rendement. Watts : transistor le plus chaud.
+
+\textbf{Conclusion : \SI{10}{\ohm}.} Avec \SI{125}{\ohm}, les deux transistors du bras A conduisent ensemble de \SI{20}{\volt} vers \SI{5}{\volt} : le rendement tombe à \SI{61}{\percent}. La crête dure environ \SI{0,1}{\micro\second}, et la moyenne reste vers \SI{3}{\milli\ampere}.
+
+\section{Un transistor chaud s'emballe-t-il ?}
+\label{sec:emballement}
+
+Quand un MOSFET chauffe, son seuil baisse. Il se bloque moins bien, perd plus, donc chauffe encore. La carte est saine si la chaleur évacuée rattrape la chaleur produite.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/emballement.png}
+\caption{Pertes en fonction de la température de la puce, transistors au seuil le plus bas}
+\label{fig:emballement}
+\end{figure}
+
+Le tableau~\ref{tab:emballement} donne la température où la puce la plus chaude se stabilise, avec des transistors au seuil le plus bas de la fiche. La version 1.0 s'emballait dans tous les cas, à cause du condensateur de \SI{100}{\nano\farad} placé entre la commande et la grille. La version 1.1 le remplace par une liaison de \SI{0}{\ohm}.
+
+\begin{table}[htbp]
+\centering
+\caption{Température de stabilisation de la puce la plus chaude, version 1.1}
+\label{tab:emballement}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X rr}
+\toprule
+Conversion & Air à \SI{25}{\celsius} & Air à \SI{40}{\celsius} \\
+\midrule
+\SI{20}{\volt} vers \SI{5}{\volt}, \SI{1}{\ampere} & \SI{55}{\celsius} & \SI{75}{\celsius} \\
+\SI{20}{\volt} vers \SI{12}{\volt}, \SI{1}{\ampere} & \SI{57}{\celsius} & \SI{74}{\celsius} \\
+\SI{18}{\volt} vers \SI{20}{\volt}, \SI{0,7}{\ampere} & \SI{93}{\celsius} & \SI{115}{\celsius} \\
+\SI{12}{\volt} vers \SI{18}{\volt}, \SI{0,5}{\ampere} & \SI{86}{\celsius} & \SI{107}{\celsius} \\
+\SI{12}{\volt} vers \SI{18}{\volt}, \SI{0,7}{\ampere} & \SI{107}{\celsius} & s'emballe \\
+\SI{20}{\volt} vers \SI{18}{\volt}, \SI{0,6}{\ampere} & \SI{89}{\celsius} & s'emballe \\
+\SI{20}{\volt} vers \SI{18}{\volt}, \SI{0,8}{\ampere} & \SI{110}{\celsius} & s'emballe \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Un exemplaire typique} se stabilise partout, même dans un air à \SI{40}{\celsius} : \SI{120}{\celsius} au plus sur les six conversions les plus dures. Avec un exemplaire typique, le rendement baisse de 2 points au plus à partir de \SI{0,35}{\ampere}, et de 3 points en dessous.
+\item \textbf{Une limite demeure :} un mauvais tirage, dans un air à \SI{40}{\celsius}, avec une sortie proche de \SI{18}{\volt}. Q304 chauffe le plus, puis Q303 s'emballe. Il faut aérer la carte, ou rester sous \SI{0,5}{\ampere}.
+\item \textbf{Hypothèses sévères :} les quatre transistors au pire seuil en même temps, \SI{2}{\milli\volt} perdus par degré, \SI{125}{\kelvin\per\watt}, Q303 et D313 comptés comme une seule puce.
+\item \textbf{Non compté :} la résistance des transistors, qui monte aussi avec la température, et la chaleur des pièces voisines.
+\end{itemize}
+
+Un court-circuit en sortie ne menace pas la grille de Q303 : \SI{5,9}{\volt} au plus pour \SI{12}{\volt} admis, sur 72 cas.
+
+\section{Régulation}
+\label{sec:regulation-sim}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/regulation.png}
+\caption{Réponse simulée à un saut d'entrée}
+\label{fig:regulation}
+\end{figure}
+
+Le calcul du G474 est simulé période par période : mesures sur \num{12} bits, une période de retard, changement de mode, et un courant lisible seulement lorsqu'un transistor bas conduit assez longtemps. Le tableau~\ref{tab:regulation} résume les sauts d'entrée.
+
+\begin{table}[htbp]
+\centering
+\caption{Sauts d'entrée simulés}
+\label{tab:regulation}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.9cm}rrrrr}
+\toprule
+Saut d'entrée & Sortie & Écart maximal & Retour à 1 \% & Variation ensuite & Courant lu \\
+\midrule
+\SI{3,3}{} vers \SI{5}{\volt} & \SI{5}{\volt}, \SI{0,3}{\ampere} & 1,2 \% & \SI{0,4}{\milli\second} & \SI{45}{\milli\volt} & 40 \% \\
+\SI{5}{\volt} vers \SI{3,3}{\volt} & \SI{5}{\volt}, \SI{0,3}{\ampere} & 0,8 \% & aussitôt & \SI{7}{\milli\volt} & 58 \% \\
+\SI{3,3}{\volt} vers \SI{5}{\volt} & \SI{5}{\volt}, \SI{0,03}{\ampere} & 2,4 \% & \SI{2,2}{\milli\second} & \SI{39}{\milli\volt} & 64 \% \\
+\SI{3,3}{\volt} vers \SI{12}{\volt} & \SI{5}{\volt}, \SI{0,3}{\ampere} & 3,7 \% & \SI{1,0}{\milli\second} & \SI{3}{\milli\volt} & 99 \% \\
+\SI{5}{\volt} vers \SI{12}{\volt} & \SI{5}{\volt}, \SI{1}{\ampere} & 3,1 \% & \SI{0,1}{\milli\second} & \SI{13}{\milli\volt} & 59 \% \\
+\SI{12}{\volt} vers \SI{5}{\volt} & \SI{5}{\volt}, \SI{0,8}{\ampere} & 2,0 \% & \SI{3,3}{\milli\second} & \SI{44}{\milli\volt} & 42 \% \\
+\SI{12}{\volt} vers \SI{20}{\volt} & \SI{5}{\volt}, \SI{1}{\ampere} & 1,1 \% & aussitôt & \SI{22}{\milli\volt} & 100 \% \\
+\SI{12}{\volt} vers \SI{20}{\volt} & \SI{12}{\volt}, \SI{0,8}{\ampere} & 0,9 \% & aussitôt & \SI{193}{\milli\volt} & 1 \% \\
+\SI{20}{\volt} vers \SI{12}{\volt} & \SI{12}{\volt}, \SI{0,8}{\ampere} & 1,0 \% & aussitôt & \SI{108}{\milli\volt} & 1 \% \\
+\SI{12}{\volt} vers \SI{5}{\volt} & \SI{20}{\volt}, \SI{0,2}{\ampere} & 0,4 \% & aussitôt & \SI{8}{\milli\volt} & 100 \% \\
+\SI{5}{\volt} vers \SI{12}{\volt} & \SI{20}{\volt}, \SI{0,2}{\ampere} & 1,0 \% & aussitôt & \SI{3}{\milli\volt} & 100 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Essayé puis écarté :} forcer une lecture du courant toutes les 5 ou 20 périodes. Le retour est plus rapide dans les cas à 1 \%, mais le convertisseur change de mode sans arrêt, et l'ondulation monte jusqu'à \SI{220}{\milli\volt}.
+
+Marge vérifiée sur les 22 cas : retard doublé ou triplé, condensateur de sortie de \SI{47}{} à \SI{470}{\micro\farad}, résistance interne de \SI{30}{\milli\ohm}. À \SI{500}{\milli\ohm}, un seul saut dépasse 10 \% (\SI{3,3}{} vers \SI{12}{\volt}).
+
+\textbf{Bruit de mesure.} La fiche du G474 donne moins d'un pas de bruit, soit \SI{5,5}{\milli\volt}. Le découpage en ajoutera, d'une quantité que seule la carte réelle indiquera. Les essais avec un bruit croissant sur les tensions donnent :
+
+\begin{table}[htbp]
+\centering
+\caption{Tenue de la régulation face au bruit de mesure simulé}
+\label{tab:bruit}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X}
+\toprule
+Bruit & Sauts d'entrée & Charge changée d'un coup & Démarrage \\
+\midrule
+1 pas, \SI{5,5}{\milli\volt} & 22 sur 22 & bon & bon \\
+4 pas, \SI{22}{\milli\volt} & 22 sur 22 & bon & \SI{1,90}{\volt} au lieu de \SI{1,8}{\volt} à vide, sinon bon \\
+8 pas, \SI{44}{\milli\volt} & 20 sur 22 & bon & jusqu'à 5 \% de trop à \SI{5}{\volt} à vide \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+\begin{itemize}
+\item Un bruit cinq fois plus fort que prévu sur le courant (\SI{100}{\milli\ampere}) ne change rien.
+\item \textbf{Ce test a trouvé un défaut :} à \SI{3,3}{\volt} et pleine charge, une seule mesure bruitée sous \SI{2,4}{\volt} coupait la sortie. L'arrêt demande maintenant 10 mesures de suite.
+\item \textbf{À mesurer sur la carte :} relever 1000 fois la sortie, convertisseur en marche. L'écart type doit rester sous \SI{20}{\milli\volt}.
+\end{itemize}
+
+\section{Sortie à vide ou charge débranchée}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/a_vide.png}
+\caption{Sortie à vide, avec et sans la règle de pause}
+\label{fig:avide}
+\end{figure}
+
+Le défaut a été trouvé à la passe 7 : sans charge, la régulation décrite jusque-là perdait le contrôle. Réglée à \SI{5}{\volt}, la sortie montait jusqu'à la tension d'entrée, \SI{20}{\volt}. À très faible courant, le programme se trompe sur le courant de la bobine et continue de pousser.
+
+\textbf{Règle ajoutée :} au-dessus de \SI{1,03}{} fois la consigne, les quatre transistors s'ouvrent, quoi que dise la boucle de courant. Le découpage reprend sous \SI{1,01}{} fois la consigne.
+
+\begin{table}[htbp]
+\centering
+\caption{Sortie à vide et transitions de charge, avec la règle de pause}
+\label{tab:avide}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.0cm}X}
+\toprule
+Sortie, entrée & Charge & Tension la plus haute & La plus basse & À la fin \\
+\midrule
+\SI{5}{\volt}, \SI{12}{} vers \SI{20}{\volt} & à vide & \SI{5,09}{\volt} & \SI{5,06}{\volt} & \SI{5,06}{\volt} \\
+\SI{5}{\volt}, \SI{3,3}{} vers \SI{5}{\volt} & à vide & \SI{5,12}{\volt} & \SI{5,09}{\volt} & \SI{5,09}{\volt} \\
+\SI{12}{\volt}, \SI{12}{} vers \SI{20}{\volt} & à vide & \SI{12,37}{\volt} & \SI{12,23}{\volt} & \SI{12,30}{\volt} \\
+\SI{20}{\volt}, \SI{5}{} vers \SI{12}{\volt} & à vide & \SI{20,58}{\volt} & \SI{20,54}{\volt} & \SI{20,54}{\volt} \\
+\SI{5}{\volt}, \SI{12}{\volt} & \SI{1}{\ampere} puis à vide & \SI{5,18}{\volt} & \SI{5,05}{\volt} & \SI{5,10}{\volt} \\
+\SI{12}{\volt}, \SI{12}{\volt} & \SI{0,8}{\ampere} puis à vide & \SI{12,28}{\volt} & \SI{12,07}{\volt} & \SI{12,28}{\volt} \\
+\SI{20}{\volt}, \SI{5}{\volt} & \SI{0,3}{\ampere} puis à vide & \SI{20,61}{\volt} & \SI{20,03}{\volt} & \SI{20,57}{\volt} \\
+\SI{5}{\volt}, \SI{12}{\volt} & à vide puis \SI{1}{\ampere} & \SI{5,01}{\volt} & \SI{4,76}{\volt} & \SI{5,00}{\volt} \\
+\SI{12}{\volt}, \SI{12}{\volt} & à vide puis \SI{0,8}{\ampere} & \SI{12,15}{\volt} & \SI{11,58}{\volt} & \SI{12,00}{\volt} \\
+\SI{20}{\volt}, \SI{5}{\volt} & à vide puis \SI{0,3}{\ampere} & \SI{20,55}{\volt} & \SI{19,69}{\volt} & \SI{20,00}{\volt} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Charge branchée ou débranchée d'un coup}
+
+Les données complètes comptent 32 cas, de \SI{3,3}{} à \SI{20}{\volt} en entrée. La charge passe d'un coup de zéro au maximum permis, puis l'inverse.
+
+\begin{table}[htbp]
+\centering
+\caption{Creux et pointes de tension lors d'un échelon de charge}
+\label{tab:creux}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.4cm}X}
+\toprule
+Sortie & Creux en branchant & Pointe en débranchant & Coupure de COMP3 au plus tôt \\
+\midrule
+\SI{1,8}{\volt} & \SI{0,28}{\volt}, soit 16 \% & \SI{0,16}{\volt} & \SI{2,14}{\volt} \\
+\SI{3,3}{\volt} & \SI{0,32}{\volt}, soit 10 \% & \SI{0,18}{\volt} & \SI{3,64}{\volt} \\
+\SI{5}{\volt} & \SI{0,31}{\volt}, soit 6 \% & \SI{0,19}{\volt} & \SI{5,59}{\volt} \\
+\SI{12}{\volt} & \SI{0,48}{\volt}, soit 4 \% & \SI{0,38}{\volt} & \SI{13,64}{\volt} \\
+\SI{20}{\volt} & \SI{0,75}{\volt}, soit 4 \% & \SI{0,61}{\volt} & \SI{21,84}{\volt} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Ne pas alimenter un circuit numérique en \SI{1,8}{} ou \SI{3,3}{\volt} avec de fortes variations de courant} : le creux peut le redémarrer. Ajouter \SI{470}{\micro\farad} chez lui, ou un petit régulateur.
+\item COMP3 ne coupe jamais à tort, même décalé de \SI{0,16}{\volt} au pire.
+\item Un zéro de courant faux de \SI{0,3}{\ampere} aggrave le creux : 12 \% à \SI{5}{\volt}, au lieu de 6 \%. D'où le relevé du zéro à chaque arrêt.
+\item La reprise après \SI{1}{\milli\second} d'arrêt reste sans danger dans 12 cas, transistors aux seuils les plus bas compris.
+\end{itemize}
+
+\section{Démarrage et alimentation trop faible}
+
+Les données complètes comptent 21 démarrages et 21 essais avec une alimentation faible.
+
+\begin{itemize}
+\item \textbf{Démarrage à \SI{0,5}{\volt} par milliseconde :} 3,3 \,\% de dépassement au plus, de 3,3 à \SI{20}{\volt} en entrée et de 1,8 à \SI{20}{\volt} en sortie, à vide ou à \SI{0,2}{\ampere}.
+\item \textbf{Alimentation de laboratoire limitée trop bas :} quand la charge demande plus que la limite, l'entrée s'écroule.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Alimentation de laboratoire trop limitée : effet d'une règle d'arrêt}
+\label{tab:faible}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{3.3cm}X}
+\toprule
+Entrée & Limite & Charge & Sans règle & Avec l'arrêt sous \SI{2,4}{\volt} \\
+\midrule
+\SI{5}{\volt} & \SI{0,5}{\ampere} & \SI{5}{\volt}, \SI{0,8}{\ampere} & bloquée à \SI{0,2}{\volt} & revient à \SI{5}{\volt}, puis nouvel essai \\
+\SI{12}{\volt} & \SI{0,3}{\ampere} & \SI{5}{\volt}, \SI{1}{\ampere} & bloquée à \SI{0,1}{\volt} & revient à \SI{12}{\volt}, puis nouvel essai \\
+\SI{20}{\volt} & \SI{0,2}{\ampere} & \SI{5}{\volt}, \SI{1}{\ampere} & bloquée à \SI{0,1}{\volt} & revient à \SI{20}{\volt}, puis nouvel essai \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Avec l'arrêt, la carte réessaie toute seule. Si on retire la surcharge, elle repart sans aide : 5 cas simulés sur 5. Le seuil ne gêne pas l'usage normal : 12 baisses volontaires de l'entrée (jusqu'à \SI{20}{} vers \SI{5}{\volt} et \SI{12}{} vers \SI{3,3}{\volt}) passent sans coupure. Une entrée de \SI{3,3}{\volt} chargée au maximum descend à \SI{2,44}{\volt} : elle tient, mais sans marge. Depuis \SI{3,3}{\volt}, il faut rester un peu sous le courant maximal.
+
+\section{Condensateurs du stock : secs, trop petits ou oubliés}
+\label{sec:condensateurs-stock}
+
+C353 et C364 viennent du stock. Le programme, lui, croit toujours qu'ils font \SI{220}{\micro\farad}. La figure~\ref{fig:condos} et le tableau~\ref{tab:condos} montrent l'effet d'un mauvais condensateur. La colonne « variation lente » mesure la variation de la tension relevée une fois par période (\texttt{condensateurs.py}), et non l'ondulation de la borne.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{../figures/condensateurs.png}
+\caption{Effet d'un condensateur de sortie sec, trop petit ou oublié}
+\label{fig:condos}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Condensateurs de C353 et C364 : écarts simulés}
+\label{tab:condos}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X rrr}
+\toprule
+Condensateur & Écart maximal & Variation lente maximale & Sauts hors limites sur 12 \\
+\midrule
+Prévu : \SI{220}{\micro\farad}, \SI{0,15}{\ohm} & 3,7 \% & 1,6 \% & 0 \\
+Sortie \SI{220}{\micro\farad}, \SI{0,03}{\ohm} & 2,6 \% & 1,8 \% & 0 \\
+Sortie \SI{220}{\micro\farad}, \SI{0,5}{\ohm} & 7,4 \% & 1,6 \% & 0 \\
+Sortie \SI{220}{\micro\farad}, \SI{1}{\ohm} & 12,5 \% & 16,5 \% & 3 \\
+Sortie \SI{220}{\micro\farad}, \SI{2}{\ohm} (sec) & 16,4 \% & 21,0 \% & 8 \\
+Sortie \SI{220}{\micro\farad}, \SI{5}{\ohm} (très sec) & 19,2 \% & 23,7 \% & 9 \\
+Sortie oubliée & 21,1 \% & 28,7 \% & 11 \\
+Sortie \SI{47}{\micro\farad} & 5,0 \% & 2,0 \% & 0 \\
+Sortie \SI{100}{\micro\farad} & 4,7 \% & 1,8 \% & 0 \\
+Sortie \SI{470}{\micro\farad} & 3,3 \% & 1,5 \% & 0 \\
+Sortie \SI{1000}{\micro\farad} & 3,1 \% & 1,4 \% & 0 \\
+Entrée \SI{220}{\micro\farad}, \SI{5}{\ohm} (très sec) & 7,1 \% & 1,7 \% & 0 \\
+Entrée oubliée & 7,3 \% & 1,7 \% & 0 \\
+Les deux oubliés & 38,9 \% & 27,6 \% & 11 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+\item \textbf{En sortie, C364 est indispensable} : de \SI{47}{} à \SI{1000}{\micro\farad}, et \SI{0,5}{\ohm} de résistance interne au plus. Un vieux condensateur sec dépasse souvent \SI{1}{\ohm} : la sortie oscille.
+\item \textbf{En entrée, C353 est peu critique} : même oublié, la régulation tient.
+\end{itemize}
+
+\section{Fusible électronique}
+\label{sec:fusible-sim}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/fusible.png}
+\caption{Comportement simulé du fusible électronique}
+\label{fig:fusible}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Essais du fusible électronique}
+\label{tab:fusible}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{6.0cm}X}
+\toprule
+Essai & Résultat \\
+\midrule
+Seuil de coupure & \SI{2,6}{\ampere} à \SI{20}{\volt} et \SI{25}{\celsius}, \SI{2,18}{\ampere} à \SI{60}{\celsius}, \SI{2,82}{\ampere} à \SI{5}{\volt} \\
+Perte à \SI{1}{\ampere} & \SI{0,25}{\volt} \\
+Appel de courant au branchement, \SI{20}{\volt} & \SI{0,41}{\ampere} \\
+Appels de \SI{1,5}{\ampere} pendant \SI{5}{\milli\second} & pas de coupure \\
+Court-circuit en marche, juste derrière le fusible, \SI{20}{\volt} & pointe de \SI{18}{\ampere}, transistor échauffé de \SI{60}{\celsius} \\
+Entrée débranchée puis rebranchée en moins de \SI{2}{\second}, \SI{20}{\volt} & pointe de \SI{16}{\ampere}, \SI{40}{\celsius} d'échauffement, le fusible se déclenche \\
+La même chose après \SI{5}{\second} & redémarrage normal \\
+Branchement sur un court-circuit & reste fermé, \SI{4}{\celsius} d'échauffement \\
+Court-circuit à \SI{3,3}{\volt} & ne coupe pas franchement : \SI{0,3}{\ampere} continu \\
+Court-circuit de l'entrée interne pendant l'ouverture & \SI{86}{\celsius} au plus, \textbf{sauf un cas à \SI{333}{\celsius}} : \SI{5}{\volt}, seuil le plus bas, \SI{0,6}{\second} après le branchement \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le dernier cas demande un court-circuit sur la carte elle-même, entre le fusible et le convertisseur. Un court-circuit sur la sortie ne l'atteint pas, car le convertisseur est encore arrêté à ce moment. Ce cas est signalé dans la liste de mise en service : ne brancher la charge qu'après l'ouverture du fusible.
+
+\section{Court-circuit en sortie}
+\label{sec:court-circuit}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/court_circuit.png}
+\caption{Court-circuit simulé en sortie, avec et sans alarmes}
+\label{fig:courtcircuit}
+\end{figure}
+
+Le convertisseur est en marche derrière le fusible, la bobine sature à \SI{5,5}{\ampere}, et la sortie est court-circuitée juste après une mesure (le pire instant). Le tableau~\ref{tab:courtcircuit} donne la pointe de courant dans Q301.
+
+\begin{table}[htbp]
+\centering
+\caption{Pointe de courant dans Q301 lors d'un court-circuit en sortie}
+\label{tab:courtcircuit}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{3.4cm}rr}
+\toprule
+Conversion & Mode & Alarmes de courant et de tension & Alarme de courant seule & Aucune alarme \\
+\midrule
+\SI{12}{\volt} vers \SI{5}{\volt}, \SI{1}{\ampere} & abaissage & \SI{3,0}{\ampere} & \SI{5,3}{\ampere} & \SI{28}{\ampere} \\
+\SI{20}{\volt} vers \SI{12}{\volt}, \SI{1}{\ampere} & abaissage & \SI{6,0}{\ampere} & \SI{8,4}{\ampere} & \SI{50}{\ampere} \\
+\SI{20}{\volt} vers \SI{14,5}{\volt}, \SI{1}{\ampere} & abaissage & \SI{6,2}{\ampere} & \SI{9,7}{\ampere} & \SI{51}{\ampere} \\
+\SI{5}{\volt} vers \SI{5}{\volt}, \SI{0,7}{\ampere} & mixte & \SI{2,3}{\ampere} & \SI{4,6}{\ampere} & \SI{13}{\ampere} \\
+\SI{20}{\volt} vers \SI{16}{\volt}, \SI{0,9}{\ampere} & mixte & \SI{6,4}{\ampere} & \SI{6,4}{\ampere} & \SI{51}{\ampere} \\
+\SI{20}{\volt} vers \SI{20}{\volt}, \SI{0,7}{\ampere} & mixte & \SI{7,4}{\ampere} & \SI{7,4}{\ampere} & \SI{53}{\ampere} \\
+\SI{5}{\volt} vers \SI{9}{\volt}, \SI{0,5}{\ampere} & élévation & \SI{1,6}{\ampere} & \SI{3,2}{\ampere} & \SI{12}{\ampere} \\
+\SI{12}{\volt} vers \SI{18}{\volt}, \SI{0,7}{\ampere} & élévation & \SI{3,1}{\ampere} & \SI{5,1}{\ampere} & \SI{32}{\ampere} \\
+\SI{18}{\volt} vers \SI{20}{\volt}, \SI{0,7}{\ampere} & élévation & \SI{3,7}{\ampere} & \SI{10,2}{\ampere} & \SI{45}{\ampere} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Une alarme suffit, les deux divisent encore la pointe.} Q301 et Q303 sont donnés pour \SI{27}{\ampere} en impulsion. La coupure intervient en \SI{5}{} à \SI{15}{\micro\second}, sans le programme.
+\item \textbf{Q301 est en série avec l'entrée} : l'ouvrir coupe le court-circuit, même en élévation.
+\item \textbf{L'instant de mesure compte.} Le shunt ne voit la bobine que lorsqu'un seul transistor bas conduit. L'alarme mesure donc dans le dernier temps mort, où la diode de Q302 conduit encore (chapitre~\ref{chap:regulation}).
+\item \textbf{Le fusible seul arrive trop tard :} les condensateurs d'entrée se vident d'abord à travers Q301 et Q303. L'échauffement calculé reste sous \SI{70}{\celsius}, mais la fiche est dépassée.
+\item \textbf{Un reset en plein travail est sans danger :} les rappels ouvrent les quatre transistors, et la bobine rend son énergie aux condensateurs, sans pointe de tension.
+\end{itemize}
+
+Le tableau montre que, sans alarme, la pointe dépasse \SI{27}{\ampere} dans la plupart des cas. C'est pourquoi l'alarme de courant est obligatoire avant toute charge.
+
+\section{Deux prises USB}
+
+
+La simulation comporte 27 cas : ports de \SI{4,6}{} à \SI{5,25}{\volt}, câbles, trois rebonds à chaque branchement, et \SI{10}{\milli\volt} d'écart entre les deux transistors de comparaison.
+
+\begin{table}[htbp]
+\centering
+\caption{Pire cas simulé pour les deux prises USB (27 cas)}
+\label{tab:usb}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.2cm}X}
+\toprule
+Grandeur & Pire cas \\
+\midrule
+\SI{3,3}{\volt} minimum & \SI{3,29}{\volt} \\
+\SI{5}{\volt} minimum et maximum & \SI{4,00}{\volt} et \SI{6,10}{\volt} \\
+Courant renvoyé dans une prise & \SI{16}{\milli\ampere}, pendant un instant \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{../figures/usb.png}
+\caption{Branchement simulé des deux prises USB}
+\label{fig:usb}
+\end{figure}
+
+
+
+La pointe de \SI{6,10}{\volt} vient de l'inductance du câble au branchement. Le régulateur LD39050 supporte \SI{7}{\volt}.
+
+\section{Audio}
+
+Quatre cas de modulation ont été simulés. À \SI{90}{\percent} de modulation, la puissance atteint \SI{113}{\milli\watt} dans \SI{8}{\ohm}, avec \SI{1,1}{\percent} de distorsion et un temps mort de \SI{100}{\nano\second}. Le courant pris au \SI{3,3}{\volt} monte alors à \SI{58}{\milli\ampere}. Un temps mort de \SI{200}{\nano\second} réduit ce courant à \SI{41}{\milli\ampere}, mais augmente la distorsion à \SI{1,5}{\percent}.
+
+
+
+\begin{table}[htbp]
+\centering
+\caption{Amplificateur de classe D simulé}
+\label{tab:audio}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.6cm}X}
+\toprule
+Modulation & Temps mort & Puissance dans \SI{8}{\ohm} & Distorsion & Courant pris au \SI{3,3}{\volt} \\
+\midrule
+10 \% & \SI{100}{\nano\second} & \SI{1}{\milli\watt} & 0,6 \% & \SI{24}{\milli\ampere} \\
+50 \% & \SI{100}{\nano\second} & \SI{34}{\milli\watt} & 0,3 \% & \SI{34}{\milli\ampere} \\
+90 \% & \SI{100}{\nano\second} & \SI{113}{\milli\watt} & 1,1 \% & \SI{58}{\milli\ampere} \\
+90 \% & \SI{200}{\nano\second} & \SI{107}{\milli\watt} & 1,5 \% & \SI{41}{\milli\ampere} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La ferrite est modélisée par \SI{0,8}{\micro\henry}, puis \SI{2}{\micro\henry} : le choix de \SI{10}{\nano\farad} avec \SI{10}{\ohm} tient dans les deux cas.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{../figures/filtre_audio.png}
+\caption{Filtre de sortie du classe D}
+\label{fig:filtre-audio}
+\end{figure}
+
+\section{Rebonds des boutons}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{../figures/anti_rebond.png}
+\caption{Rebonds simulés d'un bouton, avant et après le filtre de la carte}
+\label{fig:rebonds}
+\end{figure}
+
+L'encodeur n'a pas besoin du même filtre : le compteur en quadrature du G474 annule les rebonds d'une voie. La position reste exacte jusqu'à \num{100} crans par seconde.
+
+\section{Précision des mesures}
+
+Le tirage au sort de \num{20000} cartes, dans les tolérances des fiches et avec \SI{30}{\celsius} d'échauffement, donne les écarts suivants. \SI{95}{\percent} des cartes font mieux que ces chiffres.
+
+\begin{table}[htbp]
+\centering
+\caption{Précision simulée des mesures}
+\label{tab:precision}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.7cm}X}
+\toprule
+Mesure & Valeur & Sans réglage & Après étalonnage \\
+\midrule
+Tension d'entrée ou de sortie & \SI{3,3}{\volt} & $\pm$\,\SI{64}{\milli\volt}, 1,9 \% & $\pm$\,\SI{25}{\milli\volt}, 0,8 \% \\
+Tension d'entrée ou de sortie & \SI{5}{\volt} & $\pm$\,\SI{84}{\milli\volt}, 1,7 \% & $\pm$\,\SI{31}{\milli\volt}, 0,6 \% \\
+Tension d'entrée ou de sortie & \SI{12}{\volt} & $\pm$\,\SI{177}{\milli\volt}, 1,5 \% & $\pm$\,\SI{57}{\milli\volt}, 0,5 \% \\
+Tension d'entrée ou de sortie & \SI{20}{\volt} & $\pm$\,\SI{290}{\milli\volt}, 1,5 \% & $\pm$\,\SI{92}{\milli\volt}, 0,5 \% \\
+Courant de bobine & \SI{0,1}{\ampere} & $\pm$\,\SI{43}{\milli\ampere}, 43,5 \% & $\pm$\,\SI{35}{\milli\ampere}, 35,1 \% \\
+Courant de bobine & \SI{1}{\ampere} & $\pm$\,\SI{48}{\milli\ampere}, 4,8 \% & $\pm$\,\SI{35}{\milli\ampere}, 3,5 \% \\
+Courant de bobine & \SI{2}{\ampere} & $\pm$\,\SI{60}{\milli\ampere}, 3,0 \% & $\pm$\,\SI{38}{\milli\ampere}, 1,9 \% \\
+Entrée AIN & \SI{0,1}{\volt} & $\pm$\,\SI{24}{\milli\volt}, 24,4 \% & $\pm$\,\SI{19}{\milli\volt}, 19,3 \% \\
+Entrée AIN & \SI{2,8}{\volt} & $\pm$\,\SI{25}{\milli\volt}, 0,9 \% & $\pm$\,\SI{20}{\milli\volt}, 0,7 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Les tensions :} l'erreur vient des résistances à 1 \%. Un étalonnage à deux points (\SI{4}{} et \SI{18}{\volt}), gardé en flash, la divise par trois.
+\item \textbf{Le courant :} l'erreur vient du zéro de l'amplificateur, qui dérive de 20 à \SI{30}{\milli\ampere} quand la carte chauffe. Il faut le relever à chaque arrêt du convertisseur. Sous \SI{0,2}{\ampere}, la mesure n'est qu'une indication.
+\item \textbf{Les entrées AIN :} l'erreur vient de la fuite des diodes de protection à travers \SI{10}{\kilo\ohm}. Cette fuite est estimée à chaud : la fiche ne la donne qu'à \SI{25}{\volt}. Moyenner plusieurs mesures ne la réduit pas.
+\end{itemize}
+
+\section{Température}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/thermique.png}
+\caption{Carte de chaleur simulée, air immobile à \SI{25}{\celsius}}
+\label{fig:thermique}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Températures simulées, air immobile à \SI{25}{\celsius}}
+\label{tab:temperature}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.4cm}X}
+\toprule
+Cas & Cuivre le plus chaud & Transistor le plus chaud & Moyenne de la carte \\
+\midrule
+\SI{12}{\volt} vers \SI{5}{\volt}, \SI{1}{\ampere} & \SI{64}{\celsius} (régulateur \SI{3,3}{\volt}) & Q301 et Q302, \SI{58}{\celsius} & \SI{35}{\celsius} \\
+\SI{20}{\volt} vers \SI{5}{\volt}, \SI{1}{\ampere} & \SI{64}{\celsius} (régulateur \SI{3,3}{\volt}) & Q301, \SI{70}{\celsius} & \SI{35}{\celsius} \\
+\SI{12}{\volt} vers \SI{18}{\volt}, \SI{1}{\ampere} & \SI{92}{\celsius} (shunts du fusible) & Q304, \SI{115}{\celsius} & \SI{46}{\celsius} \\
+\SI{5}{\volt} vers \SI{20}{\volt}, \SI{0,35}{\ampere} & \SI{103}{\celsius} (shunts du fusible) & Q304, \SI{136}{\celsius} & \SI{48}{\celsius} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+\item La température d'une puce est celle de sa pastille, plus ses pertes multipliées par \SI{80}{\kelvin\per\watt}, valeur maximale de la fiche.
+\item \textbf{Dans un boîtier à \SI{40}{\celsius}}, ajouter \SI{15}{\celsius} : le cas de \SI{5}{} vers \SI{20}{\volt} atteint alors la limite de \SI{150}{\celsius}.
+\item \textbf{Courant d'entrée conseillé :} \SI{1,5}{\ampere} en continu, \SI{1,8}{\ampere} pendant quelques secondes. De \SI{5}{} vers \SI{20}{\volt}, \SI{1,5}{\ampere} à l'entrée donnent \SI{0,29}{\ampere} en sortie et Q304 vers \SI{120}{\celsius}.
+\item \textbf{Les shunts du fusible} perdent \SI{0,34}{\watt} chacun à \SI{1,85}{\ampere}, pour \SI{1}{\watt} admis.
+\item \textbf{Limite du calcul :} la chaleur des deux processeurs (\SI{0,5}{\watt}) est étalée sur toute la carte, et celle du régulateur est concentrée sur sa patte de sortie, donc surestimée.
+\item \textbf{Chute dans la masse :} \SI{0,8}{\milli\volt} au plus entre deux points de la carte.
+\end{itemize}
+
+\section{Limites des simulations}
+
+\begin{itemize}
+\item Aucun résultat n'est mesuré. Les modèles sont calés sur les fiches, mais les composants réels s'en écartent.
+\item Les pertes dans le fer de la bobine, le bruit des amplificateurs internes et le rayonnement ne sont pas comptés.
+\item La thermique est un calcul approché : la chaleur des processeurs est étalée, celle du régulateur est concentrée.
+\item L'ondulation de sortie dépend de l'ESR du condensateur soudé, supposée à \SI{0,15}{\ohm}. Il faut la vérifier à l'oscilloscope sur la borne.
+\item Les inductances des pistes sont estimées par des formules, et non par un solveur de champ.
+\item Les données réelles de la carte, comme la dispersion des transistors, sont modélisées par des tirages : ce ne sont pas des mesures.
+\end{itemize}
+
+
+\input{analyses_finales}

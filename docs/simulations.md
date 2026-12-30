@@ -157,7 +157,7 @@ Transistors typiques, broche comptée pour 40 Ω, calcul fait en version 0.8, sa
 
 Le calcul du G474 est simulé période par période : mesures sur 12 bits, une période de retard, changement de mode, et un courant qui n'est lisible que quand un transistor du bas conduit assez longtemps.
 
-| Saut d'entrée | Sortie | Écart maximal | Retour à 1 % | Ondulation ensuite | Courant lu |
+| Saut d'entrée | Sortie | Écart maximal | Retour à 1 % | Variation ensuite | Courant lu |
 |---|---|---|---|---|---|
 | 3,3 vers 5 V | 5 V, 0,3 A | 1,2 % | 0,4 ms | 45 mV | 40 % |
 | 5 vers 3,3 V | 5 V, 0,3 A | 0,8 % | aussitôt | 7 mV | 58 % |
@@ -170,6 +170,8 @@ Le calcul du G474 est simulé période par période : mesures sur 12 bits, une p
 | 20 vers 12 V | 12 V, 0,8 A | 1,0 % | aussitôt | 108 mV | 1 % |
 | 12 vers 5 V | 20 V, 0,2 A | 0,4 % | aussitôt | 8 mV | 100 % |
 | 5 vers 12 V | 20 V, 0,2 A | 1,0 % | aussitôt | 3 mV | 100 % |
+
+**Variation ensuite :** tension relevée une fois par période, donc le travail de la régulation. L'ondulation du découpage s'y ajoute : 7 à 54 mV crête à crête sur la borne selon le cas, avec 15 µF de céramique et 0,15 Ω dans le 220 µF.
 
 **Essayé puis écarté :** forcer une lecture du courant toutes les 5 ou 20 périodes. Le retour est plus rapide dans les cas à 1 %, mais le convertisseur change de mode sans arrêt et l'ondulation monte jusqu'à 220 mV.
 

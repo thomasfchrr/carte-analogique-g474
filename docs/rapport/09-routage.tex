@@ -1,0 +1,167 @@
+\chapter{Routage et quatre couches}
+\label{chap:routage}
+
+Le routage relie les broches entre elles par des pistes de cuivre. Ici, il doit aussi protéger les mesures analogiques du bruit du convertisseur. Le routage a été fait en deux étapes : un autorouteur pour la majorité des liaisons, puis une pose manuelle des liaisons critiques.
+
+\section{Empilage des couches}
+\label{sec:empilage}
+
+La carte comporte quatre couches. Le tableau~\ref{tab:couches} donne le rôle de chacune. La couche de masse est presque entière : elle ne porte aucune piste, ce qui en fait un plan de référence continu.
+
+\begin{table}[htbp]
+\centering
+\caption{Rôle des quatre couches}
+\label{tab:couches}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.0cm}X}
+\toprule
+Couche & Contenu & Remarque \\
+\midrule
+1, dessus & signaux et puissance & pistes de signaux et de puissance \\
+2 & masse & plan continu, aucune piste ; un seul morceau de \SI{5764}{\milli\meter\squared} \\
+3 & \SI{3,3}{\volt} et puissance & pas de mesure ni de signal rapide : voir la règle ci-dessous \\
+4, dessous & signaux & signaux, mesures comprises \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+L'épaisseur de la carte est de \SI{1,6}{\milli\meter}, avec un empilage standard du fabricant (JLC04161H-7628). Le cuivre des couches extérieures fait \SI{35}{\micro\meter}, celui des couches intérieures \SI{15}{\micro\meter}. Les couches 2 et 1 sont séparées de \SI{0,21}{\milli\meter} ; les couches 3 et 4 sont proches l'une de l'autre, sans plan entre elles.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{../images/couches/1.png}\\[2pt]
+{\small Couche 1 : signaux et puissance}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{../images/couches/2.png}\\[2pt]
+{\small Couche 2 : masse}
+\end{minipage}
+
+\vspace{0.6em}
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{../images/couches/3.png}\\[2pt]
+{\small Couche 3 : \SI{3,3}{\volt} et puissance}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{../images/couches/4.png}\\[2pt]
+{\small Couche 4 : signaux}
+\end{minipage}
+\caption{Les quatre couches de la carte, vues depuis le dessus}
+\label{fig:couches}
+\end{figure}
+
+\section{Règles de routage}
+
+Trois règles sont écrites dans KiCad, qui les contrôle lors de la vérification :
+
+\begin{enumerate}
+\item \textbf{\SI{0,5}{\milli\meter} au moins} entre les mesures et tout ce qui commute : transistors, horloges et amplificateur audio.
+\item \textbf{Ni mesure ni signal rapide sur la couche 3.} Cette couche touche presque la couche 4, sans plan entre les deux : deux pistes superposées s'y perturberaient. Les lignes lentes peuvent y passer : \SI{507}{\milli\meter} de lignes lentes y sont routés. Interdire toute piste sur cette couche laisserait neuf liaisons ouvertes.
+\item \textbf{Perçages de \SI{0,3}{\milli\meter} au moins}, pour le prix (chapitre~\ref{chap:fabrication}).
+\end{enumerate}
+
+\section{Déroulement du routage}
+
+Le routage utilise l'outil KiCadRoutingTools, lancé par le script \texttt{outils/route\_krt.sh}. Il dure environ dix minutes. L'ordre donné à l'autorouteur est le suivant :
+
+\begin{enumerate}
+\item USB ;
+\item quartz ;
+\item mesure de courant et grilles ;
+\item références de tension ;
+\item mesures de tension ;
+\item le reste.
+\end{enumerate}
+
+Les liaisons critiques et courtes sont posées à la main par \texttt{outils/cuivre.py} : grilles, découplage, reset, \SI{3,3}{\volt} analogique, quartz, USB, \SI{5}{\volt} et entrée de l'amplificateur de courant.
+
+Le script \texttt{outils/installe.sh} installe la carte routée dans le projet KiCad, puis lance les contrôles. Le script \texttt{outils/erc.sh} contrôle le schéma électriquement, et \texttt{outils/drc.sh} vérifie les règles de la carte.
+
+\section{Résultats sur le modèle routé}
+
+Les valeurs suivantes sont relevées sur le fichier de la carte routée, dans KiCad. Ce sont des grandeurs géométriques de la CAO : elles ne sont pas des mesures physiques sur une carte fabriquée.
+
+\begin{table}[htbp]
+\centering
+\caption{Caractéristiques géométriques de la carte routée (CAO)}
+\label{tab:routage-resultats}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{7.0cm}X}
+\toprule
+Grandeur & Valeur \\
+\midrule
+Boucles rapides des deux bras & \SI{12}{\milli\meter} et \SI{11}{\milli\meter} \\
+Boucles complètes des bras A et B & \SI{26}{\milli\meter} et \SI{17}{\milli\meter} \\
+Plan de masse & \SI{5764}{\milli\meter\squared}, un seul morceau, aucune piste dessus \\
+Pistes sensibles avec un plan en face & 99 \,\% \\
+Commandes des transistors, du G474 aux étages de grille & \SI{11}{} à \SI{31}{\milli\meter} \\
+Entrées de l'amplificateur de courant & \SI{17}{\milli\meter} et \SI{12}{\milli\meter} \\
+Quartz du G474 & \SI{6}{\milli\meter} et \SI{4}{\milli\meter}, sans via \\
+USB du G474 & \SI{23}{\milli\meter} et \SI{26}{\milli\meter} \\
+Vias & 491, tous percés à \SI{0,3}{\milli\meter} \\
+Pistes et vias, version 1.1 & 2\,465, identiques à la version 1.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le journal de conception indique, pour la version 1.1, \num{0} erreur électrique et \num{0} erreur de règle, et aucun écart avec le schéma. Ces contrôles ont été faits dans KiCad ; ils ne remplacent pas une relecture par le fabricant.
+
+\section{Pourquoi quatre couches et non deux}
+
+La question n'est pas de savoir si la carte se route en deux couches : le convertisseur fonctionnerait aussi en deux couches. La question est de savoir si les mesures restent justes. La carte mélange un convertisseur qui commute \SI{20}{\volt} en quelques nanosecondes et des mesures à \SI{0,7}{\milli\volt} près.
+
+Pour répondre, la même carte, en version 0.4 avec les mêmes pièces et le même placement, a été routée deux fois : en quatre couches, puis en deux. Le tableau~\ref{tab:couches-comp} compare les deux.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparaison du routage en quatre couches et en deux couches (version 0.4)}
+\label{tab:couches-comp}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X}
+\toprule
+Critère & 4 couches & 2 couches \\
+\midrule
+Liaisons ouvertes, erreurs de règles & 0 et 0 & 0 et 0 \\
+Cavaliers nécessaires & aucun & aucun \\
+Vias & 413 & 555 \\
+Plan de masse & d'un seul tenant (\SI{5598}{\milli\meter\squared}) & coupé par \SI{2,8}{\meter} de pistes \\
+Pistes sensibles avec un plan en face & 96 \,\% de \SI{1207}{\milli\meter} & 84 \,\% de \SI{1368}{\milli\meter} \\
+Piste de mesure de la sortie & \SI{34}{\milli\meter} & \SI{97}{\milli\meter} \\
+Piste de mesure AIN1 & \SI{83}{\milli\meter} & \SI{134}{\milli\meter} \\
+Inductance des boucles de puissance A et B & \SI{4,6}{} et \SI{4,8}{\nano\henry} & \SI{9,5}{} et \SI{10,1}{\nano\henry} \\
+Diaphonie estimée entre deux pistes à \SI{0,6}{\milli\meter} & 11 \,\% & 86 \,\% \\
+Point le plus chaud côté puissance, \SI{18}{} vers \SI{20}{\volt} à \SI{0,7}{\ampere} & \SI{57}{\celsius} & \SI{70}{\celsius} \\
+Prix de 5 cartes nues chez le fabricant & \SI{7,48}{\euro} & \SI{3,74}{\euro} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le rendement simulé avec les inductances de chaque version donne le même résultat, à condition de coller \SI{100}{\nano\farad} à chaque bras :
+
+\begin{table}[htbp]
+\centering
+\caption{Rendement simulé selon le nombre de couches}
+\label{tab:rendement-couches}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.8cm}rrX}
+\toprule
+Conversion & 4 couches & 2 couches & 2 couches sans les \SI{100}{\nano\farad} de bras \\
+\midrule
+\SI{20}{\volt} vers \SI{5}{\volt} & 86 \% & 86 \% & 83 \% \\
+\SI{12}{\volt} vers \SI{18}{\volt} & 92 \% & 92 \% & 87 \% \\
+\SI{18}{\volt} vers \SI{20}{\volt} & 88 \% & 89 \% & conduction croisée \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Lecture.} Le deux couches n'est pas impossible : il se route sans cavalier, et le rendement est le même si l'on colle les \SI{100}{\nano\farad} à chaque bras. Cette étude a conduit à garder ces condensateurs aussi en quatre couches.
+
+La différence se situe dans la mesure. En quatre couches, le plan de masse est à \SI{0,21}{\milli\meter} sous les pistes ; en deux couches, il est à \SI{1,5}{\milli\meter}. Une piste rayonne sur une distance comparable à cette hauteur. Pour la même diaphonie en deux couches, il faudrait écarter les pistes de \SI{4,3}{\milli\meter}, ce qui n'est pas possible sur cette carte. La diaphonie est estimée par la formule usuelle $1 / (1 + (\text{écart}/\text{hauteur})^2)$, et non par un solveur de champ.
+
+\textbf{Décision.} Quatre couches. L'écart de prix est de \SI{3,74}{\euro} pour cinq cartes nues. Si les \SI{100}{\nano\farad} étaient moins efficaces que prévu sur la carte réelle, la version en quatre couches garderait des boucles deux fois plus courtes.
+
+Le deux couches deviendrait le bon choix si la carte perdait ses entrées de mesure et le micro, ou si le prix devait être divisé par deux sur une grande série.
+
+\textbf{Limites de l'étude.} La diaphonie est une estimation. Les inductances sont calculées par des formules de piste au-dessus d'un plan, plus \SI{1}{\nano\henry} par boîtier. Les prix ont été relevés hors livraison, et sans vias de \SI{0,2}{\milli\meter}, voir le chapitre~\ref{chap:fabrication}.

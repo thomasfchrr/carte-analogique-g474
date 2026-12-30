@@ -1,0 +1,93 @@
+% Rapport du projet « Carte analogique STM32G474 », version 1.1.
+% Compilation : pdflatex -disable-installer -interaction=nonstopmode rapport.tex (deux passes, pour les renvois).
+\documentclass[a4paper,10pt,oneside]{scrreprt}
+
+\usepackage[a4paper,margin=2.2cm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[locale=FR]{siunitx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pdflscape}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric,trees}
+\usepackage[european]{circuitikz}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\captionsetup{font=small,labelfont=bf,margin=0pt}
+\setlist{nosep}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parskip}{0.4em}
+\sisetup{per-mode=symbol}
+\DeclareSIUnit{\euro}{\text{\texteuro}}
+\DeclareSIUnit{\dollar}{\text{\$}}
+\DeclareSIUnit{\cent}{\text{\textcent}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\Vin}{V_{\mathrm{in}}}
+\newcommand{\Vout}{V_{\mathrm{out}}}
+\newcommand{\Iout}{I_{\mathrm{out}}}
+\newcommand{\dA}{d_{\mathrm{A}}}
+\newcommand{\dB}{d_{\mathrm{B}}}
+
+\title{Carte analogique STM32G474\\[0.4em]\large Convertisseur buck-boost à quatre transistors, mesures, audio et interface\\[0.8em]\normalsize Rapport de projet d'études, version 1.1}
+\author{Projet personnel}
+\date{Décembre 2026}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries Carte analogique STM32G474\par}
+\vspace{1.2cm}
+{\Large Convertisseur buck-boost à quatre transistors, mesures, audio et interface\par}
+\vspace{1.2cm}
+{\large Rapport de projet d'études, version 1.1\par}
+\vspace{2.5cm}
+\includegraphics[width=0.85\textwidth,keepaspectratio]{../images/vue3d_oblique.png}
+\vfill
+{\large Projet personnel\par}
+\vspace{0.4cm}
+{\normalsize Décembre 2026\par}
+\vspace{0.6cm}
+{\small Prototype : aucune carte n'a été fabriquée ni mesurée. Tous les résultats sont issus de calculs et de simulations.\par}
+\end{titlepage}
+
+\setcounter{tocdepth}{0}
+\tableofcontents
+
+\include{01-introduction}
+\include{02-cahier-des-charges}
+\include{03-theorie}
+\include{04-calculs}
+\include{05-regulation}
+\include{06-simulations}
+\include{07-choix-composants}
+\include{08-placement}
+\include{09-routage}
+\include{10-fabrication}
+\include{11-mise-en-service}
+\include{12-conclusion}
+\include{annexes}
+\include{bibliographie}
+
+\end{document}

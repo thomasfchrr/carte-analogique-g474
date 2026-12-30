@@ -1,0 +1,87 @@
+\chapter{Cahier des charges}
+\label{chap:cdc}
+
+\section{But}
+
+La carte doit servir à expérimenter l'analogique sous tous ses aspects : conversion d'énergie, mesure, audio, génération de signaux et traitement numérique. Tout est relié à un microcontrôleur, et les signaux utiles sont accessibles à l'oscilloscope.
+
+Elle doit surtout démontrer un point : un convertisseur buck-boost à quatre transistors, régulé par le programme du microcontrôleur, peut tenir sa tension de sortie sur toute la plage d'entrée, avec des mesures à l'appui.
+
+\section{Besoins}
+
+Le projet répond à sept besoins :
+
+\begin{enumerate}
+\item convertir une tension continue de \SI{3,3}{\volt} à \SI{20}{\volt} vers une tension de \SI{1,8}{\volt} à \SI{20}{\volt}, à la fois plus haute et plus basse que l'entrée ;
+\item piloter ce convertisseur directement depuis un microcontrôleur, sans circuit de commande dédié ;
+\item mesurer les tensions et le courant de bobine, avec assez de précision pour régler la sortie ;
+\item lire un micro, jouer un son sur un petit haut-parleur et générer deux signaux analogiques ;
+\item programmer et déboguer le microcontrôleur par l'USB, sans sonde externe ;
+\item offrir une interface minimale : affichage, réglage à l'encodeur, boutons ;
+\item rester fabricable à faible coût chez un fabricant de circuits imprimés, avec une liste de pièces limitée.
+\end{enumerate}
+
+\section{Contraintes}
+
+Les contraintes sont de deux sortes. Les contraintes techniques découlent de la physique et des fiches des composants. Les contraintes de projet viennent du budget, du stock disponible et de la taille de la carte.
+
+\begin{itemize}
+\item \textbf{Puissance.} Les transistors sont donnés pour \SI{30}{\volt}. La marge est faible à \SI{20}{\volt}, ce qui limite la tension d'entrée à \SI{20}{\volt} au bornier.
+\item \textbf{Commande.} La broche d'un microcontrôleur fournit peu de courant. Le montage doit donc tenir avec une commande directe en \SI{3,3}{\volt}.
+\item \textbf{Bruit.} Les mesures de tension se font au pas de \SI{5,5}{\milli\volt} ; le bruit du découpage à \SI{200}{\kilo\hertz} ne doit pas les fausser.
+\item \textbf{Coût.} Les pièces standard sont commandées sans frais chez le fabricant. Une exception est acceptée : la bobine.
+\item \textbf{Stock.} Une partie des pièces vient du stock de l'auteur : microcontrôleurs, régulateur, flash, prises USB, shunts et condensateurs électrolytiques.
+\item \textbf{Forme.} La carte mesure \SI{100}{\milli\meter} sur \SI{64}{\milli\meter}, avec quatre couches. Les blocs doivent être identifiables sur la carte et dans le schéma.
+\end{itemize}
+
+\section{Tableau des exigences}
+\label{sec:exigences}
+
+Le tableau~\ref{tab:exigences} résume les exigences. La dernière colonne indique où la valeur est justifiée ou vérifiée dans ce rapport. Une exigence n'est tenue qu'en simulation tant que la carte n'est pas testée.
+
+\begin{table}[htbp]
+\centering
+\caption{Exigences de la version 1.1}
+\label{tab:exigences}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+Réf. & Exigence & Valeur visée & Justification ou vérification \\
+\midrule
+E1 & Entrée du convertisseur & 3,3 à 20 V, bornier J301 seul & Chap.~\ref{chap:theorie}, simulation \\
+E2 & Sortie réglable & 1,8 à 20 V, bornier J302 & Chap.~\ref{chap:simulations} \\
+E3 & Courant de sortie & 1 A au plus en abaissage, moins en élévateur & Chap.~\ref{chap:calculs}, tableau~\ref{tab:domaine} \\
+E4 & Fréquence de découpage & 200 kHz & Chap.~\ref{chap:calculs}, section~\ref{sec:ondulation} \\
+E5 & Commande des transistors & Directe par le STM32G474, sans driver & Chap.~\ref{chap:theorie} \\
+E6 & Rendement borne à borne & 84 à 92 \,\% à partir de 9 V et 0,75 A & Chap.~\ref{chap:simulations}, simulation \\
+E7 & Protection de l'entrée & Fusible électronique entre 2 et 3 A & Chap.~\ref{chap:calculs}, section~\ref{sec:fusible} \\
+E8 & Protection en sortie & Coupure du convertisseur sur surtension et surintensité & Chap.~\ref{chap:regulation} \\
+E9 & Mesure de tension & Pleine échelle de \SI{22,6}{\volt}, pas de \SI{5,5}{\milli\volt} & Chap.~\ref{chap:calculs}, section~\ref{sec:diviseurs} \\
+E10 & Mesure de courant & \SI{\pm 7}{\ampere}, gain de 20 & Chap.~\ref{chap:calculs}, section~\ref{sec:shunt} \\
+E11 & Deux ports USB-C & Un pour l'utilisateur, un pour le débogueur & Chap.~\ref{chap:theorie} \\
+E12 & Programmation sans sonde externe & Par le débogueur intégré ou par le port BOOT & Chap.~\ref{chap:mise-en-service} \\
+E13 & Audio & Micro I2S, classe D, haut-parleur de 8 \si{\ohm} & Chap.~\ref{chap:simulations} \\
+E14 & Interface & Écran OLED, encodeur, trois boutons & Chap.~\ref{chap:theorie} \\
+E15 & Mémoire & Flash Quad-SPI de \SI{8}{\mebi\byte} & Chap.~\ref{chap:theorie} \\
+E16 & Carte & \SI{100}{\milli\meter} $\times$ \SI{64}{\milli\meter}, 4 couches & Chap.~\ref{chap:routage} \\
+E17 & Alimentation du 3,3 V & 255 mA au pire, moitié du régulateur & Chap.~\ref{chap:calculs}, section~\ref{sec:echauffement} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Démonstrations prévues}
+
+Une fois la carte fabriquée, six démonstrations sont prévues. Elles n'ont pas encore été réalisées.
+
+\begin{enumerate}
+\item Tension de sortie réglée à l'encodeur et affichée sur l'écran.
+\item Réponse à un échelon de charge, avec une charge externe.
+\item Passage entre les modes abaisseur, mixte et élévateur en faisant varier l'entrée.
+\item Rendement selon la fréquence de découpage, avec les courants relevés au multimètre.
+\item Coupure en surintensité, avec mesure du temps de réaction.
+\item Micro, filtre numérique, haut-parleur et bruit du découpage dans le son.
+\end{enumerate}
+
+\section{Ce qui reste hors du projet}
+
+Le projet ne prévoit pas de charge de test sur la carte. Le mode par salves, qui améliorerait le rendement à faible charge, n'est pas dans le programme prévu. Les limites du convertisseur sont décrites au chapitre~\ref{chap:simulations}.

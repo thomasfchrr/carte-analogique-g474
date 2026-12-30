@@ -1,0 +1,18 @@
+# fichiers intermédiaires de LaTeX : le PDF rapport.pdf reste versionné
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+__pycache__/

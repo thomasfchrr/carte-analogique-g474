@@ -1,0 +1,54 @@
+\chapter{Placement des composants}
+\label{chap:placement}
+
+Le placement décide de la longueur des pistes. Pour un convertisseur qui commute \SI{20}{\volt} en quelques nanosecondes, les boucles de courant doivent être courtes : une piste longue se comporte comme une inductance parasite, qui fait sonner les tensions de commutation. Les mesures, elles, doivent rester loin des fronts rapides.
+
+Le placement de la carte suit donc quelques principes, appliqués dans cet ordre.
+
+\section{Principes}
+
+\begin{itemize}
+\item \textbf{Buck-boost en ligne.} L'entrée est à gauche, la bobine au centre, la sortie à droite. Le courant suit un chemin direct, sans retour.
+\item \textbf{Chaque petite pièce sur le trajet de son signal.} Une résistance de commande est proche de la grille qu'elle commande ; un condensateur de découplage est proche de la broche qu'il alimente.
+\item \textbf{Les diviseurs de mesure au pied du G474.} La partie sensible de la piste de mesure reste courte.
+\item \textbf{Chaque bloc dans son cadre.} Sur la carte, chaque bloc est entouré d'un cadre de sérigraphie, pour que la lecture soit directe.
+\end{itemize}
+
+Le découpage en blocs du schéma, reproduit en annexe~\ref{fig:sch01}, se retrouve sur la carte : chaque bloc y a son cadre.
+
+
+\section{Placement du convertisseur}
+
+Les deux bras sont alignés sur la bobine. Chaque bras comporte deux transistors et leur étage de commande, avec les condensateurs de \SI{100}{\nano\farad} collés aux transistors. Ces condensateurs referment la boucle rapide du bras : la commutation ne passe plus par le shunt. Sur le modèle de la carte routée, les boucles rapides des deux bras mesurent \SI{12}{\milli\meter} et \SI{11}{\milli\meter}, et les boucles complètes \SI{26}{\milli\meter} et \SI{17}{\milli\meter}.
+
+Le shunt est placé côté masse, avec ses deux prises Kelvin qui prennent la tension directement sur ses pastilles. Les résistances de l'amplificateur sont au pied du G474. La chute dans le cuivre entre le shunt et l'amplificateur ne compte donc plus dans la mesure.
+
+\section{Placement du microcontrôleur}
+
+Le G474 occupe le centre de la carte. Ses condensateurs de découplage sont au plus près des broches d'alimentation. Les condensateurs du quartz de \SI{16}{\mega\hertz} sont placés entre le processeur et le quartz. Les pistes du quartz mesurent \SI{6}{\milli\meter} et \SI{4}{\milli\meter}, sans via.
+
+Les pistes USB du G474 mesurent \SI{23}{\milli\meter} et \SI{26}{\milli\meter}.
+
+\section{Placement du débogueur}
+
+Le STM32F103 est tourné pour que ses broches USB fassent face à la prise de la sonde. L'écran OLED se pose au-dessus du débogueur : ses composants bas occupent la place perdue.
+
+\section{Placement de l'audio et de l'interface}
+
+Le micro INMP441 se pose \emph{trou du micro vers le haut}. Ses broches se branchent sur deux barrettes femelles. Les fils de sortie de l'amplificateur de classe D vers le haut-parleur doivent rester courts, comme le rappelle le chapitre~\ref{chap:theorie}.
+
+Une règle découle de l'encombrement : un bouton d'encodeur de \SI{13}{\milli\meter} de diamètre au plus, sinon il touche l'écran monté au-dessus de lui.
+
+\section{Vue d'ensemble}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/vue3d.png}
+\caption{Vue de dessus de la carte, en trois dimensions}
+\label{fig:vue3d}
+\end{figure}
+
+
+\section{Optimisation automatique}
+
+Une étape d'optimisation échange les pièces d'un même bloc pour raccourcir les pistes. Elle ne change pas les connexions : le script \texttt{outils/compare\_net.py} vérifie qu'une retouche de mise en page ne modifie aucune connexion. Les liaisons critiques et courtes, comme les grilles, le découplage, le reset, le \SI{3,3}{\volt} analogique, le quartz, l'USB, le \SI{5}{\volt} et l'entrée de l'amplificateur de courant, sont placées à la main par le script \texttt{outils/cuivre.py}.

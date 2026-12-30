@@ -1,0 +1,114 @@
+\chapter{Mise en service et problèmes prévus}
+\label{chap:mise-en-service}
+
+Aucune carte n'a encore été fabriquée. Ce chapitre rassemble ce qui peut mal tourner, ce que la carte fait déjà pour l'éviter, et ce qui reste à la charge de l'utilisateur. Il s'adresse à la personne qui allume la première carte.
+
+\section{À ne jamais faire}
+
+\begin{itemize}
+\item \textbf{Plus de \SI{20}{\volt}} sur le bornier d'entrée. Les MOSFET sont donnés pour \SI{30}{\volt}, et les SS8050 et SS8550 pour \SI{25}{\volt}, alors que les écrêteurs laissent monter jusqu'à environ \SI{32}{\volt} sur une forte surtension.
+\item \textbf{Plus de \SI{5,5}{\volt}} sur la broche \SI{5}{\volt} de la barrette d'extension : le régulateur \SI{3,3}{\volt} n'en supporte pas plus.
+\item \textbf{Une batterie branchée à l'envers sur la sortie :} l'écrêteur D312 la court-circuite. L'entrée, elle, est protégée contre l'inversion.
+\item \textbf{Inverser l'entrée à chaud.} La protection fonctionne si la carte était déchargée. Si les condensateurs sont encore à \SI{20}{\volt}, le transistor Q306 voit \SI{40}{\volt}.
+\item \textbf{Deux sondes à la fois :} rien sur J203 pendant que la sonde de la carte débogue.
+\end{itemize}
+
+\section{Première mise sous tension}
+
+\begin{enumerate}
+\item \textbf{À l'œil :} vérifier le sens des puces, des diodes et des condensateurs électrochimiques. Rien sous les processeurs.
+\item \textbf{Sans rien brancher, à l'ohmmètre :} \SI{3,3}{\volt} contre GND, \SI{5}{\volt} contre GND, entrée contre GND, sortie contre GND. Aucun ne doit être en court-circuit.
+\item \textbf{Alimenter par l'USB de la sonde seul,} limité à \SI{0,5}{\ampere} si possible. Mesurer \SI{4,8}{\volt} à \SI{5,1}{\volt} sur « +5V », puis \SI{3,3}{\volt} sur « +3V3 ». La LED 3V3 s'allume.
+\item \textbf{Programmer la sonde, puis le G474} (section suivante).
+\item \textbf{Charger un programme d'essai.} Avec un G474 vierge, les quatre transistors restent ouverts et rien ne commute. Le plus simple : pas de régulation, bras A monté de 0 à 40 \,\% en \SI{50}{\milli\second} ou plus, et Q303 toujours passant. La sortie lit alors environ \SI{2,8}{\volt} à vide pour \SI{5}{\volt} en entrée, et \SI{1,7}{\volt} à \SI{0,5}{\ampere}. L'écart avec 40 \,\% est normal : pendant les temps morts, le courant passe par les diodes. Respecter les temps morts du chapitre~\ref{chap:regulation}.
+\item \textbf{Convertisseur, sortie vide :} alimentation de laboratoire à \SI{5}{\volt}, limitée à \SI{0,2}{\ampere}. Attendre l'ouverture du fusible (jusqu'à \SI{1,4}{\second} à \SI{3,3}{\volt}). Regarder les points SWA et SWB à l'oscilloscope.
+\item \textbf{Monter par étapes :} \SI{5}{\volt}, \SI{12}{\volt} puis \SI{20}{\volt}, courant limité à \SI{1}{\ampere}. Toujours à 40 \,\% et à vide, la sortie doit lire environ \SI{2,8}{\volt}, \SI{6,8}{\volt} puis \SI{11,2}{\volt}. Aucun appareil branché : sans régulation, la tension dépend de la charge. À chaque étape, vérifier que les pointes sur SWA et SWB restent sous \SI{25}{\volt}.
+\item \textbf{Charger :} \SI{0,1}{\ampere}, puis \SI{0,5}{\ampere}, puis \SI{1}{\ampere}. Toucher les transistors, ou mieux, regarder à la caméra thermique.
+\end{enumerate}
+
+\section{Programmer les deux processeurs}
+
+\textbf{La sonde (F103), une seule fois.} Il faut un autre programmateur : la partie ST-LINK d'une carte Nucleo-64 convient, ses deux cavaliers CN2 retirés.
+
+\begin{enumerate}
+\item Retirer l'écran, qui passe au ras de J202. Alimenter la carte par la prise de la sonde.
+\item Relier J202 broche à broche : \SI{3,3}{\volt}, SWCLK, GND, SWDIO. C'est l'ordre du connecteur SWD d'une Nucleo.
+\item Prendre la version 0257 de DAPLink et y chercher \texttt{stm32f103xb\_bl} (démarrage, adresse \texttt{0x08000000}) et \texttt{stm32f103xb\_if} (sonde, adresse \texttt{0x0800C000}).
+\item Les écrire avec STM32CubeProgrammer, en SWD. Si la puce récupérée est verrouillée, le logiciel propose d'enlever la protection : cela l'efface.
+\item Rebrancher : un disque « DAPLINK » apparaît. S'il s'appelle « MAINTENANCE », il manque le second fichier : le copier sur ce disque.
+\end{enumerate}
+
+\textbf{Le G474, par la sonde :} \texttt{openocd -f interface/cmsis-dap.cfg -f target/stm32g4x.cfg}. Copier un fichier sur le disque ne marche pas : DAPLink ne connaît pas le G474.
+
+\textbf{Le G474, sans la sonde :} brancher la prise « USB G474 », maintenir BOOT, appuyer sur RST, puis relâcher BOOT. STM32CubeProgrammer voit alors le G474 en USB.
+
+\section{Problèmes prévus et réponses}
+
+Le tableau~\ref{tab:problemes} présente les situations les plus probables. Pour chacune, la carte prévoit une parade, et la dernière colonne indique ce qui reste à faire.
+
+\begin{table}[htbp]
+\centering
+\caption{Problèmes prévus, parades et actions restantes}
+\label{tab:problemes}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X}
+\toprule
+Situation & Risque & Parade prévue & Reste à faire \\
+\midrule
+Rebonds des boutons & un appui compté plusieurs fois & \SI{100}{\nano\farad} sur RST, USER et le poussoir de l'encodeur & rien \\
+Les deux USB branchés & un port alimente l'autre & deux transistors bloquent le retour, \SI{16}{\milli\ampere} au plus, pendant un instant & rien \\
+Démarrage du processeur & un transistor de puissance s'ouvre seul & rappel sur chaque commande & garder les sorties coupées tant que l'entrée n'est pas stable \\
+Programme bloqué & le timer continue seul avec le dernier réglage & surtension (COMP3) et surintensité (alarme de l'ADC) coupées sans programme & activer le chien de garde \\
+Court-circuit en sortie & jusqu'à \SI{53}{\ampere} dans Q301 et Q303, donnés pour \SI{27}{\ampere} & alarmes de l'ADC : \SI{10}{\ampere} au pire, coupure en \SI{5}{} à \SI{15}{\micro\second} & vérifier que l'alarme coupe avant de brancher une charge \\
+Court-circuit pendant l'ouverture du fusible & transistor Q307 à \SI{333}{\celsius} dans le pire cas simulé & rien & ne brancher la charge qu'après l'ouverture \\
+Fort courant longtemps en élévation & Q304 à \SI{136}{\celsius}, shunts à \SI{103}{\celsius} & limite d'entrée à \SI{1,8}{\ampere} & rester sous \SI{1,5}{\ampere} à l'entrée en continu \\
+Sortie à vide, ou charge débranchée en marche & la sortie peut monter à la tension d'entrée & COMP3 coupe sans programme & programmer la règle de pause, régler COMP3 à \SI{1,15}{} fois la consigne \\
+Alimentation de laboratoire limitée trop bas & l'entrée s'écroule & rien sur la carte : c'est au programme de s'arrêter & programmer l'arrêt sous \SI{2,4}{\volt}, et l'afficher \\
+Grosse charge branchée d'un coup & la sortie creuse pendant environ \SI{1}{\milli\second} & \SI{220}{\micro\farad} en sortie, boucle à \SI{2,2}{\kilo\hertz} & pour un circuit sensible, ajouter \SI{470}{\micro\farad} chez lui \\
+Condensateur de sortie sec ou oublié & la sortie oscille de plus de \SI{1}{\volt} & place prévue pour \SI{8}{} $\times$ \SI{10}{\milli\meter} & C364 récent, \SI{100}{} à \SI{470}{\micro\farad}, \SI{35}{\volt} \\
+\SI{20}{\volt} sur une entrée de mesure & broche du G474 détruite & \SI{10}{\kilo\ohm} et deux diodes : \SI{1,7}{\milli\ampere} & rien \\
+\SI{5}{\volt} sur la barrette d'extension & broche du G474 détruite & la plupart tolèrent \SI{5}{\volt}, sauf en mode analogique & \SI{3,3}{\volt} au plus sur PW1, PWM2, PB4 et PB6 \\
+Module gourmand sur l'extension & le \SI{3,3}{\volt} s'effondre, le G474 redémarre & le régulateur limite son courant et sa température & \SI{240}{\milli\ampere} au plus, \SI{3,3}{\volt} et \SI{5}{\volt} réunis \\
+Écran avec GND et VCC inversés & écran détruit & noms écrits au dos & lire l'ordre gravé sur le module \\
+Haut-parleur de \SI{4}{\ohm} & courant double, \SI{3,3}{\volt} perturbé & étiquette « 8 ohms » & utiliser \SI{8}{\ohm} \\
+Souffle ou sifflement au repos & le classe D découpe en silence & filtre ferrite, \SI{10}{\nano\farad} et \SI{10}{\ohm} & arrêter les PWM quand rien n'est joué \\
+Quartz qui ne démarre pas & pas d'USB ni de \SI{170}{\mega\hertz} & condensateurs calculés, pistes courtes sans via & basculer sur l'oscillateur interne si l'attente échoue \\
+Mode BOOT avec les borniers branchés & le programme de démarrage de ST pilote des broches & Q301 et Q303 restent bloqués ; R311 garde Q304 ouvert & rien \\
+Programme qui bloque la liaison SWD & sonde muette & bouton BOOT et reset relié à la sonde & maintenir BOOT, appuyer sur RST \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Plusieurs points restent sensibles, et le tableau ci-dessus ne les épuise pas :
+
+\begin{itemize}
+\item \textbf{Fusible déclenché :} la carte semble morte. Elle se réarme en débranchant l'entrée pendant \SI{10}{\second}. Il serait utile d'afficher à l'écran « entrée présente, courant nul ».
+\item \textbf{Baisse rapide de la consigne :} l'énergie de la sortie revient dans l'entrée et la fait monter. Les \SI{10}{\kilo\ohm} vident la sortie, mais il faut descendre lentement et limiter le courant négatif à \SI{0,2}{\ampere}.
+\item \textbf{Brancher un USB pendant que l'autre alimente :} la simulation donne \num{27} cas sans remise à zéro, mais elle ne remplace pas l'essai.
+\item \textbf{Micro monté à l'envers :} le micro est muet ou détruit. Le trou du micro doit être visible.
+\item \textbf{Fils du haut-parleur qui se touchent :} environ \SI{3}{\ampere} en crête (calculé : \SI{1,65}{\volt} sur \SI{0,5}{\ohm}). Le régulateur limite son courant, et le G474 se remet à zéro, ce qui coupe l'amplificateur. Après un reset dû au BOOT, ne pas relancer le son tout seul.
+\end{itemize}
+
+\section{Mesurer proprement}
+
+\begin{itemize}
+\item \textbf{Courant de bobine (point IL) :} sonde $\times 10$ seulement. Une sonde $\times 1$ ajoute \SI{100}{\pico\farad} et fausse l'amplificateur.
+\item \textbf{Nœuds de découpage (SWA, SWB) :} ressort de masse court sur le point GND voisin. Avec un fil de masse de \SI{15}{\centi\meter}, on voit des pointes qui n'existent pas.
+\item \textbf{Synchronisation :} SYNC1 et SYNC2 donnent un front propre pour déclencher l'oscilloscope.
+\item \textbf{Sorties GEN :} \SI{2}{\kilo\ohm} d'impédance. Sur une charge de \SI{10}{\kilo\ohm}, la tension perd 17 \,\%.
+\item \textbf{Zéro de la mesure de courant :} à relever à chaque démarrage, convertisseur arrêté. Le décalage de l'amplificateur interne vaut jusqu'à \SI{0,3}{\ampere}.
+\item \textbf{Pince de masse sur SWA, SWB ou SH :} court-circuit par la terre. La pince ne va que sur GND.
+\end{itemize}
+
+\section{Ce qui reste à mesurer}
+
+Les points suivants sont des vérifications expérimentales. Aucun n'est tranché par la simulation.
+
+\begin{enumerate}
+\item L'ondulation réelle de sortie, à l'oscilloscope, sur la borne (chapitre~\ref{chap:calculs}, section~\ref{sec:condensateurs}).
+\item Le zéro de la mesure de courant, et la valeur réelle des seuils d'alarme.
+\item Le seuil du fusible électronique, en fonction de la température.
+\item Les pointes de tension sur SWA et SWB, jusqu'à \SI{20}{\volt} en entrée.
+\item La température de Q303 et Q304 pendant un premier essai long.
+\item L'écart type de la tension de sortie, relevée \num{1000} fois en marche, sous \SI{20}{\milli\volt}.
+\end{enumerate}

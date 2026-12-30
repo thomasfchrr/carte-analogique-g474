@@ -1,0 +1,47 @@
+\section{Analyses de la version 1.1}
+\label{sec:analyses-finales}
+
+\subsection{Marge de stabilité}
+Une boucle peut réussir tous ses essais et rester proche de l'oscillation. On ajoute donc une petite sinusoïde $d$ à une mesure. Avec $y$ le signal avant l'ajout et $x = y + d$ le signal après, le gain de boucle vaut
+\begin{equation}
+  T(j\omega) = -\frac{Y(j\omega)}{X(j\omega)}.
+\end{equation}
+La marge de phase est l'écart à $-180$° quand $|T| = 1$. La marge de gain est ce que le gain peut encore prendre quand la phase vaut $-180$°.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/stabilite.png}
+  \caption{Gain de boucle simulé, avec les pièces prévues.}
+  \label{fig:stabilite}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Marges de stabilité simulées, pire cas de chaque montage.}
+  \label{tab:stabilite}
+  \begin{tabular}{lrr}
+    \hline
+    Montage & Marge de phase & Marge de gain \\
+    \hline
+    Objectif habituel & 45° & 6 dB \\
+    Pièces prévues & 55° & 11 dB \\
+    Bobine de 23 µH & 57° & 12 dB \\
+    Bobine de 30 \% plus faible & 45° & 9 dB \\
+    Bobine de 20 \% plus forte & 57° & 12 dB \\
+    C364 à 0,5 $\Omega$ & 34° & 11 dB \\
+    C364 à 30 m$\Omega$ & 42° & 12 dB \\
+    Une période de retard en plus & 39° & 7 dB \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Aucun montage n'oscille. Deux consignes en sortent : C364 ne doit pas dépasser 0,5 $\Omega$ de résistance interne, et le calcul doit finir dans la période. Le modèle du convertisseur est simplifié et son mode est figé pendant la mesure.
+
+\subsection{Valeur de la bobine}
+L'ondulation du courant est inversement proportionnelle à $L$ : passer de 22 à 23 µH la réduit de 4 \%. De 15,4 à 26,4 µH, le rendement simulé varie de 0,2 point au plus. Le courant de crête, lui, passe de 1,63 à 1,39 A de 20 vers 5 V. Pour une bobine de remplacement, la résistance et le courant de saturation comptent donc plus que la valeur exacte : il faut au moins 3 A, le seuil de l'alarme de courant.
+
+\subsection{Pics de tension}
+L'inductance du cuivre ajoute un pic à chaque commutation. Avec les inductances estimées sur le routage 1.1, le pire pic simulé atteint 21,6 V sur Q301, pour 30 V admis. Avec une inductance doublée et presque aucun amortissement, il atteint 22,3 V. Ce calcul ne couvre pas une surtension venue de l'alimentation.
+
+\subsection{Températures}
+Le calcul refait sur la version 1.1 donne 2 °C d'écart au plus avec la version 1.0. Le pire cas reste Q304, à 136 °C pour 150 °C admis, de 5 vers 20 V à 0,35 A. Ce cas dépasse le courant d'entrée conseillé en continu, 1,5 A.
