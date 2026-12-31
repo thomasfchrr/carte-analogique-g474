@@ -73,3 +73,7 @@ bash outils/fabrication.sh  # fichiers pour JLCPCB
 ```
 
 **Il faut :** Windows, KiCad 10.0 dans son dossier habituel, Git Bash, et Python avec `numpy` et `matplotlib`. Cela suffit pour le schéma, les contrôles et presque toutes les simulations, vérifié depuis une copie neuve du dépôt. Le routage, les températures, les fichiers JLCPCB et CubeMX utilisent en plus des outils installés sur ce PC : [KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools), KiPI, la commande `pcb` et STM32CubeMX.
+
+## Licence
+
+[MIT](LICENSE) : réutilisation libre, en gardant la mention de l'auteur. Les empreintes et modèles 3D des composants LCSC (fichiers `C` suivis d'un numéro) viennent de leur catalogue et restent soumis à leurs propres conditions.
