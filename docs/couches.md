@@ -2,6 +2,8 @@
 
 **Décision : 4 couches.** Le convertisseur fonctionnerait aussi en 2 couches. On garde 4 couches pour la qualité des mesures, et parce que l'écart n'est que de 3,74 € pour cinq cartes.
 
+Les chiffres de cette page datent de l'étude, faite sur la version 0.4. La carte actuelle (1.2) a 415 vias.
+
 ![Comparaison](figures/couches.png)
 
 ## La question

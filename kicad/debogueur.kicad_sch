@@ -8,6 +8,10 @@
 		(title "Débogueur STM32F103 (CMSIS-DAP)")
 		(date "2026-12-30")
 		(rev "1.2")
+		(company "Carte analogique STM32G474")
+		(comment 1 "Sonde DAPLink et port série, comme sur une Nucleo")
+		(comment 2 "Prototype d'étude, jamais fabriqué")
+		(comment 3 "Auteur : thomasfchrr")
 	)
 	(lib_symbols
 		(symbol "MCU_ST_STM32F1:STM32F103CBTx"

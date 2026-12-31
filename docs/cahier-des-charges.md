@@ -88,7 +88,7 @@ Un MOSFET AO3401A coupe l'entrée quand le courant dépasse un seuil lu sur deux
 
 ngspice, régime établi, 22 µH, 200 kHz. Script : `simulation/buckboost.py`.
 
-Rendement simulé, d'un bornier à l'autre : 84 à 92 % à partir de 9 V d'entrée et 0,75 A, 76 à 87 % avec 5 V, 70 % à 3,3 V ou de 20 vers 1,8 V à pleine charge. Détails, tolérances et limites : [simulations.md](simulations.md).
+Rendement simulé, d'un bornier à l'autre : 84 à 92 % à partir de 9 V d'entrée et 0,75 A, 75 à 86 % avec 5 V, 70 % à 3,3 V ou de 20 vers 1,8 V à pleine charge. Détails, tolérances et limites : [simulations.md](simulations.md).
 
 ## Bloc Audio
 
@@ -118,7 +118,7 @@ Rendement simulé, d'un bornier à l'autre : 84 à 92 % à partir de 9 V d'entr�
 
 ## Stock
 
-Pris dans ton stock : connecteurs USB-C 16 broches, microcontrôleurs, régulateur LD39050, flash QSPI W25Q64JV (8 Mo, PE10 à PE15), 1 shunt R010 et 2 shunts R100 (2512, 1 W), modules INMP441 et OLED, 2 condensateurs électrolytiques C353 et C364 (220 µF, **35 V au moins**, à monter en surface, boîtier de 8 x 10 mm ; dimensions des tiens à confirmer). Borniers, connecteurs, encodeur et points de test se soudent à la main. Tout le reste est chiffré chez JLCPCB.
+Pris dans le stock : connecteurs USB-C 16 broches, microcontrôleurs, régulateur LD39050, flash QSPI W25Q64JV (8 Mo, PE10 à PE15), 1 shunt R010 et 2 shunts R100 (2512, 1 W), modules INMP441 et OLED, 2 condensateurs électrolytiques C353 et C364 (220 µF, **35 V au moins**, à monter en surface, boîtier de 8 x 10 mm ; dimensions à confirmer sur les pièces). Borniers, connecteurs, encodeur et points de test se soudent à la main. Tout le reste est chiffré chez JLCPCB.
 
 ## Résultats
 

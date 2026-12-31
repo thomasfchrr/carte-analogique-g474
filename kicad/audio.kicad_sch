@@ -8,6 +8,10 @@
 		(title "Audio : micro et haut-parleur")
 		(date "2026-12-30")
 		(rev "1.2")
+		(company "Carte analogique STM32G474")
+		(comment 1 "Micro numérique I2S et ampli classe D à deux transistors")
+		(comment 2 "Prototype d'étude, jamais fabriqué")
+		(comment 3 "Auteur : thomasfchrr")
 	)
 	(lib_symbols
 		(symbol "carte:INMP441"

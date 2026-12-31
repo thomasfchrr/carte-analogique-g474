@@ -10,7 +10,7 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 
 | Sujet | Résultat | Script |
 |---|---|---|
-| [Rendement](#rendement) | 84 à 92 % à partir de 9 V et 0,75 A ; 76 à 87 % avec 5 V en entrée | `campagne.py` |
+| [Rendement](#rendement) | 84 à 92 % à partir de 9 V et 0,75 A ; 75 à 86 % avec 5 V en entrée | `campagne.py` |
 | [Domaine d'emploi](#domaine-demploi) | 1 A en abaisseur, moins en élévateur | `campagne.py limites` |
 | [Tolérances](#tolérances-des-transistors) | jusqu'à 3 points de moins au seuil le plus bas | `balayage.py` |
 | [Transistor chaud](#un-transistor-chaud-semballe-t-il-) | pire tirage : 110 °C au plus dans un air à 25 °C ; à 40 °C, moins de courant près de 18 V | `emballement.py` |
@@ -26,7 +26,7 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 | [Court-circuit en sortie](#court-circuit-en-sortie) | 10 A au pire avec l'alarme de courant, 7 A avec les deux, **53 A sans alarme** | `court_circuit.py` |
 | [Deux prises USB](#deux-prises-usb) | aucune remise à zéro sur 27 cas | `usb_branchement.py` |
 | [Audio](#audio) | 0,11 W, 1 % de distorsion | `ampli_classe_d.py`, `filtre_hp.py` |
-| [Rebonds](#rebonds-des-boutons) | un seul front par appui | `anti_rebond.py` |
+| [Rebonds](#rebonds-des-boutons) | un front à l'appui, un au relâchement | `anti_rebond.py` |
 | [Précision](#précision-des-mesures) | ± 1,7 % sur les tensions, ± 45 mA sur le courant | `precision.py` |
 | [Température](#température) | 129 °C au pire pour 150 °C admis | `outils/thermique.py` |
 
@@ -36,22 +36,22 @@ Rien n'a été mesuré : la carte n'existe pas encore. Ces chiffres servent à c
 
 | Conversion | Mode | 0,1 A | 0,2 A | 0,35 A | 0,5 A | 0,75 A | 1 A |
 |---|---|---|---|---|---|---|---|
-| 5 vers 3,3 V | abaisseur | 76 % | 83 % | 86 % | 87 % | 86 % | 84 % |
-| 12 vers 3,3 V | abaisseur | 56 % | 70 % | 78 % | 81 % | 84 % | 84 % |
-| 12 vers 5 V | abaisseur | 63 % | 76 % | 82 % | 85 % | 87 % | 88 % |
-| 20 vers 5 V | abaisseur | 51 % | 69 % | 79 % | 81 % | 84 % | 86 % |
+| 5 vers 3,3 V | abaisseur | 75 % | 82 % | 86 % | 86 % | 86 % | 84 % |
+| 12 vers 3,3 V | abaisseur | 56 % | 72 % | 79 % | 82 % | 84 % | 84 % |
+| 12 vers 5 V | abaisseur | 63 % | 76 % | 83 % | 85 % | 87 % | 88 % |
+| 20 vers 5 V | abaisseur | 51 % | 68 % | 78 % | 82 % | 85 % | 86 % |
 | 20 vers 12 V | abaisseur | 63 % | 77 % | 86 % | 89 % | 91 % | 91 % |
-| 12 vers 12 V | mixte | 66 % | 78 % | 83 % | 85 % | 86 % | 86 % |
+| 12 vers 12 V | mixte | 66 % | 77 % | 82 % | 85 % | 86 % | 86 % |
 | 5 vers 12 V | élévateur | 78 % | 83 % | 82 % | 80 % |  |  |
-| 12 vers 18 V | élévateur | 72 % | 84 % | 88 % | 89 % | 90 % | 89 % |
-| 18 vers 20 V | élévateur | 71 % | 84 % | 89 % | 91 % | 92 % | 92 % |
+| 12 vers 18 V | élévateur | 73 % | 83 % | 88 % | 89 % | 90 % | 89 % |
+| 18 vers 20 V | élévateur | 72 % | 83 % | 88 % | 90 % | 92 % | 92 % |
 | 5 vers 20 V | élévateur | 85 % | 83 % | 76 % |  |  |  |
 
-Case vide : courant au-delà du permis, ou point que le calcul n'a pas réussi à régler.
+Case vide : l'entrée dépasserait 1,8 A. Rendements ramenés au courant exact de chaque colonne.
 
 - **À faible charge, le rendement chute** : la bobine garde son ondulation de 1 A même quand la sortie ne demande rien. Un mode par salves dans le firmware l'améliorerait.
 - **Les pertes restent réparties** : le transistor le plus chargé perd 0,60 W, de 5 vers 20 V à 0,35 A.
-- **Le circuit d'entrée compte autant** dès que l'entrée dépasse 1 A : 0,8 W à 1,6 A. C'est le prix d'un fusible qui se réarme seul et d'une protection contre l'inversion. Remplacer les deux shunts par une valeur plus faible demanderait un comparateur, donc une pièce de plus.
+- **Le circuit d'entrée compte aussi** : vers 1,6 A à l'entrée, il perd autant que les transistors, 0,8 W. C'est le prix d'un fusible électronique, réarmé en débranchant l'entrée, et d'une protection contre l'inversion. Remplacer les deux shunts par une valeur plus faible demanderait un comparateur, donc une pièce de plus.
 
 ![Pertes](figures/pertes.png)
 
@@ -61,22 +61,22 @@ Case vide : courant au-delà du permis, ou point que le calcul n'a pas réussi �
 
 ![Domaine](figures/domaine.png)
 
-La limite vient de l'entrée : 1,8 A au plus, pour rester sous le seuil le plus bas du fusible. **En continu, viser 1,5 A** : voir [Température](#température).
+La limite vient de l'entrée : environ 1,8 A au plus, pour rester sous le seuil le plus bas du fusible. **En continu, viser 1,5 A** : voir [Température](#température).
 
 | Conversion au bord du domaine | Courant de sortie | Rendement | Transistor le plus chargé | Crête dans la bobine |
 |---|---|---|---|---|
 | 3,3 vers 5 V | 0,82 A | 70 % | 0,19 W | 1,9 A |
-| 3,3 vers 9 V | 0,42 A | 69 % | 0,23 W | 1,9 A |
-| 3,3 vers 12 V | 0,32 A | 69 % | 0,31 W | 1,9 A |
-| 5 vers 9 V | 0,78 A | 79 % | 0,23 W | 2,0 A |
-| 5 vers 12 V | 0,59 A | 77 % | 0,33 W | 2,1 A |
-| 5 vers 20 V | 0,34 A | 77 % | 0,58 W | 2,1 A |
+| 3,3 vers 9 V | 0,45 A | 67 % | 0,27 W | 2,0 A |
+| 3,3 vers 12 V | 0,34 A | 68 % | 0,34 W | 2,0 A |
+| 5 vers 9 V | 0,8 A | 79 % | 0,24 W | 2,1 A |
+| 5 vers 12 V | 0,6 A | 77 % | 0,34 W | 2,2 A |
+| 5 vers 20 V | 0,34 A | 77 % | 0,57 W | 2,1 A |
 | 9 vers 12 V | 1 A | 88 % | 0,24 W | 1,8 A |
 | 9 vers 20 V | 0,68 A | 85 % | 0,58 W | 2,3 A |
-| 12 vers 20 V | 0,94 A | 88 % | 0,56 W | 2,3 A |
-| 20 vers 20 V | 1 A | 88 % | 0,55 W | 2,1 A |
+| 12 vers 20 V | 0,95 A | 88 % | 0,57 W | 2,3 A |
+| 20 vers 20 V | 0,99 A | 88 % | 0,55 W | 2,1 A |
 
-La bobine sature vers 5 A : la marge est large.
+**La saturation de la bobine de récupération n'est pas connue** : il lui faut au moins 3 A, à mesurer avant la pleine charge.
 
 ## Tolérances des transistors
 
@@ -293,7 +293,7 @@ Avec l'arrêt, la carte réessaie toute seule. Si on retire la surcharge, elle r
 
 ### Condensateurs du stock : secs, trop petits ou oubliés
 
-C353 et C364 viennent de ton stock. Le programme, lui, croit toujours qu'ils font 220 µF.
+C353 et C364 viennent du stock. Le programme, lui, croit toujours qu'ils font 220 µF.
 
 ![Condensateurs](figures/condensateurs.png)
 
@@ -340,7 +340,7 @@ Le dernier cas demande un court-circuit sur la carte elle-même, entre le fusibl
 
 ![Court-circuit](figures/court_circuit.png)
 
-Convertisseur en marche derrière le vrai fusible, bobine qui sature à 5,5 A, sortie court-circuitée juste après une mesure (le pire instant). Pointe de courant dans Q301 :
+Convertisseur en marche derrière le vrai fusible, bobine supposée saturer à 5,5 A (valeur réelle inconnue), sortie court-circuitée juste après une mesure (le pire instant). Le graphique montre le courant de la bobine de 18 vers 20 V, le cas le plus dur pour l'alarme de courant seule. Le tableau donne la pointe dans Q301 pour les neuf cas :
 
 | Conversion | Mode | Alarmes de courant et de tension | Alarme de courant seule | Aucune alarme |
 |---|---|---|---|---|
@@ -429,7 +429,7 @@ Tirage au sort de 20 000 cartes dans les tolérances des fiches, avec 30 °C d'�
 - Température d'une puce : celle de sa pastille, plus ses pertes fois 80 °C/W, la valeur maximale de la fiche.
 - **Dans un boîtier à 40 °C**, ajouter 15 °C : le cas de 5 vers 20 V atteint alors environ 145 °C, tout près de la limite de 150 °C.
 - **Courant d'entrée conseillé : 1,5 A en continu**, 1,8 A pendant quelques secondes. De 5 vers 20 V, 1,5 A à l'entrée donnent 0,29 A en sortie et Q304 vers 120 °C ; à 0,26 A, vers 105 °C (estimé à partir des pertes simulées).
-- **Calcul refait en version 1.2** : 7 °C de moins sur Q304 et 9 °C de moins sur le régulateur que la 1.1, grâce aux plans de cuivre plus larges. Refait après le changement d'empreinte de la bobine : 1 °C d'écart au plus. Pertes des transistors reprises de la 1.1.
+- **Calcul refait en version 1.2** : 7 °C de moins sur Q304 et 9 °C de moins sur le régulateur que la 1.1, grâce aux plans de cuivre plus larges. Refait après le changement d'empreinte de la bobine : 1 °C d'écart au plus. Carte de chaleur calculée avec les pertes de la 1.1 ; celles de la 1.2, vérifiées ensuite, sont les mêmes à 12 mW près, soit 1 °C.
 - **Résistance des transistors à chaud** (+30 à 50 %) : Q304 perd environ 8 % de plus de 12 vers 18 V, soit quelques degrés. Ses pertes viennent surtout de la commutation.
 - **Les shunts du fusible** perdent 0,34 W chacun à 1,85 A, pour 1 W admis.
 - **Limite du calcul :** la chaleur des deux processeurs (0,5 W) est étalée sur toute la carte, et celle du régulateur est concentrée sur sa patte de sortie, donc surestimée.

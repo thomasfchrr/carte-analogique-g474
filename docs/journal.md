@@ -275,7 +275,7 @@ CubeMX a relu et gardé les 24 réglages ajoutés. Le code C, lui, n'a pas été
 
 ## Passe 7 (30/12/2026, 5 h)
 
-Question de départ : qu'est-ce qui n'a jamais été simulé ? Réponse : la sortie sans charge, et les pièces que tu soudes toi-même. La carte ne change pas, mais le futur programme, oui.
+Question de départ : qu'est-ce qui n'a jamais été simulé ? Réponse : la sortie sans charge, et les pièces soudées à la main. La carte ne change pas, mais le futur programme, oui.
 
 | Trouvé | Gravité | Correction |
 |---|---|---|
@@ -384,4 +384,22 @@ Carte replacée et reroutée, en grande partie à la main. **C'est la première 
 
 **Contrôles :** 0 erreur électrique, 0 erreur de règle, 0 liaison ouverte, 0 écart avec le schéma. Températures et pics de tension recalculés sur la carte finale.
 
-**Reste ouvert :** saturation de la bobine inconnue ; pertes des transistors reprises de la 1.1 dans le calcul thermique ; 19 petites références sans place sur la carte, lisibles dans KiCad.
+**Reste ouvert :** saturation de la bobine inconnue ; 19 petites références sans place sur la carte, lisibles dans KiCad.
+
+## Contrôle des graphiques (31/12/2026)
+
+Les 16 graphiques ont été comparés à leurs données et au texte. La carte n'a pas changé.
+
+| Défaut trouvé | Correction |
+|---|---|
+| Rendement calculé avec les pistes de la version 0.8 | Refait avec celles de la 1.2 : 2 points d'écart au plus |
+| 5 vers 20 V : trois points, et rien pour expliquer l'arrêt à 0,34 A | Douze courants au lieu de six, et la limite du fusible marquée |
+| Points placés au courant demandé, jusqu'à 14 % à côté du courant simulé | Placés au courant simulé ; tableaux ramenés au courant de la colonne |
+| « 76 à 87 % » avec 5 V en entrée | 75 à 86 % |
+| Court-circuit présenté comme le pire des neuf cas | Texte corrigé : le tableau en montre de plus forts |
+| Comparaison 2 et 4 couches sans date | Étude de la version 0.4, écrit sur le graphique |
+| « La bobine sature vers 5 A » | Saturation inconnue pour la bobine de récupération |
+
+**Non refaits avec les pistes de la 1.2 :** tolérances des transistors, équilibre à chaud et résistance de grille. L'écart sur le rendement est trop faible pour changer leurs conclusions.
+
+**Rapport raccourci :** de 78 à 5 pages. Le détail des calculs et des simulations reste dans `docs`. Cartouches KiCad complétés : projet, rôle de chaque feuille, auteur et état du prototype.

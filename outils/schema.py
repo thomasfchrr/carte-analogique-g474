@@ -9,6 +9,7 @@ uid = lambda *a: str(uuid.uuid5(uuid.NAMESPACE_URL, "/".join(map(str, a))))
 ROOT = uid("racine")
 
 # --- s-expressions
+def cartouche(n): return f'(company "Carte analogique STM32G474") (comment 1 "{feuilles.DESCRIPTIFS[n]}") (comment 2 "Prototype d\'étude, jamais fabriqué") (comment 3 "Auteur : thomasfchrr")'
 def lire(s):
     pile = [[]]
     for t in re.findall(r'"(?:\\.|[^"\\])*"|[()]|[^\s()]+', s):
@@ -334,7 +335,7 @@ class Feuille:
             k = sum((2 if p not in f else 1) for f in s.fils if sur(p, f))+len({b[4] for b in s.br if (b[0], b[1]) == p})
             if k >= 3: s.corps.append(f'(junction (at {g_(p[0])} {g_(p[1])}) (diameter 0) (color 0 0 0 0) (uuid "{s.uid("j")}"))')
         s._texte(feuilles.TITRES[s.nom], 12, 12.6, 2.5, True)
-        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-30") (rev "1.2")) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
+        t = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{uid("fichier", s.nom)}") (paper "A4") (title_block (title "{feuilles.TITRES[s.nom]}") (date "2026-12-30") (rev "1.2") {cartouche(s.nom)}) {ecrit(["lib_symbols"]+list(s.libs.values()))} {" ".join(s.corps)} (embedded_fonts no))'
         open(f"{K}/{s.nom}.kicad_sch", "w", encoding="utf-8", newline="\n").write(ecrit(lire(t))+"\n")
 
 # module rond de 14 mm vu de dessus, inscriptions (et trou du micro) vers le haut : 2 barrettes femelles 1x3
@@ -371,7 +372,7 @@ if __name__ == "__main__":
         def finit(s): [where[b[3]].add(s.nom) for b in s.br if b[3] and b[4][0] != "#"]
     GLOBAUX = collections.defaultdict(int); [(lambda q: (getattr(feuilles, n)(q), q.finit()))(Sonde(n)) for n in feuilles.TITRES]
     GLOBAUX = {n for n, l in where.items() if len(l) > 1} | {"+3V3A"}
-    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-30") (rev "1.2")) (lib_symbols)'
+    s = f'(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A4") (title_block (title "Carte analogique et puissance") (date "2026-12-30") (rev "1.2") {cartouche("carte_analogique")}) (lib_symbols)'
     poses = set()
     for i, n in enumerate(feuilles.TITRES):
         q = Feuille(n); getattr(feuilles, n)(q); q.finit(); poses |= q.poses; x, y = 20.32+(i % 3)*88.9, 45.72+(i//3)*40.64

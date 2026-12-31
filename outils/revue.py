@@ -78,10 +78,10 @@ carte = (photo("Vue 3D du dessus", D+"/images/vue3d.png", "Écran, micro et bobi
  + page("Pastilles et emplacement des pièces", "pads.pdf", "Pastilles en violet, corps et référence de chaque pièce. Toutes les références sont lisibles ici, même celles sans place sur la carte.")
  + page("Sérigraphie du dessus", "pads0.pdf,seri.pdf", "Ce qui sera imprimé, avec les pastilles.")
  + page(f"Vias et perçages : {len(v)} vias", "pads0.pdf", "Vias en rouge. Tous percés à 0,3 mm, pour rester au prix de base.", "".join(rf"\fill[red!80!black] ({(mm(t.GetPosition().x)-96.5)*E:.1f}mm,{(149-mm(t.GetPosition().y))*E:.1f}mm) circle (.55mm);" for t in v))
- + photo("Carte de chaleur", D+"/figures/thermique.png", "Simulée, air immobile à 25 °C. Pertes des transistors reprises du calcul 1.1. Limite des puces : 150 °C. Dans un boîtier à 40 °C, ajouter 15 °C."))
+ + photo("Carte de chaleur", D+"/figures/thermique.png", "Simulée, air immobile à 25 °C. Pertes des transistors vérifiées avec le routage 1.2. Limite des puces : 150 °C. Dans un boîtier à 40 °C, ajouter 15 °C."))
 prix = r"""\page{Prix et points à relire}{Devis réel JLCPCB du 30/12/2026, hors livraison et taxes. Rien n'est commandé.}\medskip
 \begin{minipage}[t]{.44\textwidth}\vspace{0pt}\begin{tabular}{lrr}\toprule 5 circuits & 2 montées & 5 montées\\\midrule Circuits nus & 7,52 \texteuro & 7,52 \texteuro\\Mise en route & 7,74 \texteuro & 7,74 \texteuro\\Pochoir & 1,46 \texteuro & 1,46 \texteuro\\Pièces & 6,81 \texteuro & 15,54 \texteuro\\Pose & 1,65 \texteuro & 3,67 \texteuro\\Four sous azote & 0,81 \texteuro & 0,85 \texteuro\\\midrule\textbf{Total} & \textbf{25,98 \texteuro} & \textbf{36,78 \texteuro}\\\bottomrule\end{tabular}\par\medskip
-\textbf{Gain du stock}\par Bobine soudée à la main : 4,15 \texteuro{} pour cinq cartes montées.\par Puces et prises USB : environ 19,50 \$ par carte, au prix du catalogue.\end{minipage}\hfill
+\textbf{Pièces de récupération}\par Puces, prises USB et bobine du stock, soudées à la main : environ 50 \texteuro{} économisés pour deux cartes.\end{minipage}\hfill
 \begin{minipage}[t]{.52\textwidth}\vspace{0pt}\textbf{À relire en priorité}\begin{enumerate}\setlength{\itemsep}{2pt}
 \item Schéma du convertisseur : grilles, shunt, sens des diodes.
 \item Boucles courtes autour de Q301, Q302, Q303 et Q304, avec C345 et C346.

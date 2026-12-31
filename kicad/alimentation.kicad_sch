@@ -8,6 +8,10 @@
 		(title "Alimentation 3,3 V")
 		(date "2026-12-30")
 		(rev "1.2")
+		(company "Carte analogique STM32G474")
+		(comment 1 "5 V vers 3,3 V, 500 mA, régulateur LD39050")
+		(comment 2 "Prototype d'étude, jamais fabriqué")
+		(comment 3 "Auteur : thomasfchrr")
 	)
 	(lib_symbols
 		(symbol "power:+5V"

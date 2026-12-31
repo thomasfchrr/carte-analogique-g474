@@ -7,6 +7,15 @@
 		(legacy_teardrops no)
 	)
 	(paper "A4")
+	(title_block
+		(title "Carte analogique STM32G474")
+		(date "2026-12-30")
+		(rev "1.2")
+		(company "Carte analogique STM32G474")
+		(comment 1 "100 x 74 mm, 4 couches : signaux, masse, puissance, signaux")
+		(comment 2 "Prototype d'étude, jamais fabriqué")
+		(comment 3 "Auteur : thomasfchrr")
+	)
 	(layers
 		(0 "F.Cu" signal)
 		(4 "In1.Cu" signal)

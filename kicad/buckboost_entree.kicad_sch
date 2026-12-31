@@ -8,6 +8,10 @@
 		(title "Buck-boost 1/2 : entrée et fusible")
 		(date "2026-12-30")
 		(rev "1.2")
+		(company "Carte analogique STM32G474")
+		(comment 1 "Bornier 3,3 à 20 V, inversion, surtension, fusible électronique")
+		(comment 2 "Prototype d'étude, jamais fabriqué")
+		(comment 3 "Auteur : thomasfchrr")
 	)
 	(lib_symbols
 		(symbol "Connector:Screw_Terminal_01x02"

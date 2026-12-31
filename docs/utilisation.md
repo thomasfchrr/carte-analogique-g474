@@ -73,7 +73,7 @@ Le nom de chaque broche des connecteurs est écrit au dos :
 | Batterie, moteur ou autre alimentation sur la sortie | Le convertisseur peut renvoyer l'énergie vers l'entrée et faire monter sa tension | Écrêteur à l'entrée, mais il ne tient pas en continu | Charge passive seulement (résistance, LED, carte) |
 | 5 V sur la barrette d'extension | Broche du G474 détruite | La plupart tolèrent 5 V, sauf en mode analogique | **3,3 V au plus sur PW1, PWM2, PB4 et PB6** |
 | Module gourmand sur l'extension (moteur, radio, ruban de LED) | Le 3,3 V s'effondre, le G474 redémarre | Le régulateur limite son courant et sa température | **240 mA au plus**, 3,3 V et 5 V réunis ([bilan](conception.md#bilan-du-33-v)). Au-delà, alimenter le module à part et relier les masses |
-| Écran inversé (GND et VCC) | Écran détruit | Noms écrits au dos | **Lire l'ordre gravé sur ton module : certains sont inversés** |
+| Écran inversé (GND et VCC) | Écran détruit | Noms écrits au dos | **Lire l'ordre gravé sur le module : certains sont inversés** |
 | Gros bouton sur l'encodeur | Il touche l'écran | 7 mm entre l'axe et le bord de l'écran, écran posé à 8,5 mm de haut | Bouton de 13 mm de diamètre au plus, ou monté plus haut que l'écran |
 | Micro monté à l'envers | Micro muet ou détruit | Noms au dos | Trou du micro visible |
 | Haut-parleur de 4 Ω | Courant double, 3,3 V perturbé | Étiquette « 8 ohms » | Utiliser 8 Ω |

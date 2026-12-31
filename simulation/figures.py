@@ -10,16 +10,19 @@ def titre(ax, t, st): ax.set_title(t); ax.text(0, 1.02, st, transform=ax.transAx
 def garde(fig, nom): fig.savefig(F+nom+".png"); plt.close(fig); print("figure", nom)
 fr = lambda x: ("%g" % x).replace(".", ",")
 def rendement():
-    R = lire("rendement.csv"); P = [(5, 3.3), (12, 5), (20, 5), (12, 12), (12, 18), (5, 20)]
+    R, P = lire("rendement.csv"), [(5, 3.3), (12, 5), (20, 5), (12, 12), (12, 18), (5, 20)]; courbes = {}
+    for r in R: courbes.setdefault((float(r["entree_v"]), float(r["sortie_v"])), []).append((float(r["courant_obtenu_a"]), float(r["rendement_pct"])))   # courant réellement simulé, pas celui demandé
+    limite = {(float(r["entree_v"]), float(r["sortie_v"])): float(r["courant_a"]) for r in lire("limites.csv") if float(r["courant_a"]) < .95}
+    haut, usb = ([e for (v, _), c in courbes.items() if test(v) for i, e in c if i > seuil] for test, seuil in ((lambda v: v >= 9, .73), (lambda v: v == 5, .09)))
     fig, axs = plt.subplots(2, 3, figsize=(10, 6), sharex=True, sharey=True); fig.subplots_adjust(hspace=.45, top=.84)
     for ax, (v, o) in zip(axs.flat, P):
-        p = [(float(r["courant_a"]), float(r["rendement_pct"])) for r in R if (float(r["entree_v"]), float(r["sortie_v"])) == (v, o)]
-        for v2, o2 in {(float(r["entree_v"]), float(r["sortie_v"])) for r in R}: q = [(float(r["courant_a"]), float(r["rendement_pct"])) for r in R if (float(r["entree_v"]), float(r["sortie_v"])) == (v2, o2)]; ax.plot(*zip(*q), color="#d9d9d9", lw=1.2, zorder=1)
-        ax.plot(*zip(*p), color=C[0], marker="o", ms=5, zorder=3); m = max(p, key=lambda x: x[1]); ax.annotate(f"{m[1]:.0f} %", m, (0, 7), textcoords="offset points", ha="center", fontweight="bold"); ax.set_ylim(40, 100)
-        ax.text(0, 1.03, f"{fr(v)} V vers {fr(o)} V", transform=ax.transAxes, fontweight="bold", fontsize=10.5)
+        for c in courbes.values(): ax.plot(*zip(*c), color="#d9d9d9", lw=1.2, zorder=1)
+        p = courbes[v, o]; ax.plot(*zip(*p), color=C[0], marker="o", ms=4, zorder=3); m = max(p, key=lambda x: x[1]); ax.annotate(f"{m[1]:.0f} %", m, (0, 7), textcoords="offset points", ha="center", fontweight="bold")
+        if (v, o) in limite: x = limite[v, o]; ax.axvspan(x, 1.05, color="#f3f3f3", zorder=0); ax.axvline(x, color=GRIS, lw=1.2, ls=(0, (4, 3))); ax.text(x+.03, 43, f"au-delà de {x:.2f} A,\nl'entrée dépasse 1,8 A :\nle fusible peut couper".replace(".", ","), color=GRIS, fontsize=9, va="bottom", bbox=dict(facecolor="#f3f3f3", edgecolor="none", pad=1), zorder=4)
+        ax.set_ylim(40, 100); ax.set_xlim(0, 1.05); ax.text(0, 1.03, f"{fr(v)} V vers {fr(o)} V", transform=ax.transAxes, fontweight="bold", fontsize=10.5)
     for ax in axs[1]: ax.set_xlabel("courant de sortie (A)")
     for ax in axs[:, 0]: ax.set_ylabel("rendement (%)")
-    fig.text(.125, .955, "De 84 à 92 % à partir de 9 V et de 0,75 A, de 76 à 87 % avec 5 V en entrée", fontsize=13, fontweight="bold"); fig.text(.125, .918, "Rendement simulé d'une borne à l'autre, fusible électronique compris ; en gris, les autres conversions. Pertes fer de la bobine non comptées.", color=GRIS, fontsize=9.5)
+    fig.text(.125, .955, f"De {min(haut):.0f} à {max(haut):.0f} % à partir de 9 V et de 0,75 A, de {min(usb):.0f} à {max(usb):.0f} % avec 5 V en entrée", fontsize=13, fontweight="bold"); fig.text(.125, .918, "Rendement simulé d'une borne à l'autre, fusible électronique compris ; en gris, les autres conversions. Pertes fer de la bobine non comptées.", color=GRIS, fontsize=9.5)
     garde(fig, "rendement")
 def pertes():
     R = lire("rendement.csv"); L = [(20, 5, 1.), (12, 5, 1.), (12, 12, .75), (12, 18, .75), (18, 20, .75), (5, 20, .2)]; fig, ax = plt.subplots(figsize=(9, 4)); y = np.arange(len(L)); g = np.zeros(len(L))
@@ -28,7 +31,7 @@ def pertes():
         w = np.array([max(0, float(r[k]))*1e3 if r else 0 for r in pris]); ax.barh(y, w, left=g, color=c, label=n, height=.55, edgecolor="white", linewidth=2); g += w
     for i, t in enumerate(g): ax.text(t+8, i, f"{t:.0f} mW", va="center")
     ax.set_yticks(y, [f"{fr(v)} V vers {fr(o)} V, {fr(i)} A" for v, o, i in L]); ax.tick_params(axis="y", colors=ENCRE, length=0); ax.invert_yaxis(); ax.grid(axis="y", visible=False); ax.set_xlabel("puissance perdue (mW)"); ax.set_xlim(0, g.max()*1.15)
-    titre(ax, "En élévateur, le circuit d'entrée perd presque autant que les transistors du convertisseur", "Pertes simulées ; celles de l'entrée se partagent entre quatre composants. Un SOT-23 posé sur du cuivre évacue environ 1 W à 25 °C"); ax.legend(ncols=3, loc="upper center", bbox_to_anchor=(.45, -.16)); garde(fig, "pertes")
+    titre(ax, "En élévateur, le circuit d'entrée perd plus de la moitié de ce que perdent les transistors", "Pertes simulées ; celles de l'entrée se partagent entre quatre composants. Un SOT-23 posé sur du cuivre évacue environ 1 W à 25 °C"); ax.legend(ncols=3, loc="upper center", bbox_to_anchor=(.45, -.16)); garde(fig, "pertes")
 def ondes():
     fig, axs = plt.subplots(3, 3, figsize=(11, 6.4), sharex=True, sharey="row"); fig.subplots_adjust(hspace=.18, wspace=.1, top=.83)
     for j, (f, t) in enumerate((("12_5", "Abaisseur, 12 V vers 5 V, 1 A"), ("12_12", "Mixte, 12 V vers 12 V, 0,8 A"), ("12_18", "Élévateur, 12 V vers 18 V, 0,7 A"))):
@@ -43,7 +46,7 @@ def couches():
         q = ax.bar((0, 1), (a, b), color=(C[0], "#b5b5b5"), width=.55); ax.set_xticks((0, 1), ("4 couches", "2 couches")); ax.tick_params(axis="x", colors=ENCRE, length=0); ax.set_yticks([]); ax.grid(False); ax.spines["left"].set_visible(False); ax.set_ylim(0, max(a, b)*1.15)
         for x, v in zip((0, 1), (a, b)): ax.text(x, v, fr(v)+u, ha="center", va="bottom", fontweight="bold")
         ax.text(0, 1.06, "\n".join(__import__("textwrap").wrap(t, 24)), transform=ax.transAxes, color=GRIS, fontsize=9.5, va="bottom")
-    fig.text(.125, .97, "Le 2 couches marche, mais le 4 couches protège les mesures pour 3,74 € de plus", fontsize=13, fontweight="bold"); garde(fig, "couches")
+    fig.text(.125, .97, "Le 2 couches marche, mais le 4 couches protège les mesures pour 3,74 € de plus", fontsize=13, fontweight="bold"); fig.text(.125, -.03, "Étude faite sur la version 0.4, routée en entier des deux façons ; prix relevés le 29/12/2026", color=GRIS, fontsize=9.5); garde(fig, "couches")
 def thermique():
     fig, axs = plt.subplots(2, 2, figsize=(10, 8.2)); fig.subplots_adjust(hspace=.16, wspace=.04, top=.87, right=.9); d = [np.load(D+f"_therm_{i}.npz") for i in range(4)]; h = max(np.nanmax(q["T"][0]) for q in d)
     for ax, q in zip(axs.flat, d):
@@ -85,7 +88,7 @@ def court():
         p = [(float(r["t_us"]), float(r["bobine_a"])) for r in d if n in r["cas"]]; ax.plot(*zip(*p), color=c, lw=2, label=t.format(max(i for _, i in p)))
     ax.legend(loc="lower right", bbox_to_anchor=(1, .1), frameon=False)
     ax.set_xlim(-10, 100); ax.set_ylim(0, 52); ax.set_xlabel("temps après le court-circuit (µs)"); ax.set_ylabel("courant dans la bobine (A)")
-    titre(ax, "Les alarmes coupent un court-circuit avant que la bobine s'emballe", "Pire des neuf points : 18 V vers 20 V, 0,7 A, sortie court-circuitée à t = 0 ; Q301 est donné pour 27 A en impulsion"); garde(fig, "court_circuit")
+    titre(ax, "Les alarmes coupent un court-circuit avant que la bobine s'emballe", "18 V vers 20 V, 0,7 A : le cas le plus dur pour l'alarme de courant seule. Q301 est donné pour 27 A en impulsion"); garde(fig, "court_circuit")
 def condensateurs():
     L = lire("condensateurs_trace.csv"); fig, ax = plt.subplots(figsize=(9, 4)); fig.subplots_adjust(top=.84); ax.axhspan(4.5, 5.5, color="#f2f2f2", zorder=0); ax.text(4.05, 5.5, "± 10 %", color=GRIS, fontsize=9, va="center")
     for n, t, c, w in (("Sortie oubliée", "oublié", C[1], 1.2), ("Sortie 220 µF, 2 Ω (sec)", "sec, 2 Ω", C[2], 1.6), ("Prévu : 220 µF, 0,15 Ω", "prévu, 0,15 Ω", C[0], 2)):
@@ -117,7 +120,7 @@ def emballement():
         ax.plot(t, (t-25)/125, color="#8a8a8a", lw=1.5, ls=(0, (4, 3)))
         for m, c in (("100 nF et BAT54WS", C[1]), ("0 ohm", C[0])): ax.plot(*zip(*[(float(r["puce_c"]), float(r["pire_transistor_w"])) for r in R if r["seuils"] == "bas" and (r["montage"], r["entree_v"], r["sortie_v"], r["courant_a"]) == (m, v, o, i)]), color=c, marker="o", ms=5)
         ax.text(0, 1.03, f"{fr(float(v))} V vers {fr(float(o))} V, {fr(float(i))} A", transform=ax.transAxes, fontweight="bold", fontsize=10.5); ax.set_ylim(0, 2); ax.set_xlabel("température de la puce (°C)")
-    axs[0].set_ylabel("pertes du transistor (W)"); fig.legend(handles=[plt.Line2D([], [], color=C[1], marker="o", ms=5, label="chaleur produite, version 1.0"), plt.Line2D([], [], color=C[0], marker="o", ms=5, label="chaleur produite, version 1.1"), plt.Line2D([], [], color="#8a8a8a", ls=(0, (4, 3)), label="chaleur évacuée, air à 25 °C")], loc="upper left", bbox_to_anchor=(.118, .87), ncol=3, frameon=False, fontsize=9.5)
+    axs[0].set_ylabel("pertes du transistor (W)"); fig.legend(handles=[plt.Line2D([], [], color=C[1], marker="o", ms=5, label="chaleur produite, version 1.0"), plt.Line2D([], [], color=C[0], marker="o", ms=5, label="chaleur produite, depuis la version 1.1"), plt.Line2D([], [], color="#8a8a8a", ls=(0, (4, 3)), label="chaleur évacuée, air à 25 °C")], loc="upper left", bbox_to_anchor=(.118, .87), ncol=3, frameon=False, fontsize=9.5)
     fig.text(.125, .945, "La version 1.1 trouve un équilibre, la 1.0 s'emballait", fontsize=13, fontweight="bold"); fig.text(.125, .885, "Transistors au seuil le plus bas de la fiche. La température se stabilise là où les courbes croisent la ligne grise", color=GRIS, fontsize=9.5); garde(fig, "emballement")
 def stabilite():
     R = [r for r in lire("stabilite.csv") if r["variante"] == "prévu"]; fig, axs = plt.subplots(2, 2, figsize=(10, 6), sharex="col"); fig.subplots_adjust(hspace=.18, wspace=.2, top=.8)
@@ -131,7 +134,8 @@ def stabilite():
 def tableaux():   # réécrit dans docs/simulations.md les tableaux tirés des données
     import re
     p = ICI+"/../docs/simulations.md"; s = open(p, encoding="utf-8").read(); f = lambda x: fr(float(x)); R = {}; I = (.1, .2, .35, .5, .75, 1); nom = {"buck": "abaisseur", "boost": "élévateur", "mixte": "mixte"}
-    for r in lire("rendement.csv"): R.setdefault((r["entree_v"], r["sortie_v"], r["mode"].split()[0]), {})[float(r["courant_a"])] = round(float(r["rendement_pct"]))
+    for r in lire("rendement.csv"): R.setdefault((r["entree_v"], r["sortie_v"], r["mode"].split()[0]), []).append((float(r["courant_obtenu_a"]), float(r["rendement_pct"])))
+    R = {k: {i: round(float(np.interp(i, *zip(*sorted(d))))) for i in I if i <= max(d)[0]*1.03} for k, d in R.items()}   # ramené au courant exact de la colonne
     t1 = [f"| {f(a)} vers {f(b)} V | {nom[m]} | "+" | ".join(f"{d[i]} %" if i in d else "" for i in I)+" |\n" for (a, b, m), d in R.items()]
     t2 = [f"| {f(r['entree_v'])} vers {f(r['sortie_v'])} V | {f(r['courant_a'])} A | {float(r['rendement_pct']):.0f} % | {float(r['pire_transistor_w']):.2f} W | {float(r['crete_bobine_a']):.1f} A |\n".replace(".", ",") for r in lire("limites.csv")]
     q = [[x.split("%/") for x in re.findall(r"[\d]+%/\d+(?=mW)", b)] for b in open(D+"dispersion.txt", encoding="utf-8").readline().split("|")]; q[:2] = q[1::-1]   # ligne 1 : montage actuel, ordre du fichier : chaud, bas, typique, haut

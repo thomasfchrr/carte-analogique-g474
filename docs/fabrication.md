@@ -48,28 +48,11 @@ Devis réel du 30/12/2026 pour la version 1.2 : 5 circuits, bobine soudée à la
 
 ### Ce que le stock fait gagner
 
-Choix assumé : partir des pièces déjà possédées, et dessiner la carte autour. C'est un critère d'ingénierie comme un autre, tant que la pièce tient le cahier des charges.
+Une partie de la carte est faite avec des pièces de récupération ou déjà possédées : les deux microcontrôleurs, la mémoire flash, le régulateur, les deux prises USB-C, la bobine, les shunts, les condensateurs de 220 µF, l'écran et le micro. La carte a été dessinée autour d'elles, tant que la pièce tient le cahier des charges.
 
-**La bobine**, chiffrée par deux devis réels pour cinq cartes montées :
+**Économie totale : environ 50 € pour deux cartes**, plus que toute la commande. C'est le prix des puces, des prises et de la bobine au catalogue JLCPCB, avec les frais fixes que chaque référence non standard ajoute au montage. Les shunts, les condensateurs, l'écran et le micro ne sont pas comptés : l'économie réelle est un peu plus grande.
 
-| | Total |
-|---|---|
-| Bobine FXL1040 montée par JLCPCB | 40,93 € |
-| Bobine de récupération, soudée à la main | 36,78 € |
-| **Gain** | **4,15 €**, dont 2,90 € de frais fixes |
-
-**Les puces et les prises**, au prix du catalogue JLCPCB. Toutes y sont des pièces avec frais :
-
-| Pièce du stock | Prix évité par carte |
-|---|---|
-| STM32G474VET6 | 13,74 $ |
-| W25Q64JVSSIQ | 2,04 $ |
-| STM32F103CBT6 | 1,99 $ |
-| LD39050PU33 | 1,36 $ |
-| 2 prises USB-C | 0,37 $ |
-| **Total** | **19,50 $** |
-
-Pour deux cartes, cela fait **environ 39 $**, plus une quinzaine de dollars de frais fixes pour cinq références. C'est plus que toute la commande. Les shunts, les condensateurs de 220 µF, l'écran et le micro viennent aussi du stock, non chiffrés ici.
+**Montage :** ces pièces se soudent à la main, avec du matériel adapté : une plaque de refusion pour les composants montés en surface, un fer pour les pièces traversantes.
 
 **La contrepartie :** plusieurs heures de soudure, et des pièces de récupération à contrôler avant de les poser. La saturation de la bobine n'est pas connue ([à vérifier](#avant-de-commander)).
 
@@ -82,7 +65,7 @@ Aperçu pris juste avant le changement d'empreinte de la bobine. JLCPCB place le
 ## Ce que JLCPCB monte, ce que tu soudes
 
 - **JLCPCB :** toutes les résistances, condensateurs céramique, transistors, diodes, quartz, boutons, l'ampli MCP6002. Aucune référence avec frais.
-- **Toi :** les pièces du stock, la bobine et les pièces traversantes.
+- **À la main :** les pièces du stock, la bobine et les pièces traversantes.
 
 | Pièce | Référence | Difficulté |
 |---|---|---|
@@ -120,8 +103,8 @@ Après une modification de la carte : `bash outils/fabrication.sh`. Le script re
 
 1. Ouvrir la carte dans KiCad, lancer le contrôle de règles : 0 erreur attendue.
 2. Comparer l'aperçu de JLCPCB avec [l'image ci-dessus](#prix-du-montage), déjà contrôlée : seule une différence mérite l'attention.
-3. Lire l'ordre des broches gravé sur ton écran : la carte attend **GND, VCC, SCL, SDA**. Certains modules inversent les deux premières.
+3. Lire l'ordre des broches gravé sur l'écran : la carte attend **GND, VCC, SCL, SDA**. Certains modules inversent les deux premières.
 4. Mesurer la hauteur de la bobine, et vérifier sa saturation : 3 A au moins. Test possible sur la carte : une impulsion courte sous tension connue, courant regardé à l'oscilloscope, qui doit monter en ligne droite.
-5. Mesurer tes pièces : écran 27,3 x 27,3 mm, micro rond à 2 rangées de 3 broches écartées de 7,62 mm, condensateurs de 220 µF de 8 x 10 mm.
+5. Mesurer les pièces du stock : écran 27,3 x 27,3 mm, micro rond à 2 rangées de 3 broches écartées de 7,62 mm, condensateurs de 220 µF de 8 x 10 mm.
 6. Vérifier le marquage du régulateur récupéré : 3905 33.
 7. Choisir un bouton d'encodeur de 13 mm de diamètre au plus, sinon il touche l'écran.

@@ -8,6 +8,10 @@
 		(title "Buck-boost 2/2 : puissance")
 		(date "2026-12-30")
 		(rev "1.2")
+		(company "Carte analogique STM32G474")
+		(comment 1 "Pont à 4 transistors, bobine, mesures, sortie 1,8 à 20 V")
+		(comment 2 "Prototype d'étude, jamais fabriqué")
+		(comment 3 "Auteur : thomasfchrr")
 	)
 	(lib_symbols
 		(symbol "Transistor_FET:AO3401A"

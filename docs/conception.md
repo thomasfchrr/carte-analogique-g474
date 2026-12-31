@@ -69,7 +69,7 @@ Tout allumé en même temps, au pire :
 | LED, rappels, micro, ampli de signaux | 16 mA | calculé, micro estimé à 2 mA |
 | **Total** | **255 mA** | **la moitié des 500 mA du régulateur** |
 
-- **Il reste environ 240 mA pour tes ajouts**, 3,3 V et 5 V de la barrette d'extension réunis : un port USB classique donne 500 mA en tout.
+- **Il reste environ 240 mA pour des ajouts**, 3,3 V et 5 V de la barrette d'extension réunis : un port USB classique donne 500 mA en tout.
 - **Le régulateur ne chauffe pas trop** : + 27 °C à 255 mA, + 54 °C à 500 mA (55 °C par watt, avec 5,25 V à l'USB). Il se protège tout seul vers 160 °C.
 - **Un USB faible suffit** : le régulateur demande 3,7 V au pire, une prise USB en donne au moins 4,4.
 - **24 µF au total sur le 3,3 V**, dont 6 derrière la ferrite. ST conseille 1 à 22 µF. Sous 3,3 V, ces condensateurs perdent une partie de leur valeur et font environ 20 µF ; la courbe de stabilité de la fiche reste plate jusqu'à 22. Ne pas ajouter de gros condensateur sur le 3,3 V de l'extension.
@@ -152,7 +152,7 @@ Sources : [LD39050](https://www.st.com/resource/en/datasheet/ld39050.pdf), table
 | LED | Rôle |
 |---|---|
 | 3V3 | Alimentation présente |
-| LED1, LED2 | Libres, pour ton programme |
+| LED1, LED2 | Libres, pour le programme |
 | DAP | Débogueur connecté |
 | ACT | Activité USB de la sonde |
 
@@ -221,7 +221,7 @@ Ordre suivi : plans de puissance, USB, quartz, découplage, mesure de courant, g
 - Firmware pas encore écrit : la régulation n'existe qu'en simulation.
 - Inductances des pistes estimées par formules, pas par un solveur de champ. À vérifier à l'oscilloscope sur SWA et SWB.
 - Le montage à MOSFET des deux prises USB est simulé, mais aucune référence en ligne n'a été trouvée pour cette version avec deux SS8550.
-- À vérifier sur tes pièces avant de commander : taille des condensateurs de 220 µF, taille de l'écran et **ordre de ses broches** (certains modules inversent GND et VCC).
+- À vérifier sur les pièces du stock avant de commander : taille des condensateurs de 220 µF, taille de l'écran et **ordre de ses broches** (certains modules inversent GND et VCC).
 
 ## Sources
 

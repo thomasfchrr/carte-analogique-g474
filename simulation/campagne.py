@@ -3,7 +3,7 @@ Rendement de borne à borne, entrée comprise. Inductances de la carte routée :
 import concurrent.futures as cf, csv, os, sys
 import buckboost as b
 D = os.path.dirname(os.path.abspath(__file__))+"/donnees/"; os.makedirs(D, exist_ok=True)
-PAIRES = [(5, 3.3), (12, 3.3), (12, 5), (20, 5), (20, 12), (12, 12), (5, 12), (12, 18), (18, 20), (5, 20)]; COURANTS = (.1, .2, .35, .5, .75, 1.)
+PAIRES = [(5, 3.3), (12, 3.3), (12, 5), (20, 5), (20, 12), (12, 12), (5, 12), (12, 18), (18, 20), (5, 20)]; COURANTS = (.1, .15, .2, .25, .3, .35, .4, .5, .6, .75, .9, 1.)
 IE = 1.8   # courant d'entrée soutenu : 0,3 A sous le seuil le plus bas du fusible (2,1 A à 60 °C)
 def un(a):
     try: return a, b.point(a)

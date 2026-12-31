@@ -16,7 +16,7 @@ CLA, CLB, RP = os.environ.get("CLA", "2.2n"), os.environ.get("CLB", "1p"), os.en
 RGA, CGA, RS = float(os.environ.get("RGA", 50)), float(os.environ.get("CGA", 10e-9)), os.environ.get("RS", "10k")
 DG, RBE = os.environ.get("DG", "d4148"), os.environ.get("RBE", "1e9")   # diode de sécurité D301, D302 ; résistance base-émetteur des suiveurs
 LIAISON = "C{k}6 o{k} m{k} 100n" if os.environ.get("LIAISON") == "100n" else "R{k}9 o{k} m{k} 1m"   # R361, R362 : 0 ohm. LIAISON=100n et DG=bat : montage de la version 1.0, qui chauffe avec un transistor P à seuil bas
-LPA, LPB, LSH, LG = (float(os.environ.get(k, d))*1e-9 or 1e-13 for k, d in (("LPA", 5.8), ("LPB", 4.7), ("LSH", 1.6), ("LG", 5.6)))   # inductances des pistes en nH, carte 0.8 routée (pistes.py) : boucles de puissance A et B, shunt, grilles
+LPA, LPB, LSH, LG = (float(os.environ.get(k, d))*1e-9 or 1e-13 for k, d in (("LPA", 6.2), ("LPB", 4.8), ("LSH", 1.6), ("LG", 8.9)))   # inductances des pistes en nH, carte 1.2 routée (pistes.py, grille la plus longue) : boucles de puissance A et B, shunt, grilles
 RPA, RPB, RSH = (os.environ.get(k, d) for k, d in (("RPA", "1u"), ("RPB", "1u"), ("RSH", "10m"))); RDA = os.environ.get("RDA", "10"); PISTES = LPA > 1e-12   # résistances des mêmes boucles en ohms ; RDA : amortissement du cuivre à haute fréquence (estimé)
 CHA, CHB, LHF, RHF = os.environ.get("CHA", "100n"), os.environ.get("CHB", "100n"), os.environ.get("LHF", "4n"), os.environ.get("RHF", "20m")   # condensateurs collés entre les sources haut et bas de chaque bras : la commutation rapide évite le shunt
 METH, PASMAX = "gear", None   # pics.py : calcul plus fin
@@ -113,7 +113,7 @@ def point(a, trace=None):   # cherche le rapport cyclique, renvoie les mesures
     s = 1 if mode != "boost" else -1; rt = .2; d = d0+s*il*rt/(vin if s > 0 else vout); pts = []
     for _ in range(14):
         r = simule(vin, vout, *f(d), il); pts.append((d, r["io"]))
-        if abs(r["io"]-io) < .06*io+.01: break
+        if abs(r["io"]-io) < .02*io+.002: break
         pente = (pts[-1][1]-pts[-2][1])/(pts[-1][0]-pts[-2][0]) if len(pts) > 1 and pts[-1][0] != pts[-2][0] else s*(vin if s > 0 else vout)/rt*.6
         dmax = 1-(TDH+TDB["a"])*F-.03 if mode != "boost" else 1-(TDH+TDBB)*F-.03   # le transistor du bas doit garder un créneau
         d = max(.01, min(dmax, d+max(-.04, min(.04, (io-r["io"])/pente))))
